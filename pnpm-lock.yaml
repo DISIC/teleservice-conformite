@@ -189,7 +189,7 @@ importers:
         version: 1.36.1
       '@emotion/react':
         specifier: ^11.14.0
-        version: 11.14.0(@types/react@19.0.0)(react@19.0.0)
+        version: 11.14.0(@types/react@19.0.0)(react@19.0.9)
       '@emotion/server':
         specifier: ^11.11.0
         version: 11.11.0
@@ -198,16 +198,16 @@ importers:
         version: link:../../packages/content
       next:
         specifier: 16.4.6
-        version: 16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4)
+        version: 16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4)
       react:
-        specifier: 19.0.0
-        version: 19.0.0
+        specifier: 19.0.9
+        version: 19.0.9
       react-dom:
-        specifier: 19.0.0
-        version: 19.0.0(react@19.0.0)
+        specifier: 19.0.9
+        version: 19.0.9(react@19.0.9)
       tss-react:
         specifier: ^4.9.19
-        version: 4.9.19(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@emotion/server@11.11.0)(@mui/material@7.3.4(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(@types/react@19.0.0)(react@19.0.0)
+        version: 4.9.19(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@emotion/server@11.11.0)(@mui/material@7.3.4(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(@types/react@19.0.0)(react@19.0.9)
     devDependencies:
       '@types/node':
         specifier: ^20.14.10
@@ -232,61 +232,61 @@ importers:
         version: 1.36.1
       '@emotion/react':
         specifier: ^11.14.0
-        version: 11.14.0(@types/react@19.0.0)(react@19.0.0)
+        version: 11.14.0(@types/react@19.0.0)(react@19.0.9)
       '@emotion/server':
         specifier: ^11.11.0
         version: 11.11.0
       '@emotion/styled':
         specifier: ^11.14.1
-        version: 11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react@19.0.0)
+        version: 11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react@19.0.9)
       '@mui/material':
         specifier: ^7.3.4
-        version: 7.3.4(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        version: 7.3.4(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
       '@payloadcms/db-postgres':
-        specifier: ^3.85.2
-        version: 3.85.2(kysely@0.29.6)(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))
+        specifier: ^3.94.2
+        version: 3.94.2(kysely@0.29.6)(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))
       '@payloadcms/email-nodemailer':
-        specifier: 3.85.2
-        version: 3.85.2(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))
+        specifier: 3.94.2
+        version: 3.94.2(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))
       '@payloadcms/next':
-        specifier: ^3.85.2
-        version: 3.85.2(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(graphql@16.11.0)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4))(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        specifier: ^3.94.2
+        version: 3.94.2(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(graphql@16.11.0)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
       '@payloadcms/richtext-lexical':
-        specifier: ^3.85.2
-        version: 3.85.2(@faceless-ui/modal@3.0.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(@faceless-ui/scroll-info@2.0.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(@payloadcms/next@3.85.2(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(graphql@16.11.0)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4))(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4))(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(yjs@13.6.32)
+        specifier: ^3.94.2
+        version: 3.94.2(@faceless-ui/modal@3.0.0(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(@faceless-ui/scroll-info@2.0.0(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(@payloadcms/next@3.94.2(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(graphql@16.11.0)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(yjs@13.6.32)
       '@payloadcms/translations':
-        specifier: 3.85.2
-        version: 3.85.2
+        specifier: 3.94.2
+        version: 3.94.2
       '@react-email/components':
         specifier: ^1.0.8
-        version: 1.0.8(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        version: 1.0.8(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
       '@react-email/render':
         specifier: ^2.0.4
-        version: 2.0.4(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        version: 2.0.4(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
       '@tanstack/react-form':
         specifier: ^1.33.0
-        version: 1.33.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        version: 1.33.0(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
       '@tanstack/react-query':
         specifier: ^5.69.0
-        version: 5.90.2(react@19.0.0)
+        version: 5.90.2(react@19.0.9)
       '@tanstack/react-table':
         specifier: ^8.21.3
-        version: 8.21.3(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        version: 8.21.3(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
       '@trpc/client':
         specifier: ^11.0.0
         version: 11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)
       '@trpc/next':
         specifier: ^11.0.0
-        version: 11.6.0(@tanstack/react-query@5.90.2(react@19.0.0))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/react-query@11.6.0(@tanstack/react-query@5.90.2(react@19.0.0))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        version: 11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/react-query@11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
       '@trpc/react-query':
         specifier: ^11.0.0
-        version: 11.6.0(@tanstack/react-query@5.90.2(react@19.0.0))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        version: 11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
       '@trpc/server':
         specifier: ^11.0.0
         version: 11.6.0(@typescript/typescript6@6.0.2)
       better-auth:
         specifier: 1.6.33
-        version: 1.6.33(drizzle-kit@0.31.7)(drizzle-orm@0.45.2(@types/pg@8.20.0)(kysely@0.29.6)(pg@8.20.0))(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4))(pg@8.20.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(vitest@4.1.9)
+        version: 1.6.33(drizzle-kit@0.31.7)(drizzle-orm@0.45.2(@types/pg@8.20.0)(kysely@0.29.6)(pg@8.20.0))(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(pg@8.20.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(vitest@4.1.9)
       graphql:
         specifier: ^16.11.0
         version: 16.11.0
@@ -295,22 +295,22 @@ importers:
         version: 4.0.0
       next:
         specifier: 16.4.6
-        version: 16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4)
+        version: 16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4)
       payload:
-        specifier: ^3.85.2
-        version: 3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)
+        specifier: ^3.94.2
+        version: 3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)
       pg:
         specifier: ^8.16.3
         version: 8.20.0
       react:
-        specifier: 19.0.0
-        version: 19.0.0
+        specifier: 19.0.9
+        version: 19.0.9
       react-dom:
-        specifier: 19.0.0
-        version: 19.0.0(react@19.0.0)
+        specifier: 19.0.9
+        version: 19.0.9(react@19.0.9)
       react-markdown:
         specifier: ^10.1.0
-        version: 10.1.0(@types/react@19.0.0)(react@19.0.0)
+        version: 10.1.0(@types/react@19.0.0)(react@19.0.9)
       rehype-raw:
         specifier: ^7.0.0
         version: 7.0.0
@@ -328,7 +328,7 @@ importers:
         version: 2.2.2
       tss-react:
         specifier: ^4.9.19
-        version: 4.9.19(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@emotion/server@11.11.0)(@mui/material@7.3.4(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(@types/react@19.0.0)(react@19.0.0)
+        version: 4.9.19(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@emotion/server@11.11.0)(@mui/material@7.3.4(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(@types/react@19.0.0)(react@19.0.9)
       zod:
         specifier: ^4.0.0
         version: 4.1.12
@@ -365,7 +365,7 @@ importers:
         version: '@typescript/typescript6@6.0.2'
       vitest:
         specifier: ^4.1.9
-        version: 4.1.9(@types/node@20.19.20)(@vitest/ui@4.1.9)(happy-dom@20.10.6)(vite@8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.22.4)(yaml@2.9.1))
+        version: 4.1.9(@types/node@20.19.20)(@vitest/ui@4.1.9)(happy-dom@20.10.6)(vite@8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.23.15)(yaml@2.9.1))
 
   packages/content:
     dependencies:
@@ -1340,82 +1340,205 @@ packages:
   '@kwsites/file-exists@1.1.1':
     resolution: {integrity: sha512-m9/5YGR18lIwxSFDwfE3oA7bWuq9kdau6ugN4H2rJeyhFQZcG9AgSHkQtSD15a8WvTgfz9aikZMrKPHvbpqFiw==}
 
-  '@lexical/clipboard@0.41.0':
-    resolution: {integrity: sha512-Ex5lPkb4NBBX1DCPzOAIeHBJFH1bJcmATjREaqpnTfxCbuOeQkt44wchezUA0oDl+iAxNZ3+pLLWiUju9icoSA==}
-
-  '@lexical/code@0.41.0':
-    resolution: {integrity: sha512-0hoNi1KC9/N3SBOGcOcFqnT0OpwmcRRAhfxTKMGqfCtCvAMzULVwZ8RWc9/NV9bKYESgBTW5D9xkDANP2mspHg==}
-
-  '@lexical/devtools-core@0.41.0':
-    resolution: {integrity: sha512-FzJtluBhBc8bKS11TUZe72KoZN/hnzIyiiM0SPJAsPwGpoXuM01jqpXQGybWf/1bWB+bmmhOae7O4Nywi/Csuw==}
+  '@lexical/a11y@0.50.0':
+    resolution: {integrity: sha512-qxEe+ZOeti/jueuVTx0fNc0GO8aD6OOBLP6z48VP2ACJkEW+jI15bidI9rfT+FHpDnmWCmYChHUiVL477q6JeQ==}
     peerDependencies:
-      react: '>=17.x'
-      react-dom: '>=17.x'
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
-  '@lexical/dragon@0.41.0':
-    resolution: {integrity: sha512-gBEqkk8Q6ZPruvDaRcOdF1EK9suCVBODzOCcR+EnoJTaTjfDkCM7pkPAm4w90Wa1wCZEtFHvCfas+jU9MDSumg==}
-
-  '@lexical/extension@0.41.0':
-    resolution: {integrity: sha512-sF4SPiP72yXvIGchmmIZ7Yg2XZTxNLOpFEIIzdqG7X/1fa1Ham9P/T7VbrblWpF6Ei5LJtK9JgNVB0hb4l3o1g==}
-
-  '@lexical/hashtag@0.41.0':
-    resolution: {integrity: sha512-tFWM74RW4KU0E/sj2aowfWl26vmLUTp331CgVESnhQKcZBfT40KJYd57HEqBDTfQKn4MUhylQCCA0hbpw6EeFQ==}
-
-  '@lexical/headless@0.41.0':
-    resolution: {integrity: sha512-MH8oDuUKdM/Jq0c9vlEEkCL9pEQg4SwyrABBGIbFf+87VBJ5EWDdG9g1vJq7fKSDxfhFux7F5+i+zgUnxOQR/g==}
-
-  '@lexical/history@0.41.0':
-    resolution: {integrity: sha512-kGoVWsiOn62+RMjRolRa+NXZl8jFwxav6GNDiHH8yzivtoaH8n1SwUfLJELXCzeqzs81HySqD4q30VLJVTGoDg==}
-
-  '@lexical/html@0.41.0':
-    resolution: {integrity: sha512-3RyZy+H/IDKz2D66rNN/NqYx87xVFrngfEbyu1OWtbY963RUFnopiVHCQvsge/8kT04QSZ7U/DzjVFqeNS6clg==}
-
-  '@lexical/link@0.41.0':
-    resolution: {integrity: sha512-Rjtx5cGWAkKcnacncbVsZ1TqRnUB2Wm4eEVKpaAEG41+kHgqghzM2P+UGT15yROroxJu8KvAC9ISiYFiU4XE1w==}
-
-  '@lexical/list@0.41.0':
-    resolution: {integrity: sha512-RXvB+xcbzVoQLGRDOBRCacztG7V+bI95tdoTwl8pz5xvgPtAaRnkZWMDP+yMNzMJZsqEChdtpxbf0NgtMkun6g==}
-
-  '@lexical/mark@0.41.0':
-    resolution: {integrity: sha512-UO5WVs9uJAYIKHSlYh4Z1gHrBBchTOi21UCYBIZ7eAs4suK84hPzD+3/LAX5CB7ZltL6ke5Sly3FOwNXv/wfpA==}
-
-  '@lexical/markdown@0.41.0':
-    resolution: {integrity: sha512-bzI73JMXpjGFhqUWNV6KqfjWcgAWzwFT+J3RHtbCF5rysC8HLldBYojOgAAtPfXqfxyv2mDzsY7SoJ75s9uHZA==}
-
-  '@lexical/offset@0.41.0':
-    resolution: {integrity: sha512-2RHBXZqC8gm3X9C0AyRb0M8w7zJu5dKiasrif+jSKzsxPjAUeF1m95OtIOsWs1XLNUgASOSUqGovDZxKJslZfA==}
-
-  '@lexical/overflow@0.41.0':
-    resolution: {integrity: sha512-Iy6ZiJip8X14EBYt1zKPOrXyQ4eG9JLBEoPoSVBTiSbVd+lYicdUvaOThT0k0/qeVTN9nqTaEltBjm56IrVKCQ==}
-
-  '@lexical/plain-text@0.41.0':
-    resolution: {integrity: sha512-HIsGgmFUYRUNNyvckun33UQfU7LRzDlxymHUq67+Bxd5bXqdZOrStEKJXuDX+LuLh/GXZbaWNbDLqwLBObfbQg==}
-
-  '@lexical/react@0.41.0':
-    resolution: {integrity: sha512-7+GUdZUm6sofWm+zdsWAs6cFBwKNsvsHezZTrf6k8jrZxL461ZQmbz/16b4DvjCGL9r5P1fR7md9/LCmk8TiCg==}
+  '@lexical/clipboard@0.50.0':
+    resolution: {integrity: sha512-Sb+bDluH0JZNRrSURIfry2ZwdkQPTSRMtpV6XHRRKMFh86o4KcR9PMbfSdaGxZOHctHNabTp0JRmkpt/zrItjQ==}
     peerDependencies:
-      react: '>=17.x'
-      react-dom: '>=17.x'
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
-  '@lexical/rich-text@0.41.0':
-    resolution: {integrity: sha512-yUcr7ZaaVTZNi8bow4CK1M8jy2qyyls1Vr+5dVjwBclVShOL/F/nFyzBOSb6RtXXRbd3Ahuk9fEleppX/RNIdw==}
-
-  '@lexical/selection@0.41.0':
-    resolution: {integrity: sha512-1s7/kNyRzcv5uaTwsUL28NpiisqTf5xZ1zNukLsCN1xY+TWbv9RE9OxIv+748wMm4pxNczQe/UbIBODkbeknLw==}
-
-  '@lexical/table@0.41.0':
-    resolution: {integrity: sha512-d3SPThBAr+oZ8O74TXU0iXM3rLbrAVC7/HcOnSAq7/AhWQW8yMutT51JQGN+0fMLP9kqoWSAojNtkdvzXfU/+A==}
-
-  '@lexical/text@0.41.0':
-    resolution: {integrity: sha512-gGA+Anc7ck110EXo4KVKtq6Ui3M7Vz3OpGJ4QE6zJHWW8nV5h273koUGSutAMeoZgRVb6t01Izh3ORoFt/j1CA==}
-
-  '@lexical/utils@0.41.0':
-    resolution: {integrity: sha512-Wlsokr5NQCq83D+7kxZ9qs5yQ3dU3Qaf2M+uXxLRoPoDaXqW8xTWZq1+ZFoEzsHzx06QoPa4Vu/40BZR91uQPg==}
-
-  '@lexical/yjs@0.41.0':
-    resolution: {integrity: sha512-PaKTxSbVC4fpqUjQ7vUL9RkNF1PjL8TFl5jRe03PqoPYpE33buf3VXX6+cOUEfv9+uknSqLCPHoBS/4jN3a97w==}
+  '@lexical/code-core@0.50.0':
+    resolution: {integrity: sha512-0KPTDmcPL/4ObLy5N/yFo+t6l/bHE63NODPOsyUN1NACc62i0Pc8NXGwo4xhaLcpgIRDiN1ABZ+h3AVLp5GlWQ==}
     peerDependencies:
-      yjs: '>=13.5.22'
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/devtools-core@0.50.0':
+    resolution: {integrity: sha512-70m994RIZ5sdYjtGEHTo6nIOkUddaWVVl920WGWR0zqNblxYmFuDQAsMgz6nJmA9TNbCbLLufFi5RMPwnBVVOA==}
+    peerDependencies:
+      react: '>=18.x'
+      react-dom: '>=18.x'
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/dragon@0.50.0':
+    resolution: {integrity: sha512-JX+uzkRn4QLIljS6bWS93Vg1TYIohTP7TXP2mUz6RrxW+x8iqzJuaAR8tjN4SkpCTxI8VpBNWFU8d6B7I9qnXg==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/extension@0.50.0':
+    resolution: {integrity: sha512-iktLl+eLOVT6hE4BOy2GIQeuIOmsksWoPDT9WhEkIlV5IEM/OBLGAzO23Q2G0UV89tXDq1wKa4p6vwLWlCHWLA==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/hashtag@0.50.0':
+    resolution: {integrity: sha512-KnkJU+49HV47KrgCoS+zqUQuTZ/e5CtH7ttu0ZgAcZJyNojZ7kHbqtdiH78kZSuqBknD75l+VCNJBpg6ShdtlQ==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/headless@0.50.0':
+    resolution: {integrity: sha512-UkJsks5yNZFiBvlr1SM6M6n4D66Tayj7R3ylxpaL/gXbKgOCMUz06Q57QhMIRqaSGGiSIrzZw1Ge5WZE70imGg==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/history@0.50.0':
+    resolution: {integrity: sha512-UMbvTWOHxfS3SQA0oWN8uvmG64WrFgurojM1KoYjxuUbPFGjumD6al5zsA06d6+TkCDSw6l639tJ43bFr3HE5A==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/html@0.50.0':
+    resolution: {integrity: sha512-vMdMWvOyD9EXljNCJk3thms/WEBMUR0rLLaJdzcOk/CwUiAv1KPopGp/8vW0zFmnu42n5i9ufERv0BZ/UGzZMw==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/internal@0.50.0':
+    resolution: {integrity: sha512-FGfEKY1L1aIHEh/O+RcRxeLRQV0g95MuU5b26YuzGGyd0IX90pliK9bVph54OaqDdS1AQ0MEVEFGXfSXaGJzxg==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/link@0.50.0':
+    resolution: {integrity: sha512-J/Wn7+XzW3Tm56RKCaHeISPIRJrWaSywGasna7yaMwvZykTM9JS5D/bzPCg0pCCxw8qsPeRX29oDQ+nUEixmUA==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/list@0.50.0':
+    resolution: {integrity: sha512-eSGU10DUqS+seXkGfTVGJ475M4scdaDE15Vk52nuYODhi0lbO6zNbIoDDGKxaxvzs/CfrHHT3AUGYmruIp/LPw==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/mark@0.50.0':
+    resolution: {integrity: sha512-FClGXbLzEHFX0hJRslXb/YdO5xSZLMuPOj9skRoA3fwbWRLsBhfaIYSEz+7pjMF4P8fFqW2vPCFHvgJD+SgYXw==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/markdown@0.50.0':
+    resolution: {integrity: sha512-H2z7Eed7sVCX+K/UmULqPCpkB5Ch86+/vRHs+VCe7xmDkvBRYZQmErUqx14cV7QwcrQ+wclcDlCojJTUh5MBOQ==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/overflow@0.50.0':
+    resolution: {integrity: sha512-jeBFFaViAWxg+i7UKoWxN+VImvwNXq9fuRUMEMXFZqfWhgsC37/NvUOMF4oNVf3mppTMsv38n2y1qR51JLujcQ==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/plain-text@0.50.0':
+    resolution: {integrity: sha512-X1iH6yamtE6PZRlUB4T2epUOzKA19ONozWja3A87mlXEDVhCM7hxeDFzxzWnbqY1/TWsyy8ZCaFktz8GRzTFvw==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/react@0.50.0':
+    resolution: {integrity: sha512-q9USUeO5tunqPmxDG9D11kydRts5jgXO1WJ62u86WXeHOGjMtSjvVwLY+PfQDhCn0aNYF7XvGaIM3Aa04UxF7A==}
+    peerDependencies:
+      react: '>=18.x'
+      react-dom: '>=18.x'
+      typescript: '>=5.2'
+      yjs: '>=13.5.37'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+      yjs:
+        optional: true
+
+  '@lexical/rich-text@0.50.0':
+    resolution: {integrity: sha512-4EDspglulL6zHlV53Azsq4OduRunJqyrDkldZ8ekrE8ujHhvu2UB3Utzq98Z8TSIllFPvNKmW0Qp/9lJ7378Ag==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/selection@0.50.0':
+    resolution: {integrity: sha512-Lu4W+Ht7xd3+R8fXorzsl1LbDMF7UALgvh0LA/nbY5qlmozEyfHr1z4oaV4HAzXN5F8NxSrxCfDEXt5EHU1bfA==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/table@0.50.0':
+    resolution: {integrity: sha512-K5GDw8oIsujL8IQY9L5PJXxkODs0c9gqL1CROcfLw7kE4icNXeIVrK/kQ7K3SxQ/stpb5NnBLERTK9ohzPEuLQ==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/text@0.50.0':
+    resolution: {integrity: sha512-K2bf6NfzS+PutNrrNlWr47kZx34fCYyiX1vPT4a1/sob8LsGrYwy9mseyFFlNYDlWSP2U/xIKLv2JuaYZX8ohw==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/utils@0.50.0':
+    resolution: {integrity: sha512-iFEKYQufeCtx9I918SteutyMkEKlR6VNldovnCE2ue9ilfKMnj8ghhenMaLzRfslzttvMLrn8d9DP5TWysZqZw==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/yjs@0.50.0':
+    resolution: {integrity: sha512-AfKaHZs0IpHDUS1uoB7yWbhP1VRVWuUbHZ3HnNI2bqhn0h05SWfxxwt/QCwaldLM0WzY9wszpQc8VFSHipjldA==}
+    peerDependencies:
+      typescript: '>=5.2'
+      yjs: '>=13.5.37'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
   '@monaco-editor/loader@1.5.0':
     resolution: {integrity: sha512-hKoGSM+7aAc7eRTRjpqAZucPmoNOC4UUbknb/VNoTkEIkCPhqV8LfbsgM1webRM7S/z21eHEx9Fkwx8Z/C/+Xw==}
@@ -1830,59 +1953,59 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@payloadcms/db-postgres@3.85.2':
-    resolution: {integrity: sha512-nHsLh0yJQni3d0GsaxkSifxzTM3WyOU85Nhy0imW054/KR3RDd75b6qDaROIdVZuU57Y9xR9nLRjZBb6fd91uA==}
+  '@payloadcms/db-postgres@3.94.2':
+    resolution: {integrity: sha512-cT7U4cZ5PJHGnug8axs496cLW44oE51CmRfaDdBjYOZVStUidYdmhcX7SPwb/B4/QX/nk/KfJRzlowdQZqSSRA==}
     peerDependencies:
-      payload: 3.85.2
+      payload: 3.94.2
 
-  '@payloadcms/drizzle@3.85.2':
-    resolution: {integrity: sha512-BCY5JiihPrWRAhDC7IW4WdfqIqmZauBbR7D1Tq9s2yIggcj6x5WXzOZuEfhb+3u4jqV8vLBd1d4RTeHwAIMzdQ==}
+  '@payloadcms/drizzle@3.94.2':
+    resolution: {integrity: sha512-Jt1uiMVA34CLXeXFO37ZNBD+IdtGcnzVkwbz5eq/7u86Bs9i1MJRC/NEgsiWtW0c49XlC3BTe3orSsxWhxFi8Q==}
     peerDependencies:
-      payload: 3.85.2
+      payload: 3.94.2
 
-  '@payloadcms/email-nodemailer@3.85.2':
-    resolution: {integrity: sha512-Xw5qOgWeG8JjH8b6vARkkAZOnjKDBpDzn8C8JRZpNIRz4Bhctn/TtHQdKFUO9EOMkCwN7nK7egxqhORJFDBMSA==}
-    engines: {node: ^18.20.2 || >=20.9.0}
+  '@payloadcms/email-nodemailer@3.94.2':
+    resolution: {integrity: sha512-KCaOCwR0VspcTDjPv/HQnR0wUIKcLI7u7pKhukUUY7BjpiR0hLm1J8VYgnrra1+gOdUs/42lxVKD9PqTtlkMWw==}
+    engines: {node: ^22.23.5 || ^24.22.3 || >=26.13.1}
     peerDependencies:
-      payload: 3.85.2
+      payload: 3.94.2
 
-  '@payloadcms/graphql@3.85.2':
-    resolution: {integrity: sha512-nO3IlLVxNCxQx6Rq9rNnMMw6HUfqUNWQvDyKk0WpvJ3PMW1t2qV7a6WvB2xn5NfzSTe3rRiQWCk75oAp94y5aA==}
+  '@payloadcms/graphql@3.94.2':
+    resolution: {integrity: sha512-3MYKZcBhDTBrDkO7EK9uRzPEQVkBg6tuWtNZoTi5MuFp+Ve8jJDqakpwyA4UJcNbt5pi26i0/+T6ncFQafmnYg==}
     hasBin: true
     peerDependencies:
       graphql: ^16.8.1
-      payload: 3.85.2
+      payload: 3.94.2
 
-  '@payloadcms/next@3.85.2':
-    resolution: {integrity: sha512-91sDj1QFyAwWq5V0UF1Bm4Y2E0MvdYrLynzrsKmejD2/uWuc56zaHJxOHjrdCfeo80Sqof/ZQ6tQOPXGY25hPA==}
-    engines: {node: ^18.20.2 || >=20.9.0}
+  '@payloadcms/next@3.94.2':
+    resolution: {integrity: sha512-KHz6vPhJrIwj9Cm7gYKHhnT41T0wsByMovMqMBZeqK3s0PvtahO7MeCOS2RS93jn+uI+75nz+SRAdfuSf0aUow==}
+    engines: {node: ^22.23.5 || ^24.22.3 || >=26.13.1}
     peerDependencies:
       graphql: ^16.8.1
-      next: '>=15.2.9 <15.3.0 || >=15.3.9 <15.4.0 || >=15.4.11 <15.5.0 || >=16.2.6 <17.0.0'
-      payload: 3.85.2
+      next: '>=15.2.9 <15.3.0 || >=15.3.9 <15.4.0 || >=15.4.11 <15.5.0 || >=16.4.5 <17.0.0'
+      payload: 3.94.2
 
-  '@payloadcms/richtext-lexical@3.85.2':
-    resolution: {integrity: sha512-gXOaYjnHZRKrl5f/gIBXrYkLo1fSKxyFI3KZszS0ktPu6FenXIW51tZli6JcrUhiYMvS3BuahTF02lC5TM/kuw==}
-    engines: {node: ^18.20.2 || >=20.9.0}
+  '@payloadcms/richtext-lexical@3.94.2':
+    resolution: {integrity: sha512-C+n79RaweFZeNxOi8MrtiA7RHfL2+4f7zeDds5UxRBOOtbDjVG92nONxQ8/cr1a4U/0SdiYqD9u0aOaPBO7QWA==}
+    engines: {node: ^22.23.5 || ^24.22.3 || >=26.13.1}
     peerDependencies:
       '@faceless-ui/modal': 3.0.0
       '@faceless-ui/scroll-info': 2.0.0
-      '@payloadcms/next': 3.85.2
-      payload: 3.85.2
-      react: ^19.0.1 || ^19.1.2 || ^19.2.1
-      react-dom: ^19.0.1 || ^19.1.2 || ^19.2.1
+      '@payloadcms/next': 3.94.2
+      payload: 3.94.2
+      react: ~19.0.9 || ~19.1.10 || ~19.2.9 || ^19.3.1
+      react-dom: ~19.0.9 || ~19.1.10 || ~19.2.9 || ^19.3.1
 
-  '@payloadcms/translations@3.85.2':
-    resolution: {integrity: sha512-d0Fn3tABVPskgpozu4faMlEJrTM64ngGEPSoYBlBN/GiMIQrhOvWJyHJfqJfHGE6X4+QVc2o26p4mlwGCRuRFg==}
+  '@payloadcms/translations@3.94.2':
+    resolution: {integrity: sha512-+0yhOuKqMaN7TMEB1F1GHUF5ypbwfw6WjXpIbD9GlS6S2Al0PevzTURr9GtSnmiG9GildKpBN4dtEY3PReONkQ==}
 
-  '@payloadcms/ui@3.85.2':
-    resolution: {integrity: sha512-45/vuscvsBV81rphAV9dxL4HHoPu6sveKO95yfknZmcJfntFvv/hODj1NORto1b/JxbghSnUB815vF/++/uFCA==}
-    engines: {node: ^18.20.2 || >=20.9.0}
+  '@payloadcms/ui@3.94.2':
+    resolution: {integrity: sha512-f/RZEtHZDcVePrqimCmrPCDDvRKUqg+kdgSY3cBGnXOs8iniSXuo01Ryu/r4e2Yo7Y0SDC4F4bUcB/wz7YFI2g==}
+    engines: {node: ^22.23.5 || ^24.22.3 || >=26.13.1}
     peerDependencies:
-      next: '>=15.2.9 <15.3.0 || >=15.3.9 <15.4.0 || >=15.4.11 <15.5.0 || >=16.2.6 <17.0.0'
-      payload: 3.85.2
-      react: ^19.0.1 || ^19.1.2 || ^19.2.1
-      react-dom: ^19.0.1 || ^19.1.2 || ^19.2.1
+      next: '>=15.2.9 <15.3.0 || >=15.3.9 <15.4.0 || >=15.4.11 <15.5.0 || >=16.4.5 <17.0.0'
+      payload: 3.94.2
+      react: ~19.0.9 || ~19.1.10 || ~19.2.9 || ^19.3.1
+      react-dom: ~19.0.9 || ~19.1.10 || ~19.2.9 || ^19.3.1
 
   '@pinojs/redact@0.4.0':
     resolution: {integrity: sha512-k2ENnmBugE/rzQfEcdWHcCY+/FM3VLzH9cYEsbdsoqrvzAKRhUZeRNhAZvB8OitQJ1TBed3yqWtdjzS6wJKBwg==}
@@ -3408,10 +3531,9 @@ packages:
   ieee754@1.2.1:
     resolution: {integrity: sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==}
 
-  image-size@2.0.2:
-    resolution: {integrity: sha512-IRqXKlaXwgSMAMtpNzZa1ZAe8m+Sa1770Dhk8VkSsP9LS+iHD62Zd8FQKs8fbPiagBE7BzoFX23cxFnwshpV6w==}
-    engines: {node: '>=16.x'}
-    deprecated: Use latest 2.x please
+  image-dimensions@2.5.1:
+    resolution: {integrity: sha512-It7CkTNp7IYA8jhvGgz8K18OAbHF3/Juk8RNEyTyMFfolJOIU1Y2wGDnzDQPbGCjyxVF/++pwIZE0BKJUEOb1g==}
+    engines: {node: '>=18'}
     hasBin: true
 
   immutable@4.3.7:
@@ -3610,8 +3732,13 @@ packages:
     resolution: {integrity: sha512-w9sBoR0mdN+kJc3SB85VzpiAAl451/rxdCRcZlwW71QLjkeH3EBQFgc4VMj5apePychYDHAlqEWTB8J8JK/j1Q==}
     hasBin: true
 
-  lexical@0.41.0:
-    resolution: {integrity: sha512-pNIm5+n+hVnJHB9gYPDYsIO5Y59dNaDU9rJmPPsfqQhP2ojKFnUoPbcRnrI9FJLXB14sSumcY8LUw7Sq70TZqA==}
+  lexical@0.50.0:
+    resolution: {integrity: sha512-m/uySKGi66CEjCjIvmMeLjLgMnckCKAQn1ynFGj+YJfjlr6KtkodH/dpFL+hdLDqqEZHhR75EP64J96MNIMwDw==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
   lib0@0.2.117:
     resolution: {integrity: sha512-DeXj9X5xDCjgKLU/7RR+/HQEVzuuEUiwldwOGsHK/sfAfELGWEyTcf0x+uOvCvK3O2zPmZePXWL85vtia6GyZw==}
@@ -3946,9 +4073,9 @@ packages:
       sass:
         optional: true
 
-  nodemailer@9.0.3:
-    resolution: {integrity: sha512-n+YP+NKwR5zRWa60k3GiQ6Q3B4KXCoAw40dAKeCtYn020iNN74aWK2liXIC3ZEATeGql7we3tE3t8QwhY0eskw==}
-    engines: {node: '>=6.0.0'}
+  nodemailer@10.6.1:
+    resolution: {integrity: sha512-d7kfFfS/tR4Aca+SBvRaQ+MXKNv7d2JiRe5TxaRcFT/kYMh4GGPnW9aKksTIEvyEbA7d/7HYWE4YPDEHxzJj/g==}
+    engines: {node: '>=20.0.0'}
 
   normalize-path@3.0.0:
     resolution: {integrity: sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==}
@@ -4036,9 +4163,9 @@ packages:
   pathe@2.0.3:
     resolution: {integrity: sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==}
 
-  payload@3.85.2:
-    resolution: {integrity: sha512-sgqW6+/6cY3hy0cDDcki0HUmUlEfzyr0i8LGJN23waLeiva62i6ufUNG7lNlFrnuU/CjDfkI7MbySayQpikHgg==}
-    engines: {node: ^18.20.2 || >=20.9.0}
+  payload@3.94.2:
+    resolution: {integrity: sha512-NFhcaWem8ryyO4AN89SX5y9wm5wQPvblT/lDT0tNWDZOJIIhupRw6e0WZBpEDuqMcFWCXCCVZ+hSfr1BqxLXUw==}
+    engines: {node: ^22.23.5 || ^24.22.3 || >=26.13.1}
     hasBin: true
     peerDependencies:
       graphql: ^16.8.1
@@ -4199,20 +4326,15 @@ packages:
       react: ^16.9.0 || ^17 || ^18 || ^19 || ^19.0.0-rc
       react-dom: ^16.9.0 || ^17 || ^18 || ^19 || ^19.0.0-rc
 
-  react-dom@19.0.0:
-    resolution: {integrity: sha512-4GV5sHFG0e/0AD4X+ySy6UJd3jVl1iNsNHdpad0qhABJ11twS3TTBnseqsKurKcsNqCEFeGL3uLpVChpIO3QfQ==}
+  react-dom@19.0.9:
+    resolution: {integrity: sha512-PfGiEtKHiXLTTofzANONoxOKqljIUD2YHmOO83AgYkab16AgHu3zOS+wTnOmCNbwKpf6oCtlC5hgjtht67+5Pw==}
     peerDependencies:
-      react: ^19.0.0
+      react: ^19.0.9
 
   react-error-boundary@4.1.2:
     resolution: {integrity: sha512-GQDxZ5Jd+Aq/qUxbCm1UtzmL/s++V7zKgE8yMktJiCQXCCFZnMZh9ng+6/Ne6PjNSXH0L9CjeOEREfRnq6Duag==}
     peerDependencies:
       react: '>=16.13.1'
-
-  react-error-boundary@6.1.2:
-    resolution: {integrity: sha512-3DpCr5HVdZ0caUjYE/kIHBEJN0mNP3ZCgf16c48uJ5TbWjorKVp+YG8W3XqlJ7vJAVNw6wNIImyPXmFydwmyng==}
-    peerDependencies:
-      react: ^18.0.0 || ^19.0.0
 
   react-image-crop@10.1.8:
     resolution: {integrity: sha512-4rb8XtXNx7ZaOZarKKnckgz4xLMvds/YrU6mpJfGhGAsy2Mg4mIw1x+DCCGngVGq2soTBVVOxx2s/C6mTX9+pA==}
@@ -4243,8 +4365,8 @@ packages:
       react: '>=16.6.0'
       react-dom: '>=16.6.0'
 
-  react@19.0.0:
-    resolution: {integrity: sha512-V8AVnmPIICiWpGfm6GLzCR/W5FXLchHop40W4nXBmdlEceh16rCN8O8LNWm5bh5XUX91fh7KpA+W0TgMKmgTpQ==}
+  react@19.0.9:
+    resolution: {integrity: sha512-6XyJEaCaKHdeTKRTYN6i412U6w8fMZnIyplPDCd9nGsBZrStop+Uaww0doIh3p7VE69NRnpAjDZSRYTYEjIc+A==}
     engines: {node: '>=0.10.0'}
 
   readable-stream@1.0.34:
@@ -4342,6 +4464,10 @@ packages:
     resolution: {integrity: sha512-vcF3Ckow6g939GMA4PeU7b2K/9FALXk2KF9J87txdHzXbUF9XRQRwSxcAs/fGaTnJeBFd7UoV22j3lzMLdM0Pw==}
     engines: {node: '>=14.0.0'}
     hasBin: true
+
+  sax@1.6.1:
+    resolution: {integrity: sha512-42tBVwLWnaQvW5zc4HbZrTuWccECCZfBi92FDuwtqxasH+JbPB3/FOKb1m222K42R4WxuxzzMsTswfzgtSu64Q==}
+    engines: {node: '>=11.0.0'}
 
   scheduler@0.25.0:
     resolution: {integrity: sha512-xFVuu11jh+xcO7JOAGJNOXld8/TcEHK/4CituBUeUb5hqxJLj9YuemAEuvm9gQ/+pgXYfbQuqAkiYu+u7YEsNA==}
@@ -4644,6 +4770,11 @@ packages:
     engines: {node: '>=18.0.0'}
     hasBin: true
 
+  tsx@4.23.15:
+    resolution: {integrity: sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw==}
+    engines: {node: '>=18.0.0'}
+    hasBin: true
+
   turbo@2.10.13:
     resolution: {integrity: sha512-69MkPbjk+G8oyC7pC2DeBk0rPdbLz51wuH5eAT0Q4BVJkzq/b1XM4kUUidsARbmDjwIELSJwd1ezITULY9kWNw==}
     hasBin: true
@@ -4671,8 +4802,8 @@ packages:
   undici-types@6.21.0:
     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
 
-  undici@7.28.0:
-    resolution: {integrity: sha512-cRZYrTDwWznlnRiPjggAGxZXanty6M8RV1ff8Wm4LWXBp7/IG8v5DnOm74DtUBp9OONpK75YlPnIjQqX0dBDtA==}
+  undici@7.30.1:
+    resolution: {integrity: sha512-03KrMbjIFDWQR5RNPrSw3bd1r12JpyFQl9/yxjUbJtqkjmllqC5lFjZh6ujeuJCKr8EOQvRW872Oy/az+nLYxg==}
     engines: {node: '>=20.18.1'}
 
   undici@8.10.2:
@@ -5051,36 +5182,36 @@ snapshots:
 
   '@date-fns/tz@1.2.0': {}
 
-  '@dnd-kit/accessibility@3.1.1(react@19.0.0)':
+  '@dnd-kit/accessibility@3.1.1(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
       tslib: 2.8.1
 
-  '@dnd-kit/core@6.3.1(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@dnd-kit/core@6.3.1(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
-      '@dnd-kit/accessibility': 3.1.1(react@19.0.0)
-      '@dnd-kit/utilities': 3.2.2(react@19.0.0)
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
+      '@dnd-kit/accessibility': 3.1.1(react@19.0.9)
+      '@dnd-kit/utilities': 3.2.2(react@19.0.9)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
       tslib: 2.8.1
 
-  '@dnd-kit/modifiers@9.0.0(@dnd-kit/core@6.3.1(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react@19.0.0)':
+  '@dnd-kit/modifiers@9.0.0(@dnd-kit/core@6.3.1(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(react@19.0.9)':
     dependencies:
-      '@dnd-kit/core': 6.3.1(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      '@dnd-kit/utilities': 3.2.2(react@19.0.0)
-      react: 19.0.0
+      '@dnd-kit/core': 6.3.1(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      '@dnd-kit/utilities': 3.2.2(react@19.0.9)
+      react: 19.0.9
       tslib: 2.8.1
 
-  '@dnd-kit/sortable@10.0.0(@dnd-kit/core@6.3.1(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react@19.0.0)':
+  '@dnd-kit/sortable@10.0.0(@dnd-kit/core@6.3.1(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(react@19.0.9)':
     dependencies:
-      '@dnd-kit/core': 6.3.1(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      '@dnd-kit/utilities': 3.2.2(react@19.0.0)
-      react: 19.0.0
+      '@dnd-kit/core': 6.3.1(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      '@dnd-kit/utilities': 3.2.2(react@19.0.9)
+      react: 19.0.9
       tslib: 2.8.1
 
-  '@dnd-kit/utilities@3.2.2(react@19.0.0)':
+  '@dnd-kit/utilities@3.2.2(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
       tslib: 2.8.1
 
   '@drizzle-team/brocli@0.10.2': {}
@@ -5138,17 +5269,17 @@ snapshots:
 
   '@emotion/memoize@0.9.0': {}
 
-  '@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0)':
+  '@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9)':
     dependencies:
       '@babel/runtime': 7.28.4
       '@emotion/babel-plugin': 11.13.5
       '@emotion/cache': 11.14.0
       '@emotion/serialize': 1.3.3
-      '@emotion/use-insertion-effect-with-fallbacks': 1.2.0(react@19.0.0)
+      '@emotion/use-insertion-effect-with-fallbacks': 1.2.0(react@19.0.9)
       '@emotion/utils': 1.4.2
       '@emotion/weak-memoize': 0.4.0
       hoist-non-react-statics: 3.3.2
-      react: 19.0.0
+      react: 19.0.9
     optionalDependencies:
       '@types/react': 19.0.0
     transitivePeerDependencies:
@@ -5171,16 +5302,16 @@ snapshots:
 
   '@emotion/sheet@1.4.0': {}
 
-  '@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react@19.0.0)':
+  '@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react@19.0.9)':
     dependencies:
       '@babel/runtime': 7.28.4
       '@emotion/babel-plugin': 11.13.5
       '@emotion/is-prop-valid': 1.4.0
-      '@emotion/react': 11.14.0(@types/react@19.0.0)(react@19.0.0)
+      '@emotion/react': 11.14.0(@types/react@19.0.0)(react@19.0.9)
       '@emotion/serialize': 1.3.3
-      '@emotion/use-insertion-effect-with-fallbacks': 1.2.0(react@19.0.0)
+      '@emotion/use-insertion-effect-with-fallbacks': 1.2.0(react@19.0.9)
       '@emotion/utils': 1.4.2
-      react: 19.0.0
+      react: 19.0.9
     optionalDependencies:
       '@types/react': 19.0.0
     transitivePeerDependencies:
@@ -5188,9 +5319,9 @@ snapshots:
 
   '@emotion/unitless@0.10.0': {}
 
-  '@emotion/use-insertion-effect-with-fallbacks@1.2.0(react@19.0.0)':
+  '@emotion/use-insertion-effect-with-fallbacks@1.2.0(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
   '@emotion/utils@1.4.2': {}
 
@@ -5428,23 +5559,23 @@ snapshots:
   '@esbuild/win32-x64@0.28.1':
     optional: true
 
-  '@faceless-ui/modal@3.0.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@faceless-ui/modal@3.0.0(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
       body-scroll-lock: 4.0.0-beta.0
       focus-trap: 7.5.4
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
-      react-transition-group: 4.4.5(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
+      react-transition-group: 4.4.5(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
 
-  '@faceless-ui/scroll-info@2.0.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@faceless-ui/scroll-info@2.0.0(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
 
-  '@faceless-ui/window-info@3.0.1(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@faceless-ui/window-info@3.0.1(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
 
   '@floating-ui/core@1.7.5':
     dependencies:
@@ -5455,18 +5586,18 @@ snapshots:
       '@floating-ui/core': 1.7.5
       '@floating-ui/utils': 0.2.11
 
-  '@floating-ui/react-dom@2.1.8(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@floating-ui/react-dom@2.1.8(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
       '@floating-ui/dom': 1.7.6
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
 
-  '@floating-ui/react@0.27.19(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@floating-ui/react@0.27.19(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
-      '@floating-ui/react-dom': 2.1.8(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      '@floating-ui/react-dom': 2.1.8(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
       '@floating-ui/utils': 0.2.11
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
       tabbable: 6.2.0
 
   '@floating-ui/utils@0.2.11': {}
@@ -5629,217 +5760,293 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@lexical/clipboard@0.41.0':
+  '@lexical/a11y@0.50.0(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@lexical/html': 0.41.0
-      '@lexical/list': 0.41.0
-      '@lexical/selection': 0.41.0
-      '@lexical/utils': 0.41.0
-      lexical: 0.41.0
+      '@lexical/extension': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/utils': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
 
-  '@lexical/code@0.41.0':
+  '@lexical/clipboard@0.50.0(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@lexical/utils': 0.41.0
-      lexical: 0.41.0
-      prismjs: 1.30.0
+      '@lexical/extension': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/html': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/internal': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/list': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/selection': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/utils': 0.50.0(@typescript/typescript6@6.0.2)
+      '@types/trusted-types': 2.0.7
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
 
-  '@lexical/devtools-core@0.41.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@lexical/code-core@0.50.0(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@lexical/html': 0.41.0
-      '@lexical/link': 0.41.0
-      '@lexical/mark': 0.41.0
-      '@lexical/table': 0.41.0
-      '@lexical/utils': 0.41.0
-      lexical: 0.41.0
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
+      '@lexical/extension': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/html': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/internal': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/utils': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
 
-  '@lexical/dragon@0.41.0':
+  '@lexical/devtools-core@0.50.0(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
-      '@lexical/extension': 0.41.0
-      lexical: 0.41.0
+      '@lexical/html': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/link': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/mark': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/table': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/utils': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
 
-  '@lexical/extension@0.41.0':
+  '@lexical/dragon@0.50.0(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@lexical/utils': 0.41.0
+      '@lexical/extension': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
+
+  '@lexical/extension@0.50.0(@typescript/typescript6@6.0.2)':
+    dependencies:
+      '@lexical/internal': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/utils': 0.50.0(@typescript/typescript6@6.0.2)
       '@preact/signals-core': 1.14.4
-      lexical: 0.41.0
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
 
-  '@lexical/hashtag@0.41.0':
+  '@lexical/hashtag@0.50.0(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@lexical/text': 0.41.0
-      '@lexical/utils': 0.41.0
-      lexical: 0.41.0
+      '@lexical/text': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/utils': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
 
-  '@lexical/headless@0.41.0':
+  '@lexical/headless@0.50.0(@typescript/typescript6@6.0.2)':
     dependencies:
+      '@lexical/internal': 0.50.0(@typescript/typescript6@6.0.2)
       happy-dom: 20.10.6
-      lexical: 0.41.0
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@lexical/history@0.41.0':
+  '@lexical/history@0.50.0(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@lexical/extension': 0.41.0
-      '@lexical/utils': 0.41.0
-      lexical: 0.41.0
+      '@lexical/extension': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/utils': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
 
-  '@lexical/html@0.41.0':
+  '@lexical/html@0.50.0(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@lexical/selection': 0.41.0
-      '@lexical/utils': 0.41.0
-      lexical: 0.41.0
+      '@lexical/extension': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/internal': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/selection': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/utils': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
 
-  '@lexical/link@0.41.0':
-    dependencies:
-      '@lexical/extension': 0.41.0
-      '@lexical/utils': 0.41.0
-      lexical: 0.41.0
+  '@lexical/internal@0.50.0(@typescript/typescript6@6.0.2)':
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
 
-  '@lexical/list@0.41.0':
+  '@lexical/link@0.50.0(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@lexical/extension': 0.41.0
-      '@lexical/selection': 0.41.0
-      '@lexical/utils': 0.41.0
-      lexical: 0.41.0
+      '@lexical/a11y': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/extension': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/html': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/internal': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/utils': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
 
-  '@lexical/mark@0.41.0':
+  '@lexical/list@0.50.0(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@lexical/utils': 0.41.0
-      lexical: 0.41.0
+      '@lexical/extension': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/html': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/internal': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/utils': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
 
-  '@lexical/markdown@0.41.0':
+  '@lexical/mark@0.50.0(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@lexical/code': 0.41.0
-      '@lexical/link': 0.41.0
-      '@lexical/list': 0.41.0
-      '@lexical/rich-text': 0.41.0
-      '@lexical/text': 0.41.0
-      '@lexical/utils': 0.41.0
-      lexical: 0.41.0
+      '@lexical/utils': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
 
-  '@lexical/offset@0.41.0':
+  '@lexical/markdown@0.50.0(@typescript/typescript6@6.0.2)':
     dependencies:
-      lexical: 0.41.0
+      '@lexical/code-core': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/internal': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/link': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/list': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/rich-text': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/selection': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/text': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/utils': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
 
-  '@lexical/overflow@0.41.0':
+  '@lexical/overflow@0.50.0(@typescript/typescript6@6.0.2)':
     dependencies:
-      lexical: 0.41.0
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
 
-  '@lexical/plain-text@0.41.0':
+  '@lexical/plain-text@0.50.0(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@lexical/clipboard': 0.41.0
-      '@lexical/dragon': 0.41.0
-      '@lexical/selection': 0.41.0
-      '@lexical/utils': 0.41.0
-      lexical: 0.41.0
+      '@lexical/clipboard': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/dragon': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/extension': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/selection': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/utils': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
 
-  '@lexical/react@0.41.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(yjs@13.6.32)':
+  '@lexical/react@0.50.0(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(yjs@13.6.32)':
     dependencies:
-      '@floating-ui/react': 0.27.19(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      '@lexical/devtools-core': 0.41.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      '@lexical/dragon': 0.41.0
-      '@lexical/extension': 0.41.0
-      '@lexical/hashtag': 0.41.0
-      '@lexical/history': 0.41.0
-      '@lexical/link': 0.41.0
-      '@lexical/list': 0.41.0
-      '@lexical/mark': 0.41.0
-      '@lexical/markdown': 0.41.0
-      '@lexical/overflow': 0.41.0
-      '@lexical/plain-text': 0.41.0
-      '@lexical/rich-text': 0.41.0
-      '@lexical/table': 0.41.0
-      '@lexical/text': 0.41.0
-      '@lexical/utils': 0.41.0
-      '@lexical/yjs': 0.41.0(yjs@13.6.32)
-      lexical: 0.41.0
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
-      react-error-boundary: 6.1.2(react@19.0.0)
-    transitivePeerDependencies:
-      - yjs
-
-  '@lexical/rich-text@0.41.0':
-    dependencies:
-      '@lexical/clipboard': 0.41.0
-      '@lexical/dragon': 0.41.0
-      '@lexical/selection': 0.41.0
-      '@lexical/utils': 0.41.0
-      lexical: 0.41.0
-
-  '@lexical/selection@0.41.0':
-    dependencies:
-      lexical: 0.41.0
-
-  '@lexical/table@0.41.0':
-    dependencies:
-      '@lexical/clipboard': 0.41.0
-      '@lexical/extension': 0.41.0
-      '@lexical/utils': 0.41.0
-      lexical: 0.41.0
-
-  '@lexical/text@0.41.0':
-    dependencies:
-      lexical: 0.41.0
-
-  '@lexical/utils@0.41.0':
-    dependencies:
-      '@lexical/selection': 0.41.0
-      lexical: 0.41.0
-
-  '@lexical/yjs@0.41.0(yjs@13.6.32)':
-    dependencies:
-      '@lexical/offset': 0.41.0
-      '@lexical/selection': 0.41.0
-      lexical: 0.41.0
+      '@floating-ui/react': 0.27.19(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      '@lexical/a11y': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/devtools-core': 0.50.0(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      '@lexical/dragon': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/extension': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/hashtag': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/history': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/internal': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/link': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/list': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/mark': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/markdown': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/overflow': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/plain-text': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/rich-text': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/table': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/text': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/utils': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/yjs': 0.50.0(@typescript/typescript6@6.0.2)(yjs@13.6.32)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
       yjs: 13.6.32
+
+  '@lexical/rich-text@0.50.0(@typescript/typescript6@6.0.2)':
+    dependencies:
+      '@lexical/a11y': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/clipboard': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/dragon': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/extension': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/html': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/selection': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/utils': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
+
+  '@lexical/selection@0.50.0(@typescript/typescript6@6.0.2)':
+    dependencies:
+      '@lexical/internal': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
+
+  '@lexical/table@0.50.0(@typescript/typescript6@6.0.2)':
+    dependencies:
+      '@lexical/clipboard': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/extension': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/html': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/internal': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/utils': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
+
+  '@lexical/text@0.50.0(@typescript/typescript6@6.0.2)':
+    dependencies:
+      '@lexical/internal': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
+
+  '@lexical/utils@0.50.0(@typescript/typescript6@6.0.2)':
+    dependencies:
+      '@lexical/internal': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/selection': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
+
+  '@lexical/yjs@0.50.0(@typescript/typescript6@6.0.2)(yjs@13.6.32)':
+    dependencies:
+      '@lexical/internal': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/selection': 0.50.0(@typescript/typescript6@6.0.2)
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
+      yjs: 13.6.32
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
 
   '@monaco-editor/loader@1.5.0':
     dependencies:
       state-local: 1.0.7
 
-  '@monaco-editor/react@4.7.0(monaco-editor@0.56.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@monaco-editor/react@4.7.0(monaco-editor@0.56.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
       '@monaco-editor/loader': 1.5.0
       monaco-editor: 0.56.0
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
 
   '@mui/core-downloads-tracker@7.3.4': {}
 
-  '@mui/material@7.3.4(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@mui/material@7.3.4(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
       '@babel/runtime': 7.28.4
       '@mui/core-downloads-tracker': 7.3.4
-      '@mui/system': 7.3.3(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react@19.0.0)
+      '@mui/system': 7.3.3(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react@19.0.9)
       '@mui/types': 7.4.7(@types/react@19.0.0)
-      '@mui/utils': 7.3.3(@types/react@19.0.0)(react@19.0.0)
+      '@mui/utils': 7.3.3(@types/react@19.0.0)(react@19.0.9)
       '@popperjs/core': 2.11.8
       '@types/react-transition-group': 4.4.12(@types/react@19.0.0)
       clsx: 2.1.1
       csstype: 3.1.3
       prop-types: 15.8.1
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
       react-is: 19.2.0
-      react-transition-group: 4.4.5(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      react-transition-group: 4.4.5(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
     optionalDependencies:
-      '@emotion/react': 11.14.0(@types/react@19.0.0)(react@19.0.0)
-      '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react@19.0.0)
+      '@emotion/react': 11.14.0(@types/react@19.0.0)(react@19.0.9)
+      '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react@19.0.9)
       '@types/react': 19.0.0
 
-  '@mui/private-theming@7.3.3(@types/react@19.0.0)(react@19.0.0)':
+  '@mui/private-theming@7.3.3(@types/react@19.0.0)(react@19.0.9)':
     dependencies:
       '@babel/runtime': 7.28.4
-      '@mui/utils': 7.3.3(@types/react@19.0.0)(react@19.0.0)
+      '@mui/utils': 7.3.3(@types/react@19.0.0)(react@19.0.9)
       prop-types: 15.8.1
-      react: 19.0.0
+      react: 19.0.9
     optionalDependencies:
       '@types/react': 19.0.0
 
-  '@mui/styled-engine@7.3.3(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react@19.0.0))(react@19.0.0)':
+  '@mui/styled-engine@7.3.3(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react@19.0.9))(react@19.0.9)':
     dependencies:
       '@babel/runtime': 7.28.4
       '@emotion/cache': 11.14.0
@@ -5847,25 +6054,25 @@ snapshots:
       '@emotion/sheet': 1.4.0
       csstype: 3.1.3
       prop-types: 15.8.1
-      react: 19.0.0
+      react: 19.0.9
     optionalDependencies:
-      '@emotion/react': 11.14.0(@types/react@19.0.0)(react@19.0.0)
-      '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react@19.0.0)
+      '@emotion/react': 11.14.0(@types/react@19.0.0)(react@19.0.9)
+      '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react@19.0.9)
 
-  '@mui/system@7.3.3(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react@19.0.0)':
+  '@mui/system@7.3.3(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react@19.0.9)':
     dependencies:
       '@babel/runtime': 7.28.4
-      '@mui/private-theming': 7.3.3(@types/react@19.0.0)(react@19.0.0)
-      '@mui/styled-engine': 7.3.3(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react@19.0.0))(react@19.0.0)
+      '@mui/private-theming': 7.3.3(@types/react@19.0.0)(react@19.0.9)
+      '@mui/styled-engine': 7.3.3(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react@19.0.9))(react@19.0.9)
       '@mui/types': 7.4.7(@types/react@19.0.0)
-      '@mui/utils': 7.3.3(@types/react@19.0.0)(react@19.0.0)
+      '@mui/utils': 7.3.3(@types/react@19.0.0)(react@19.0.9)
       clsx: 2.1.1
       csstype: 3.1.3
       prop-types: 15.8.1
-      react: 19.0.0
+      react: 19.0.9
     optionalDependencies:
-      '@emotion/react': 11.14.0(@types/react@19.0.0)(react@19.0.0)
-      '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react@19.0.0)
+      '@emotion/react': 11.14.0(@types/react@19.0.0)(react@19.0.9)
+      '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react@19.0.9)
       '@types/react': 19.0.0
 
   '@mui/types@7.4.7(@types/react@19.0.0)':
@@ -5874,14 +6081,14 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.0.0
 
-  '@mui/utils@7.3.3(@types/react@19.0.0)(react@19.0.0)':
+  '@mui/utils@7.3.3(@types/react@19.0.0)(react@19.0.9)':
     dependencies:
       '@babel/runtime': 7.28.4
       '@mui/types': 7.4.7(@types/react@19.0.0)
       '@types/prop-types': 15.7.15
       clsx: 2.1.1
       prop-types: 15.8.1
-      react: 19.0.0
+      react: 19.0.9
       react-is: 19.2.0
     optionalDependencies:
       '@types/react': 19.0.0
@@ -6043,14 +6250,14 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.64.0':
     optional: true
 
-  '@payloadcms/db-postgres@3.85.2(kysely@0.29.6)(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))':
+  '@payloadcms/db-postgres@3.94.2(kysely@0.29.6)(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))':
     dependencies:
-      '@payloadcms/drizzle': 3.85.2(@types/pg@8.20.0)(kysely@0.29.6)(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(pg@8.20.0)
+      '@payloadcms/drizzle': 3.94.2(@types/pg@8.20.0)(kysely@0.29.6)(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(pg@8.20.0)
       '@types/pg': 8.20.0
       console-table-printer: 2.12.1
       drizzle-kit: 0.31.7
       drizzle-orm: 0.45.2(@types/pg@8.20.0)(kysely@0.29.6)(pg@8.20.0)
-      payload: 3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)
+      payload: 3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)
       pg: 8.20.0
       prompts: 2.4.2
       to-snake-case: 1.0.0
@@ -6086,12 +6293,12 @@ snapshots:
       - sqlite3
       - supports-color
 
-  '@payloadcms/drizzle@3.85.2(@types/pg@8.20.0)(kysely@0.29.6)(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(pg@8.20.0)':
+  '@payloadcms/drizzle@3.94.2(@types/pg@8.20.0)(kysely@0.29.6)(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(pg@8.20.0)':
     dependencies:
       console-table-printer: 2.12.1
       dequal: 2.0.3
       drizzle-orm: 0.45.2(@types/pg@8.20.0)(kysely@0.29.6)(pg@8.20.0)
-      payload: 3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)
+      payload: 3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)
       prompts: 2.4.2
       to-snake-case: 1.0.0
       uuid: 13.0.2
@@ -6126,30 +6333,30 @@ snapshots:
       - sql.js
       - sqlite3
 
-  '@payloadcms/email-nodemailer@3.85.2(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))':
+  '@payloadcms/email-nodemailer@3.94.2(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))':
     dependencies:
-      nodemailer: 9.0.3
-      payload: 3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)
+      nodemailer: 10.6.1
+      payload: 3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)
 
-  '@payloadcms/graphql@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))':
+  '@payloadcms/graphql@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))':
     dependencies:
       graphql: 16.11.0
       graphql-scalars: 1.22.2(graphql@16.11.0)
-      payload: 3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)
+      payload: 3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)
       pluralize: 8.0.0
       ts-essentials: 10.0.3(@typescript/typescript6@6.0.2)
-      tsx: 4.22.4
+      tsx: 4.23.15
     transitivePeerDependencies:
       - typescript
 
-  '@payloadcms/next@3.85.2(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(graphql@16.11.0)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4))(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@payloadcms/next@3.94.2(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(graphql@16.11.0)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
-      '@dnd-kit/core': 6.3.1(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      '@dnd-kit/modifiers': 9.0.0(@dnd-kit/core@6.3.1(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react@19.0.0)
-      '@dnd-kit/sortable': 10.0.0(@dnd-kit/core@6.3.1(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react@19.0.0)
-      '@payloadcms/graphql': 3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))
-      '@payloadcms/translations': 3.85.2
-      '@payloadcms/ui': 3.85.2(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4))(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      '@dnd-kit/core': 6.3.1(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      '@dnd-kit/modifiers': 9.0.0(@dnd-kit/core@6.3.1(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(react@19.0.9)
+      '@dnd-kit/sortable': 10.0.0(@dnd-kit/core@6.3.1(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(react@19.0.9)
+      '@payloadcms/graphql': 3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))
+      '@payloadcms/translations': 3.94.2
+      '@payloadcms/ui': 3.94.2(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
       busboy: 1.6.0
       dequal: 2.0.3
       file-type: 21.3.4
@@ -6157,9 +6364,9 @@ snapshots:
       graphql-http: 1.22.4(graphql@16.11.0)
       graphql-playground-html: 1.6.30
       http-status: 2.1.0
-      next: 16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4)
+      next: 16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4)
       path-to-regexp: 6.3.0
-      payload: 3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)
+      payload: 3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)
       qs-esm: 8.0.1
       sass: 1.77.4
       uuid: 13.0.2
@@ -6171,39 +6378,39 @@ snapshots:
       - supports-color
       - typescript
 
-  '@payloadcms/richtext-lexical@3.85.2(@faceless-ui/modal@3.0.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(@faceless-ui/scroll-info@2.0.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(@payloadcms/next@3.85.2(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(graphql@16.11.0)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4))(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4))(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(yjs@13.6.32)':
+  '@payloadcms/richtext-lexical@3.94.2(@faceless-ui/modal@3.0.0(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(@faceless-ui/scroll-info@2.0.0(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(@payloadcms/next@3.94.2(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(graphql@16.11.0)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(yjs@13.6.32)':
     dependencies:
-      '@faceless-ui/modal': 3.0.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      '@faceless-ui/scroll-info': 2.0.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      '@lexical/clipboard': 0.41.0
-      '@lexical/headless': 0.41.0
-      '@lexical/html': 0.41.0
-      '@lexical/link': 0.41.0
-      '@lexical/list': 0.41.0
-      '@lexical/mark': 0.41.0
-      '@lexical/react': 0.41.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(yjs@13.6.32)
-      '@lexical/rich-text': 0.41.0
-      '@lexical/selection': 0.41.0
-      '@lexical/table': 0.41.0
-      '@lexical/utils': 0.41.0
-      '@payloadcms/next': 3.85.2(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(graphql@16.11.0)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4))(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      '@payloadcms/translations': 3.85.2
-      '@payloadcms/ui': 3.85.2(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4))(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      '@faceless-ui/modal': 3.0.0(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      '@faceless-ui/scroll-info': 2.0.0(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      '@lexical/clipboard': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/headless': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/html': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/link': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/list': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/mark': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/react': 0.50.0(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(yjs@13.6.32)
+      '@lexical/rich-text': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/selection': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/table': 0.50.0(@typescript/typescript6@6.0.2)
+      '@lexical/utils': 0.50.0(@typescript/typescript6@6.0.2)
+      '@payloadcms/next': 3.94.2(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(graphql@16.11.0)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      '@payloadcms/translations': 3.94.2
+      '@payloadcms/ui': 3.94.2(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
       acorn: 8.16.0
       bson-objectid: 2.0.4
       csstype: 3.1.3
       dequal: 2.0.3
       escape-html: 1.0.3
       jsox: 1.2.121
-      lexical: 0.41.0
+      lexical: 0.50.0(@typescript/typescript6@6.0.2)
       mdast-util-from-markdown: 2.0.2
       mdast-util-mdx-jsx: 3.1.3
       micromark-extension-mdx-jsx: 3.0.1
-      payload: 3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)
+      payload: 3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)
       qs-esm: 8.0.1
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
-      react-error-boundary: 4.1.2(react@19.0.0)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
+      react-error-boundary: 4.1.2(react@19.0.9)
       ts-essentials: 10.0.3(@typescript/typescript6@6.0.2)
       uuid: 13.0.2
     transitivePeerDependencies:
@@ -6216,38 +6423,39 @@ snapshots:
       - utf-8-validate
       - yjs
 
-  '@payloadcms/translations@3.85.2':
+  '@payloadcms/translations@3.94.2':
     dependencies:
       date-fns: 4.1.0
 
-  '@payloadcms/ui@3.85.2(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4))(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@payloadcms/ui@3.94.2(@types/react@19.0.0)(@typescript/typescript6@6.0.2)(monaco-editor@0.56.0)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
       '@date-fns/tz': 1.2.0
-      '@dnd-kit/core': 6.3.1(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      '@dnd-kit/sortable': 10.0.0(@dnd-kit/core@6.3.1(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react@19.0.0)
-      '@dnd-kit/utilities': 3.2.2(react@19.0.0)
-      '@faceless-ui/modal': 3.0.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      '@faceless-ui/scroll-info': 2.0.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      '@faceless-ui/window-info': 3.0.1(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      '@monaco-editor/react': 4.7.0(monaco-editor@0.56.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      '@payloadcms/translations': 3.85.2
+      '@dnd-kit/core': 6.3.1(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      '@dnd-kit/sortable': 10.0.0(@dnd-kit/core@6.3.1(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(react@19.0.9)
+      '@dnd-kit/utilities': 3.2.2(react@19.0.9)
+      '@faceless-ui/modal': 3.0.0(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      '@faceless-ui/scroll-info': 2.0.0(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      '@faceless-ui/window-info': 3.0.1(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      '@monaco-editor/react': 4.7.0(monaco-editor@0.56.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      '@payloadcms/translations': 3.94.2
+      '@swc/helpers': 0.5.23
       bson-objectid: 2.0.4
       date-fns: 4.1.0
       dequal: 2.0.3
       md5: 2.3.0
-      next: 16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4)
+      next: 16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4)
       object-to-formdata: 4.5.1
-      payload: 3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)
+      payload: 3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)
       qs-esm: 8.0.1
-      react: 19.0.0
-      react-datepicker: 7.6.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      react-dom: 19.0.0(react@19.0.0)
-      react-image-crop: 10.1.8(react@19.0.0)
-      react-select: 5.9.0(@types/react@19.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      react: 19.0.9
+      react-datepicker: 7.6.0(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      react-dom: 19.0.9(react@19.0.9)
+      react-image-crop: 10.1.8(react@19.0.9)
+      react-select: 5.9.0(@types/react@19.0.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
       scheduler: 0.25.0
-      sonner: 1.7.4(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      sonner: 1.7.4(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
       ts-essentials: 10.0.3(@typescript/typescript6@6.0.2)
-      use-context-selector: 2.0.0(react@19.0.0)(scheduler@0.25.0)
+      use-context-selector: 2.0.0(react@19.0.9)(scheduler@0.25.0)
       uuid: 13.0.2
     transitivePeerDependencies:
       - '@types/react'
@@ -6290,129 +6498,129 @@ snapshots:
 
   '@protobufjs/utf8@1.1.2': {}
 
-  '@react-email/body@0.2.1(react@19.0.0)':
+  '@react-email/body@0.2.1(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
-  '@react-email/button@0.2.1(react@19.0.0)':
+  '@react-email/button@0.2.1(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
-  '@react-email/code-block@0.2.1(react@19.0.0)':
+  '@react-email/code-block@0.2.1(react@19.0.9)':
     dependencies:
       prismjs: 1.30.0
-      react: 19.0.0
+      react: 19.0.9
 
-  '@react-email/code-inline@0.0.6(react@19.0.0)':
+  '@react-email/code-inline@0.0.6(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
-  '@react-email/column@0.0.14(react@19.0.0)':
+  '@react-email/column@0.0.14(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
-  '@react-email/components@1.0.8(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@react-email/components@1.0.8(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
-      '@react-email/body': 0.2.1(react@19.0.0)
-      '@react-email/button': 0.2.1(react@19.0.0)
-      '@react-email/code-block': 0.2.1(react@19.0.0)
-      '@react-email/code-inline': 0.0.6(react@19.0.0)
-      '@react-email/column': 0.0.14(react@19.0.0)
-      '@react-email/container': 0.0.16(react@19.0.0)
-      '@react-email/font': 0.0.10(react@19.0.0)
-      '@react-email/head': 0.0.13(react@19.0.0)
-      '@react-email/heading': 0.0.16(react@19.0.0)
-      '@react-email/hr': 0.0.12(react@19.0.0)
-      '@react-email/html': 0.0.12(react@19.0.0)
-      '@react-email/img': 0.0.12(react@19.0.0)
-      '@react-email/link': 0.0.13(react@19.0.0)
-      '@react-email/markdown': 0.0.18(react@19.0.0)
-      '@react-email/preview': 0.0.14(react@19.0.0)
-      '@react-email/render': 2.0.4(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      '@react-email/row': 0.0.13(react@19.0.0)
-      '@react-email/section': 0.0.17(react@19.0.0)
-      '@react-email/tailwind': 2.0.5(@react-email/body@0.2.1(react@19.0.0))(@react-email/button@0.2.1(react@19.0.0))(@react-email/code-block@0.2.1(react@19.0.0))(@react-email/code-inline@0.0.6(react@19.0.0))(@react-email/container@0.0.16(react@19.0.0))(@react-email/heading@0.0.16(react@19.0.0))(@react-email/hr@0.0.12(react@19.0.0))(@react-email/img@0.0.12(react@19.0.0))(@react-email/link@0.0.13(react@19.0.0))(@react-email/preview@0.0.14(react@19.0.0))(@react-email/text@0.1.6(react@19.0.0))(react@19.0.0)
-      '@react-email/text': 0.1.6(react@19.0.0)
-      react: 19.0.0
+      '@react-email/body': 0.2.1(react@19.0.9)
+      '@react-email/button': 0.2.1(react@19.0.9)
+      '@react-email/code-block': 0.2.1(react@19.0.9)
+      '@react-email/code-inline': 0.0.6(react@19.0.9)
+      '@react-email/column': 0.0.14(react@19.0.9)
+      '@react-email/container': 0.0.16(react@19.0.9)
+      '@react-email/font': 0.0.10(react@19.0.9)
+      '@react-email/head': 0.0.13(react@19.0.9)
+      '@react-email/heading': 0.0.16(react@19.0.9)
+      '@react-email/hr': 0.0.12(react@19.0.9)
+      '@react-email/html': 0.0.12(react@19.0.9)
+      '@react-email/img': 0.0.12(react@19.0.9)
+      '@react-email/link': 0.0.13(react@19.0.9)
+      '@react-email/markdown': 0.0.18(react@19.0.9)
+      '@react-email/preview': 0.0.14(react@19.0.9)
+      '@react-email/render': 2.0.4(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      '@react-email/row': 0.0.13(react@19.0.9)
+      '@react-email/section': 0.0.17(react@19.0.9)
+      '@react-email/tailwind': 2.0.5(@react-email/body@0.2.1(react@19.0.9))(@react-email/button@0.2.1(react@19.0.9))(@react-email/code-block@0.2.1(react@19.0.9))(@react-email/code-inline@0.0.6(react@19.0.9))(@react-email/container@0.0.16(react@19.0.9))(@react-email/heading@0.0.16(react@19.0.9))(@react-email/hr@0.0.12(react@19.0.9))(@react-email/img@0.0.12(react@19.0.9))(@react-email/link@0.0.13(react@19.0.9))(@react-email/preview@0.0.14(react@19.0.9))(@react-email/text@0.1.6(react@19.0.9))(react@19.0.9)
+      '@react-email/text': 0.1.6(react@19.0.9)
+      react: 19.0.9
     transitivePeerDependencies:
       - react-dom
 
-  '@react-email/container@0.0.16(react@19.0.0)':
+  '@react-email/container@0.0.16(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
-  '@react-email/font@0.0.10(react@19.0.0)':
+  '@react-email/font@0.0.10(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
-  '@react-email/head@0.0.13(react@19.0.0)':
+  '@react-email/head@0.0.13(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
-  '@react-email/heading@0.0.16(react@19.0.0)':
+  '@react-email/heading@0.0.16(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
-  '@react-email/hr@0.0.12(react@19.0.0)':
+  '@react-email/hr@0.0.12(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
-  '@react-email/html@0.0.12(react@19.0.0)':
+  '@react-email/html@0.0.12(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
-  '@react-email/img@0.0.12(react@19.0.0)':
+  '@react-email/img@0.0.12(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
-  '@react-email/link@0.0.13(react@19.0.0)':
+  '@react-email/link@0.0.13(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
-  '@react-email/markdown@0.0.18(react@19.0.0)':
+  '@react-email/markdown@0.0.18(react@19.0.9)':
     dependencies:
       marked: 15.0.12
-      react: 19.0.0
+      react: 19.0.9
 
-  '@react-email/preview@0.0.14(react@19.0.0)':
+  '@react-email/preview@0.0.14(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
-  '@react-email/render@2.0.4(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@react-email/render@2.0.4(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
       html-to-text: 9.0.5
       prettier: 3.8.1
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
 
-  '@react-email/row@0.0.13(react@19.0.0)':
+  '@react-email/row@0.0.13(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
-  '@react-email/section@0.0.17(react@19.0.0)':
+  '@react-email/section@0.0.17(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
-  '@react-email/tailwind@2.0.5(@react-email/body@0.2.1(react@19.0.0))(@react-email/button@0.2.1(react@19.0.0))(@react-email/code-block@0.2.1(react@19.0.0))(@react-email/code-inline@0.0.6(react@19.0.0))(@react-email/container@0.0.16(react@19.0.0))(@react-email/heading@0.0.16(react@19.0.0))(@react-email/hr@0.0.12(react@19.0.0))(@react-email/img@0.0.12(react@19.0.0))(@react-email/link@0.0.13(react@19.0.0))(@react-email/preview@0.0.14(react@19.0.0))(@react-email/text@0.1.6(react@19.0.0))(react@19.0.0)':
+  '@react-email/tailwind@2.0.5(@react-email/body@0.2.1(react@19.0.9))(@react-email/button@0.2.1(react@19.0.9))(@react-email/code-block@0.2.1(react@19.0.9))(@react-email/code-inline@0.0.6(react@19.0.9))(@react-email/container@0.0.16(react@19.0.9))(@react-email/heading@0.0.16(react@19.0.9))(@react-email/hr@0.0.12(react@19.0.9))(@react-email/img@0.0.12(react@19.0.9))(@react-email/link@0.0.13(react@19.0.9))(@react-email/preview@0.0.14(react@19.0.9))(@react-email/text@0.1.6(react@19.0.9))(react@19.0.9)':
     dependencies:
-      '@react-email/text': 0.1.6(react@19.0.0)
-      react: 19.0.0
+      '@react-email/text': 0.1.6(react@19.0.9)
+      react: 19.0.9
       tailwindcss: 4.2.1
     optionalDependencies:
-      '@react-email/body': 0.2.1(react@19.0.0)
-      '@react-email/button': 0.2.1(react@19.0.0)
-      '@react-email/code-block': 0.2.1(react@19.0.0)
-      '@react-email/code-inline': 0.0.6(react@19.0.0)
-      '@react-email/container': 0.0.16(react@19.0.0)
-      '@react-email/heading': 0.0.16(react@19.0.0)
-      '@react-email/hr': 0.0.12(react@19.0.0)
-      '@react-email/img': 0.0.12(react@19.0.0)
-      '@react-email/link': 0.0.13(react@19.0.0)
-      '@react-email/preview': 0.0.14(react@19.0.0)
+      '@react-email/body': 0.2.1(react@19.0.9)
+      '@react-email/button': 0.2.1(react@19.0.9)
+      '@react-email/code-block': 0.2.1(react@19.0.9)
+      '@react-email/code-inline': 0.0.6(react@19.0.9)
+      '@react-email/container': 0.0.16(react@19.0.9)
+      '@react-email/heading': 0.0.16(react@19.0.9)
+      '@react-email/hr': 0.0.12(react@19.0.9)
+      '@react-email/img': 0.0.12(react@19.0.9)
+      '@react-email/link': 0.0.13(react@19.0.9)
+      '@react-email/preview': 0.0.14(react@19.0.9)
 
-  '@react-email/text@0.1.6(react@19.0.0)':
+  '@react-email/text@0.1.6(react@19.0.9)':
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
   '@rolldown/binding-android-arm64@1.1.4':
     optional: true
@@ -6488,31 +6696,31 @@ snapshots:
 
   '@tanstack/query-core@5.90.2': {}
 
-  '@tanstack/react-form@1.33.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@tanstack/react-form@1.33.0(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
       '@tanstack/form-core': 1.33.0
-      '@tanstack/react-store': 0.11.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      react: 19.0.0
+      '@tanstack/react-store': 0.11.0(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      react: 19.0.9
     transitivePeerDependencies:
       - react-dom
 
-  '@tanstack/react-query@5.90.2(react@19.0.0)':
+  '@tanstack/react-query@5.90.2(react@19.0.9)':
     dependencies:
       '@tanstack/query-core': 5.90.2
-      react: 19.0.0
+      react: 19.0.9
 
-  '@tanstack/react-store@0.11.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@tanstack/react-store@0.11.0(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
       '@tanstack/store': 0.11.0
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
-      use-sync-external-store: 1.6.0(react@19.0.0)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
+      use-sync-external-store: 1.6.0(react@19.0.9)
 
-  '@tanstack/react-table@8.21.3(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@tanstack/react-table@8.21.3(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
       '@tanstack/table-core': 8.21.3
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
 
   '@tanstack/store@0.11.0': {}
 
@@ -6541,25 +6749,25 @@ snapshots:
       '@trpc/server': 11.6.0(@typescript/typescript6@6.0.2)
       typescript: '@typescript/typescript6@6.0.2'
 
-  '@trpc/next@11.6.0(@tanstack/react-query@5.90.2(react@19.0.0))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/react-query@11.6.0(@tanstack/react-query@5.90.2(react@19.0.0))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@trpc/next@11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/react-query@11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
       '@trpc/client': 11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)
       '@trpc/server': 11.6.0(@typescript/typescript6@6.0.2)
-      next: 16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4)
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
+      next: 16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
       typescript: '@typescript/typescript6@6.0.2'
     optionalDependencies:
-      '@tanstack/react-query': 5.90.2(react@19.0.0)
-      '@trpc/react-query': 11.6.0(@tanstack/react-query@5.90.2(react@19.0.0))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      '@tanstack/react-query': 5.90.2(react@19.0.9)
+      '@trpc/react-query': 11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
 
-  '@trpc/react-query@11.6.0(@tanstack/react-query@5.90.2(react@19.0.0))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)':
+  '@trpc/react-query@11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
-      '@tanstack/react-query': 5.90.2(react@19.0.0)
+      '@tanstack/react-query': 5.90.2(react@19.0.9)
       '@trpc/client': 11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)
       '@trpc/server': 11.6.0(@typescript/typescript6@6.0.2)
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
       typescript: '@typescript/typescript6@6.0.2'
 
   '@trpc/server@11.6.0(@typescript/typescript6@6.0.2)':
@@ -6595,7 +6803,7 @@ snapshots:
 
   '@types/busboy@1.5.4':
     dependencies:
-      '@types/node': 20.19.20
+      '@types/node': 22.20.2
 
   '@types/chai@5.2.3':
     dependencies:
@@ -6686,8 +6894,7 @@ snapshots:
     dependencies:
       '@types/node': 18.19.130
 
-  '@types/trusted-types@2.0.7':
-    optional: true
+  '@types/trusted-types@2.0.7': {}
 
   '@types/unist@2.0.11': {}
 
@@ -6774,13 +6981,13 @@ snapshots:
       chai: 6.2.2
       tinyrainbow: 3.1.0
 
-  '@vitest/mocker@4.1.9(vite@8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.22.4)(yaml@2.9.1))':
+  '@vitest/mocker@4.1.9(vite@8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.23.15)(yaml@2.9.1))':
     dependencies:
       '@vitest/spy': 4.1.9
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.22.4)(yaml@2.9.1)
+      vite: 8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.23.15)(yaml@2.9.1)
 
   '@vitest/mocker@4.1.9(vite@8.1.3(@types/node@22.20.2)(esbuild@0.28.1)(sass@1.77.4)(tsx@4.22.4)(yaml@2.9.1))':
     dependencies:
@@ -6817,7 +7024,7 @@ snapshots:
       sirv: 3.0.2
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.0
-      vitest: 4.1.9(@types/node@20.19.20)(@vitest/ui@4.1.9)(happy-dom@20.10.6)(vite@8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.22.4)(yaml@2.9.1))
+      vitest: 4.1.9(@types/node@20.19.20)(@vitest/ui@4.1.9)(happy-dom@20.10.6)(vite@8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.23.15)(yaml@2.9.1))
 
   '@vitest/utils@4.1.9':
     dependencies:
@@ -6942,7 +7149,7 @@ snapshots:
     dependencies:
       tweetnacl: 0.14.5
 
-  better-auth@1.6.33(drizzle-kit@0.31.7)(drizzle-orm@0.45.2(@types/pg@8.20.0)(kysely@0.29.6)(pg@8.20.0))(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4))(pg@8.20.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(vitest@4.1.9):
+  better-auth@1.6.33(drizzle-kit@0.31.7)(drizzle-orm@0.45.2(@types/pg@8.20.0)(kysely@0.29.6)(pg@8.20.0))(next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(pg@8.20.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(vitest@4.1.9):
     dependencies:
       '@better-auth/core': 1.6.33(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(better-call@1.4.0(zod@4.6.7))(jose@6.2.12)(kysely@0.29.6)(nanostores@1.5.5)
       '@better-auth/drizzle-adapter': 1.6.33(@better-auth/core@1.6.33(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(better-call@1.4.0(zod@4.6.7))(jose@6.2.12)(kysely@0.29.6)(nanostores@1.5.5))(@better-auth/utils@0.4.2)(drizzle-orm@0.45.2(@types/pg@8.20.0)(kysely@0.29.6)(pg@8.20.0))
@@ -6964,11 +7171,11 @@ snapshots:
     optionalDependencies:
       drizzle-kit: 0.31.7
       drizzle-orm: 0.45.2(@types/pg@8.20.0)(kysely@0.29.6)(pg@8.20.0)
-      next: 16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4)
+      next: 16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4)
       pg: 8.20.0
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
-      vitest: 4.1.9(@types/node@20.19.20)(@vitest/ui@4.1.9)(happy-dom@20.10.6)(vite@8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.22.4)(yaml@2.9.1))
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
+      vitest: 4.1.9(@types/node@20.19.20)(@vitest/ui@4.1.9)(happy-dom@20.10.6)(vite@8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.23.15)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@opentelemetry/api'
 
@@ -7610,7 +7817,7 @@ snapshots:
 
   ieee754@1.2.1: {}
 
-  image-size@2.0.2: {}
+  image-dimensions@2.5.1: {}
 
   immutable@4.3.7: {}
 
@@ -7765,7 +7972,11 @@ snapshots:
       lefthook-windows-arm64: 2.1.6
       lefthook-windows-x64: 2.1.6
 
-  lexical@0.41.0: {}
+  lexical@0.50.0(@typescript/typescript6@6.0.2):
+    dependencies:
+      '@lexical/internal': 0.50.0(@typescript/typescript6@6.0.2)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
 
   lib0@0.2.117:
     dependencies:
@@ -8288,16 +8499,16 @@ snapshots:
 
   nanostores@1.5.5: {}
 
-  next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(sass@1.77.4):
+  next@16.4.6(@playwright/test@1.63.0)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4):
     dependencies:
       '@next/env': 16.4.6
       '@swc/helpers': 0.5.23
       baseline-browser-mapping: 2.10.31
       caniuse-lite: 1.0.30001793
       postcss: 8.5.23
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
-      styled-jsx: 5.1.6(babel-plugin-macros@3.1.0)(react@19.0.0)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
+      styled-jsx: 5.1.6(babel-plugin-macros@3.1.0)(react@19.0.9)
     optionalDependencies:
       '@next/swc-darwin-arm64': 16.4.6
       '@next/swc-darwin-x64': 16.4.6
@@ -8315,7 +8526,7 @@ snapshots:
       - '@types/node'
       - babel-plugin-macros
 
-  nodemailer@9.0.3: {}
+  nodemailer@10.6.1: {}
 
   normalize-path@3.0.0: {}
 
@@ -8426,10 +8637,10 @@ snapshots:
 
   pathe@2.0.3: {}
 
-  payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0):
+  payload@3.94.2(@typescript/typescript6@6.0.2)(graphql@16.11.0):
     dependencies:
       '@next/env': 15.5.4
-      '@payloadcms/translations': 3.85.2
+      '@payloadcms/translations': 3.94.2
       '@types/busboy': 1.5.4
       ajv: 8.18.0
       bson-objectid: 2.0.4
@@ -8438,12 +8649,11 @@ snapshots:
       console-table-printer: 2.12.1
       croner: 10.0.1
       dataloader: 2.2.3
-      deepmerge: 4.3.1
       file-type: 21.3.4
       get-tsconfig: 4.8.1
       graphql: 16.11.0
       http-status: 2.1.0
-      image-size: 2.0.2
+      image-dimensions: 2.5.1
       ipaddr.js: 2.2.0
       jose: 5.10.0
       json-schema-to-typescript: 15.0.3
@@ -8455,9 +8665,10 @@ snapshots:
       qs-esm: 8.0.1
       range-parser: 1.2.1
       sanitize-filename: 1.6.3
+      sax: 1.6.1
       ts-essentials: 10.0.3(@typescript/typescript6@6.0.2)
-      tsx: 4.22.4
-      undici: 7.28.0
+      tsx: 4.23.15
+      undici: 7.30.1
       uuid: 13.0.2
       ws: 8.21.0
     transitivePeerDependencies:
@@ -8630,37 +8841,33 @@ snapshots:
 
   range-parser@1.2.1: {}
 
-  react-datepicker@7.6.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0):
+  react-datepicker@7.6.0(react-dom@19.0.9(react@19.0.9))(react@19.0.9):
     dependencies:
-      '@floating-ui/react': 0.27.19(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      '@floating-ui/react': 0.27.19(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
       clsx: 2.1.1
       date-fns: 3.6.0
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
 
-  react-dom@19.0.0(react@19.0.0):
+  react-dom@19.0.9(react@19.0.9):
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
       scheduler: 0.25.0
 
-  react-error-boundary@4.1.2(react@19.0.0):
+  react-error-boundary@4.1.2(react@19.0.9):
     dependencies:
       '@babel/runtime': 7.28.4
-      react: 19.0.0
+      react: 19.0.9
 
-  react-error-boundary@6.1.2(react@19.0.0):
+  react-image-crop@10.1.8(react@19.0.9):
     dependencies:
-      react: 19.0.0
-
-  react-image-crop@10.1.8(react@19.0.0):
-    dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
   react-is@16.13.1: {}
 
   react-is@19.2.0: {}
 
-  react-markdown@10.1.0(@types/react@19.0.0)(react@19.0.0):
+  react-markdown@10.1.0(@types/react@19.0.0)(react@19.0.9):
     dependencies:
       '@types/hast': 3.0.4
       '@types/mdast': 4.0.4
@@ -8669,7 +8876,7 @@ snapshots:
       hast-util-to-jsx-runtime: 2.3.6
       html-url-attributes: 3.0.1
       mdast-util-to-hast: 13.2.1
-      react: 19.0.0
+      react: 19.0.9
       remark-parse: 11.0.0
       remark-rehype: 11.1.2
       unified: 11.0.5
@@ -8678,33 +8885,33 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  react-select@5.9.0(@types/react@19.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0):
+  react-select@5.9.0(@types/react@19.0.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9):
     dependencies:
       '@babel/runtime': 7.28.4
       '@emotion/cache': 11.14.0
-      '@emotion/react': 11.14.0(@types/react@19.0.0)(react@19.0.0)
+      '@emotion/react': 11.14.0(@types/react@19.0.0)(react@19.0.9)
       '@floating-ui/dom': 1.7.6
       '@types/react-transition-group': 4.4.12(@types/react@19.0.0)
       memoize-one: 6.0.0
       prop-types: 15.8.1
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
-      react-transition-group: 4.4.5(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      use-isomorphic-layout-effect: 1.2.1(@types/react@19.0.0)(react@19.0.0)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
+      react-transition-group: 4.4.5(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      use-isomorphic-layout-effect: 1.2.1(@types/react@19.0.0)(react@19.0.9)
     transitivePeerDependencies:
       - '@types/react'
       - supports-color
 
-  react-transition-group@4.4.5(react-dom@19.0.0(react@19.0.0))(react@19.0.0):
+  react-transition-group@4.4.5(react-dom@19.0.9(react@19.0.9))(react@19.0.9):
     dependencies:
       '@babel/runtime': 7.28.4
       dom-helpers: 5.2.1
       loose-envify: 1.4.0
       prop-types: 15.8.1
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
 
-  react@19.0.0: {}
+  react@19.0.9: {}
 
   readable-stream@1.0.34:
     dependencies:
@@ -8849,6 +9056,8 @@ snapshots:
       immutable: 4.3.7
       source-map-js: 1.2.1
 
+  sax@1.6.1: {}
+
   scheduler@0.25.0: {}
 
   secure-json-parse@4.1.0: {}
@@ -8920,10 +9129,10 @@ snapshots:
     dependencies:
       atomic-sleep: 1.0.0
 
-  sonner@1.7.4(react-dom@19.0.0(react@19.0.0))(react@19.0.0):
+  sonner@1.7.4(react-dom@19.0.9(react@19.0.9))(react@19.0.9):
     dependencies:
-      react: 19.0.0
-      react-dom: 19.0.0(react@19.0.0)
+      react: 19.0.9
+      react-dom: 19.0.9(react@19.0.9)
 
   source-map-js@1.2.1: {}
 
@@ -9021,10 +9230,10 @@ snapshots:
     dependencies:
       inline-style-parser: 0.2.7
 
-  styled-jsx@5.1.6(babel-plugin-macros@3.1.0)(react@19.0.0):
+  styled-jsx@5.1.6(babel-plugin-macros@3.1.0)(react@19.0.9):
     dependencies:
       client-only: 0.0.1
-      react: 19.0.0
+      react: 19.0.9
     optionalDependencies:
       babel-plugin-macros: 3.1.0
 
@@ -9178,19 +9387,25 @@ snapshots:
 
   tslib@2.8.1: {}
 
-  tss-react@4.9.19(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@emotion/server@11.11.0)(@mui/material@7.3.4(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(@types/react@19.0.0)(react@19.0.0):
+  tss-react@4.9.19(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@emotion/server@11.11.0)(@mui/material@7.3.4(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(@types/react@19.0.0)(react@19.0.9):
     dependencies:
       '@emotion/cache': 11.14.0
-      '@emotion/react': 11.14.0(@types/react@19.0.0)(react@19.0.0)
+      '@emotion/react': 11.14.0(@types/react@19.0.0)(react@19.0.9)
       '@emotion/serialize': 1.3.3
       '@emotion/utils': 1.4.2
       '@types/react': 19.0.0
-      react: 19.0.0
+      react: 19.0.9
     optionalDependencies:
       '@emotion/server': 11.11.0
-      '@mui/material': 7.3.4(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react@19.0.0))(@types/react@19.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      '@mui/material': 7.3.4(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react@19.0.9))(@types/react@19.0.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
 
   tsx@4.22.4:
+    dependencies:
+      esbuild: 0.28.1
+    optionalDependencies:
+      fsevents: 2.3.3
+
+  tsx@4.23.15:
     dependencies:
       esbuild: 0.28.1
     optionalDependencies:
@@ -9238,7 +9453,7 @@ snapshots:
 
   undici-types@6.21.0: {}
 
-  undici@7.28.0: {}
+  undici@7.30.1: {}
 
   undici@8.10.2: {}
 
@@ -9279,20 +9494,20 @@ snapshots:
       unist-util-is: 6.0.0
       unist-util-visit-parents: 6.0.1
 
-  use-context-selector@2.0.0(react@19.0.0)(scheduler@0.25.0):
+  use-context-selector@2.0.0(react@19.0.9)(scheduler@0.25.0):
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
       scheduler: 0.25.0
 
-  use-isomorphic-layout-effect@1.2.1(@types/react@19.0.0)(react@19.0.0):
+  use-isomorphic-layout-effect@1.2.1(@types/react@19.0.0)(react@19.0.9):
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
     optionalDependencies:
       '@types/react': 19.0.0
 
-  use-sync-external-store@1.6.0(react@19.0.0):
+  use-sync-external-store@1.6.0(react@19.0.9):
     dependencies:
-      react: 19.0.0
+      react: 19.0.9
 
   utf8-byte-length@1.0.5: {}
 
@@ -9315,7 +9530,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  vite@8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.22.4)(yaml@2.9.1):
+  vite@8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.23.15)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.32.0
       picomatch: 4.0.4
@@ -9327,7 +9542,7 @@ snapshots:
       esbuild: 0.25.10
       fsevents: 2.3.3
       sass: 1.77.4
-      tsx: 4.22.4
+      tsx: 4.23.15
       yaml: 2.9.1
 
   vite@8.1.3(@types/node@22.20.2)(esbuild@0.28.1)(sass@1.77.4)(tsx@4.22.4)(yaml@2.9.1):
@@ -9345,10 +9560,10 @@ snapshots:
       tsx: 4.22.4
       yaml: 2.9.1
 
-  vitest@4.1.9(@types/node@20.19.20)(@vitest/ui@4.1.9)(happy-dom@20.10.6)(vite@8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.22.4)(yaml@2.9.1)):
+  vitest@4.1.9(@types/node@20.19.20)(@vitest/ui@4.1.9)(happy-dom@20.10.6)(vite@8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.23.15)(yaml@2.9.1)):
     dependencies:
       '@vitest/expect': 4.1.9
-      '@vitest/mocker': 4.1.9(vite@8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.22.4)(yaml@2.9.1))
+      '@vitest/mocker': 4.1.9(vite@8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.23.15)(yaml@2.9.1))
       '@vitest/pretty-format': 4.1.9
       '@vitest/runner': 4.1.9
       '@vitest/snapshot': 4.1.9
@@ -9365,7 +9580,7 @@ snapshots:
       tinyexec: 1.2.4
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.0
-      vite: 8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.22.4)(yaml@2.9.1)
+      vite: 8.1.3(@types/node@20.19.20)(esbuild@0.25.10)(sass@1.77.4)(tsx@4.23.15)(yaml@2.9.1)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 20.19.20
