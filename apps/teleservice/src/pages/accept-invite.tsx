@@ -49,6 +49,8 @@ export const getServerSideProps = (async (context) => {
 		collection: "users",
 		where: { email: { equals: email } },
 		limit: 1,
+		depth: 0,
+		select: { email: true },
 	});
 
 	if (

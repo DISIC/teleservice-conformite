@@ -70,7 +70,12 @@ export async function loadEntityForPage(context: GetServerSidePropsContext) {
 	if (!session) return { payload, session: null, entity: null };
 
 	const user = await payload
-		.findByID({ collection: "users", id: Number(session.user.id), depth: 1 })
+		.findByID({
+			collection: "users",
+			id: Number(session.user.id),
+			depth: 1,
+			select: { entity: true },
+		})
 		.catch(() => null);
 	const entity =
 		user?.entity && typeof user.entity === "object"

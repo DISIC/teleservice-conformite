@@ -79,6 +79,28 @@ describe("loadOwnedDeclaration", () => {
 		expect(findByID).not.toHaveBeenCalled();
 	});
 
+	it("exposes only the author's name and email", async () => {
+		const author = {
+			id: 3,
+			name: "Autrice",
+			email: "autrice@example.fr",
+			siret: 13002526500013,
+			sessions: { docs: [{ token: "session-token", ipAddress: "10.0.0.1" }] },
+			accounts: { docs: [{ accessToken: "at", refreshToken: "rt" }] },
+		};
+		const { payload } = seeded(
+			completeDeclaration({ created_by: author as never }),
+		);
+
+		const declaration = await loadOwnedDeclaration(payload, CALLER, 1);
+
+		expect(declaration.created_by).toStrictEqual({
+			id: 3,
+			name: "Autrice",
+			email: "autrice@example.fr",
+		});
+	});
+
 	it("only reaches a trashed declaration when asked to", async () => {
 		const { payload } = seeded(
 			completeDeclaration({ deletedAt: "2026-09-01T00:00:00.000Z" }),

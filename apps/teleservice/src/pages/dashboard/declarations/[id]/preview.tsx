@@ -11,8 +11,11 @@ import DepositedTemplate, {
 } from "~/components/declaration/DepositedTemplate";
 import { DeclarationHeading } from "~/components/declaration/DeclarationHeading";
 import { DepositSuccess } from "~/components/declaration/DepositSuccess";
-import type { Entity, User } from "~/payload/payload-types";
-import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
+import type { Entity } from "~/payload/payload-types";
+import type {
+	PopulatedDeclaration,
+	PublicUser,
+} from "~/server/api/utils/payload-helper";
 import {
 	type NotFoundProps,
 	orNotFound,
@@ -30,7 +33,7 @@ type RequiredPopulatedDeclaration = Omit<
 	"entity" | "created_by"
 > & {
 	entity: Entity;
-	created_by: User;
+	created_by: PublicUser;
 };
 
 function DeclarationPreviewPage({

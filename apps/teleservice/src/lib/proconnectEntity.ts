@@ -13,7 +13,8 @@ export const upsertEntityToUser = createAuthMiddleware(async (ctx) => {
 		const user = await payload.findByID({
 			collection: "users",
 			id: ctx.context.newSession?.user.id,
-			depth: 1,
+			depth: 0,
+			select: { siret: true, entity: true },
 		});
 
 		if (user?.siret && !user.entity) {

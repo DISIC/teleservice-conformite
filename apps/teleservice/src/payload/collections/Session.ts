@@ -24,6 +24,7 @@ export const Sessions: CollectionConfig = {
 			type: "text",
 			required: true,
 			unique: true,
+			hidden: true,
 		},
 		{
 			name: "ipAddress",

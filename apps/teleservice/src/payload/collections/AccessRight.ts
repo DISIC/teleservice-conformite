@@ -73,10 +73,7 @@ export const AccessRights: CollectionConfig = {
 		{
 			name: "inviteTokenHash",
 			type: "text",
-			admin: {
-				readOnly: true,
-				position: "sidebar",
-			},
+			hidden: true,
 		},
 	],
 };

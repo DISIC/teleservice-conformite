@@ -23,6 +23,7 @@ export const Verifications: CollectionConfig = {
 			name: "value",
 			type: "text",
 			required: true,
+			hidden: true,
 		},
 		{
 			name: "expiresAt",
