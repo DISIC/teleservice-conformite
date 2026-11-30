@@ -44,8 +44,8 @@ export async function GET(request: Request) {
 
 	let response: Response;
 	try {
-		response = await auth.api.signInWithOAuth2({
-			body: { providerId: "proconnect", callbackURL },
+		response = await auth.api.signInSocial({
+			body: { provider: "proconnect", callbackURL },
 			headers: request.headers,
 			asResponse: true,
 		});

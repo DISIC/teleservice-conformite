@@ -57,25 +57,22 @@ export const getServerSideProps = (async (context) => {
 		userExist.totalDocs === 0 ||
 		(userExist.totalDocs === 1 && session === null)
 	) {
-		const callback = await authPages.api.signInWithOAuth2({
+		const callback = await authPages.api.signInSocial({
 			body: {
-				providerId: "proconnect",
+				provider: "proconnect",
 				callbackURL: `/accept-invite?token=${token}&email=${email}`,
 				errorCallbackURL: "/",
+				loginHint: email,
 			},
 			headers: context.req.headers as HeadersInit,
 			returnHeaders: true,
 		});
 
-		context.res.setHeader(
-			"Set-Cookie",
-			callback.headers.get("set-cookie") ?? "",
-		);
+		context.res.setHeader("Set-Cookie", callback.headers.getSetCookie());
 
-		const authUrl = new URL(callback.response.url);
-		authUrl.searchParams.set("login_hint", email);
+		if (!callback.response.url) return { redirect };
 
-		return { redirect: { destination: authUrl.toString() } };
+		return { redirect: { destination: callback.response.url } };
 	}
 
 	try {
