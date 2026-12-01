@@ -3,29 +3,24 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
 import Button from "@codegouvfr/react-dsfr/Button";
-import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { tss } from "tss-react";
 import { renderMarkdownInline } from "./helpers/markdown";
-import Pictogram, { type PictogramId } from "./Pictogram";
+import PictogramIllustration, {
+	type IllustrationContent,
+} from "./PictogramIllustration";
 import type { ReferentielInfos, ReferentielStyle } from "./referentiels";
-import ellipse from "../../assets/ellipse.svg";
 
 export type LinkButtonsProps = Pick<ReferentielInfos, "id" | "title"> &
 	Pick<ReferentielStyle, "iconId" | "href">;
 
 type HeroIllustration =
 	| { pictogram?: never; imageSrc?: never; imageAlt?: never }
-	| { pictogram: PictogramId; imageSrc?: never; imageAlt?: never }
-	| {
-			imageSrc: string | StaticImageData;
-			imageAlt?: string;
-			pictogram?: never;
-	  };
+	| IllustrationContent;
 
 type PageHeroProps = HeroIllustration & {
-	breadcrumbCurrentPageLabel: ReactNode;
-	breadcrumbSegments: {
+	breadcrumbCurrentPageLabel?: ReactNode;
+	breadcrumbSegments?: {
 		label: string;
 		linkProps: {
 			href: string;
@@ -44,41 +39,35 @@ export default function PageHero(props: PageHeroProps) {
 		breadcrumbSegments,
 		title,
 		description,
-		pictogram,
-		imageSrc,
-		imageAlt,
 		linkButtons,
 		backgroundColor,
 		ellipseColor,
 	} = props;
-	const { classes } = useStyles({ backgroundColor, ellipseColor });
+	const illustration: IllustrationContent | undefined = props.pictogram
+		? { pictogram: props.pictogram }
+		: props.imageSrc
+			? { imageSrc: props.imageSrc, imageAlt: props.imageAlt }
+			: undefined;
+	const { classes, cx } = useStyles({ backgroundColor });
 
 	return (
 		<div className={classes.hero}>
-			<div className={fr.cx("fr-container")}>
-				<Breadcrumb
-					currentPageLabel={breadcrumbCurrentPageLabel}
-					homeLinkProps={{ href: "/" }}
-					segments={breadcrumbSegments}
-				/>
+			<div className={cx(fr.cx("fr-container"), classes.container)}>
+				{breadcrumbCurrentPageLabel && (
+					<Breadcrumb
+						currentPageLabel={breadcrumbCurrentPageLabel}
+						homeLinkProps={{ href: "/" }}
+						segments={breadcrumbSegments ?? []}
+					/>
+				)}
 				<div className={classes.heroContent}>
-					{(imageSrc || pictogram) && (
-						<div className={classes.heroIllustrationWrapper}>
-							<span className={classes.ellipse} aria-hidden="true" />
-							<div className={classes.heroIllustration}>
-								{imageSrc ? (
-									<Image
-										className={classes.image}
-										src={imageSrc}
-										alt={imageAlt ?? ""}
-										width={216}
-										height={216}
-									/>
-								) : (
-									pictogram && <Pictogram id={pictogram} fontSize="inherit" />
-								)}
-							</div>
-						</div>
+					{illustration && (
+						<PictogramIllustration
+							{...illustration}
+							className={classes.illustration}
+							size={216}
+							ellipseColor={ellipseColor}
+						/>
 					)}
 					<div className={classes.heroText}>
 						<h1 className={classes.title}>{title}</h1>
@@ -115,14 +104,33 @@ export default function PageHero(props: PageHeroProps) {
 
 const useStyles = tss
 	.withName({ PageHero })
-	.withParams<{ backgroundColor: string; ellipseColor?: string }>()
-	.create(({ backgroundColor, ellipseColor }) => ({
+	.withParams<{ backgroundColor: string }>()
+	.create(({ backgroundColor }) => ({
 		hero: {
 			backgroundColor,
-			paddingTop: fr.spacing("6v"),
-			paddingBottom: fr.spacing("12v"),
+			// Same height on every page: the breadcrumb takes from the content area, never adds to it.
+			height: "448px",
+			paddingBlock: fr.spacing("3v"),
 			[fr.breakpoints.down("md")]: {
-				paddingBlock: fr.spacing("4v"),
+				height: "auto",
+				paddingBlock: fr.spacing("6v"),
+			},
+		},
+		container: {
+			display: "flex",
+			flexDirection: "column",
+			justifyContent: "center",
+			height: "100%",
+			// The breadcrumb sits out of flow so the content is centred on the whole hero, with or without it.
+			[fr.breakpoints.up("md")]: {
+				position: "relative",
+				"& .fr-breadcrumb": {
+					position: "absolute",
+					top: 0,
+					insetInline: fr.spacing("3w"),
+					marginBlock: 0,
+					paddingTop: fr.spacing("3v"),
+				},
 			},
 		},
 		heroContent: {
@@ -170,41 +178,11 @@ const useStyles = tss
 				},
 			},
 		},
-		heroIllustrationWrapper: {
-			position: "relative",
-			flexShrink: 0,
-			paddingLeft: "calc(216px / 2)",
+		// Zero layout height: the text alone sets the content height, the illustration stays centred on it.
+		illustration: {
+			height: 0,
 			[fr.breakpoints.down("md")]: {
 				display: "none",
 			},
-		},
-		ellipse: {
-			display: "block",
-			width: "152px",
-			height: "256px",
-			backgroundColor: ellipseColor,
-			maskImage: `url(${ellipse.src})`,
-			maskRepeat: "no-repeat",
-			maskSize: "contain",
-			maskPosition: "center",
-		},
-		image: {
-			width: "60%",
-			height: "auto",
-			objectFit: "contain",
-		},
-		heroIllustration: {
-			position: "absolute",
-			top: "50%",
-			left: 0,
-			transform: "translateY(-50%)",
-			display: "flex",
-			alignItems: "center",
-			justifyContent: "center",
-			width: "216px",
-			height: "216px",
-			fontSize: "7.5rem",
-			backgroundColor: fr.colors.decisions.background.default.grey.default,
-			borderRadius: "50%",
 		},
 	}));
