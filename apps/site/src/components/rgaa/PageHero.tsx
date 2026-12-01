@@ -175,8 +175,7 @@ const useStyles = tss
 			flexShrink: 0,
 			paddingLeft: "calc(216px / 2)",
 			[fr.breakpoints.down("md")]: {
-				alignSelf: "center",
-				paddingLeft: "calc(100px / 2)",
+				display: "none",
 			},
 		},
 		ellipse: {
@@ -188,10 +187,6 @@ const useStyles = tss
 			maskRepeat: "no-repeat",
 			maskSize: "contain",
 			maskPosition: "center",
-			[fr.breakpoints.down("md")]: {
-				width: "70px",
-				height: "118px",
-			},
 		},
 		image: {
 			width: "60%",
@@ -211,10 +206,5 @@ const useStyles = tss
 			fontSize: "7.5rem",
 			backgroundColor: fr.colors.decisions.background.default.grey.default,
 			borderRadius: "50%",
-			[fr.breakpoints.down("md")]: {
-				width: "100px",
-				height: "100px",
-				fontSize: "3.5rem",
-			},
 		},
 	}));

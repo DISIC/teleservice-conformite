@@ -25,7 +25,7 @@ export const REFERENTIEL_STYLES: ReferentielStyle[] = [
 	{
 		id: "web",
 		iconId: "ri-computer-line",
-		pictogram: "search",
+		pictogram: "internet",
 		href: "/rgaa/web",
 		heroPagebackgroundColor:
 			fr.colors.decisions.background.alt.pinkMacaron.default,
@@ -59,7 +59,7 @@ export const REFERENTIEL_STYLES: ReferentielStyle[] = [
 	{
 		id: "bureautique",
 		iconId: "ri-file-text-line",
-		pictogram: "document-search",
+		pictogram: "document",
 		href: "/rgaa/bureautique",
 		heroPagebackgroundColor:
 			fr.colors.decisions.background.alt.greenEmeraude.default,

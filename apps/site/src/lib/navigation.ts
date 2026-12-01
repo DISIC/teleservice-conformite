@@ -11,12 +11,6 @@ const PLACEHOLDER_DESCRIPTION =
 	"Ici un texte décrivant le fait que le RGAA s’appuie désormais sur 3 référentiels  Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. ";
 
 export const METHODE_LINKS: NavLink[] = [
-	{
-		text: "Introduction",
-		href: "/methode/introduction",
-		description:
-			"Le RGAA 5 permet de vérifier qu'un site web, une application mobile ou un document bureautique est conforme aux critères de succès de la [norme européenne de référence EN 301 549 v4.1.1](https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf) et de la norme internationale WCAG 2.2 pour établir le niveau d’exigence légale en matière d’accessibilité numérique.",
-	},
 	...getAllReferentiels().map(({ id, title, description }) => ({
 		text: title,
 		href: getReferentielStyle(id).href,
@@ -66,7 +60,8 @@ export const NAVIGATION: NavEntry[] = [
 	{
 		text: "Obligations légales",
 		href: "/obligations",
-		description: PLACEHOLDER_DESCRIPTION,
+		description:
+			"L’**accessibilité numérique** consiste à rendre les contenus et services numériques **compréhensibles** et **utilisables** par les personnes en situation de handicap.",
 	},
 	{ text: "Méthode technique", links: METHODE_LINKS },
 	{ text: "Ressources", links: RESSOURCES_LINKS },

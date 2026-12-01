@@ -1,8 +1,8 @@
 "use client";
 
 import Application from "@codegouvfr/react-dsfr/picto/Application";
-import DocumentSearch from "@codegouvfr/react-dsfr/picto/DocumentSearch";
-import Search from "@codegouvfr/react-dsfr/picto/Search";
+import Document from "@codegouvfr/react-dsfr/picto/Document";
+import Internet from "@codegouvfr/react-dsfr/picto/Internet";
 import TechnicalError from "@codegouvfr/react-dsfr/picto/TechnicalError";
 import type { PictoProps } from "@codegouvfr/react-dsfr/picto/utils/PictoWrapper";
 import JusticeScales from "@codegouvfr/react-dsfr/picto/JusticeScales";
@@ -14,8 +14,8 @@ import Accessibility from "@codegouvfr/react-dsfr/picto/Accessibility";
 // Pictograms are named, not passed as components: server pages can only hand serialisable props to client components.
 const PICTOGRAMS = {
 	application: Application,
-	"document-search": DocumentSearch,
-	search: Search,
+	document: Document,
+	internet: Internet,
 	"technical-error": TechnicalError,
 	"justice-scales": JusticeScales,
 	coding: Coding,
