@@ -94,6 +94,7 @@ export const auditGeneralSection = auditSubSection<
 						value.date === "" || isValidDate(value.date)
 							? value.date
 							: undefined,
+					isInternal: value.isInternal,
 					realisedBy: value.realisedBy,
 					rgaa_version: value.rgaa_version,
 					hasBlockingElements: value.hasBlockingElements,
@@ -169,6 +170,7 @@ export const auditNonConformitesSection = auditSubSection<
 			showNotice={!isRealised(declaration)}
 			showNonConformities={declaration.audit?.rate !== 100}
 			showBlockingElements={declaration.audit?.hasBlockingElements === true}
+			rgaaVersion={declaration.audit?.rgaa_version ?? "rgaa_4"}
 		/>
 	),
 });

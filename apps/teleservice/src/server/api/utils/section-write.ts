@@ -24,6 +24,7 @@ export type SectionKind = "infos" | "audit" | LibrarySectionKind;
 export const auditPatch = z.object({
 	isRealised: z.boolean().optional(),
 	date: optionalDateField.optional(),
+	isInternal: z.boolean().optional(),
 	realisedBy: z.string().optional(),
 	rgaa_version: z.enum(["rgaa_4", "rgaa_5"]).optional(),
 	rate: z.number().nullable().optional(),

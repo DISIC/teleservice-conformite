@@ -11,6 +11,7 @@ import { EmptyValue } from "~/components/ui/EmptyValue";
 import {
 	formatRate,
 	getConformityStatus,
+	NON_CONFORME,
 } from "~/domain/declaration/conformity";
 import { getDeclarationStatus } from "~/domain/declaration/status";
 import { copyToClipboard } from "~/lib/clipboard";
@@ -97,6 +98,13 @@ function buildColumns(
 		header: "Taux de conformité",
 		cell: (info) => {
 			const rate = info.getValue();
+			// Without an audit, the service is non conforme whatever its status.
+			if (info.row.original.audit?.isRealised === false)
+				return (
+					<span className={fr.cx("fr-text--xs", "fr-mb-0")}>
+						{NON_CONFORME.label}
+					</span>
+				);
 			if (rate == null) return <EmptyValue />;
 			const conformity = getConformityStatus(rate);
 			return (

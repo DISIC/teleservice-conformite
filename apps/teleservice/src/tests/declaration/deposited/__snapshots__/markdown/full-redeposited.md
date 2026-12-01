@@ -58,7 +58,7 @@ Les vérifications de restitution de contenus ont été réalisées sur la base 
 
 ## Retour d’information et contact
 
-Si vous n’arrivez pas à accéder à un contenu ou à un service, vous pouvez contacter le responsable de Impôts particulier (SIP) pour être orienté vers une alternative accessible ou obtenir le contenu sous une autre forme.
+Si vous n’arrivez pas à accéder à un contenu ou à un service, vous pouvez contacter le responsable de **Impôts particulier (SIP)** pour être orienté vers une alternative accessible ou obtenir le contenu sous une autre forme.
 
 - Envoyer un message sur le formulaire : https://www.impots/formulairecontact.gouv.fr ;
 - Contacter le responsable de l’accessibilité : contact@impotsparticuliers.com
