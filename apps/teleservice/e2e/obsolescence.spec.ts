@@ -44,7 +44,7 @@ test("Obsolescence: list, header, interstitial, notice, public page and renewal"
 		page.getByText(`Obsolète depuis le ${deadlineOf(obsolete)}`),
 	).toBeVisible();
 	await expect(
-		page.getByRole("button", { name: "Prévisualiser la déclaration" }),
+		page.getByRole("button", { name: "Prévisualiser", exact: true }),
 	).toBeVisible();
 	await a11y.check("details page with the obsolete notice");
 
@@ -57,7 +57,7 @@ test("Obsolescence: list, header, interstitial, notice, public page and renewal"
 		page.getByText(`Obsolète le ${deadlineOf(expiring)}`),
 	).toBeVisible();
 	await page
-		.getByRole("button", { name: "Prévisualiser la déclaration" })
+		.getByRole("button", { name: "Prévisualiser", exact: true })
 		.click();
 	await expectPreview(page);
 
@@ -75,7 +75,7 @@ test("Obsolescence: list, header, interstitial, notice, public page and renewal"
 		.getByRole("button", { name: "Mettre à jour ma déclaration" })
 		.click();
 	await page
-		.getByRole("button", { name: "Prévisualiser la déclaration" })
+		.getByRole("button", { name: "Prévisualiser", exact: true })
 		.click();
 	await expectPreview(page);
 	await depositFromPreview(page);
