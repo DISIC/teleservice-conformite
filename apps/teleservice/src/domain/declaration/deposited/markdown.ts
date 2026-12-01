@@ -1,5 +1,8 @@
 import { appKindOptions } from "~/payload/selectOptions";
-import type { DepositedDeclaration } from "~/domain/declaration/deposited/snapshot";
+import {
+	depositedAuditOutcome,
+	type DepositedDeclaration,
+} from "~/domain/declaration/deposited/snapshot";
 import {
 	type ConformitySeverity,
 	getAuditConformity,
@@ -144,7 +147,7 @@ const conformity = (d: DepositedDeclaration, obsolete: boolean): string[] => {
 		);
 	}
 
-	const status = getAuditConformity(d.audit);
+	const status = getAuditConformity(depositedAuditOutcome(d.audit));
 	const badgeStatus = obsolete ? NON_CONFORME : status;
 	const sentence = obsolete
 		? `Conformément à la législation, cette déclaration ayant été publiée il y a plus de ${OBSOLESCENCE_YEARS} ans, ${lowerFirst(subject)} est réputé **non conforme** ${rgaa}, version ${version}.`
