@@ -109,14 +109,14 @@ function buildColumns(
 			});
 			return (
 				<div className={classes.rate}>
-					{isRealised && rate != null && (
-						<Badge as="span" noIcon small severity={conformity.severity}>
-							{formatRate(rate)}
-						</Badge>
+					<Badge as="span" noIcon small severity={conformity.severity}>
+						{rate != null ? formatRate(rate) : conformity.label}
+					</Badge>
+					{rate != null && (
+						<span className={fr.cx("fr-text--xs", "fr-mb-0")}>
+							{conformity.label}
+						</span>
 					)}
-					<span className={fr.cx("fr-text--xs", "fr-mb-0")}>
-						{conformity.label}
-					</span>
 				</div>
 			);
 		},
