@@ -1,0 +1,10 @@
+/* User tests: with only a bottom border, DSFR fields read as plain text. */
+.fr-input,
+.fr-select {
+	border: 1px solid var(--border-plain-grey);
+}
+
+/* A date never needs the full row. */
+.fr-input[type="date"] {
+	max-width: 12rem;
+}
