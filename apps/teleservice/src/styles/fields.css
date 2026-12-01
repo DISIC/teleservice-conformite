@@ -2,6 +2,7 @@
 .fr-input,
 .fr-select {
 	border: 1px solid var(--border-plain-grey);
+	border-bottom: 0px;
 }
 
 /* A date never needs the full row. */
