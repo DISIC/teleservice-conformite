@@ -8,7 +8,10 @@ import {
 	footerConformityLabel,
 	getAuditConformity,
 } from "~/domain/declaration/conformity";
-import type { DepositedDeclaration } from "~/domain/declaration/deposited/snapshot";
+import {
+	depositedAuditOutcome,
+	type DepositedDeclaration,
+} from "~/domain/declaration/deposited/snapshot";
 import { copyToClipboard } from "~/lib/clipboard";
 import { newTabLinkProps, newTabTitle } from "~/lib/newTabLink";
 import type { Declaration } from "~/payload/payload-types";
@@ -55,7 +58,7 @@ export function DepositSuccess({ declaration, audit }: DepositSuccessProps) {
 	}, []);
 
 	const publicUrl = `${process.env.NEXT_PUBLIC_FRONT_URL}/declarations/${declaration.id}/publish`;
-	const mention = `Accessibilité : ${footerConformityLabel(getAuditConformity(audit))}`;
+	const mention = `Accessibilité : ${footerConformityLabel(getAuditConformity(depositedAuditOutcome(audit)))}`;
 	const snippet = `<a target="_blank" title="${newTabTitle(mention)}" class="fr-footer__bottom-link" href="${publicUrl}">${mention.replace(" :", "&nbsp;:")}</a>`;
 
 	return (

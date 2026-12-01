@@ -2,6 +2,7 @@ import { fr } from "@codegouvfr/react-dsfr";
 import type { GetServerSideProps, Redirect } from "next";
 import Head from "next/head";
 import { tss } from "tss-react";
+import { DepositedFooter } from "~/components/declaration/DepositedFooter";
 import { DepositedHeader } from "~/components/declaration/DepositedHeader";
 import DepositedTemplate from "~/components/declaration/DepositedTemplate";
 import {
@@ -57,6 +58,9 @@ PublishRoute.renderHeader = (props) =>
 			today={new Date(props.today)}
 		/>
 	);
+
+PublishRoute.renderFooter = (props) =>
+	"notFound" in props ? null : <DepositedFooter />;
 
 export default PublishRoute;
 

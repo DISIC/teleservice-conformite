@@ -29,6 +29,8 @@ interface TextFieldProps
 		DefaultFieldProps,
 		Omit<InputProps.Common, "state" | "stateRelatedMessage"> {
 	textArea?: boolean;
+	/** Read-only text for an empty value. */
+	readOnlyPlaceholder?: string;
 	nativeInputProps?: InputProps.RegularInput["nativeInputProps"];
 	nativeTextAreaProps?: InputProps.TextArea["nativeTextAreaProps"];
 }
@@ -39,6 +41,7 @@ export function TextField(props: TextFieldProps) {
 		required,
 		infoStateMessage,
 		textArea,
+		readOnlyPlaceholder,
 		nativeInputProps,
 		nativeTextAreaProps,
 		...commonProps
@@ -89,6 +92,7 @@ export function TextField(props: TextFieldProps) {
 			<ReadOnlyField
 				label={commonProps.label}
 				value={value}
+				placeholder={readOnlyPlaceholder}
 				textArea={textArea}
 			/>
 		);

@@ -10,6 +10,7 @@ export const NO_AUDIT = {
 	isRealised: false,
 	date: null,
 	rgaa_version: null,
+	isInternal: null,
 	realisedBy: null,
 	rate: null,
 	hasBlockingElements: null,

@@ -7,6 +7,7 @@ import {
 } from "~/payload/selectOptions";
 import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
 import { NO_AUDIT } from "~/domain/declaration/deposited/noAudit";
+import type { AuditOutcome } from "~/domain/declaration/conformity";
 import {
 	reportsBlockingElements,
 	requiresUsedTools,
@@ -57,6 +58,15 @@ export const depositedDeclarationSchema = z.object({
 });
 
 export type DepositedDeclaration = z.infer<typeof depositedDeclarationSchema>;
+
+// The snapshot keeps blocking elements only when the audit reported some, so their text is the answer.
+export const depositedAuditOutcome = (
+	audit: DepositedDeclaration["audit"],
+): AuditOutcome => ({
+	isRealised: audit.isRealised,
+	rate: audit.rate,
+	hasBlockingElements: audit.blockingElements.trim().length > 0,
+});
 
 export const parseDepositedDeclaration = (
 	json: string | null | undefined,

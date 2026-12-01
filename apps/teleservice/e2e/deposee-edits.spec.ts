@@ -53,7 +53,7 @@ test("Déposée: an edit makes it Modifiée, revert restores it, redeposit clear
 	await editContactEmail(page, NEW_EMAIL);
 	await expect(stateNotice(page, "deposited-modified")).toBeVisible();
 	await page
-		.getByRole("button", { name: "Prévisualiser la déclaration" })
+		.getByRole("button", { name: "Prévisualiser", exact: true })
 		.click();
 	await depositFromPreview(page);
 

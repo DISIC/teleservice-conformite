@@ -15,6 +15,7 @@ import { tss } from "tss-react";
 import { createEmotionSsrAdvancedApproach } from "tss-react/next/pagesDir";
 
 import type { PageWithHeader } from "~/components/layout/pageHeader";
+import "~/styles/fields.css";
 import "~/styles/keyframes.css";
 import { api } from "~/lib/api";
 import { useIsAuthenticated } from "~/hooks/useIsAuthenticated";
@@ -118,9 +119,9 @@ function App({ Component, pageProps: allPageProps }: AppProps) {
 		[isAuthenticated, activeHref],
 	);
 
-	const pageHeader = (
-		Component as PageWithHeader<typeof pageProps>
-	).renderHeader?.(pageProps);
+	const page = Component as PageWithHeader<typeof pageProps>;
+	const pageHeader = page.renderHeader?.(pageProps);
+	const pageFooter = page.renderFooter?.(pageProps);
 
 	const showFeedbackNotice = !pageHeader && isAuthenticated;
 
@@ -188,15 +189,18 @@ function App({ Component, pageProps: allPageProps }: AppProps) {
 				<main id="contenu" className={classes.main} style={{ flex: 1 }}>
 					<Component {...pageProps} hasSessionCookie={hasSessionCookie} />
 				</main>
-				<Footer
-					id="footer"
-					homeLinkProps={{
-						href: "/",
-						title: `République française, Accueil ${SERVICE_NAME}`,
-					}}
-					accessibility="non compliant"
-					bottomItems={[headerFooterDisplayItem]}
-				/>
+				{pageFooter ?? (
+					<Footer
+						id="footer"
+						homeLinkProps={{
+							href: "/",
+							title: `République française, Accueil ${SERVICE_NAME}`,
+						}}
+						accessibility="non compliant"
+						contentDescription="Le téléservice de déclaration d’accessibilité numérique est porté par la direction interministérielle du numérique."
+						bottomItems={[headerFooterDisplayItem]}
+					/>
+				)}
 			</div>
 		</>
 	);

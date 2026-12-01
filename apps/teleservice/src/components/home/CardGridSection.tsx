@@ -15,7 +15,7 @@ type CardGridSectionProps = {
 	heading: string;
 	items: CardGridItem[];
 	alert: string;
-	classes?: Partial<Record<"heading" | "cardLink", string>>;
+	classes?: Partial<Record<"heading" | "cardText", string>>;
 };
 
 export function CardGridSection({
@@ -59,12 +59,12 @@ export function CardGridSection({
 const useStyles = tss.withName({ CardGridSection }).create({
 	section: {
 		display: "grid",
-		gridTemplateColumns: "3fr 7fr",
+		gridTemplateColumns: "minmax(0, 3fr) minmax(0, 7fr)",
 		alignItems: "center",
 		gap: fr.spacing("7w"),
 		paddingBlock: fr.spacing("9w"),
 		"@media (max-width: 992px)": {
-			gridTemplateColumns: "1fr",
+			gridTemplateColumns: "minmax(0, 1fr)",
 			gap: fr.spacing("4w"),
 			paddingBlock: fr.spacing("6w"),
 		},
@@ -86,10 +86,10 @@ const useStyles = tss.withName({ CardGridSection }).create({
 		margin: 0,
 		padding: 0,
 		display: "grid",
-		gridTemplateColumns: "repeat(2, 1fr)",
+		gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
 		gap: fr.spacing("4w"),
 		"@media (max-width: 768px)": {
-			gridTemplateColumns: "1fr",
+			gridTemplateColumns: "minmax(0, 1fr)",
 		},
 	},
 	card: {
@@ -100,10 +100,12 @@ const useStyles = tss.withName({ CardGridSection }).create({
 	},
 	cardText: {
 		margin: 0,
+		"&:not(:last-child)": {
+			marginBottom: fr.spacing("12v"),
+		},
 	},
 	cardLink: {
 		marginTop: "auto",
-		paddingTop: fr.spacing("12v"),
 		alignSelf: "flex-start",
 		color: fr.colors.decisions.text.mention.grey.default,
 		backgroundImage: "none",

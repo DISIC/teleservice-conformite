@@ -34,7 +34,7 @@ export function LegalObligationsSection() {
 				),
 			}))}
 			alert="L’obligation légale porte sur le dépôt de la déclaration sur le téléservice, et non sur le taux de conformité du service numérique."
-			classes={{ heading: classes.heading, cardLink: classes.cardLink }}
+			classes={{ heading: classes.heading, cardText: classes.cardText }}
 		/>
 	);
 }
@@ -46,7 +46,9 @@ const useStyles = tss.withName({ LegalObligationsSection }).create({
 	cardTitle: {
 		fontWeight: "normal",
 	},
-	cardLink: {
-		paddingTop: 0,
+	cardText: {
+		"&:not(:last-child)": {
+			marginBottom: 0,
+		},
 	},
 });

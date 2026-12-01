@@ -118,14 +118,7 @@ export const DeclarationGeneralForm = withForm({
 											<field.TextField
 												label="URL de la page d’accueil du site concerné"
 												nativeInputProps={{ type: "url " }}
-												hintText={
-													<>
-														Pour un site web public, renseignez le lien
-														accessible par les usagers.
-														<br />
-														Format attendu : https://www.monservice.gouv.fr
-													</>
-												}
+												hintText="Format attendu : https://www.monservice.gouv.fr"
 												readOnlyField={readOnly}
 												required
 											/>
