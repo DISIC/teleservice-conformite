@@ -2,6 +2,7 @@ import { CONTACT } from "./support/seed";
 import {
 	declarationPath,
 	depositFromPreview,
+	expectPreview,
 	stateNotice,
 	waitForSave,
 } from "./support/declarationPage";
@@ -55,6 +56,7 @@ test("Déposée: an edit makes it Modifiée, revert restores it, redeposit clear
 	await page
 		.getByRole("button", { name: "Prévisualiser", exact: true })
 		.click();
+	await expectPreview(page);
 	await depositFromPreview(page);
 
 	await page.goto(`/dashboard/declarations/${declaration.id}`);
