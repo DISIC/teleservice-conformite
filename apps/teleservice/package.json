@@ -23,7 +23,7 @@
 		"@emotion/react": "^11.14.0",
 		"@emotion/server": "^11.11.0",
 		"@emotion/styled": "^11.14.1",
-		"@mui/material": "^7.3.4",
+		"@mui/material": "^9.6.0",
 		"@payloadcms/db-postgres": "^3.85.2",
 		"@payloadcms/email-nodemailer": "3.85.2",
 		"@payloadcms/next": "^3.85.2",
