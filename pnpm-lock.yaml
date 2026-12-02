@@ -3569,6 +3569,7 @@ packages:
   image-size@2.0.2:
     resolution: {integrity: sha512-IRqXKlaXwgSMAMtpNzZa1ZAe8m+Sa1770Dhk8VkSsP9LS+iHD62Zd8FQKs8fbPiagBE7BzoFX23cxFnwshpV6w==}
     engines: {node: '>=16.x'}
+    deprecated: Use latest 2.x please
     hasBin: true
 
   immutable@4.3.7:
@@ -4103,8 +4104,8 @@ packages:
       sass:
         optional: true
 
-  nodemailer@9.0.3:
-    resolution: {integrity: sha512-n+YP+NKwR5zRWa60k3GiQ6Q3B4KXCoAw40dAKeCtYn020iNN74aWK2liXIC3ZEATeGql7we3tE3t8QwhY0eskw==}
+  nodemailer@9.1.1:
+    resolution: {integrity: sha512-izw9mVKFix6YSnC9eLgV6g1opl9DUlRio9ZNcq+Wu9Ujn2UwF+8Nl0B8nz22kEC+CTZCvinkxwJ0DeFbb6NwcQ==}
     engines: {node: '>=6.0.0'}
 
   normalize-path@3.0.0:
@@ -6398,7 +6399,7 @@ snapshots:
 
   '@payloadcms/email-nodemailer@3.85.2(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))':
     dependencies:
-      nodemailer: 9.0.3
+      nodemailer: 9.1.1
       payload: 3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)
 
   '@payloadcms/graphql@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0)(payload@3.85.2(@typescript/typescript6@6.0.2)(graphql@16.11.0))':
@@ -8585,7 +8586,7 @@ snapshots:
       - '@types/node'
       - babel-plugin-macros
 
-  nodemailer@9.0.3: {}
+  nodemailer@9.1.1: {}
 
   normalize-path@3.0.0: {}
 
