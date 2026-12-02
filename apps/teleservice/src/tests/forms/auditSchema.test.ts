@@ -36,7 +36,7 @@ describe("auditGeneral", () => {
 		).toBe(true);
 	});
 
-	it("a realised audit requires the auditor and a 0-100 rate", () => {
+	it("a realised audit requires the internal answer, the auditor and a 0-100 rate", () => {
 		const result = auditGeneral.safeParse({
 			isAuditRealised: true,
 			date: "",
@@ -45,6 +45,7 @@ describe("auditGeneral", () => {
 			rate: 150,
 		});
 		expect(result.error?.issues.map((i) => i.path)).toEqual([
+			["isInternal"],
 			["realisedBy"],
 			["rate"],
 		]);
@@ -54,6 +55,7 @@ describe("auditGeneral", () => {
 		const result = auditGeneral.safeParse({
 			isAuditRealised: true,
 			date: "",
+			isInternal: false,
 			realisedBy: "DINUM",
 			rgaa_version: "rgaa_4",
 			rate: null,
@@ -77,6 +79,7 @@ describe("auditGeneral", () => {
 		const base = {
 			isAuditRealised: true,
 			date: "",
+			isInternal: false,
 			realisedBy: "DINUM",
 			rate: 80,
 		};
@@ -101,6 +104,7 @@ describe("auditGeneral", () => {
 		const result = auditGeneral.safeParse({
 			isAuditRealised: true,
 			date: "0030-01-20",
+			isInternal: true,
 			realisedBy: "DINUM",
 			rgaa_version: "rgaa_4",
 			rate: 80,

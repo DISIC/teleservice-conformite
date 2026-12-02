@@ -1,5 +1,8 @@
+import { Badge } from "@codegouvfr/react-dsfr/Badge";
+import Compass from "@codegouvfr/react-dsfr/picto/Compass";
 import Error from "@codegouvfr/react-dsfr/picto/Error";
 import { Part } from "~/components/form/Part";
+import { ReadOnlyField } from "~/components/form/fields/ReadOnlyField";
 import { AuditNotice } from "~/components/ui/AuditNotice";
 import {
 	rgaaVersionOptions,
@@ -14,6 +17,7 @@ import {
 	auditToolsFormOptions,
 } from "./auditSchema";
 import { DATE_FORMAT_HINT, MIN_DATE, todayIsoDate } from "~/forms/rules";
+import type { RgaaVersion } from "~/domain/declaration/rgaaVersion";
 import { newTabLinkProps } from "~/lib/newTabLink";
 
 // A Sub-section that requires a realised audit stays in the SideMenu but has nothing to fill.
@@ -22,10 +26,40 @@ function AuditNotRealisedNotice() {
 		<AuditNotice Pictogram={Error} heading="Aucun audit n’a été réalisé.">
 			<span>
 				En l’absence d’audit de conformité, cette rubrique n’est pas applicable.
-				S’il n’existe aucun résultat d’audit en cours de validité permettant de
-				mesurer le respect des critères, le service est réputé non conforme.
+				S’il n’existe{" "}
+				<strong>aucun résultat d’audit en cours de validité</strong> permettant
+				de mesurer le respect des critères, le service est{" "}
+				<strong>non conforme</strong>.
 			</span>
 		</AuditNotice>
+	);
+}
+
+function WhyAuditNotice() {
+	return (
+		<AuditNotice
+			Pictogram={Compass}
+			heading="Pourquoi faire un audit d’accessibilité ?"
+		>
+			<span>
+				S’il n’existe{" "}
+				<strong>aucun résultat d’audit en cours de validité</strong> permettant
+				de mesurer le respect des critères, le service est{" "}
+				<strong>non conforme</strong>.
+			</span>
+		</AuditNotice>
+	);
+}
+
+function AuditRealisedBadge({ isRealised }: { isRealised: boolean }) {
+	return isRealised ? (
+		<Badge as="span" severity="success" noIcon small>
+			Audit réalisé
+		</Badge>
+	) : (
+		<Badge as="span" severity="warning" small>
+			Non réalisé
+		</Badge>
 	);
 }
 
@@ -34,28 +68,36 @@ export const AuditGeneralForm = withForm({
 	props: { readOnly: false },
 	render: function Render({ form, readOnly }) {
 		return (
-			<Part
-				readOnly={readOnly}
-				title="Audit d’accessibilité du service numérique"
-			>
-				{!readOnly && (
-					<form.AppField name="isAuditRealised">
-						{(field) => (
-							<field.RadioField
-								legend="Avez-vous réalisé un audit d’accessibilité de votre service numérique ?"
-								hintText="Un audit d’accessibilité évalue votre service numérique selon le RGAA afin d’identifier les non-conformités et les points à améliorer. Il peut être réalisé par un prestataire externe."
-								options={[
-									{ label: "Oui", value: true },
-									{ label: "Non", value: false },
-								]}
-								required
-							/>
+			<form.Subscribe selector={(state) => state.values.isAuditRealised}>
+				{(isAuditRealised) => (
+					<Part
+						readOnly={readOnly}
+						title="Audit d’accessibilité du service numérique"
+						titleAside={
+							readOnly &&
+							isAuditRealised !== undefined && (
+								<AuditRealisedBadge isRealised={isAuditRealised} />
+							)
+						}
+						grid={!(readOnly && isAuditRealised === false)}
+					>
+						{!readOnly && (
+							<form.AppField name="isAuditRealised">
+								{(field) => (
+									<field.RadioField
+										legend="Avez-vous réalisé un audit d’accessibilité de votre service numérique ?"
+										hintText="Un audit d’accessibilité évalue votre service numérique selon le RGAA afin d’identifier les non-conformités et les points à améliorer. Il peut être réalisé par un prestataire externe."
+										options={[
+											{ label: "Oui", value: true },
+											{ label: "Non", value: false },
+										]}
+										required
+									/>
+								)}
+							</form.AppField>
 						)}
-					</form.AppField>
-				)}
-				<form.Subscribe selector={(state) => state.values.isAuditRealised}>
-					{(isAuditRealised) =>
-						isAuditRealised === true && (
+						{readOnly && isAuditRealised === false && <WhyAuditNotice />}
+						{isAuditRealised === true && (
 							<>
 								<form.AppField name="date">
 									{(field) => (
@@ -75,19 +117,55 @@ export const AuditGeneralForm = withForm({
 												max: todayIsoDate(),
 											}}
 											readOnlyField={readOnly}
+											readOnlyPlaceholder="Non renseignée"
 										/>
 									)}
 								</form.AppField>
-								<form.AppField name="realisedBy">
-									{(field) => (
-										<field.TextField
-											label="Entité ou personne ayant réalisé l’audit"
-											hintText='Exemple : "Agence Audit", "Service interne de la DGxxx"'
-											readOnlyField={readOnly}
-											required
-										/>
-									)}
-								</form.AppField>
+								{readOnly ? (
+									<form.Subscribe
+										selector={(state) =>
+											[
+												state.values.isInternal,
+												state.values.realisedBy,
+											] as const
+										}
+									>
+										{([isInternal, realisedBy]) => (
+											<ReadOnlyField
+												label="Service ou entité ayant réalisé l’audit"
+												value={
+													isInternal && realisedBy
+														? `En interne, par ${realisedBy}`
+														: (realisedBy ?? "")
+												}
+											/>
+										)}
+									</form.Subscribe>
+								) : (
+									<>
+										<form.AppField name="isInternal">
+											{(field) => (
+												<field.RadioField
+													legend="L’audit a-t-il été réalisé en interne ?"
+													options={[
+														{ label: "Oui", value: true },
+														{ label: "Non", value: false },
+													]}
+													required
+												/>
+											)}
+										</form.AppField>
+										<form.AppField name="realisedBy">
+											{(field) => (
+												<field.TextField
+													label="Service ou entité ayant réalisé l’audit"
+													hintText="Exemple : « Agence Audit », « Service de la Direction générale xxx »"
+													required
+												/>
+											)}
+										</form.AppField>
+									</>
+								)}
 								<form.AppField name="rgaa_version">
 									{(field) => (
 										<field.RadioField
@@ -107,11 +185,28 @@ export const AuditGeneralForm = withForm({
 											<form.AppField name="hasBlockingElements">
 												{(field) => (
 													<field.RadioField
-														legend="L’audit a-t-il remonté des éléments bloquants ?"
-														options={[
-															{ label: "Oui", value: true },
-															{ label: "Non", value: false },
-														]}
+														legend={
+															readOnly
+																? "Points bloquants"
+																: "L’audit a-t-il remonté des éléments bloquants ?"
+														}
+														options={
+															readOnly
+																? [
+																		{
+																			label: "Présence de points bloquants",
+																			value: true,
+																		},
+																		{
+																			label: "Absence de points bloquants",
+																			value: false,
+																		},
+																	]
+																: [
+																		{ label: "Oui", value: true },
+																		{ label: "Non", value: false },
+																	]
+														}
 														readOnlyField={readOnly}
 														required
 													/>
@@ -143,10 +238,10 @@ export const AuditGeneralForm = withForm({
 									)}
 								</form.AppField>
 							</>
-						)
-					}
-				</form.Subscribe>
-			</Part>
+						)}
+					</Part>
+				)}
+			</form.Subscribe>
 		);
 	},
 });
@@ -262,9 +357,9 @@ export const CompliantElementsForm = withForm({
 									si elle ne peut pas être communiquée pour des raisons de
 									sécurité.
 									<br />
-									Exemples :
-									<br />- Accueil - https://www.example.fr/accueil
-									<br />- Contact - https://www.example.fr/contact
+									<em>
+										Exemple : « Accueil - https://www.nomdelapage/accueil »
+									</em>
 								</>
 							}
 							readOnlyField={readOnly}
@@ -277,6 +372,19 @@ export const CompliantElementsForm = withForm({
 	},
 });
 
+const NON_CONFORMITIES_HINT = (
+	<>
+		Précisez les points non conformes et leur volume en utilisant les mentions
+		“quelques / la plupart des / aucun(e)”. Vous pouvez trouver ces informations
+		dans votre déclaration existante ou votre audit.
+		<br />
+		<em>
+			Exemples : aucune image n’a de texte équivalent, quelques vidéos n’ont pas
+			de sous-titres.
+		</em>
+	</>
+);
+
 export const NonCompliantElementsForm = withForm({
 	...auditNonConformitiesFormOptions,
 	props: {
@@ -284,6 +392,7 @@ export const NonCompliantElementsForm = withForm({
 		showNotice: false,
 		showNonConformities: true,
 		showBlockingElements: false,
+		rgaaVersion: "rgaa_4" as RgaaVersion,
 	},
 	render: function Render({
 		form,
@@ -291,17 +400,20 @@ export const NonCompliantElementsForm = withForm({
 		showNotice,
 		showNonConformities,
 		showBlockingElements,
+		rgaaVersion,
 	}) {
 		if (showNotice) return <AuditNotRealisedNotice />;
+		// RGAA 5 splits non-conformities into blocking and non-blocking ones.
+		const isRgaa5 = rgaaVersion === "rgaa_5";
 		return (
 			<>
 				{(showNonConformities || showBlockingElements) && (
-					<Part readOnly={readOnly} title="Non conformités" grid={false}>
+					<Part readOnly={readOnly} title="Non-conformités" grid={false}>
 						{showBlockingElements && (
 							<form.AppField name="blockingElements">
 								{(field) => (
 									<field.TextField
-										label={!readOnly ? "Éléments bloquants" : undefined}
+										label="Bloquantes"
 										textArea
 										nativeTextAreaProps={{ rows: 6 }}
 										hintText="Décrivez les éléments qui empêchent totalement l’utilisation du service."
@@ -316,26 +428,39 @@ export const NonCompliantElementsForm = withForm({
 								{(field) => (
 									<field.TextField
 										label={
-											!readOnly
-												? "Éléments non conformes (facultatif)"
-												: undefined
+											isRgaa5
+												? `Non bloquantes${readOnly ? "" : " (facultatif)"}`
+												: readOnly
+													? undefined
+													: "Détail des non-conformités (facultatif)"
 										}
 										textArea
 										nativeTextAreaProps={{ rows: 6 }}
 										hintText={
-											<>
-												Exemples : Vidéo sans transcription, navigation au
-												clavier impossible, ...
-												<br />
-												Précisez les points non conformes et leur volume en
-												utilisant les mentions “quelques / la plupart des /
-												aucun(e)”. Vous pouvez trouver ces informations dans
-												votre déclaration existante ou votre audit.
-												<br />
-												Exemples :
-												<br />- Aucune image n’a de texte équivalent
-												<br />- Quelques vidéos n’ont pas de sous-titres
-											</>
+											isRgaa5 ? (
+												<>
+													Décrivez les éléments non conformes et non bloquants.
+													<br />
+													<em>
+														Exemples : vidéo sans transcription, navigation au
+														clavier impossible.
+													</em>
+													<br />
+													{NON_CONFORMITIES_HINT}
+												</>
+											) : (
+												<>
+													Décrivez les éléments non conformes qui empêchent
+													l’utilisation correcte du service.
+													<br />
+													<em>
+														Exemples : vidéo sans transcription, navigation au
+														clavier impossible.
+													</em>
+													<br />
+													{NON_CONFORMITIES_HINT}
+												</>
+											)
 										}
 										readOnlyField={readOnly}
 									/>

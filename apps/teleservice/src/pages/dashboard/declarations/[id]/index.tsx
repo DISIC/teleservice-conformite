@@ -8,6 +8,8 @@ import { ErrorSummary } from "~/components/declaration/sections/ErrorSummary";
 import { SideMenu } from "~/components/declaration/SideMenu";
 import { DeclarationHeading } from "~/components/declaration/DeclarationHeading";
 import { StateNotice } from "~/components/declaration/StateNotice";
+import { DepositSuccess } from "~/components/declaration/DepositSuccess";
+import { extractDeclarationContentToDeposit } from "~/domain/declaration/deposited/snapshot";
 import { isToCompleteRevealed } from "~/domain/declaration/state";
 import { ToCompleteGuidance } from "~/components/declaration/ToCompleteGuidance";
 import { ObsolescenceInterstitial } from "~/components/declaration/ObsolescenceInterstitial";
@@ -83,7 +85,10 @@ function DeclarationPage({
 		declaration.status !== "undeposited" &&
 		!updateRevealed;
 
-	// Set by "Prévisualiser la déclaration"; from then on the error summary re-derives on every save.
+	// Set once "Déposer la déclaration" succeeds: the confirmation replaces the form at the same URL.
+	const [depositedAt, setDepositedAt] = useState<Date | null>(null);
+
+	// Set by the deposit gate; from then on the error summary re-derives on every save.
 	const [depositAttempted, setDepositAttempted] = useScopedState(
 		declaration.id,
 		false,
@@ -141,6 +146,26 @@ function DeclarationPage({
 		</>
 	);
 
+	if (depositedAt) {
+		return (
+			<>
+				{heading}
+				<section
+					id="declaration-deposited"
+					className={fr.cx("fr-container", "fr-mt-10v")}
+				>
+					<DepositSuccess
+						declaration={declaration}
+						audit={
+							extractDeclarationContentToDeposit(declaration, { depositedAt })
+								.audit
+						}
+					/>
+				</section>
+			</>
+		);
+	}
+
 	if (showInterstitial) {
 		return (
 			<>
@@ -172,6 +197,7 @@ function DeclarationPage({
 							declaration={declaration}
 							onDepositAttempt={onDepositAttempt}
 							onReverted={() => router.reload()}
+							onDeposited={setDepositedAt}
 						/>
 
 						<div className={classes.tabContent}>

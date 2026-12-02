@@ -20,7 +20,7 @@ test("deposited-incomplete: notice, À compléter badge, deposit refused by the 
 		page.getByRole("button", { name: "Annuler les modifications" }),
 	).toBeVisible();
 	await expect(
-		page.getByRole("button", { name: "Prévisualiser la déclaration" }),
+		page.getByRole("button", { name: "Prévisualiser", exact: true }),
 	).toHaveCount(0);
 	await a11y.check("details page with the deposited-incomplete notice");
 

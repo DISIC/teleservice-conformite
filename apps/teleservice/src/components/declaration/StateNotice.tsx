@@ -1,4 +1,5 @@
 import { fr } from "@codegouvfr/react-dsfr";
+import { Alert } from "@codegouvfr/react-dsfr/Alert";
 import { Badge } from "@codegouvfr/react-dsfr/Badge";
 import { Button } from "@codegouvfr/react-dsfr/Button";
 import { useMemo, useState } from "react";
@@ -16,7 +17,9 @@ import {
 	getObsolescence,
 	OBSOLESCENCE_PRESENTATION,
 } from "~/domain/declaration/obsolescence";
+import { logMutationError } from "~/components/declaration/logMutationError";
 import { useDepositAttempt } from "~/components/declaration/sections/hooks/useDepositAttempt";
+import { api } from "~/lib/api";
 import { useShowToComplete } from "~/components/declaration/ToCompleteGuidance";
 
 type StateNoticeProps = {
@@ -25,6 +28,8 @@ type StateNoticeProps = {
 	onDepositAttempt: () => void;
 	/** Re-fetch the page after a successful revert (re-runs SSR). */
 	onReverted: () => void;
+	/** The server deposited the declaration at `depositedAt`. */
+	onDeposited: (depositedAt: Date) => void;
 };
 
 /**
@@ -36,6 +41,7 @@ export function StateNotice({
 	declaration,
 	onDepositAttempt,
 	onReverted,
+	onDeposited,
 }: StateNoticeProps) {
 	// `getDeclarationState` runs the full declaration validation; memoize so it
 	// re-derives only when the declaration changes, not on every render.
@@ -46,10 +52,22 @@ export function StateNotice({
 	const showToComplete = useShowToComplete();
 	const state =
 		derivedState === "incomplete" && !showToComplete ? null : derivedState;
-	const { attemptDeposit } = useDepositAttempt({
+	const { attemptDeposit, checkDeposit } = useDepositAttempt({
 		declaration,
 		onDepositAttempt,
 	});
+	const [depositFailed, setDepositFailed] = useState(false);
+	const { mutate: deposit, isPending: isDepositing } =
+		api.declaration.deposit.useMutation({
+			onSuccess: ({ data }) =>
+				onDeposited(
+					data.deposited_at ? new Date(data.deposited_at) : new Date(),
+				),
+			onError: (error) => {
+				logMutationError("depositing declaration", declaration.id)(error);
+				setDepositFailed(true);
+			},
+		});
 	const [revertActions] = useState<RevertModalActions>({});
 	const { classes } = useStyles();
 
@@ -63,9 +81,12 @@ export function StateNotice({
 	if (!presentation) return null;
 
 	const { bgColor, badge, heading, body, actions } = presentation;
-	// Deposit always validates: the CTA runs the full declaration validation gate
-	// in every state — there is no fast path.
-	const onDeposit = () => attemptDeposit();
+	// Both CTAs run the full declaration validation gate in every state — there is no fast path.
+	const onPreview = () => attemptDeposit();
+	const onDeposit = () => {
+		setDepositFailed(false);
+		if (checkDeposit()) deposit({ declarationId: declaration.id });
+	};
 
 	return (
 		<>
@@ -88,32 +109,49 @@ export function StateNotice({
 					)}
 					<p className={fr.cx("fr-h6", "fr-mb-0")}>{heading}</p>
 					<p className={classes.body}>{body}</p>
+					{actions.includes("revert") && (
+						<Button
+							className={classes.revert}
+							priority="secondary"
+							size="small"
+							onClick={() => revertActions.open?.()}
+							iconId="fr-icon-arrow-go-back-fill"
+							iconPosition="left"
+						>
+							Annuler les modifications
+						</Button>
+					)}
 				</div>
-				{actions.length > 0 && (
+				{actions.includes("deposit") && (
 					<div className={classes.actions}>
-						{actions.includes("revert") && (
-							<Button
-								priority="secondary"
-								onClick={() => revertActions.open?.()}
-								iconId="fr-icon-arrow-go-back-fill"
-								iconPosition="left"
-							>
-								Annuler les modifications
-							</Button>
-						)}
-						{actions.includes("deposit") && (
-							<Button
-								priority="primary"
-								iconId="fr-icon-upload-fill"
-								iconPosition="left"
-								onClick={onDeposit}
-							>
-								Prévisualiser la déclaration
-							</Button>
-						)}
+						<Button
+							priority="secondary"
+							iconId="fr-icon-eye-line"
+							iconPosition="left"
+							onClick={onPreview}
+						>
+							Prévisualiser
+						</Button>
+						<Button
+							priority="primary"
+							iconId="fr-icon-upload-fill"
+							iconPosition="left"
+							onClick={onDeposit}
+							disabled={isDepositing}
+						>
+							Déposer la déclaration
+						</Button>
 					</div>
 				)}
 			</div>
+			{depositFailed && (
+				<Alert
+					className={fr.cx("fr-mb-6v")}
+					severity="error"
+					title="Dépôt impossible"
+					description="Une erreur est survenue lors du dépôt. Veuillez réessayer."
+				/>
+			)}
 			<RevertModal
 				declarationId={declaration.id}
 				actions={revertActions}
@@ -148,6 +186,9 @@ const useStyles = tss.withName({ StateNotice }).create({
 	},
 	body: {
 		margin: 0,
+	},
+	revert: {
+		marginTop: fr.spacing("2v"),
 	},
 	actions: {
 		display: "flex",

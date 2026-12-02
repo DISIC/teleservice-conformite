@@ -47,6 +47,13 @@ export const auditGroup: Field = {
 			admin: { condition: isRealised },
 		},
 		{
+			// No default: `null` means "not answered yet".
+			name: "isInternal",
+			type: "checkbox",
+			label: { fr: "Audit réalisé en interne" },
+			admin: { condition: isRealised },
+		},
+		{
 			name: "realisedBy",
 			type: "text",
 			label: { fr: "Entite ou personne ayant realise l'audit" },

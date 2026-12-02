@@ -35,6 +35,7 @@ export const auditGeneral = z
 	.object({
 		isAuditRealised: z.boolean().optional(),
 		date: z.string().optional(),
+		isInternal: z.boolean().optional(),
 		realisedBy: z.string().optional(),
 		rgaa_version: z.enum(rgaaVersionOptions.map((option) => option.value)),
 		hasBlockingElements: z.boolean().optional(),
@@ -57,10 +58,18 @@ export const auditGeneral = z
 				data.date ?? "",
 				"La date de réalisation de l'audit ne peut pas être postérieure à la date du jour",
 			);
+			if (data.isInternal === undefined) {
+				ctx.addIssue({
+					code: "custom",
+					message:
+						"La question de la réalisation de l'audit en interne est requise",
+					path: ["isInternal"],
+				});
+			}
 			if (!data.realisedBy || data.realisedBy.trim() === "") {
 				ctx.addIssue({
 					code: "custom",
-					message: "L'organisation ayant réalisé l'audit est requise",
+					message: "Le service ou l'entité ayant réalisé l'audit est requis",
 					path: ["realisedBy"],
 				});
 			}
@@ -95,6 +104,7 @@ export type ZAuditGeneral = z.infer<typeof auditGeneral>;
 export const auditGeneralDefaultValues: ZAuditGeneral = {
 	isAuditRealised: undefined,
 	date: "",
+	isInternal: undefined,
 	realisedBy: "",
 	rgaa_version: "rgaa_4",
 	hasBlockingElements: undefined,
@@ -110,6 +120,7 @@ export function auditToGeneralValues(audit: Audit): ZAuditGeneral {
 	return {
 		isAuditRealised: audit?.isRealised ?? undefined,
 		date: audit?.date ? new Date(audit.date).toLocaleDateString("en-CA") : "",
+		isInternal: audit?.isInternal ?? undefined,
 		realisedBy: audit?.realisedBy ?? "",
 		rgaa_version: rgaaVersionOf(audit),
 		hasBlockingElements: audit?.hasBlockingElements ?? undefined,
@@ -195,7 +206,7 @@ export function auditToContentsValues(audit: Audit): ZAuditContents {
 	};
 }
 
-// ── Non conformités & dérogations (slug `audit-non-conformites`) ────────────
+// ── Contenus non accessibles (slug `audit-non-conformites`) ──────────────────
 export const auditNonConformities = z
 	.object({
 		// Carried from the `audit-general` answer, never edited here: it decides

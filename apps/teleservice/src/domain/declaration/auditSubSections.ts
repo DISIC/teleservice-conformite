@@ -62,7 +62,8 @@ export const AUDIT_SUB_SECTIONS: Record<
 				isAuditRealised:
 					"Avez-vous réalisé un audit d’accessibilité de votre service numérique ?",
 				date: "Date de réalisation de l’audit",
-				realisedBy: "Entité ou personne ayant réalisé l’audit",
+				isInternal: "L’audit a-t-il été réalisé en interne ?",
+				realisedBy: "Service ou entité ayant réalisé l’audit",
 				rate: "Taux de conformité global",
 				hasBlockingElements: "L’audit a-t-il remonté des éléments bloquants ?",
 			},
@@ -103,14 +104,14 @@ export const AUDIT_SUB_SECTIONS: Record<
 		},
 	},
 	"audit-non-conformites": {
-		title: "Non conformités & dérogations",
+		title: "Contenus non accessibles",
 		// Only the blocking elements are mandatory here, and only once the audit reported some.
 		isToComplete: (d) =>
 			reportsBlockingElements(d.audit) && !d.audit?.blockingElements,
 		validation: {
 			schema: auditNonConformities,
 			fromDeclaration: (d) => auditToNonConformitiesValues(d.audit),
-			fieldLabels: { blockingElements: "Éléments bloquants" },
+			fieldLabels: { blockingElements: "Non-conformités bloquantes" },
 			isApplicable: (d) => d.audit?.isRealised === true,
 		},
 	},

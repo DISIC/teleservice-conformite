@@ -202,9 +202,16 @@ describe("validateDeclaration", () => {
 		expect(errorsFor(errors, "audit-general")).toEqual([
 			{
 				section: "audit-general",
+				field: "isInternal",
+				label: "L’audit a-t-il été réalisé en interne ?",
+				message:
+					"La question de la réalisation de l'audit en interne est requise",
+			},
+			{
+				section: "audit-general",
 				field: "realisedBy",
-				label: "Entité ou personne ayant réalisé l’audit",
-				message: "L'organisation ayant réalisé l'audit est requise",
+				label: "Service ou entité ayant réalisé l’audit",
+				message: "Le service ou l'entité ayant réalisé l'audit est requis",
 			},
 		]);
 		expect(errorsFor(errors, "audit-contenus")).toEqual([

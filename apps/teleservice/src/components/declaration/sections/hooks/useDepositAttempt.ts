@@ -12,9 +12,10 @@ type UseDepositAttemptArgs = {
 };
 
 /**
- * Shared deposit navigation used by both the terminal Contact footer CTA and the
- * top-of-page StateNotice CTA. `attemptDeposit` arms the error summary, validates
- * the whole declaration, then routes to preview or the first errored Section.
+ * Shared deposit gate used by the terminal Contact footer CTA and the
+ * top-of-page StateNotice CTAs. `checkDeposit` arms the error summary, validates
+ * the whole declaration and routes to the first errored Section when one fails;
+ * `attemptDeposit` then opens the preview.
  * The first errored field takes the focus; the error summary announces the rest.
  */
 export function useDepositAttempt({
@@ -28,25 +29,31 @@ export function useDepositAttempt({
 		router.push(`/dashboard/declarations/${declaration.id}/preview`);
 	}, [router, declaration.id]);
 
-	const attemptDeposit = useCallback(
+	// Arms the error summary and moves to the first errored field; true when nothing blocks the deposit.
+	const checkDeposit = useCallback(
 		(override?: Partial<PopulatedDeclaration>) => {
 			onDepositAttempt?.();
 			const [firstError] = validateDeclaration(
 				{ ...declaration, ...override },
 				pending,
 			);
-			if (!firstError) {
-				goToPreview();
-				return;
-			}
+			if (!firstError) return true;
 			router.push(
 				sectionHref(declaration.id, firstError.section, firstError.field),
 				undefined,
 				{ shallow: true, scroll: false },
 			);
+			return false;
 		},
-		[declaration, pending, onDepositAttempt, goToPreview, router],
+		[declaration, pending, onDepositAttempt, router],
 	);
 
-	return { attemptDeposit };
+	const attemptDeposit = useCallback(
+		(override?: Partial<PopulatedDeclaration>) => {
+			if (checkDeposit(override)) goToPreview();
+		},
+		[checkDeposit, goToPreview],
+	);
+
+	return { attemptDeposit, checkDeposit };
 }
