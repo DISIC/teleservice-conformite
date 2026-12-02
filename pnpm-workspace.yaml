@@ -2,6 +2,7 @@ packages:
   - apps/*
   - packages/*
 allowBuilds:
+  "@parcel/watcher": false
   cpu-features: false
   esbuild: true
   lefthook: true
