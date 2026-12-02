@@ -1,0 +1,56 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Paris
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    # Montées majeures du socle : à planifier, pas à recevoir en PR automatique
+    ignore:
+      - dependency-name: "next"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@mui/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@trpc/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+    groups:
+      # Payload exige la même version pour payload et tous les @payloadcms/*
+      payload:
+        patterns: ["payload", "@payloadcms/*"]
+      better-auth:
+        patterns: ["better-auth", "@better-auth/*"]
+      next-react:
+        patterns: ["next", "react", "react-dom", "@next/*"]
+      minor-patch:
+        update-types: ["minor", "patch"]
+        exclude-patterns:
+          - "payload"
+          - "@payloadcms/*"
+          - "better-auth"
+          - "@better-auth/*"
+          - "next"
+          - "react"
+          - "react-dom"
+          - "@next/*"
+    commit-message:
+      prefix: chore(deps)
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci

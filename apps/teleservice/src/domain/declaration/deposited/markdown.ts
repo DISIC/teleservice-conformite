@@ -1,5 +1,8 @@
 import { appKindOptions } from "~/payload/selectOptions";
-import type { DepositedDeclaration } from "~/domain/declaration/deposited/snapshot";
+import {
+	depositedAuditOutcome,
+	type DepositedDeclaration,
+} from "~/domain/declaration/deposited/snapshot";
 import {
 	type ConformitySeverity,
 	getAuditConformity,
@@ -144,7 +147,7 @@ const conformity = (d: DepositedDeclaration, obsolete: boolean): string[] => {
 		);
 	}
 
-	const status = getAuditConformity(d.audit);
+	const status = getAuditConformity(depositedAuditOutcome(d.audit));
 	const badgeStatus = obsolete ? NON_CONFORME : status;
 	const sentence = obsolete
 		? `Conformément à la législation, cette déclaration ayant été publiée il y a plus de ${OBSOLESCENCE_YEARS} ans, ${lowerFirst(subject)} est réputé **non conforme** ${rgaa}, version ${version}.`
@@ -250,7 +253,7 @@ const feedbackAndContact = (d: DepositedDeclaration): string[] => {
 	return [
 		"## Retour d’information et contact",
 		"",
-		`Si vous n’arrivez pas à accéder à un contenu ou à un service, vous pouvez contacter le responsable de ${d.name} pour être orienté vers une alternative accessible ou obtenir le contenu sous une autre forme.`,
+		`Si vous n’arrivez pas à accéder à un contenu ou à un service, vous pouvez contacter le responsable de **${d.name}** pour être orienté vers une alternative accessible ou obtenir le contenu sous une autre forme.`,
 		"",
 		...(channels.length > 0
 			? [

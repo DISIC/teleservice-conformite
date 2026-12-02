@@ -10,7 +10,7 @@ export const NON_CONFORME: ConformityStatus = {
 };
 
 // RGAA thresholds: below 50 % non conforme, 50–99 % partiellement conforme, 100 % conforme.
-export const getConformityStatus = (rate: number): ConformityStatus => {
+const rateConformity = (rate: number): ConformityStatus => {
 	if (rate < 50) {
 		return NON_CONFORME;
 	}
@@ -21,17 +21,17 @@ export const getConformityStatus = (rate: number): ConformityStatus => {
 	return { label: "Conforme", severity: "success" };
 };
 
-type AuditOutcome = {
+export type AuditOutcome = {
 	isRealised: boolean;
 	rate: number;
-	blockingElements: string;
+	hasBlockingElements: boolean;
 };
 
 // No audit, or a blocking element, makes the service non-conformant whatever its rate.
 export const getAuditConformity = (audit: AuditOutcome): ConformityStatus =>
-	!audit.isRealised || audit.blockingElements.trim().length > 0
+	!audit.isRealised || audit.hasBlockingElements
 		? NON_CONFORME
-		: getConformityStatus(audit.rate);
+		: rateConformity(audit.rate);
 
 // Legal wording of the footer mention: "Accessibilité : totalement conforme".
 export const footerConformityLabel = (status: ConformityStatus): string =>

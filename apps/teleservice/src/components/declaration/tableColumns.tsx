@@ -10,8 +10,9 @@ import { StatusBadge } from "~/components/declaration/StatusBadge";
 import { EmptyValue } from "~/components/ui/EmptyValue";
 import {
 	formatRate,
-	getConformityStatus,
+	getAuditConformity,
 } from "~/domain/declaration/conformity";
+import { reportsBlockingElements } from "~/domain/declaration/rgaaVersion";
 import { getDeclarationStatus } from "~/domain/declaration/status";
 import { copyToClipboard } from "~/lib/clipboard";
 import { appKindOptions } from "~/payload/selectOptions";
@@ -97,16 +98,25 @@ function buildColumns(
 		header: "Taux de conformité",
 		cell: (info) => {
 			const rate = info.getValue();
-			if (rate == null) return <EmptyValue />;
-			const conformity = getConformityStatus(rate);
+			const audit = info.row.original.audit;
+			const isRealised = audit?.isRealised;
+			if (isRealised == null || (isRealised && rate == null))
+				return <EmptyValue />;
+			const conformity = getAuditConformity({
+				isRealised,
+				rate: rate ?? 0,
+				hasBlockingElements: reportsBlockingElements(audit),
+			});
 			return (
 				<div className={classes.rate}>
 					<Badge as="span" noIcon small severity={conformity.severity}>
-						{formatRate(rate)}
+						{rate != null ? formatRate(rate) : conformity.label}
 					</Badge>
-					<span className={fr.cx("fr-text--xs", "fr-mb-0")}>
-						{conformity.label}
-					</span>
+					{rate != null && (
+						<span className={fr.cx("fr-text--xs", "fr-mb-0")}>
+							{conformity.label}
+						</span>
+					)}
 				</div>
 			);
 		},

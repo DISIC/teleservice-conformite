@@ -247,6 +247,12 @@
           "notNull": false,
           "default": false
         },
+        "image": {
+          "name": "image",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
         "siret": {
           "name": "siret",
           "type": "numeric",
@@ -1323,6 +1329,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "audit_is_internal": {
+          "name": "audit_is_internal",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
         "audit_realised_by": {
           "name": "audit_realised_by",
           "type": "varchar",
@@ -2124,6 +2136,12 @@
           "name": "version_audit_rgaa_version",
           "type": "enum__declarations_v_version_audit_rgaa_version",
           "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_audit_is_internal": {
+          "name": "version_audit_is_internal",
+          "type": "boolean",
           "primaryKey": false,
           "notNull": false
         },
@@ -4436,6 +4454,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "b13b712b-e9a8-478c-a50a-c97b01ff90e9",
+  "id": "6fc5d715-24bc-4eba-bebc-edb018572633",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

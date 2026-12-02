@@ -1,3 +1,4 @@
+import { fr } from "@codegouvfr/react-dsfr";
 import { Fragment, type ReactNode } from "react";
 import { slugify } from "~/lib/slugify";
 import Code from "./Code";
@@ -16,6 +17,9 @@ const HARD_BREAK = /\\$|\s{2,}$/;
 const BLOCK_PLACEHOLDER = /^\{\{\s*([a-z0-9-]+)\s*\}\}$/;
 // Editors style a paragraph with a DSFR class (e.g. fr-text--lead) by writing it as one-line HTML.
 const CLASSED_PARAGRAPH = /^<p class="([^"]+)">(.*)<\/p>$/;
+// "> " lines form a DSFR quote; a last line starting with "— " is its source.
+const QUOTE_LINE = /^>\s?/;
+const QUOTE_SOURCE = /^—\s+/;
 
 type ListItem = { text: string; children: string[] };
 type List = { ordered: boolean; items: ListItem[] };
@@ -89,8 +93,34 @@ export function renderMarkdown(
 	const blocks: ReactNode[] = [];
 	let paragraph: string[] = [];
 	let list: List | undefined;
+	let quote: string[] = [];
+
+	const flushQuote = () => {
+		if (!quote.length) return;
+		const last = quote.at(-1) ?? "";
+		const source = QUOTE_SOURCE.test(last)
+			? last.replace(QUOTE_SOURCE, "")
+			: undefined;
+		const lines = source ? quote.slice(0, -1) : quote;
+		blocks.push(
+			<figure key={`q${blocks.length}`} className={fr.cx("fr-quote")}>
+				<blockquote>
+					<p>{renderMarkdownInline(lines.reduce(joinLines))}</p>
+				</blockquote>
+				{source && (
+					<figcaption>
+						<ul className={fr.cx("fr-quote__source")}>
+							<li>{renderMarkdownInline(source)}</li>
+						</ul>
+					</figcaption>
+				)}
+			</figure>,
+		);
+		quote = [];
+	};
 
 	const flush = () => {
+		flushQuote();
 		if (paragraph.length)
 			blocks.push(
 				<p key={`p${blocks.length}`}>
@@ -138,6 +168,13 @@ export function renderMarkdown(
 			flush();
 			continue;
 		}
+		if (QUOTE_LINE.test(line)) {
+			if (paragraph.length || list) flush();
+			const quoted = line.replace(QUOTE_LINE, "");
+			if (quoted) quote.push(quoted);
+			continue;
+		}
+		flushQuote();
 		if (indented && lastItem && LIST_ITEM.test(line)) {
 			lastItem.children.push(text.replace(LIST_ITEM, ""));
 			continue;
