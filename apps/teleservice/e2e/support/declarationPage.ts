@@ -116,8 +116,8 @@ export async function depositFromPreview(page: Page) {
 	await page.getByRole("button", { name: "Déposer la déclaration" }).click();
 	await expect(
 		page.getByRole("heading", {
-			level: 2,
-			name: "Votre déclaration a été déposée sur le téléservice.",
+			level: 6,
+			name: "Déclaration déposée sur le téléservice",
 		}),
 	).toBeVisible();
 }
