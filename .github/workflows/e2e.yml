@@ -38,9 +38,9 @@ jobs:
       # The build never opens a connection; an unreachable address proves it if that changes.
       POSTGRESQL_ADDON_URI: postgresql://nobody:nobody@127.0.0.1:1/none
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: pnpm
@@ -48,7 +48,7 @@ jobs:
       - name: Playwright version
         id: playwright
         run: echo "version=$(pnpm --filter teleservice exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-ubuntu-24.04-${{ steps.playwright.outputs.version }}
@@ -56,7 +56,7 @@ jobs:
       - run: pnpm --filter teleservice payload generate:types
       - run: pnpm --filter teleservice build
       - run: pnpm --filter teleservice e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report
