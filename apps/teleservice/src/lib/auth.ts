@@ -19,7 +19,8 @@ const genericOAuthPlugin = genericOAuth({
 			redirectURI: `${process.env.NEXT_PUBLIC_BETTER_AUTH_URL}/api/better-auth/callback/proconnect`,
 			discoveryUrl: `https://${process.env.PROCONNECT_DOMAIN}/api/v2/.well-known/openid-configuration`,
 			pkce: true,
-			authorizationUrlParams: { nonce: "some_random_nonce" },
+			// Accounts are keyed on the ProConnect userinfo `sub`.
+			accountSubject: ({ profile }) => String(profile.id ?? ""),
 			getUserInfo: async (tokens) => {
 				const res = await fetch(
 					`https://${process.env.PROCONNECT_DOMAIN}/api/v2/userinfo`,
@@ -75,6 +76,7 @@ const genericOAuthPlugin = genericOAuth({
 
 const baseConfig = {
 	database: pool,
+	baseURL: process.env.NEXT_PUBLIC_BETTER_AUTH_URL,
 	basePath: "/api/better-auth",
 	// The SIRET comes only from ProConnect: `input: false` would also drop it from the provider profile.
 	disabledPaths: ["/update-user"] as string[],

@@ -42,6 +42,13 @@ export const Users: CollectionConfig = {
 			hasMany: true,
 		},
 		{
+			name: "image",
+			type: "text",
+			admin: {
+				hidden: true,
+			},
+		},
+		{
 			name: "siret",
 			type: "number",
 			admin: {
