@@ -13,6 +13,7 @@ import * as migration_20261116_100000_clear_manual_draft_first_published_at from
 import * as migration_20261124_105049_deposited_vocabulary from './20261124_105049_deposited_vocabulary';
 import * as migration_20261124_105644_link_verified_at from './20261124_105644_link_verified_at';
 import * as migration_20261201_125717_add_audit_is_internal from './20261201_125717_add_audit_is_internal';
+import * as migration_20261202_135931_admins_reset_password_requested_at from './20261202_135931_admins_reset_password_requested_at';
 
 export const migrations = [
   {
@@ -88,6 +89,11 @@ export const migrations = [
   {
     up: migration_20261201_125717_add_audit_is_internal.up,
     down: migration_20261201_125717_add_audit_is_internal.down,
-    name: '20261201_125717_add_audit_is_internal'
+    name: '20261201_125717_add_audit_is_internal',
+  },
+  {
+    up: migration_20261202_135931_admins_reset_password_requested_at.up,
+    down: migration_20261202_135931_admins_reset_password_requested_at.down,
+    name: '20261202_135931_admins_reset_password_requested_at'
   },
 ];

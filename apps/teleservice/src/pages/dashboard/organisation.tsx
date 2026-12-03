@@ -18,7 +18,11 @@ import {
 import EmptyState from "~/components/ui/EmptyState";
 import Table from "~/components/ui/Table";
 import type { Entity } from "~/payload/payload-types";
-import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
+import {
+	type PopulatedDeclaration,
+	publicUserSelect,
+	toPublicUser,
+} from "~/server/api/utils/payload-helper";
 import { loadEntityForPage } from "~/lib/server-guards";
 import { pageTitle } from "~/lib/serviceName";
 
@@ -112,6 +116,7 @@ export const getServerSideProps = (async (context) => {
 	const result = await payload.find({
 		collection: "declarations",
 		depth: 1,
+		populate: { users: publicUserSelect },
 		where: {
 			entity: { equals: entity.id },
 		},
@@ -119,7 +124,10 @@ export const getServerSideProps = (async (context) => {
 	});
 
 	const declarations = (result?.docs ?? []).map(
-		(doc) => doc as PopulatedDeclaration,
+		(doc): PopulatedDeclaration => ({
+			...(doc as PopulatedDeclaration),
+			created_by: toPublicUser(doc.created_by),
+		}),
 	);
 
 	return { props: { entity, declarations } };

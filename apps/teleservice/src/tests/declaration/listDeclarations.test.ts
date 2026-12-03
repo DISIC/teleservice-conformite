@@ -52,4 +52,30 @@ describe("listOwnedDeclarations", () => {
 			limit: DECLARATIONS_PER_PAGE,
 		});
 	});
+
+	it("exposes only the author's name and email", async () => {
+		const author = {
+			id: CALLER,
+			name: "Autrice",
+			email: "autrice@example.fr",
+			sessions: { docs: [{ token: "session-token" }] },
+		};
+		const { payload } = fakePayload({
+			declarations: [
+				completeDeclaration({
+					id: 1,
+					created_by: author,
+					accessRights: { user: CALLER, status: "approved" },
+				} as never),
+			],
+		});
+
+		const result = await listOwnedDeclarations(payload, CALLER);
+
+		expect(result.docs[0]?.created_by).toStrictEqual({
+			id: CALLER,
+			name: "Autrice",
+			email: "autrice@example.fr",
+		});
+	});
 });

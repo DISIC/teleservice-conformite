@@ -6,6 +6,7 @@ export const Users: CollectionConfig = {
 		group: "Authentification",
 		useAsTitle: "email",
 	},
+	defaultPopulate: { name: true, email: true },
 	labels: {
 		singular: {
 			fr: "Utilisateur",
@@ -46,18 +47,6 @@ export const Users: CollectionConfig = {
 			admin: {
 				hidden: true,
 			},
-		},
-		{
-			name: "sessions",
-			type: "join",
-			collection: "sessions",
-			on: "user",
-		},
-		{
-			name: "accounts",
-			type: "join",
-			collection: "accounts",
-			on: "user",
 		},
 		{
 			name: "entity",

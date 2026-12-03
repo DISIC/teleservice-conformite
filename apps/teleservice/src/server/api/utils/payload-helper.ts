@@ -51,9 +51,38 @@ export type PopulatedDeclaration = Omit<
 	Declaration,
 	"entity" | "created_by"
 > & {
-	created_by: User | null;
+	created_by: PublicUser | null;
 	entity: Entity | null;
 };
+
+/** The only user fields that may reach the browser. */
+export type PublicUser = Pick<User, "id" | "name" | "email">;
+
+export const publicUserSelect = { name: true, email: true } as const;
+
+export const toPublicUser = (
+	user: number | PublicUser | null | undefined,
+): PublicUser | null =>
+	user && typeof user === "object"
+		? { id: user.id, name: user.name, email: user.email }
+		: null;
+
+export async function fetchPublicUser(
+	user: number | PublicUser,
+): Promise<PublicUser | null> {
+	if (typeof user !== "number") return toPublicUser(user);
+
+	const payload = await getPayload({ config: payloadConfig });
+
+	return toPublicUser(
+		await payload.findByID({
+			collection: "users",
+			id: user,
+			depth: 0,
+			select: publicUserSelect,
+		}),
+	);
+}
 
 export async function fetchOrReturnRealValue<
 	T extends keyof Config["collections"],
@@ -82,9 +111,7 @@ export async function getPopulatedDeclaration(
 		? await fetchOrReturnRealValue(entity, "entities")
 		: null;
 
-	const sanitizedUser = created_by
-		? await fetchOrReturnRealValue(created_by, "users")
-		: null;
+	const sanitizedUser = created_by ? await fetchPublicUser(created_by) : null;
 
 	return {
 		...declaration,

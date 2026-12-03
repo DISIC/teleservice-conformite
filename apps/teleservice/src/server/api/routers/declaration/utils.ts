@@ -127,6 +127,7 @@ export const getUserEntity = async (payload: Payload, userId: number) => {
 		collection: "users",
 		id: userId,
 		depth: 1,
+		select: { entity: true },
 	});
 
 	return typeof user?.entity === "object" ? user.entity : null;

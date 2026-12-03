@@ -49,14 +49,17 @@ export const Accounts: CollectionConfig = {
 		{
 			name: "accessToken",
 			type: "text",
+			hidden: true,
 		},
 		{
 			name: "refreshToken",
 			type: "text",
+			hidden: true,
 		},
 		{
 			name: "idToken",
 			type: "text",
+			hidden: true,
 		},
 		{
 			name: "accessTokenExpiresAt",
@@ -73,6 +76,7 @@ export const Accounts: CollectionConfig = {
 		{
 			name: "password",
 			type: "text",
+			hidden: true,
 		},
 	],
 };

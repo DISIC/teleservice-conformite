@@ -2,12 +2,7 @@ import * as crypto from "node:crypto";
 import { TRPCError } from "@trpc/server";
 import type { Payload } from "payload";
 import z from "zod";
-import type {
-	AccessRight,
-	Declaration,
-	Entity,
-	User,
-} from "~/payload/payload-types";
+import type { AccessRight, Declaration, Entity } from "~/payload/payload-types";
 import {
 	getInvitationUserEmailHtml,
 	getInviteAcceptRecapEmailHtml,
@@ -19,9 +14,11 @@ import {
 } from "../trpc";
 import { loadOwnedDeclaration } from "../utils/declaration-access";
 import {
-	fetchOrReturnRealValue,
 	findByIdPopulated,
 	findPopulated,
+	type PublicUser,
+	publicUserSelect,
+	toPublicUser,
 } from "../utils/payload-helper";
 
 type EmailToInviteUserDeclarationProps = {
@@ -56,31 +53,37 @@ const sendEmailToInviteUserDeclaration = async ({
 	});
 };
 
-export interface AccessRightAugmented extends AccessRight {
-	user: User | null;
-}
+export type AccessRightAugmented = Pick<
+	AccessRight,
+	"id" | "role" | "status" | "tmpUserEmail"
+> & {
+	user: PublicUser | null;
+};
 
 export const accessRightRouter = createTRPCRouter({
-	getByDeclarationId: declarationProcedure.query(async ({ ctx }) => {
-		const accessRights = await ctx.payload.find({
-			collection: "access-rights",
-			where: {
-				declaration: { equals: ctx.declaration.id },
-			},
-			sort: "createdAt",
-			limit: 100,
-			depth: 1,
-		});
+	getByDeclarationId: declarationProcedure.query(
+		async ({ ctx }): Promise<AccessRightAugmented[]> => {
+			const accessRights = await ctx.payload.find({
+				collection: "access-rights",
+				where: {
+					declaration: { equals: ctx.declaration.id },
+				},
+				sort: "createdAt",
+				limit: 100,
+				depth: 1,
+				select: { role: true, status: true, tmpUserEmail: true, user: true },
+				populate: { users: publicUserSelect },
+			});
 
-		const tmpAccessRights = await Promise.all(
-			accessRights.docs.map(async (ar) => ({
-				...ar,
-				user: ar.user ? await fetchOrReturnRealValue(ar.user, "users") : null,
-			})),
-		);
-
-		return tmpAccessRights;
-	}),
+			return accessRights.docs.map((ar) => ({
+				id: ar.id,
+				role: ar.role,
+				status: ar.status,
+				tmpUserEmail: ar.tmpUserEmail,
+				user: toPublicUser(ar.user),
+			}));
+		},
+	),
 
 	create: declarationProcedure
 		.input(z.object({ email: z.email(), role: z.enum(["admin"]) }))
@@ -121,12 +124,12 @@ export const accessRightRouter = createTRPCRouter({
 					},
 				},
 				limit: 1,
+				depth: 0,
+				select: publicUserSelect,
 			});
 
 			// Pending invitees are stored by email and linked to their user on first signup.
-			let user = null;
-
-			if (users.totalDocs === 1) user = users.docs[0] as User;
+			const user = users.totalDocs === 1 ? users.docs[0] : null;
 
 			const token = crypto.randomBytes(32).toString("hex");
 			const inviteTokenHash = crypto
@@ -146,7 +149,7 @@ export const accessRightRouter = createTRPCRouter({
 					invitedBy: Number(ctx.session.user.id),
 					inviteExpiresAt: getInviteExpiresAt(),
 				},
-				depth: 1,
+				depth: 0,
 			});
 
 			await sendEmailToInviteUserDeclaration({
@@ -158,7 +161,7 @@ export const accessRightRouter = createTRPCRouter({
 				entity: declaration.entity,
 			});
 
-			return accessRight;
+			return { id: accessRight.id };
 		}),
 
 	validateInvite: userProtectedProcedure
@@ -172,12 +175,13 @@ export const accessRightRouter = createTRPCRouter({
 				collection: "users",
 				where: { id: { equals: Number(ctx.session.user.id) } },
 				limit: 1,
+				depth: 0,
+				select: publicUserSelect,
 			});
 
-			if (userExists.totalDocs === 0)
+			const currentUser = userExists.docs[0];
+			if (!currentUser)
 				throw new TRPCError({ code: "NOT_FOUND", message: "User not found" });
-
-			const currentUser = userExists.docs[0] as User;
 
 			const invites = await findPopulated(ctx.payload, {
 				collection: "access-rights",
@@ -215,6 +219,7 @@ export const accessRightRouter = createTRPCRouter({
 					inviteExpiresAt: null,
 					inviteTokenHash: null,
 				},
+				depth: 0,
 			});
 
 			const declarationListLink = `${process.env.NEXT_PUBLIC_BETTER_AUTH_URL}/dashboard/declarations`;
@@ -232,7 +237,7 @@ export const accessRightRouter = createTRPCRouter({
 				}),
 			});
 
-			return updatedInvite;
+			return { id: updatedInvite.id };
 		}),
 
 	resendInviteMail: userProtectedProcedure
@@ -278,6 +283,7 @@ export const accessRightRouter = createTRPCRouter({
 					inviteTokenHash,
 					inviteExpiresAt: getInviteExpiresAt(),
 				},
+				depth: 0,
 			});
 
 			await sendEmailToInviteUserDeclaration({
@@ -290,7 +296,7 @@ export const accessRightRouter = createTRPCRouter({
 				entity: currentEntity,
 			});
 
-			return accessRight;
+			return { id: accessRight.id };
 		}),
 
 	delete: userProtectedProcedure
@@ -314,11 +320,12 @@ export const accessRightRouter = createTRPCRouter({
 				accessRight.declaration as number,
 			);
 
-			const deletedAccesRight = await ctx.payload.delete({
+			await ctx.payload.delete({
 				collection: "access-rights",
 				id,
+				depth: 0,
 			});
 
-			return deletedAccesRight;
+			return { id };
 		}),
 });

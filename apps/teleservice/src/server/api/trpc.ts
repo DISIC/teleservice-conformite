@@ -51,6 +51,8 @@ const isAuthedAsUser = t.middleware(async ({ next, ctx }) => {
 	const user = await ctx.payload.findByID({
 		collection: "users",
 		id: userId,
+		depth: 0,
+		select: { email: true },
 	});
 
 	if (!user) {

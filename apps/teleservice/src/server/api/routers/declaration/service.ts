@@ -6,6 +6,8 @@ import {
 	getDefaultDeclarationName,
 	getPopulatedDeclaration,
 	type PopulatedDeclaration,
+	publicUserSelect,
+	toPublicUser,
 } from "~/server/api/utils/payload-helper";
 import {
 	saveSection,
@@ -171,6 +173,7 @@ export const listOwnedDeclarations = async (
 	const result = await payload.find({
 		collection: "declarations",
 		depth: 3,
+		populate: { users: publicUserSelect },
 		page,
 		limit: DECLARATIONS_PER_PAGE,
 		sort: "-createdAt",
@@ -180,7 +183,10 @@ export const listOwnedDeclarations = async (
 		},
 	});
 	return {
-		docs: result.docs as PopulatedDeclaration[],
+		docs: result.docs.map((doc) => ({
+			...(doc as PopulatedDeclaration),
+			created_by: toPublicUser(doc.created_by),
+		})),
 		page: result.page ?? page,
 		totalPages: result.totalPages,
 		totalDocs: result.totalDocs,
