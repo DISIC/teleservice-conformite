@@ -274,16 +274,16 @@ importers:
         version: 8.21.3(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
       '@trpc/client':
         specifier: ^11.0.0
-        version: 11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)
+        version: 11.6.0(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)
       '@trpc/next':
         specifier: ^11.0.0
-        version: 11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/react-query@11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(next@16.4.6(@playwright/test@1.65.2)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+        version: 11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/react-query@11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(next@16.4.6(@playwright/test@1.65.2)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
       '@trpc/react-query':
         specifier: ^11.0.0
-        version: 11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+        version: 11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
       '@trpc/server':
-        specifier: ^11.0.0
-        version: 11.6.0(@typescript/typescript6@6.0.2)
+        specifier: ^11.8.0
+        version: 11.8.0(@typescript/typescript6@6.0.2)
       better-auth:
         specifier: 1.7.29
         version: 1.7.29(drizzle-kit@0.31.7)(drizzle-orm@0.45.2(@types/pg@8.20.0)(kysely@0.29.6)(pg@8.20.0))(next@16.4.6(@playwright/test@1.65.2)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(pg@8.20.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(vitest@4.1.9)
@@ -2426,8 +2426,8 @@ packages:
       react-dom: '>=18.2.0'
       typescript: '>=5.7.2'
 
-  '@trpc/server@11.6.0':
-    resolution: {integrity: sha512-skTso0AWbOZck40jwNeYv++AMZXNWLUWdyk+pB5iVaYmEKTuEeMoPrEudR12VafbEU6tZa8HK3QhBfTYYHDCdg==}
+  '@trpc/server@11.8.0':
+    resolution: {integrity: sha512-DphyQnLuyX2nwJCQGWQ9zYz4hZGvRhSBqDhQ0SH3tDhQ3PU4u68xofA0pJ741Ir4InEAFD+TtJVLAQy+wVOkiQ==}
     peerDependencies:
       typescript: '>=5.7.2'
 
@@ -6727,33 +6727,33 @@ snapshots:
 
   '@tokenizer/token@0.3.0': {}
 
-  '@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)':
+  '@trpc/client@11.6.0(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@trpc/server': 11.6.0(@typescript/typescript6@6.0.2)
+      '@trpc/server': 11.8.0(@typescript/typescript6@6.0.2)
       typescript: '@typescript/typescript6@6.0.2'
 
-  '@trpc/next@11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/react-query@11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(next@16.4.6(@playwright/test@1.65.2)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
+  '@trpc/next@11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/react-query@11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9))(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(next@16.4.6(@playwright/test@1.65.2)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4))(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
-      '@trpc/client': 11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)
-      '@trpc/server': 11.6.0(@typescript/typescript6@6.0.2)
+      '@trpc/client': 11.6.0(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)
+      '@trpc/server': 11.8.0(@typescript/typescript6@6.0.2)
       next: 16.4.6(@playwright/test@1.65.2)(@types/node@20.19.20)(babel-plugin-macros@3.1.0)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)(sass@1.77.4)
       react: 19.0.9
       react-dom: 19.0.9(react@19.0.9)
       typescript: '@typescript/typescript6@6.0.2'
     optionalDependencies:
       '@tanstack/react-query': 5.90.2(react@19.0.9)
-      '@trpc/react-query': 11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
+      '@trpc/react-query': 11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)
 
-  '@trpc/react-query@11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
+  '@trpc/react-query@11.6.0(@tanstack/react-query@5.90.2(react@19.0.9))(@trpc/client@11.6.0(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2))(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)(react-dom@19.0.9(react@19.0.9))(react@19.0.9)':
     dependencies:
       '@tanstack/react-query': 5.90.2(react@19.0.9)
-      '@trpc/client': 11.6.0(@trpc/server@11.6.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)
-      '@trpc/server': 11.6.0(@typescript/typescript6@6.0.2)
+      '@trpc/client': 11.6.0(@trpc/server@11.8.0(@typescript/typescript6@6.0.2))(@typescript/typescript6@6.0.2)
+      '@trpc/server': 11.8.0(@typescript/typescript6@6.0.2)
       react: 19.0.9
       react-dom: 19.0.9(react@19.0.9)
       typescript: '@typescript/typescript6@6.0.2'
 
-  '@trpc/server@11.6.0(@typescript/typescript6@6.0.2)':
+  '@trpc/server@11.8.0(@typescript/typescript6@6.0.2)':
     dependencies:
       typescript: '@typescript/typescript6@6.0.2'
 
