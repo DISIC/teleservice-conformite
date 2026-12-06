@@ -13,6 +13,7 @@ import {
 	userProtectedProcedure,
 } from "../trpc";
 import { loadOwnedDeclaration } from "../utils/declaration-access";
+import { detachUserLibraryLinks } from "./library/service";
 import {
 	findByIdPopulated,
 	findPopulated,
@@ -314,7 +315,7 @@ export const accessRightRouter = createTRPCRouter({
 					message: "Access right not found",
 				});
 
-			await loadOwnedDeclaration(
+			const declaration = await loadOwnedDeclaration(
 				ctx.payload,
 				Number(ctx.session.user.id),
 				accessRight.declaration as number,
@@ -325,6 +326,14 @@ export const accessRightRouter = createTRPCRouter({
 				id,
 				depth: 0,
 			});
+
+			if (typeof accessRight.user === "number") {
+				await detachUserLibraryLinks(
+					ctx.payload,
+					declaration,
+					accessRight.user,
+				);
+			}
 
 			return { id };
 		}),
