@@ -20,7 +20,7 @@ export const declarationRouter = createTRPCRouter({
 		),
 	// Fetch-only ARA preview consumed by UpdateAuditFromAraModal.
 	getInfoFromAra: userProtectedProcedure
-		.input(z.object({ id: z.string() }))
+		.input(z.object({ id: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/) }))
 		.mutation(async ({ input }) => ({
 			data: await service.getAraReportData(input.id),
 		})),
