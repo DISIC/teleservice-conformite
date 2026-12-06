@@ -101,10 +101,19 @@ function findLinked(
 	payload: Payload,
 	kind: LibrarySectionKind,
 	parentId: number,
+	userId?: number,
 ) {
 	return payload.find({
 		collection: "declarations",
-		where: { [`${kind}.parent`]: { equals: parentId } },
+		where: {
+			[`${kind}.parent`]: { equals: parentId },
+			...(userId !== undefined
+				? {
+						"accessRights.user": { equals: userId },
+						"accessRights.status": { equals: "approved" },
+					}
+				: {}),
+		},
 		depth: 1,
 		limit: 1000,
 	});
@@ -114,11 +123,12 @@ function findLinked(
  *  choke point that keeps copies in sync with their parent. */
 async function propagateToLinkedDeclarations<K extends LibrarySectionKind>(
 	payload: Payload,
+	userId: number,
 	kind: K,
 	parentId: number,
 	values: Partial<SectionGroup<K>>,
 ) {
-	const linked = await findLinked(payload, kind, parentId);
+	const linked = await findLinked(payload, kind, parentId, userId);
 
 	for (const doc of linked.docs) {
 		const declaration = await getPopulatedDeclaration(doc);
@@ -132,6 +142,42 @@ async function propagateToLinkedDeclarations<K extends LibrarySectionKind>(
 				toVerify: false,
 			}),
 		);
+	}
+}
+
+/** Detaches library references owned by a revoked collaborator without altering
+ *  the copied content on the declaration. */
+export async function detachUserLibraryLinks(
+	payload: Payload,
+	declaration: PopulatedDeclaration,
+	userId: number,
+) {
+	const patch: DeclarationRowData = {};
+
+	for (const kind of ["contact", "schema"] as const) {
+		const rawParent = declaration[kind]?.parent;
+		const parentId =
+			typeof rawParent === "object" && rawParent ? rawParent.id : rawParent;
+		if (typeof parentId !== "number") continue;
+
+		const parent = await payload.findByID({
+			collection: LIBRARY_COLLECTION[kind],
+			id: parentId,
+			depth: 0,
+			disableErrors: true,
+		});
+		const ownerId =
+			typeof parent?.user === "object" && parent.user
+				? parent.user.id
+				: parent?.user;
+
+		if (ownerId === userId) {
+			patch[kind] = { ...declaration[kind], parent: null } as never;
+		}
+	}
+
+	if (Object.keys(patch).length > 0) {
+		await writeDeclaration(payload, declaration, patch);
 	}
 }
 
@@ -193,7 +239,7 @@ export async function upsertParent<K extends LibrarySectionKind>(
 		data: values as never,
 	});
 
-	await propagateToLinkedDeclarations(payload, kind, id, values);
+	await propagateToLinkedDeclarations(payload, userId, kind, id, values);
 
 	return updated;
 }
@@ -262,7 +308,7 @@ export async function getLinkedDeclarations(
 ) {
 	await getOwnedLibraryItem(payload, userId, kind, id);
 
-	const linked = await findLinked(payload, kind, id);
+	const linked = await findLinked(payload, kind, id, userId);
 
 	return linked.docs.map((declaration) => ({
 		id: declaration.id,

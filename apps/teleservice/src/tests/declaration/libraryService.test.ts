@@ -65,7 +65,18 @@ function seeded(
 	declarations: PopulatedDeclaration[] = [],
 	parent: { id: number; user: number } = KINDS[kind].parent,
 ) {
-	return fakePayload({ [KINDS[kind].collection]: [parent], declarations });
+	for (const doc of declarations) {
+		if (!("accessRights" in doc)) {
+			(doc as Record<string, unknown>).accessRights = {
+				user: OWNER,
+				status: "approved",
+			};
+		}
+	}
+	return fakePayload({
+		[KINDS[kind].collection]: [parent],
+		declarations,
+	});
 }
 
 const declaration = (id: number, kind: LibrarySectionKind, group: object) =>
@@ -191,6 +202,26 @@ describe.each(KIND_LIST)("upsertParent — %s", (kind) => {
 			status: "undeposited",
 			[kind]: publicEdit,
 		});
+	});
+
+	it("does not propagate to linked declarations where the owner no longer has access", async () => {
+		const revoked = completeDeclaration({
+			id: 4,
+			[kind]: { ...copy, parent: PARENT_ID },
+			accessRights: { user: OWNER + 1, status: "approved" },
+		} as never);
+		const { payload, read } = seeded(kind, [linkedTo(1, kind), revoked]);
+
+		await upsertParent(
+			payload,
+			OWNER,
+			kind,
+			{ ...values, ...publicEdit },
+			PARENT_ID,
+		);
+
+		expect(readDeclaration(read, 1)?.[kind]).toMatchObject(publicEdit);
+		expect(readDeclaration(read, 4)?.[kind]).toMatchObject(copy);
 	});
 
 	it("refuses to edit another user's item", async () => {
@@ -326,6 +357,27 @@ describe("getLinkedDeclarations", () => {
 			{ id: 1, name: "Brouillon lié", isDeposited: false },
 			{ id: 2, name: "En ligne", isDeposited: true },
 		]);
+	});
+
+	it("omits linked declarations where the owner no longer has access", async () => {
+		const { copy } = KINDS.contact;
+		const { payload } = seeded("contact", [
+			completeDeclaration({
+				id: 1,
+				name: "Accessible",
+				contact: { ...copy, parent: PARENT_ID },
+			} as never),
+			completeDeclaration({
+				id: 2,
+				name: "Révoquée",
+				contact: { ...copy, parent: PARENT_ID },
+				accessRights: { user: OWNER + 1, status: "approved" },
+			} as never),
+		]);
+
+		expect(
+			await getLinkedDeclarations(payload, OWNER, "contact", PARENT_ID),
+		).toEqual([{ id: 1, name: "Accessible", isDeposited: false }]);
 	});
 
 	it("refuses to list another user's item", async () => {
