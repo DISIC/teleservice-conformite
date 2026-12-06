@@ -172,8 +172,13 @@ export const listOwnedDeclarations = async (
 ): Promise<DeclarationsPage> => {
 	const result = await payload.find({
 		collection: "declarations",
-		depth: 3,
-		populate: { users: publicUserSelect },
+		depth: 1,
+		joins: false,
+		populate: {
+			users: publicUserSelect,
+			contacts: { name: true },
+			schemas: { name: true },
+		},
 		page,
 		limit: DECLARATIONS_PER_PAGE,
 		sort: "-createdAt",

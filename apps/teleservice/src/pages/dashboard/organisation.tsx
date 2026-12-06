@@ -116,7 +116,12 @@ export const getServerSideProps = (async (context) => {
 	const result = await payload.find({
 		collection: "declarations",
 		depth: 1,
-		populate: { users: publicUserSelect },
+		joins: false,
+		populate: {
+			users: publicUserSelect,
+			contacts: { name: true },
+			schemas: { name: true },
+		},
 		where: {
 			entity: { equals: entity.id },
 		},
