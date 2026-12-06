@@ -28,8 +28,13 @@ const genericOAuthPlugin = genericOAuth({
 						headers: {
 							Authorization: `Bearer ${tokens.accessToken}`,
 						},
+						signal: AbortSignal.timeout(10_000),
 					},
 				);
+
+				if (!res.ok) {
+					return null;
+				}
 
 				const responseText = await res.text();
 
