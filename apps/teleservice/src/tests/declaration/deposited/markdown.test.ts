@@ -150,6 +150,24 @@ describe("buildDepositedMarkdown", () => {
 			).toContain("fr-badge--success");
 		});
 
+		it("lists the technologies of an RGAA 4 audit only", () => {
+			const withVersion = (rgaa_version: string) =>
+				buildDepositedMarkdown(
+					depositedDeclaration({
+						audit: {
+							...depositedDeclaration().audit,
+							rgaa_version,
+							technologies: [{ name: "HTML5" }, { name: "CSS" }],
+						},
+					} as never),
+					{ today: TODAY },
+				);
+			expect(withVersion("RGAA 4")).toContain(
+				"### Technologies utilisées pour la réalisation du site\n\n- HTML5\n- CSS",
+			);
+			expect(withVersion("RGAA 5")).not.toContain("### Technologies");
+		});
+
 		it("keeps the audit conformity of an obsolete declaration", () => {
 			const md = buildDepositedMarkdown(
 				depositedDeclaration({

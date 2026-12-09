@@ -196,8 +196,22 @@ const establishment = (
 			? `${established} Elle a été mise à jour le **${formatFrDate(d.depositedAt)}**.`
 			: established;
 
+	// Technologies belong to the RGAA 4 declaration model only.
+	const technologies =
+		d.audit.rgaa_version === "RGAA 4"
+			? d.audit.technologies.map((technology) => technology.name)
+			: [];
+
 	const auditDetails = d.audit.isRealised
 		? [
+				...(technologies.length > 0
+					? [
+							"### Technologies utilisées pour la réalisation du site",
+							"",
+							...bulletList(technologies),
+							"",
+						]
+					: []),
 				...(d.audit.testEnvironments.length > 0
 					? [
 							"### Environnement de test",

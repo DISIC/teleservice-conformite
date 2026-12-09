@@ -253,31 +253,31 @@ export const ToolsForm = withForm({
 		return (
 			<>
 				{showUsedTools && (
-					<Part readOnly={readOnly} title="Outils d'assistances" grid={false}>
-						<form.AppField name="usedTools">
-							{(field) => (
-								<field.BulletListField
-									label="Liste des outils utilisés pour évaluer l’accessibilité"
-									hintText="Un outil par ligne, précédé d’un tiret. Exemple : « - NVDA »"
-									readOnlyField={readOnly}
-									required
-								/>
-							)}
-						</form.AppField>
-					</Part>
-				)}
-				{showUsedTools && (
-					<Part readOnly={readOnly} title="Technologies" grid={false}>
-						<form.AppField name="technologies">
-							{(field) => (
-								<field.BulletListField
-									label="Liste des technologies utilisées pour la réalisation du site"
-									hintText="Une technologie par ligne, précédée d’un tiret. Exemple : « - HTML5 »"
-									readOnlyField={readOnly}
-								/>
-							)}
-						</form.AppField>
-					</Part>
+					<>
+						<Part readOnly={readOnly} title="Technologies" grid={false}>
+							<form.AppField name="technologies">
+								{(field) => (
+									<field.BulletListField
+										label="Liste des technologies utilisées pour la réalisation du site"
+										hintText="Une technologie par ligne, précédée d’un tiret. Exemple : « - HTML5 »"
+										readOnlyField={readOnly}
+									/>
+								)}
+							</form.AppField>
+						</Part>
+						<Part readOnly={readOnly} title="Outils d'assistances" grid={false}>
+							<form.AppField name="usedTools">
+								{(field) => (
+									<field.BulletListField
+										label="Liste des outils utilisés pour évaluer l’accessibilité"
+										hintText="Un outil par ligne, précédé d’un tiret. Exemple : « - NVDA »"
+										readOnlyField={readOnly}
+										required
+									/>
+								)}
+							</form.AppField>
+						</Part>
+					</>
 				)}
 				<Part readOnly={readOnly} title="Environnements de tests" grid={false}>
 					<form.AppField name="testEnvironments">
