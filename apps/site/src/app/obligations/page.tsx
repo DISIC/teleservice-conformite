@@ -20,7 +20,7 @@ export default function LegalObligationsPage() {
 			<PageHero
 				breadcrumbCurrentPageLabel="Obligations légales"
 				breadcrumbSegments={[]}
-				title="Obligations légales"
+				title="Règles de mise en œuvre des obligations en matière d’accessibilité numérique"
 				description={getPageDescription("/obligations")}
 				pictogram="justice-scales"
 				backgroundColor={fr.colors.decisions.background.alt.blueEcume.default}
