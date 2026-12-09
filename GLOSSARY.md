@@ -202,7 +202,7 @@ For the declarant: the Statut badge keeps reading Déposée or Publiée; the lis
 
 ### Obsolète
 
-The [[obsolescence|Obsolescence]] value of a **deposited** Declaration (Déposée or Publiée) whose deadline has passed. An Obsolète Declaration is presented as _réputée non conforme_ regardless of its audit rate, and its public view says so with a red notice and a "Non conforme" conformity badge, but none of its content is hidden or altered: the deposited snapshot, including the audit rate, is untouched.
+The [[obsolescence|Obsolescence]] value of a **deposited** Declaration (Déposée or Publiée) whose deadline has passed. Only the status changes: its public view adds a red "Obsolète" notice, but its conformity badge, conformity rate and the rest of the deposited snapshot are untouched.
 
 For the declarant: "Obsolète" **replaces** the Déposée or Publiée badge in the list and the details header (Status itself is unchanged); the Statut cell reads "depuis le {deadline}" under the badge, the header "Obsolète depuis le {deadline}".
 

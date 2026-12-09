@@ -18,9 +18,9 @@ Cette déclaration d’accessibilité s’applique au **site web [Impôts partic
 
 ## État de conformité
 
-<p class="fr-badge fr-badge--error fr-badge--sm fr-badge--no-icon">Non conforme</p>
+<p class="fr-badge fr-badge--new fr-badge--sm fr-badge--no-icon">Partiellement conforme</p>
 
-Conformément à la législation, cette déclaration ayant été publiée il y a plus de 3 ans, le site **Impôts particulier (SIP)** est réputé **non conforme** avec le référentiel général d’amélioration de l’accessibilité (RGAA), version 5.
+Le site **Impôts particulier (SIP)** est **partiellement conforme** avec le référentiel général d’amélioration de l’accessibilité (RGAA), version 5.
 
 ### Résultats des tests
 
