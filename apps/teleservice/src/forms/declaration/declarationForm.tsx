@@ -5,14 +5,26 @@ import {
 	kindOptions,
 	mobilePlatformOptions,
 } from "~/payload/selectOptions";
+import { DUPLICATE_SITE_MESSAGE } from "~/domain/declaration/siteUrl";
 import { DATE_FORMAT_HINT, MIN_DATE, todayIsoDate } from "~/forms/rules";
 import { withForm } from "../context";
 import { declarationGeneralFormOptions } from "./declarationSchema";
 
 export const DeclarationGeneralForm = withForm({
 	...declarationGeneralFormOptions,
-	props: { readOnly: false, showFirstPublishedAt: true },
-	render: function Render({ form, readOnly, showFirstPublishedAt }) {
+	props: {
+		readOnly: false,
+		showFirstPublishedAt: true,
+		isSiteAlreadyDeposited: undefined as
+			| ((url: string) => Promise<boolean>)
+			| undefined,
+	},
+	render: function Render({
+		form,
+		readOnly,
+		showFirstPublishedAt,
+		isSiteAlreadyDeposited,
+	}) {
 		return (
 			<Part readOnly={readOnly} title="Service numérique concerné">
 				{showFirstPublishedAt && (
@@ -113,7 +125,18 @@ export const DeclarationGeneralForm = withForm({
 								);
 							case "website":
 								return (
-									<form.AppField name="general.url">
+									<form.AppField
+										name="general.url"
+										validators={{
+											onBlurAsync: async ({ value }) =>
+												value &&
+												(await isSiteAlreadyDeposited?.(value).catch(
+													() => false,
+												))
+													? { message: DUPLICATE_SITE_MESSAGE }
+													: undefined,
+										}}
+									>
 										{(field) => (
 											<field.TextField
 												label="URL de la page d’accueil du site concerné"

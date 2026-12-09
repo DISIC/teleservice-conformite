@@ -7,9 +7,41 @@ import {
 } from "~/forms/declaration/declarationSchema";
 import { isValidDate } from "~/forms/rules";
 import { api } from "~/lib/api";
+import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
 import { defineSection } from "../defineSection";
 
 type InfosFormApi = ComponentProps<typeof DeclarationGeneralForm>["form"];
+
+// Only a Declaration imported from an online one is checked against the sites already deposited.
+function InfosForm({
+	form,
+	readOnly,
+	showFirstPublishedAt,
+	declaration,
+}: {
+	form: InfosFormApi;
+	readOnly: boolean;
+	showFirstPublishedAt: boolean;
+	declaration: PopulatedDeclaration;
+}) {
+	const utils = api.useUtils();
+	return (
+		<DeclarationGeneralForm
+			form={form}
+			readOnly={readOnly}
+			showFirstPublishedAt={showFirstPublishedAt}
+			isSiteAlreadyDeposited={
+				declaration.fromSource === "manual"
+					? undefined
+					: (url) =>
+							utils.declaration.isSiteAlreadyDeposited.fetch({
+								declarationId: declaration.id,
+								url,
+							})
+			}
+		/>
+	);
+}
 
 export const infosSection = defineSection<ZDeclarationGeneral, InfosFormApi>({
 	slug: "infos",
@@ -33,12 +65,13 @@ export const infosSection = defineSection<ZDeclarationGeneral, InfosFormApi>({
 		};
 	},
 	renderForm: ({ form, readOnly, mode, declaration }) => (
-		<DeclarationGeneralForm
+		<InfosForm
 			form={form}
 			readOnly={readOnly}
 			showFirstPublishedAt={
 				mode === "sequential" && declaration.fromSource !== "manual"
 			}
+			declaration={declaration}
 		/>
 	),
 });

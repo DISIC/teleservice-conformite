@@ -82,6 +82,11 @@ export const declarationRouter = createTRPCRouter({
 	getPreviousDepositedRate: declarationProcedure.query(({ ctx }) =>
 		service.getPreviousDepositedRate(ctx.payload, ctx.declaration),
 	),
+	isSiteAlreadyDeposited: declarationProcedure
+		.input(z.object({ url: z.string() }))
+		.query(({ input, ctx }) =>
+			service.isSiteAlreadyDeposited(ctx.payload, ctx.declaration, input.url),
+		),
 	revertToDeposited: declarationProcedure.mutation(async ({ ctx }) => ({
 		data: await service.revertToDeposited(ctx.payload, ctx.declaration),
 	})),

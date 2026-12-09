@@ -17,6 +17,7 @@ import {
 	extractDeclarationContentToDeposit,
 	parseDepositedDeclaration,
 } from "~/domain/declaration/deposited/snapshot";
+import { siteKey } from "~/domain/declaration/siteUrl";
 import { validateDeclaration } from "~/domain/declaration/validate";
 import type { declarationGeneral } from "~/forms/declaration/declarationSchema";
 import { analyzeUrlWithAlbert } from "../albert";
@@ -410,4 +411,33 @@ export const revertToDeposited = async (
 	});
 
 	return declaration.id;
+};
+
+/** Another website Declaration, from any organisation, has already been deposited for this site. */
+export const isSiteAlreadyDeposited = async (
+	payload: Payload,
+	declaration: Pick<PopulatedDeclaration, "id">,
+	url: string,
+): Promise<boolean> => {
+	const key = siteKey(url);
+	if (!key) return false;
+	const host = key.split("/")[0];
+	const candidates = await payload.find({
+		collection: "declarations",
+		where: {
+			and: [
+				{ app_kind: { equals: "website" } },
+				{ depositedContent: { exists: true } },
+				{ url: { contains: host } },
+			],
+		},
+		pagination: false,
+		depth: 0,
+	});
+	return candidates.docs.some(
+		(candidate) =>
+			candidate.id !== declaration.id &&
+			!!candidate.url &&
+			siteKey(candidate.url) === key,
+	);
 };
