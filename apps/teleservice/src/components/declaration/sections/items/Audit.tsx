@@ -30,7 +30,7 @@ import { api } from "~/lib/api";
 import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
 import type { SectionPatch } from "~/server/api/utils/section-write";
 import { defineSection, type SectionRenderArgs } from "../defineSection";
-import { isValidDate } from "~/forms/rules";
+import { isValidDate, parseBulletList } from "~/forms/rules";
 
 type Audit = PopulatedDeclaration["audit"];
 
@@ -127,9 +127,10 @@ export const auditOutilsSection = auditSubSection<
 	slug: "audit-outils",
 	schema: auditTools,
 	toValues: auditToToolsValues,
+	// A list left in an invalid format keeps its saved items.
 	toPatch: (value) => ({
-		usedTools: value.usedTools,
-		testEnvironments: value.testEnvironments,
+		usedTools: parseBulletList(value.usedTools) ?? undefined,
+		testEnvironments: parseBulletList(value.testEnvironments) ?? undefined,
 	}),
 	requiresRealised: true,
 	renderForm: ({ form, readOnly, declaration }) => (

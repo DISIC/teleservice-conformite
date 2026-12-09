@@ -4,11 +4,7 @@ import Error from "@codegouvfr/react-dsfr/picto/Error";
 import { Part } from "~/components/form/Part";
 import { ReadOnlyField } from "~/components/form/fields/ReadOnlyField";
 import { AuditNotice } from "~/components/ui/AuditNotice";
-import {
-	rgaaVersionOptions,
-	testEnvironmentOptions,
-	toolOptions,
-} from "~/payload/selectOptions";
+import { rgaaVersionOptions } from "~/payload/selectOptions";
 import { withForm } from "../context";
 import {
 	auditGeneralFormOptions,
@@ -259,67 +255,27 @@ export const ToolsForm = withForm({
 				{showUsedTools && (
 					<Part readOnly={readOnly} title="Outils d'assistances" grid={false}>
 						<form.AppField name="usedTools">
-							{(field) => {
-								const extraTools = (field.state.value || []).filter(
-									(tag) =>
-										![...toolOptions]
-											.map((option) => option.value as string)
-											.includes(tag),
-								);
-								return (
-									<>
-										<field.CheckboxGroupField
-											legend={
-												!readOnly
-													? "Liste des outils utilisés pour évaluer l’accessibilité"
-													: undefined
-											}
-											options={[...toolOptions]}
-											readOnlyField={readOnly}
-											required
-										/>
-										{!readOnly && (
-											<field.TagGroupField
-												label="Ajouter un outil"
-												tags={extraTools}
-											/>
-										)}
-									</>
-								);
-							}}
+							{(field) => (
+								<field.BulletListField
+									label="Liste des outils utilisés pour évaluer l’accessibilité"
+									hintText="Un outil par ligne, précédé d’un tiret. Exemple : « - NVDA »"
+									readOnlyField={readOnly}
+									required
+								/>
+							)}
 						</form.AppField>
 					</Part>
 				)}
 				<Part readOnly={readOnly} title="Environnements de tests" grid={false}>
 					<form.AppField name="testEnvironments">
-						{(field) => {
-							const extraTestEnvironments = (field.state.value || []).filter(
-								(tag) =>
-									![...testEnvironmentOptions]
-										.map((option) => option.value as string)
-										.includes(tag),
-							);
-							return (
-								<>
-									<field.CheckboxGroupField
-										legend={
-											!readOnly
-												? "Liste des environnements utilisés pour évaluer l’accessibilité"
-												: undefined
-										}
-										options={[...testEnvironmentOptions]}
-										readOnlyField={readOnly}
-										required
-									/>
-									{!readOnly && (
-										<field.TagGroupField
-											label="Ajouter un environnement"
-											tags={extraTestEnvironments}
-										/>
-									)}
-								</>
-							);
-						}}
+						{(field) => (
+							<field.BulletListField
+								label="Liste des environnements utilisés pour évaluer l’accessibilité"
+								hintText="Un environnement par ligne, précédé d’un tiret. Exemple : « - NVDA (Firefox) »"
+								readOnlyField={readOnly}
+								required
+							/>
+						)}
 					</form.AppField>
 				</Part>
 			</>

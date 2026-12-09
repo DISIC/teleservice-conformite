@@ -161,8 +161,8 @@ describe("auditTools", () => {
 	it("requires at least one tool and one test environment", () => {
 		const result = auditTools.safeParse({
 			rgaa_version: "rgaa_4",
-			usedTools: [],
-			testEnvironments: [],
+			usedTools: "- ",
+			testEnvironments: "",
 		});
 		expect(result.error?.issues.map((i) => i.path)).toEqual([
 			["usedTools"],
@@ -171,18 +171,30 @@ describe("auditTools", () => {
 		expect(
 			auditTools.safeParse({
 				rgaa_version: "rgaa_4",
-				usedTools: ["wave"],
-				testEnvironments: ["voiceover_safari"],
+				usedTools: "- Wave",
+				testEnvironments: "- NVDA avec Firefox\n- VoiceOver avec Safari",
 			}).success,
 		).toBe(true);
+	});
+
+	it("rejects a line that is not a list item", () => {
+		const result = auditTools.safeParse({
+			rgaa_version: "rgaa_4",
+			usedTools: "- Wave\nAxe",
+			testEnvironments: "* Firefox",
+		});
+		expect(result.error?.issues.map((i) => [i.path, i.message])).toEqual([
+			[["usedTools"], "Le format est invalide"],
+			[["testEnvironments"], "Le format est invalide"],
+		]);
 	});
 
 	it("does not require tools for an RGAA 5 audit", () => {
 		expect(
 			auditTools.safeParse({
 				rgaa_version: "rgaa_5",
-				usedTools: [],
-				testEnvironments: ["voiceover_safari"],
+				usedTools: "",
+				testEnvironments: "- Firefox",
 			}).success,
 		).toBe(true);
 	});
@@ -229,16 +241,13 @@ describe("auditToGeneralValues", () => {
 });
 
 describe("auditToToolsValues", () => {
-	it("maps persisted {name} rows to select values", () => {
-		expect(
-			auditToToolsValues({
-				usedTools: [{ name: "wave" }, { name: "nvda" }],
-				testEnvironments: [{ name: "voiceover_safari" }],
-			} as unknown as Audit),
-		).toEqual({
-			rgaa_version: "rgaa_4",
-			usedTools: ["wave", "nvda"],
-			testEnvironments: ["voiceover_safari"],
-		});
+	it("lists persisted rows as a bullet list, known values by their label", () => {
+		const values = auditToToolsValues({
+			usedTools: [{ name: "wave" }, { name: "Mon outil" }],
+			testEnvironments: [{ name: "voiceover_safari" }],
+		} as unknown as Audit);
+		expect(values.usedTools).toMatch(/^- .+\n- Mon outil$/);
+		expect(values.usedTools).not.toContain("- wave");
+		expect(values.testEnvironments).toMatch(/^- .+$/);
 	});
 });

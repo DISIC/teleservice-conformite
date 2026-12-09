@@ -8,7 +8,13 @@ import {
 } from "~/domain/declaration/rgaaVersion";
 import type { Declaration } from "~/payload/payload-types";
 import { submitFormOptions } from "~/forms/formOptions";
-import { invalidDateIssue, notFutureDateIssue } from "~/forms/rules";
+import {
+	invalidDateIssue,
+	LIST_FORMAT_MESSAGE,
+	notFutureDateIssue,
+	parseBulletList,
+	toBulletList,
+} from "~/forms/rules";
 import {
 	rgaaVersionOptions,
 	testEnvironmentOptions,
@@ -143,32 +149,47 @@ export const auditTools = z
 		// Carried from the `audit-general` answer, never edited here: it decides
 		// whether the tools list is required.
 		rgaa_version: z.enum(rgaaVersionOptions.map((option) => option.value)),
-		usedTools: z.array(z.string()),
-		testEnvironments: z.array(z.string()),
+		usedTools: z.string(),
+		testEnvironments: z.string(),
 	})
 	.superRefine((data, ctx) => {
-		if (requiresUsedTools(data.rgaa_version) && data.usedTools.length === 0) {
-			ctx.addIssue({
-				code: "custom",
-				message: "Au moins un outil d'assistance est requis",
-				path: ["usedTools"],
-			});
-		}
-		if (data.testEnvironments.length === 0) {
-			ctx.addIssue({
-				code: "custom",
-				message: "Au moins un environnement de test est requis",
-				path: ["testEnvironments"],
-			});
-		}
+		const listIssue = (
+			path: "usedTools" | "testEnvironments",
+			required: boolean,
+			requiredMessage: string,
+		) => {
+			const items = parseBulletList(data[path]);
+			if (items === null)
+				ctx.addIssue({
+					code: "custom",
+					message: LIST_FORMAT_MESSAGE,
+					path: [path],
+				});
+			else if (required && items.length === 0)
+				ctx.addIssue({
+					code: "custom",
+					message: requiredMessage,
+					path: [path],
+				});
+		};
+		listIssue(
+			"usedTools",
+			requiresUsedTools(data.rgaa_version),
+			"Au moins un outil d'assistance est requis",
+		);
+		listIssue(
+			"testEnvironments",
+			true,
+			"Au moins un environnement de test est requis",
+		);
 	});
 
 export type ZAuditTools = z.infer<typeof auditTools>;
 
 export const auditToolsDefaultValues: ZAuditTools = {
 	rgaa_version: "rgaa_4",
-	usedTools: [],
-	testEnvironments: [],
+	usedTools: "",
+	testEnvironments: "",
 };
 
 export const auditToolsFormOptions = submitFormOptions(
@@ -182,14 +203,19 @@ export function auditToToolsValues(
 ): ZAuditTools {
 	return {
 		rgaa_version: rgaaVersionOf(audit, appKind),
-		usedTools: (audit?.usedTools ?? []).map(
-			(tool) =>
-				toolOptions.find((opt) => opt.value === tool.name)?.value ?? tool.name,
+		usedTools: toBulletList(
+			(audit?.usedTools ?? []).map(
+				(tool) =>
+					toolOptions.find((opt) => opt.value === tool.name)?.label ??
+					tool.name,
+			),
 		),
-		testEnvironments: (audit?.testEnvironments ?? []).map(
-			(env) =>
-				testEnvironmentOptions.find((opt) => opt.value === env.name)?.value ??
-				env.name,
+		testEnvironments: toBulletList(
+			(audit?.testEnvironments ?? []).map(
+				(env) =>
+					testEnvironmentOptions.find((opt) => opt.value === env.name)?.label ??
+					env.name,
+			),
 		),
 	};
 }
