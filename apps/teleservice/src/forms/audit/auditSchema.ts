@@ -151,10 +151,11 @@ export const auditTools = z
 		rgaa_version: z.enum(rgaaVersionOptions.map((option) => option.value)),
 		usedTools: z.string(),
 		testEnvironments: z.string(),
+		technologies: z.string(),
 	})
 	.superRefine((data, ctx) => {
 		const listIssue = (
-			path: "usedTools" | "testEnvironments",
+			path: "usedTools" | "testEnvironments" | "technologies",
 			required: boolean,
 			requiredMessage: string,
 		) => {
@@ -182,6 +183,7 @@ export const auditTools = z
 			true,
 			"Au moins un environnement de test est requis",
 		);
+		listIssue("technologies", false, "");
 	});
 
 export type ZAuditTools = z.infer<typeof auditTools>;
@@ -190,6 +192,7 @@ export const auditToolsDefaultValues: ZAuditTools = {
 	rgaa_version: "rgaa_4",
 	usedTools: "",
 	testEnvironments: "",
+	technologies: "",
 };
 
 export const auditToolsFormOptions = submitFormOptions(
@@ -205,12 +208,14 @@ const valueOf =
 export function auditToolsToPatch(values: ZAuditTools): {
 	usedTools?: string[];
 	testEnvironments?: string[];
+	technologies?: string[];
 } {
 	return {
 		usedTools: parseBulletList(values.usedTools)?.map(valueOf(toolOptions)),
 		testEnvironments: parseBulletList(values.testEnvironments)?.map(
 			valueOf(testEnvironmentOptions),
 		),
+		technologies: parseBulletList(values.technologies) ?? undefined,
 	};
 }
 
@@ -233,6 +238,9 @@ export function auditToToolsValues(
 					testEnvironmentOptions.find((opt) => opt.value === env.name)?.label ??
 					env.name,
 			),
+		),
+		technologies: toBulletList(
+			(audit?.technologies ?? []).map((technology) => technology.name),
 		),
 	};
 }

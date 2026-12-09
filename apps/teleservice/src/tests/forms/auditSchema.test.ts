@@ -164,6 +164,7 @@ describe("auditTools", () => {
 			rgaa_version: "rgaa_4",
 			usedTools: "- ",
 			testEnvironments: "",
+			technologies: "",
 		});
 		expect(result.error?.issues.map((i) => i.path)).toEqual([
 			["usedTools"],
@@ -174,6 +175,7 @@ describe("auditTools", () => {
 				rgaa_version: "rgaa_4",
 				usedTools: "- Wave",
 				testEnvironments: "- NVDA avec Firefox\n- VoiceOver avec Safari",
+				technologies: "",
 			}).success,
 		).toBe(true);
 	});
@@ -183,11 +185,28 @@ describe("auditTools", () => {
 			rgaa_version: "rgaa_4",
 			usedTools: "- Wave\nAxe",
 			testEnvironments: "* Firefox",
+			technologies: "",
 		});
 		expect(result.error?.issues.map((i) => [i.path, i.message])).toEqual([
 			[["usedTools"], "Le format est invalide"],
 			[["testEnvironments"], "Le format est invalide"],
 		]);
+	});
+
+	it("accepts an empty technologies list but not a malformed one", () => {
+		const base = {
+			rgaa_version: "rgaa_4" as const,
+			usedTools: "- Wave",
+			testEnvironments: "- Firefox",
+		};
+		expect(auditTools.safeParse({ ...base, technologies: "" }).success).toBe(
+			true,
+		);
+		expect(
+			auditTools
+				.safeParse({ ...base, technologies: "- HTML\nCSS" })
+				.error?.issues.map((i) => [i.path, i.message]),
+		).toEqual([[["technologies"], "Le format est invalide"]]);
 	});
 
 	it("does not require tools for an RGAA 5 audit", () => {
@@ -196,6 +215,7 @@ describe("auditTools", () => {
 				rgaa_version: "rgaa_5",
 				usedTools: "",
 				testEnvironments: "- Firefox",
+				technologies: "",
 			}).success,
 		).toBe(true);
 	});
@@ -258,10 +278,13 @@ describe("auditToolsToPatch", () => {
 		const audit = {
 			usedTools: [{ name: "wave" }, { name: "Mon outil" }],
 			testEnvironments: [{ name: "voiceover_safari" }],
+			technologies: [{ name: "HTML5" }, { name: "CSS" }],
 		} as unknown as Audit;
+		expect(auditToToolsValues(audit).technologies).toBe("- HTML5\n- CSS");
 		expect(auditToolsToPatch(auditToToolsValues(audit))).toEqual({
 			usedTools: ["wave", "Mon outil"],
 			testEnvironments: ["voiceover_safari"],
+			technologies: ["HTML5", "CSS"],
 		});
 	});
 
@@ -271,7 +294,12 @@ describe("auditToolsToPatch", () => {
 				rgaa_version: "rgaa_4",
 				usedTools: "Wave",
 				testEnvironments: "- Firefox",
+				technologies: "HTML",
 			}),
-		).toEqual({ usedTools: undefined, testEnvironments: ["Firefox"] });
+		).toEqual({
+			usedTools: undefined,
+			testEnvironments: ["Firefox"],
+			technologies: undefined,
+		});
 	});
 });

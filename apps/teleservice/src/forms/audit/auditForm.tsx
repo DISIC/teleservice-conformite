@@ -266,6 +266,19 @@ export const ToolsForm = withForm({
 						</form.AppField>
 					</Part>
 				)}
+				{showUsedTools && (
+					<Part readOnly={readOnly} title="Technologies" grid={false}>
+						<form.AppField name="technologies">
+							{(field) => (
+								<field.BulletListField
+									label="Liste des technologies utilisées pour la réalisation du site"
+									hintText="Une technologie par ligne, précédée d’un tiret. Exemple : « - HTML5 »"
+									readOnlyField={readOnly}
+								/>
+							)}
+						</form.AppField>
+					</Part>
+				)}
 				<Part readOnly={readOnly} title="Environnements de tests" grid={false}>
 					<form.AppField name="testEnvironments">
 						{(field) => (

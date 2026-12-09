@@ -84,6 +84,8 @@ export const AUDIT_SUB_SECTIONS: Record<
 				usedTools: "Liste des outils utilisés pour évaluer l’accessibilité",
 				testEnvironments:
 					"Liste des environnements utilisés pour évaluer l’accessibilité",
+				technologies:
+					"Liste des technologies utilisées pour la réalisation du site",
 			},
 			isApplicable: (d) => d.audit?.isRealised === true,
 		},

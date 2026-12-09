@@ -14,12 +14,14 @@ export function BulletListField(props: BulletListFieldProps) {
 	const { readOnlyField, label, ...rest } = props;
 	const field = useFieldContext<string>();
 	const value = field.state.value ?? "";
+	const items = parseBulletList(value);
 
 	if (readOnlyField) {
 		return (
 			<ReadOnlyField
 				label={label}
-				value={parseBulletList(value) ?? value.split("\n")}
+				value={items?.length === 0 ? "" : (items ?? value.split("\n"))}
+				placeholder="Non renseigné"
 			/>
 		);
 	}
