@@ -8,7 +8,7 @@ export default function PublishDeclarationCallOut() {
 			title="Publiez et centralisez vos déclarations d’accessibilité conformément aux exigences légales."
 			titleAs="p"
 			buttonProps={{
-				children: "Publier une déclaration",
+				children: "Déposer une déclaration",
 				priority: "secondary",
 				size: "small",
 				iconId: "ri-share-box-line",
