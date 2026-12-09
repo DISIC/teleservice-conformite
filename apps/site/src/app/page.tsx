@@ -9,6 +9,7 @@ import HighlightTiles, {
 import ReferentielCards, {
 	type ReferentielCard,
 } from "~/components/home/ReferentielCards";
+import { newWindowLinkProps } from "~/components/rgaa/helpers/markdown";
 import PageHero from "~/components/rgaa/PageHero";
 import { getReferentielStyle } from "~/components/rgaa/referentiels";
 import { StartDsfrOnHydration } from "~/dsfr-bootstrap";
@@ -103,7 +104,12 @@ export default function HomePage() {
 					description={
 						<>
 							La version 5 du RGAA n’est pas encore applicable.{" "}
-							<a href={RGAA4_URL}>Voir la version en vigueur</a>
+							<a
+								href={RGAA4_URL}
+								{...newWindowLinkProps("Voir la version en vigueur")}
+							>
+								Voir la version en vigueur
+							</a>
 						</>
 					}
 				/>

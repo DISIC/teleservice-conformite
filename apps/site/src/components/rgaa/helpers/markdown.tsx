@@ -49,13 +49,31 @@ export function toPlainText(source: string): string {
 const joinLines = (text: string, next: string) =>
 	text.endsWith("\n") ? text + next : `${text} ${next}`;
 
-export function renderMarkdownInline(text: string): ReactNode[] {
+// The DSFR marks a link opening a new window with its external icon; the title announces it to screen readers.
+export const newWindowLinkProps = (text: string) => ({
+	target: "_blank",
+	rel: "noopener external",
+	title: `${text} - nouvelle fenêtre`,
+});
+
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+
+export function renderMarkdownInline(
+	text: string,
+	options: { externalInNewWindow?: boolean } = {},
+): ReactNode[] {
 	const lines = text.replace(/\n+$/, "").split("\n");
 	if (lines.length > 1)
 		return lines.flatMap((line, index) => [
 			...(index > 0 ? [<br key={`br${index}`} />] : []),
-			<Fragment key={`line${index}`}>{renderMarkdownInline(line)}</Fragment>,
+			<Fragment key={`line${index}`}>
+				{renderMarkdownInline(line, options)}
+			</Fragment>,
 		]);
+	const linkProps = (href: string, linkText: string) =>
+		options.externalInNewWindow && isExternal(href)
+			? newWindowLinkProps(linkText)
+			: {};
 
 	const nodes: ReactNode[] = [];
 	let cursor = 0;
@@ -67,7 +85,7 @@ export function renderMarkdownInline(text: string): ReactNode[] {
 		if (start > cursor) nodes.push(text.slice(cursor, start));
 		if (linkText && href)
 			nodes.push(
-				<a key={`${start}`} href={href}>
+				<a key={`${start}`} href={href} {...linkProps(href, linkText)}>
 					{linkText}
 				</a>,
 			);
@@ -76,12 +94,12 @@ export function renderMarkdownInline(text: string): ReactNode[] {
 		else if (lang && spanText)
 			nodes.push(
 				<span key={`${start}`} lang={lang}>
-					{renderMarkdownInline(spanText)}
+					{renderMarkdownInline(spanText, options)}
 				</span>,
 			);
 		else if (autolink)
 			nodes.push(
-				<a key={`${start}`} href={autolink}>
+				<a key={`${start}`} href={autolink} {...linkProps(autolink, autolink)}>
 					{autolink}
 				</a>,
 			);
