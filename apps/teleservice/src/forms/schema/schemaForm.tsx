@@ -19,7 +19,7 @@ export const SchemaForm = withForm({
 					{(field) => (
 						<field.TextField
 							label="Nom du schéma pluriannuel"
-							hintText="Ce nom vous aidera à retrouver ce schéma (ex: « Schéma pluriannuel 2024-2026 »)"
+							hintText="Ce nom vous aidera à retrouver ce schéma (ex: Schéma pluriannuel 2024-2026)"
 							readOnlyField={readOnly}
 							required
 						/>
