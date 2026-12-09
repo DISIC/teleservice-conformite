@@ -155,7 +155,7 @@ export const AuditGeneralForm = withForm({
 											{(field) => (
 												<field.TextField
 													label="Service ou entité ayant réalisé l’audit"
-													hintText="Exemple : « Agence Audit », « Service de la Direction générale xxx »"
+													hintText="Exemple : Agence Audit, Service de la Direction générale xxx"
 													required
 												/>
 											)}
@@ -227,7 +227,7 @@ export const AuditGeneralForm = withForm({
 													Indiquez le pourcentage de critères du RGAA respectés
 													<br />
 													Format attendu : le nombre seul, sans le signe
-													pourcentage. Exemple : “83” ou “83,45”.
+													pourcentage. Exemple : 83 ou 83,45.
 												</>
 											}
 											nativeInputProps={{ min: 0, max: 100 }}
@@ -259,7 +259,7 @@ export const ToolsForm = withForm({
 								{(field) => (
 									<field.BulletListField
 										label="Liste des technologies utilisées pour la réalisation du site"
-										hintText="Une technologie par ligne, précédée d’un tiret. Exemple : « - HTML5 »"
+										hintText="Une technologie par ligne, précédée d’un tiret. Exemple : - HTML5"
 										readOnlyField={readOnly}
 									/>
 								)}
@@ -270,7 +270,7 @@ export const ToolsForm = withForm({
 								{(field) => (
 									<field.BulletListField
 										label="Liste des outils utilisés pour évaluer l’accessibilité"
-										hintText="Un outil par ligne, précédé d’un tiret. Exemple : « - NVDA »"
+										hintText="Un outil par ligne, précédé d’un tiret. Exemple : - NVDA"
 										readOnlyField={readOnly}
 										required
 									/>
@@ -284,7 +284,7 @@ export const ToolsForm = withForm({
 						{(field) => (
 							<field.BulletListField
 								label="Liste des environnements utilisés pour évaluer l’accessibilité"
-								hintText="Un environnement par ligne, précédé d’un tiret. Exemple : « - NVDA (Firefox) »"
+								hintText="Un environnement par ligne, précédé d’un tiret. Exemple : - NVDA (Firefox)"
 								readOnlyField={readOnly}
 								required
 							/>
@@ -329,9 +329,7 @@ export const CompliantElementsForm = withForm({
 									si elle ne peut pas être communiquée pour des raisons de
 									sécurité.
 									<br />
-									<em>
-										Exemple : « Accueil - https://www.nomdelapage/accueil »
-									</em>
+									<em>Exemple : Accueil - https://www.nomdelapage/accueil</em>
 								</>
 							}
 							readOnlyField={readOnly}
@@ -494,9 +492,9 @@ export const NonCompliantElementsForm = withForm({
 										Renseigner, pour chaque élément, son nom, la raison de la
 										dérogation et l’alternative accessible proposée.
 										<br />
-										Exemple : “- Carte IGN de la région, trop complexe et
-										couteux à rendre accessible. Alternative : Application
-										mobile avec lecture du relief”
+										Exemple : - Carte IGN de la région, trop complexe et couteux
+										à rendre accessible. Alternative : Application mobile avec
+										lecture du relief
 									</>
 								}
 								textArea
