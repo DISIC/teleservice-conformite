@@ -64,10 +64,10 @@ const HIGHLIGHTS: Highlight[] = [
 const CARD_DESCRIPTIONS: Record<ReferentielCard["id"], ReactNode> = {
 	web: "129 critères pour évaluer les services numériques utilisables à l’aide d’un navigateur web : site internet, intranet et extranet.",
 	mobile:
-		"105 critères pour évaluer les applications mobiles natives installées sur mobile ou tablette.",
+		"109 critères pour évaluer les applications mobiles natives installées sur mobile ou tablette.",
 	bureautique: (
 		<>
-			50 critères pour évaluer les documents bureautiques : formats DOC, DOCX,
+			51 critères pour évaluer les documents bureautiques : formats DOC, DOCX,
 			ODT et PDF.
 			<br />
 			Les formulaires PDF ne sont pas pris en compte.
