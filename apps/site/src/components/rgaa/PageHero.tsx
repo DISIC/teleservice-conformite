@@ -84,9 +84,7 @@ export default function PageHero(props: PageHeroProps) {
 						{description && (
 							<p className={classes.description}>
 								{typeof description === "string"
-									? renderMarkdownInline(description, {
-											externalInNewWindow: true,
-										})
+									? renderMarkdownInline(description)
 									: description}
 							</p>
 						)}

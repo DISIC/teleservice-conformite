@@ -57,22 +57,15 @@ export const newWindowLinkProps = (text: string) => ({
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 
-export function renderMarkdownInline(
-	text: string,
-	options: { externalInNewWindow?: boolean } = {},
-): ReactNode[] {
+export function renderMarkdownInline(text: string): ReactNode[] {
 	const lines = text.replace(/\n+$/, "").split("\n");
 	if (lines.length > 1)
 		return lines.flatMap((line, index) => [
 			...(index > 0 ? [<br key={`br${index}`} />] : []),
-			<Fragment key={`line${index}`}>
-				{renderMarkdownInline(line, options)}
-			</Fragment>,
+			<Fragment key={`line${index}`}>{renderMarkdownInline(line)}</Fragment>,
 		]);
 	const linkProps = (href: string, linkText: string) =>
-		options.externalInNewWindow && isExternal(href)
-			? newWindowLinkProps(linkText)
-			: {};
+		isExternal(href) ? newWindowLinkProps(linkText) : {};
 
 	const nodes: ReactNode[] = [];
 	let cursor = 0;
@@ -93,7 +86,7 @@ export function renderMarkdownInline(
 		else if (lang && spanText)
 			nodes.push(
 				<span key={`${start}`} lang={lang}>
-					{renderMarkdownInline(spanText, options)}
+					{renderMarkdownInline(spanText)}
 				</span>,
 			);
 		else if (autolink)
