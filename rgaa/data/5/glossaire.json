@@ -5,34 +5,64 @@
 	"source": "https://github.com/DISIC/teleservice-conformite/tree/main/rgaa/content",
 	"terms": [
 		{
-			"slug": "alternative-courte-et-concise",
-			"title": "Alternative courte et concise",
+			"slug": "alternative-a-script",
+			"title": "Alternative (à script)",
 			"referentiels": [
 				"web",
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Les conditions de restitution d’une alternative textuelle via des technologies d’assistance (par exemple une loupe d’écran) nécessitent qu’elle soit la plus courte possible. Une longueur maximale de 80 caractères est fortement recommandée ; elle limitera le nombre de manipulations nécessaires pour lire l’alternative par les utilisateurs de plages braille ou de loupes d’écran notamment."
+			"definition": "Sur le web, texte ou procédé associé au script via une technique appropriée et permettant de mettre à disposition une fonction ou un contenu similaire à celui proposé par script.\n\nNote : lorsqu’une alternative à un procédé ou une fonctionnalité JavaScript est proposée, le moyen d’y accéder doit être fourni par le site lui-même. Il peut s’agir d’un lien ou d’un bouton permettant d’accéder à une page alternative fonctionnant sans JavaScript ou permettant de remplacer le(s) composant(s) par un composant alternatif fonctionnant sans JavaScript par exemple."
 		},
 		{
-			"slug": "alternative-textuelle-image",
-			"title": "Alternative textuelle (image)",
+			"slug": "application-de-communication-orale-bidirectionnelle",
+			"title": "Application de communication orale bidirectionnelle",
 			"referentiels": [
 				"web",
 				"mobile",
 				"bureautique"
 			],
-			"definition": "« Nom accessible » restitué par les technologies d’assistance pour les éléments graphiques de type :\n\n- Image (balise `<img>` ou balise ouvrante possédant un attribut WAI-ARIA `role=\"img\"`) ;\n- Zone d’image réactive (balise `<area>`) ;\n- Bouton de type image (balise `<input>` avec l’attribut `type=\"image\"`) ;\n- Image objet (balise `<object type=\"image/…\">`) ;\n- Image vectorielle (balise `<svg>`) ;\n- Image bitmap (balise `<canvas>`) ;\n- Image embarquée (balise `<embed>`).\n\nDans le cas d’un élément graphique, le « nom accessible » est obtenu selon l’ordre suivant :\n\n- Passage de texte associé via l’attribut WAI-ARIA `aria-labelledby` pour les balises :\n  - `<img>` ;\n  - `<input type=\"image\">` ;\n  - `<svg>` ;\n  - `<object type=\"image/…\">` ;\n  - `<embed type=\"image/…\">` ;\n  - `<canvas>` ;\n  - balises possédant un attribut WAI-ARIA `role=\"img\"`.\n- Sinon, contenu de l’attribut WAI-ARIA `aria-label` pour les éléments :\n  - `<img>` ;\n  - `<area>` ;\n  - `<input type=\"image\">` ;\n  - `<svg>` ;\n  - `<object type=\"image/…\">` ;\n  - `<embed type=\"image/…\">` ;\n  - `<canvas>` ;\n  - balises ouvrantes possédant un attribut WAI-ARIA `role=\"img\"`.\n- Sinon, contenu de l’attribut `alt` pour les balises :\n  - `<img>` ;\n  - `<area>` ;\n  - `<input type=\"image\">`.\n- Sinon, contenu de l’attribut `title` pour les balises :\n  - `<img>` ;\n  - `<input type=\"image\">` ;\n  - `<object type=\"image/…\">` ;\n  - `<embed type=\"image/…\">`.\n\nCet ordre doit être utilisé pour déterminer ce qui constitue l’alternative textuelle.\n\nNéanmoins, en cas de support partiel de l’algorithme de calcul du « nom accessible », c’est la valeur réellement restituée par les technologies d’assistance utilisées dans l’environnement de test (ou « base de référence ») qu’il faudra considérer comme alternative textuelle.\n\nPar exemple :\n\n- En cas de présence conjointe d’un attribut WAI-ARIA `aria-label` et d’un attribut WAI-ARIA `aria-labelledby` sur une balise `<img>`, c’est le passage de texte référencé par l’attribut WAI-ARIA `aria-labelledby` qui doit être considérée comme alternative textuelle si le contenu du passage de texte est réellement restitué par les technologies d’assistance utilisées dans l’environnement de test ;\n- En cas de présence conjointe d’un attribut WAI-ARIA `aria-label` et d’un attribut `alt` sur une balise `<img>`, c’est le contenu de l’attribut WAI-ARIA `aria-label` qui doit être considéré comme alternative textuelle si le contenu de l’attribut WAI-ARIA `aria-label` est réellement restitué par les technologies d’assistance utilisées dans l’environnement de test.\n\nRéférence : <span lang=\"en\">[Accessible name and description calculation](https://www.w3.org/TR/html-aam-1.0/#accessible-name-and-description-computation)</span>.\n\nRGAA considère trois types d’alternatives textuelles liées à la nature de l’image :\n\n- Pour une image porteuse d’information, l’alternative textuelle apporte l’information nécessaire à la compréhension du contenu qu’elle véhicule ;\n- Pour une image de décoration, aucune alternative textuelle ne doit être restituée ;\n- Pour une image [CAPTCHA](https://accessibilite.numerique.gouv.fr/rgaa/glossaire#captcha) ou une [image-test](https://accessibilite.numerique.gouv.fr/rgaa/glossaire#image-test), l’alternative textuelle décrit seulement la nature et la fonction de l’image. En effet, l’alternative textuelle ne peut apporter l’information véhiculée par l’image sans rendre la fonction associée inopérante.\n\nNote 1 : pour une image [CAPTCHA](https://accessibilite.numerique.gouv.fr/rgaa/glossaire#captcha) l’alternative peut être, par exemple : « Code de sécurité anti-spam » ou « code pour vérifier que vous êtes un humain » ou toute autre alternative permettant à l’utilisateur de comprendre la nature et la fonction de l’image.\n\nNote 2 : pour un groupe d’images, par exemple un système de vote constitué de plusieurs images d’étoile, il est fortement conseillé d’utiliser soit la première image du groupe pour donner une alternative cohérente au groupe d’image (voir la [technique WCAG2.2 G196](https://www.w3.org/WAI/WCAG22/Techniques/general/G196)), soit une balise conteneur pourvue d’un rôle WAI-ARIA `img` et d’une alternative textuelle. Dans le premier cas, les autres images du groupe sont considérées comme des images de décoration. Dans le second cas, toutes les images du groupe sont considérées comme des images de décoration.\n\nNote 3 : pour les image-lien, l’alternative doit permettre de comprendre la fonction et la destination du lien ; ce cas est traité dans la thématique liens.\n\nNote 4 : pour les images vectorielles (balise `<svg>`) l’alternative textuelle pourrait se trouver aussi présente dans une balise `<title>` ou dans une balise `<text>` que cette dernière balise soit ou non visible, même si ce n’est pas le rôle dévolu à cet élément en SVG.\n\nNote 5 : l’utilisation de l’attribut `alt` étant la seule technique totalement supportée par les aides techniques il est recommandé de privilégier cette solution lors de la mise en œuvre d’une alternative à une balise `<img>`, `<area>` et `<input type=\"image\">`.\n\nNote 6 : bien que l’attribut `title` soit considéré comme une possibilité d’alternative textuelle à une image, son usage peut poser problème, notamment du fait qu’une image avec un attribut `alt` absent ou vide est considérée comme une image pourvue d’un `role=“présentation”` par WAI-ARIA : <https://www.w3.org/TR/html-aam-1.0/#details-id-54>. Il faut s’assurer que les assistances techniques présentes dans l’environnement de test retenu restituent correctement l’alternative proposée par l’attribut `title`."
+			"definition": "Les applications de communication orale bidirectionnelles sont des applications qui permettent à 2 personnes ou plus de parler simultanément. Par exemple, les applications web de visioconférence."
 		},
 		{
-			"slug": "bouton-formulaire",
-			"title": "Bouton (formulaire)",
+			"slug": "atteignable-et-activable-par-le-clavier-et-tout-dispositif-de-pointage",
+			"title": "Atteignable et activable par le clavier et tout dispositif de pointage",
 			"referentiels": [
 				"web",
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Élément d’un formulaire qui permet d’effectuer une action prédéfinie. Par exemple, le bouton de soumission d’un formulaire permet l’envoi au serveur des informations collectées pour leur traitement. L’intitulé d’un bouton doit décrire l’action qui résulte de son activation (par exemple : « Lancer votre recherche », « Envoyer votre message »).\n\nEn HTML, il y a trois types de boutons de formulaire :\n\n- Balise `<input>` de type `submit`, `reset` ou `button` ;\n- Balise `<input>` de type `image` ;\n- Balise `<button>`.\n\nIl est également possible de restituer un bouton à l’aide du rôle WAI-ARIA `button`.\n\nL’intitulé du bouton peut être de six types :\n\n- Le contenu du passage de texte associé au bouton via l’attribut WAI-ARIA `aria-labelledby` lorsqu’il est présent ;\n- Le contenu de l’attribut `aria-label` lorsqu’il est présent ;\n- Le contenu de l’attribut `alt` d’un bouton de type `image` ;\n- Le contenu de l’attribut `value` des boutons de type `submit`, `reset` ou `button` ;\n- Le contenu de la balise `<button>` ;\n- Le contenu de l’attribut `title` lorsqu’il est présent.\n\nNote importante : lorsque plusieurs de ces techniques sont présentes sur un même bouton, le calcul du « nom accessible », c’est-à-dire ce qui sera restitué, obéit à un ordre strict :\n\n- `aria-labelledby` ;\n- Sinon `aria-label` ;\n- Sinon `alt` pour le cas des <span lang=\"en\">input</span> `image` ;\n- Sinon `value` pour le cas des <span lang=\"en\">input</span> `submit`, `reset` ou `button` ;\n- Sinon contenu de la balise `<button>` ;\n- Sinon `title`.\n\nCet ordre doit être utilisé pour l’évaluation de la pertinence du « nom accessible » du bouton. Par exemple, même dans le cas de la présence d’un `title` et d’un passage de texte référencé par `aria-labelledby` sur le même bouton, c’est le passage de texte référencé par `aria-labelledby` qui doit être évalué.\n\nRéférence : <span lang=\"en\">[Accessible name and description calculation](https://www.w3.org/TR/html-aam-1.0/#accessible-name-and-description-computation)</span>.\n\nPar ailleurs, un « nom accessible » sera considéré comme non-pertinent s’il ne reprend pas le texte visible du bouton. Par exemple : `<button aria-label=\"confirmer la saisie\">valider la saisie</button>` sera considéré comme non conforme au critère 11.9."
+			"definition": "Un composant d’interface (lien, bouton…) est atteignable au clavier et par tout dispositif de pointage lorsque l’utilisateur peut prendre, indifféremment, le focus par un pointeur ou la touche tabulation ;\n\nUn composant d’interface (lien, bouton…) est activable au clavier et par tout dispositif de pointage lorsque l’utilisateur peut enclencher, indifféremment, l’action prévue par le composant d’interface par une pression du pointeur ou la touche entrée du clavier ;\n\nAttention : pour certains composants d’interface comme les sliders (bouton coulissant ou rotatif…), il n’est pas possible de contrôler le composant par la seule touche d’entrée. Dans ces situations, d’autres touches (comme les touches de direction) peuvent être utilisées. En particulier pour les éléments ayant un rôle WAI-ARIA correspondant à un motif de conception il est recommandé de considérer le document WAI-ARIA 1.1 Authoring Practices lors de leur implémentation.\n\nDans le référentiel, l’expression « contrôlable par le clavier et tout dispositif de pointage » se rapporte également à la présente définition.\n\nNote importante : le recours à certaines technologies peut rendre la gestion du focus trop complexe ou trop instable pour ne reposer que sur la tabulation, les touches de direction et la touche entrée. Dans ce cas, la mise à disposition de raccourcis clavier peut être la seule solution pour rendre le composant utilisable.\n\nLe critère ne peut être considéré comme conforme qu’à la condition que les raccourcis clavier utilisés soient correctement documentés, qu’ils soient fonctionnels et qu’ils respectent le critère 12.1.\n\nUn composant d’interface (lien, bouton…) est activable au clavier et par tout dispositif de pointage lorsque la personne utilisatrice peut enclencher, indifféremment, l’action prévue par le composant d’interface par une pression du pointeur ou de préférence par la ou les touches prévues par défaut dans les agents utilisateurs (par exemple Entrée, Espace)."
+		},
+		{
+			"slug": "audiodescription-synchronisee-media-temporel",
+			"title": "Audiodescription synchronisée (média temporel)",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Narration ajoutée à une piste sonore pour décrire les détails visuels importants qui ne peuvent être compris à partir de la piste sonore principale seulement.\n\nL’audiodescription d’une vidéo fournit de l’information à propos des actions, des personnages, des changements de scènes, du texte apparaissant à l’écran et d’autres contenus visuels.\n\nNote : dans une audiodescription standard, la narration est ajoutée durant les pauses qui existent dans le dialogue."
+		},
+		{
+			"slug": "boite-de-delimitation",
+			"title": "Boîte de délimitation",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Le plus petit rectangle englobant aligné sur l’axe horizontal à l’intérieur duquel se trouvent tous les points d’une forme. Pour les composants qui s’étendent sur plusieurs lignes dans le cadre d’une phrase ou d’un bloc de texte (comme les liens hypertextes), la boîte de délimitation est déterminée par la façon dont le composant apparaîtrait sur une seule ligne."
+		},
+		{
+			"slug": "cadre",
+			"title": "Cadre",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Sur le web, un élément HTML (balise `<frame>` ou `<iframe>`) permettant d’afficher un contenu dans la page web dans laquelle il est implémenté."
 		},
 		{
 			"slug": "captcha",
@@ -42,7 +72,127 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Un CAPTCHA est un test utilisé pour distinguer un utilisateur humain d’un ordinateur. Le test utilise souvent des images contenant du texte déformé, mélangé avec d’autres formes ou utilisant des jeux de couleur altérées, que l’utilisateur est invité à retaper. D’autres formes de CAPTCHA peuvent être basées sur des questions logiques ou des extraits sonores."
+			"definition": "Sigle de « Completely Automated Public Turing test to tell Computers and Humans Apart » (test public de Turing entièrement automatique ayant pour but de distinguer les humains des ordinateurs).\n\nUn CAPTCHA est un test utilisé pour distinguer une personne d’un ordinateur.\n\nCertaines formes de ces tests sont inutilisables par certaines personnes (sourdes-aveugles, limitations cognitives par exemple) et constituent des points bloquants rendant le service non conforme.\n\nPour satisfaire le critère 16.2, il est recommandé d'utiliser un CAPTCHA textuel simple qui sera constitué d’un libellé de question simple au format texte, visible et restitué aux technologies d’assistance, et pour la réponse d’un champ de saisie de formulaire associé. Le niveau de compréhension attendu ne dépassera pas le niveau de fin de classe de troisième de collège.\n\nQuelques ressources :\n\n- Le W3C fournit une documentation complète sur l’accessibilité de ce type de test : [Inaccessibility of CAPTCHA](https://www.w3.org/TR/turingtest/) (traduction non officielle : https://web.archive.org/web/20230228035726/http://www.yoyodesign.org/doc/w3c/turingtest-20051123/)\n- [Captcha et accessibilité : Les personnes handicapées ne sont pas des robots !](https://design.numerique.gouv.fr/articles/2024-11-28-captcha-et-accessibilite/)"
+		},
+		{
+			"slug": "caracteristique-biologique",
+			"title": "Caractéristique biologique",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Les méthodes d’identification des personnes utilisatrices ou de contrôle reposant sur des caractéristiques biologiques peuvent être, par exemple :\n\n- la reconnaissance d’empreintes digitales ;\n- la reconnaissance faciale ;\n- la reconnaissance vocale."
+		},
+		{
+			"slug": "caracteristique-essentielles-des-sous-titres",
+			"title": "Caractéristique essentielles des sous-titres",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Il est possible d’appliquer des effets de présentation aux sous-titres (position, couleur des textes, style, police, etc.) afin de véhiculer une information aux personnes utilisatrices (par exemple, identifier la personne qui parle). Ces caractéristiques sont essentielles pour la compréhension des sous-titres par les personnes utilisatrices et doivent être conservées au cours des processus de transformation (envoi ou enregistrement de la vidéo, par exemple) si elles sont présentes dans la limite des possibilités techniques."
+		},
+		{
+			"slug": "champ-de-formulaire",
+			"title": "Champ de formulaire",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Composant permettant à la personne utilisatrice d’interagir avec l’interface. Les champs de formulaire regroupent une grande variété de types de champ :\n\n- des champs de saisie libre ;\n- des cases à cocher ou des boutons radio ;\n- des listes de sélection ;\n- des champs spécifiques comme des champs de saisie de date, etc ;\n- des éléments de restitution (balise output, barre de progression, etc).\n\nSur le web, les composants suivants ne sont pas considérés comme des champs de formulaires :\n\n- input type=\"submit\" ;\n- input type=\"reset\" ;\n- input type=\"hidden\" ;\n- input type=\"image\" ;\n- input type=\"button\" ;\n- button ;\n- attribut WAI-ARIA role=\"button\"."
+		},
+		{
+			"slug": "champs-de-meme-nature",
+			"title": "Champs de même nature",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Dans un formulaire, ensemble des champs pouvant être regroupés par la nature des informations attendues. Le regroupement vise à identifier les champs devant être traités comme un ensemble.\n\nExemples :\n\n- Trois champs successifs pour saisir une date (jour/mois/année) ;\n- Champs successifs pour un numéro de téléphone ;\n- Un bloc destiné à saisir l’identité et l’adresse de l’utilisateur, lorsque le formulaire contient plusieurs blocs de contact ;\n- Un ensemble de boutons radio ou de cases à cocher qui se rapportent à une question.\n\nCes champs doivent être regroupés lorsque les **i**ntitulés de label ne sont pas suffisants pour informer l’utilisateur que les champs font partie d’un regroupement."
+		},
+		{
+			"slug": "changement-brusque-de-luminosite-ou-effet-de-flash",
+			"title": "Changement brusque de luminosité ou effet de flash",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Alternance de luminance relative qui peut causer des crises chez certaines personnes si leur taille est suffisamment importante dans une gamme de fréquences spécifiques."
+		},
+		{
+			"slug": "changement-de-contexte",
+			"title": "Changement de contexte",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Changements majeurs dans le contenu d’un document qui peuvent désorienter la personne utilisatrice s’ils surviennent sans qu’elle les perçoive.\n\nLes changements de contexte comprennent les changements :\n\n- d’agent utilisateur ;\n- d’espace de restitution ;\n- de focus ;\n- de contenu qui modifie la signification du document.\n\nNote : Un changement de contenu n’est pas toujours un changement de contexte. Un changement dans le contenu comme le déploiement d’une arborescence, un menu dynamique ou un déplacement de tabulation ne change pas nécessairement le contexte à moins qu’il ne change aussi l’un des éléments énumérés ci-dessus (le focus, par exemple).\n\nPar exemple, l’ouverture d’une nouvelle fenêtre, le déplacement du focus sur un composant différent, le déplacement vers une nouvelle page (y compris tout ce qui, pour l’utilisateur, aurait l’air d’un déplacement vers une autre page) ou la réorganisation significative du contenu d’une page sont autant d’illustrations d’un changement de contexte."
+		},
+		{
+			"slug": "changement-de-langue",
+			"title": "Changement de langue",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "L’indication des changements de langue est nécessaire pour indiquer aux technologies d’assistance de modifier la restitution vocale d’un élément.\n\nSur le web, les changements de langue concernent tous les contenus, y compris les valeurs de certains attributs comme alt ou aria-label.\n\nNote 1 : il n’est pas possible d’indiquer des changements de langue dans une valeur d’attribut elle-même.\n\nNote 2 : Lorsque l’attribut contient plusieurs passages de texte dans des langues différentes, le critère est non applicable."
+		},
+		{
+			"slug": "code-de-langue",
+			"title": "Code de langue",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Codes de 2 ou 3 caractères respectant le BCP 47 de l’IETF permettant d’indiquer la langue d’un document ou d’un passage de texte. L’indication du code de langue est constituée de deux parties séparées par un tiret sur le modèle lang=\"[code]-[option]\".\n\n- [code] représente un code de langue valide sur 2 ou 3 caractères ;\n- [option] est une indication laissée à l’appréciation de l’auteur.\n\nLorsqu’un code de pays est utilisé comme option, il peut servir à indiquer une régionalisation de la langue, l’indication “en-us” indique la langue américaine, par exemple. L’indication du code de langue ne concerne que la partie [code] avant le tiret."
+		},
+		{
+			"slug": "communication-ecrite-en-temps-reel",
+			"title": "Communication écrite en temps réel",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "La communication écrite en temps réel (Real-time text, RTT) est un mode de communication écrite qui permet aux personnes interlocutrices de lire le texte en train d’être écrit par la personne expéditrice, sans attendre qu’elle valide (par exemple, avec la touche entrée).\n\nLes outils d’éditions collaboratifs (par exemple, les suites bureautiques en ligne) sont un exemple du principe de fonctionnement de la communication écrite en temps réel : les différents personnes utilisatrices peuvent voir les textes écrits et modifiés par chacun au moment même de l’application des modifications aux textes. Ce fonctionnement est très différent d’un système de conversation en ligne courant (comme les messageries instantanées), qui ne transmet un message écrit aux personnes interlocutrices qu’à l’activation d’une touche ou d’un bouton (par exemple, la touche entrée).\n\nExemple de communication écrite en temps réel intégrée à une plateforme : [Answer or make RTT or TTY calls from iPhone](https://support.apple.com/en-us/HT207033)."
+		},
+		{
+			"slug": "compatible-avec-les-technologies-d-assistance",
+			"title": "Compatible avec les technologies d’assistance",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Pour être compatible avec les technologies d’assistance, un contenu ou une fonctionnalité doit être exposé via une API d’accessibilité.\n\nLa vérification de la compatibilité avec les technologies d’assistance nécessite de réaliser un certain nombre de tests spécifiques à la technologie utilisée, par exemple :\n\n- Vérifier le nom, le rôle, le paramétrage et les changements d’états des composants d’interface ;\n- Vérifier que la restitution d’un composant d’interface est correcte pour la ou les technologies d’assistance utilisées."
+		},
+		{
+			"slug": "composant-d-interface",
+			"title": "Composant d’interface",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Un composant d’interface est un élément avec lequel la personne utilisatrice peut interagir, par exemple un bouton, un lien, une zone de saisie. Certains composants peuvent être plus complexes comme un menu, une fenêtre de dialogue ou un système d’onglets.\n\nPour le web, un composant d’interface peut être basé sur des éléments natifs de HTML ou développés en utilisant JavaScript et WAI-ARIA. Lors de l’implémentation d’un composant d’interface correspondant à un motif de conception, il est recommandé de s’appuyer sur le document [WAI-ARIA 1.1 Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/)."
+		},
+		{
+			"slug": "comprehensible-ordre-de-lecture",
+			"title": "Compréhensible (ordre de lecture)",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Un contenu compréhensible est lisible (l’ordre des éléments est logique) et cohérent (l’enchaînement de la lecture est cohérent)."
 		},
 		{
 			"slug": "contenu-alternatif",
@@ -52,7 +202,117 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Contenu venant se substituer à un autre apportant la même information mais pouvant être présenté de façon différente. Ce contenu peut être de forme textuelle mais également être lui-même structuré à l’aide de balises. Un contenu alternatif devra respecter l’ensemble des critères du RGAA qui lui sont applicables pour être considéré comme une alternative accessible à l’élément qu’il remplace. Exemple : un tableau de données peut être le contenu alternatif d’une image bitmap (balise `<canvas>`) affichant un graphique statistique."
+			"definition": "Un contenu compréhensible est lisible (l’ordre des éléments est logique) et cohérent (l’enchaînement de la lecture est cohérent)."
+		},
+		{
+			"slug": "contenu-cryptique",
+			"title": "Contenu cryptique",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Contenu écrit à l’aide de caractères détournés. Par exemple, des émoticônes, des figures écrites avec des caractères, des caractères symboles ou des textes écrits avec des caractères mathématiques sont considérés comme des contenus cryptiques. La syntaxe cryptique fait référence à des mots ou des phrases qui utilisent des caractères ou des effets de casse de manière inappropriée (leetspeak) ou qui détournent des caractères de leurs usages habituels, comme l’emploi de majuscule, de chiffres ou de caractères spéciaux dans le corps d’un mot.\n\nQuelques exemples :\n\n- émoticône : :) (sourire), ^^ (sourire les yeux plissés), O_o (interloqué) ;\n- syntaxe cryptique : 1n4cc3ss1bl3 (inaccessible) ;\n- caractères mathématiques ressemblant à des lettres : 𝒉𝒆𝒍𝒍𝒐 (hello) ;\n- émojis : ♥ (émoji cœur).\n\nNote 1 : Certains émojis sont restitués par les lecteurs d’écran qui disposent de leurs propres alternatives. Un emoji sera considéré conforme, sans implémentation complémentaire, lorsque l’alternative restituée sur l’ensemble de la base de référence est pertinente au regard du contexte.\n\nNote 2 : les « hashtags » (« #Emploi ») ou les URL (https://www.site.sample.com) ne sont pas considérés comme des contenus cryptiques."
+		},
+		{
+			"slug": "contenu-linearise",
+			"title": "Contenu linéarisé",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Ordre de restitution des contenus de tableau de présentation lorsque ces contenus sont parcourus cellule par cellule."
+		},
+		{
+			"slug": "contenu-non-textuel",
+			"title": "Contenu non textuel",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Tout contenu qui n'est pas une suite de caractères déterminée par un programme informatique ou suite de caractères sans signification dans aucune langue.\n\nNote : cela inclut l'art ASCII (qui est un dessin à base de caractères), les émoticônes, l'écriture « leetspeak » (qui utilise la substitution de caractères) et les images représentant du texte."
+		},
+		{
+			"slug": "contenu-visible",
+			"title": "Contenu visible",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Un contenu est visible lorsqu’il est apparent sur le document, au chargement ou après l’activation d’un composant (par exemple, l’affichage d’une fenêtre modale ou d’un sous-menu).\n\nLe [test 10.2.1](https://accessibilite.public.lu/fr/raweb1.1/criteres.html#test-10-2-1) demande à ce que le contenu visible soit accessible aux technologies d’assistance. Cela signifie que tout contenu visible qui serait implémenté au travers d’une méthode qui nativement ne dispose pas de moyen pour fournir d’alternative devrait être accompagné d’une méthode secondaire pour fournir cette alternative.\n\nNote : la pratique qui consiste à gérer des images en propriété de fond d’éléments est formellement déconseillée, même si elle est accompagnée d’un texte caché. L’absence de ce texte caché invalide le critère."
+		},
+		{
+			"slug": "contexte-du-lien",
+			"title": "Contexte du lien",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Le contexte du lien représente les informations supplémentaires qui peuvent être mises en relation par un programme informatique avec l’intitulé du lien. Les informations de contexte qui permettent de compléter l’intitulé du lien sont les suivantes :\n\n- Le contenu de la phrase dans laquelle le lien texte est présent ;\n- Le contenu du paragraphe dans lequel le lien texte est présent ;\n- Le contenu de l’item de liste ou le contenu d’un item de liste parent dans lequel le lien texte est présent ;\n- Le contenu du titre précédent le lien texte ;\n- Le contenu de la ou les cellule(s) d’en-tête de tableau associée(s) à la cellule de donnée dans laquelle le lien texte est présent ;\n- Le contenu de la cellule de donnée dans laquelle le lien texte est présent.\n\nNote 1 : l’un des 6 contextes de lien combiné à l’intitulé du lien doit permettre de comprendre la fonction et la destination du lien.\n\nNote 2 : RGAA considère qu’une adresse e-mail de type xxx@xxx.yyy est un texte de lien suffisant pour comprendre la fonction du lien et ne requiert pas de signaler plus explicitement l’action."
+		},
+		{
+			"slug": "contraste",
+			"title": "Contraste",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "La norme distingue plusieurs tailles de textes à évaluer, chaque taille relevant d’un seuil de contraste. Ces tailles sont évaluées en pixel ou en point. Plus un texte est grand (supérieur à 18,5px avec effet de graisse ou 24px sans effet de graisse) moins le rapport requis est élevé (3:1) :\n\n- un texte en taille normale est un texte d’une taille calculée de moins de 24px sans effet de graisse ou de moins de 18,5px avec effet de graisse ;\n- un texte de grande taille est un texte d’une taille calculée de 24px ou plus sans effet de graisse ou de moins 18,5px ou plus avec effet de graisse.\n\nSource : [Formule de calcul de la luminance relative](https://www.w3.org/Translations/WCAG22-fr/#dfn-relative-luminance)."
+		},
+		{
+			"slug": "controle-a-bascule",
+			"title": "Contrôle à bascule",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Un contrôle à bascule est un contrôle qui peut avoir 2 ou 3 états, et donc l’état défini par la personne utilisatrice est persistant jusqu’au prochain d’état. Cela peut être un contrôle de verrouillage de l’écran (l’écran est soit allumé soit éteint), un contrôle permettant d’activer ou désactiver les notifications d’une application.\n\nExemples de contrôles à bascule :\n\n- une case à cocher ;\n- un bouton radio ;\n- un bouton qui peut avoir un état activé ou désactivé."
+		},
+		{
+			"slug": "controle-contenu-en-mouvement-ou-clignotant",
+			"title": "Contrôle (contenu en mouvement ou clignotant)",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Possibilité pour la personne utilisatrice de contrôler l’affichage ou la lecture d’un contenu en mouvement ou clignotant au moyen de tous les dispositifs de pointage (toucher, clavier, souris, etc.).\n\nTous les contenus en mouvement, à l’exception des médias temporels pris en charge par la thématique Multimédia, sont concernés : les éléments graphiques animés, les contenus en mouvement par exemple.\n\nNote 1 **:** lorsque c’est approprié, la méthode de contrôle devrait être disponible comme premier élément du document.\n\nNote 2 : la méthode de contrôle du contenu en mouvement ou clignotant doit permettre à la personne utilisatrice d’interagir avec le reste de l’application. En conséquence, l’arrêt ou la mise en pause via un événement déclenché uniquement sur la prise de focus ne permet pas de valider le critère.\n\nNote 3 **:** dans certains cas, le mouvement fait partie intégrante du composant et il n’est pas possible d’en donner le contrôle à la personne utilisatrice, par exemple une barre de progression dont la fonction est d’indiquer par un mouvement la progression d’un événement comme un téléchargement. Dans ce cas, le critère est non applicable.\n\nNote 4 : Le fait que l’animation s’arrête lorsque l’utilisateur passe le pointeur ou déplace le focus clavier sur le composant (et reprend dès que l’utilisateur déplace le pointeur ou le focus clavier ailleurs sur la page) n’est pas un « mécanisme permettant de contrôler le contenu en mouvement ou clignotant », car cela rendrait la page inutilisable pendant ce temps."
+		},
+		{
+			"slug": "controle-de-la-consultation-d-un-media-temporel",
+			"title": "Contrôle de la consultation (d’un média temporel)",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Possibilité pour l’utilisateur de contrôler la consultation d’un média temporel par le clavier et tout dispositif de pointage, au moins.\n\nLes fonctionnalités obligatoires de contrôle de la consultation sont :\n\n- lecture ;\n- pause ou stop ;\n- activation / désactivation du son présent ;\n- activation / désactivation de l’audiodescription présente ;\n- activation / désactivation des sous-titres présents."
+		},
+		{
+			"slug": "controle-de-saisie",
+			"title": "Contrôle de saisie",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Ensemble des processus qui permettent de prévenir la personne utilisatrice :\n\n- des champs obligatoires ;\n- des indications de type ou de format attendus ;\n- des erreurs de saisie dans un formulaire."
+		},
+		{
+			"slug": "controle-son-declenche-automatiquement",
+			"title": "Contrôle (son déclenché automatiquement)",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Possibilité pour l’utilisateur d’arrêter ou de relancer un son déclenché automatiquement.\n\nNote : la méthode de contrôle du son devrait être disponible comme premier élément de la page."
 		},
 		{
 			"slug": "correctement-restitue-par-les-technologies-d-assistance",
@@ -62,7 +322,17 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Lorsqu’un critère, un test ou une condition de test demande de vérifier la restitution d’un dispositif, il faut s’assurer que ladite restitution est compatible avec l’accessibilité.\n\nLe test consiste à vérifier que la restitution est pertinente pour au moins une des combinaisons de l’environnement de test (ou « base de référence ») utilisé pour déclarer qu’un élément, un dispositif ou une alternative est « compatible avec l’accessibilité ».\n\nPar exemple : le test 1.3.8 demande de vérifier que l’alternative d’une image bitmap (balise `<canvas>`) porteuse d’information est correctement restituée.\n\nOn procède alors à un test avec les outils de l’environnement de test défini pour le site.\n\nSi on constate que l’alternative est correctement restituée, le test est validé."
+			"definition": "Lorsqu’un critère, un test ou une condition de test demande de vérifier la restitution d’un dispositif, il faut s’assurer que ladite restitution est compatible avec l’accessibilité.\n\nLe test consiste à vérifier que la restitution est pertinente pour au moins une des combinaisons de l’environnement de test (ou « base de référence ») utilisé pour déclarer qu’un élément, un dispositif ou une alternative est « compatible avec l’accessibilité ».\n\nPar exemple : le test 1.3.7 demande de vérifier que l’alternative d’une image bitmap (balise `<canvas>`) porteuse d’information est correctement restituée.\n\nOn procède alors à un test avec les outils de l’environnement de test défini pour le site.\n\nSi on constate que l’alternative est correctement restituée, le test est validé."
+		},
+		{
+			"slug": "couleur-d-arriere-plan-contigue-et-couleur-contigue",
+			"title": "Couleur d’arrière-plan contiguë et couleur contiguë",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Couleur d’arrière-plan contigüe : couleur d’arrière-plan directement en contact avec le bord extérieur du composant d’interface ou de l’[élément graphique](https://accessibilite.numerique.gouv.fr/rgaa/glossaire#element-graphique).\n\nExemples :\n\n- Pour un bouton blanc avec une bordure bleue sur un fond blanc, le fond blanc à l’extérieur de la bordure bleue correspond à la couleur d’arrière-plan contigüe ;\n- Pour un bouton rouge sur fond blanc, le fond blanc à l’extérieur du rouge correspond à la couleur d’arrière-plan contigüe ;\n- Pour un bouton blanc avec une bordure verte qui devient noire à la prise de focus et au survol, le fond blanc à l’extérieur de la bordure verte de l’état par défaut et de la bordure noire de l’état au survol et au focus correspond à la couleur d’arrière-plan contigüe.\n\nCouleur contigüe : couleur directement en contact avec une autre couleur. Exemple dans un panneau de « sens interdit » le rouge du panneau est la couleur contigüe au trait blanc au centre du panneau.\n\nNote 1 : dans le cas de la présence d’un dégradé, c’est la couleur contigüe la moins contrastée du dégradé qui sera à considérer comme la couleur contigüe ou couleur d’arrière-plan contigüe.\n\nNote 2 : dans le cas de la présence de plusieurs couleurs, c’est l’ensemble des couleurs qui seront à considérer comme couleur contigüe ou couleur d’arrière-plan contigüe."
 		},
 		{
 			"slug": "description-detaillee-image",
@@ -72,17 +342,197 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Contenu associé à une image en complément de son alternative textuelle afin de décrire en totalité l’information véhiculée par l’image. La description détaillée peut être associée à l’image via :\n\n- Un attribut `longdesc` qui contient l’adresse d’une page ou d’un emplacement dans la page contenant la description détaillée ;\n- Une référence à une description détaillée adjacente à l’image dans l’alternative textuelle ;\n- Un [lien ou un bouton adjacent](https://accessibilite.numerique.gouv.fr/rgaa/glossaire#lien-ou-bouton-adjacent) qui permet d’accéder à la description détaillée dans la page ou dans une autre page ;\n- Un ou plusieurs passages de texte identifiés par un id et liés par un attribut WAI-ARIA `aria-describedby` sur le modèle `aria-describedby=\"ID1 ID2 ID3…\"`.\n\nNote 1 : Si le support de l’attribut `aria-describedby` fait défaut, il est possible d’utiliser un ou plusieurs passages de texte identifiés par un `id` et liés par un attribut WAI-ARIA `aria-labelledby` à la suite de l’alternative textuelle.\n\nNote 2 : Pour assurer une compatibilité maximum avec les agents utilisateurs, notamment Internet Explorer 11, il est recommandé d’implémenter un `tabindex=\"-1\"` sur les balises qui contiennent un passage de texte et qui ne sont pas des éléments interactifs (bouton, liens, éléments de formulaires, etc.)."
+			"definition": "Contenu associé à une image en complément de son alternative textuelle afin de décrire en totalité l’information véhiculée par l’image. La description détaillée peut être associée à l’image via :\n\n- Une référence à une description détaillée adjacente à l’image dans l’alternative textuelle ;\n- Un [lien ou un bouton adjacent](https://accessibilite.numerique.gouv.fr/rgaa/glossaire#lien-ou-bouton-adjacent) qui permet d’accéder à la description détaillée dans la page ou dans une autre page.\n\nPour le web, un ou plusieurs passages de texte identifiés par un id et liés par un attribut WAI-ARIA aria-describedby sur le modèle aria-describedby=\"ID1 ID2 ID3…\".\n\nNote 1 : Si le support de l’attribut aria-describedby fait défaut, il est possible d’utiliser un ou plusieurs passages de texte identifiés par un id et liés par un attribut WAI-ARIA aria-labelledby à la suite de l’alternative textuelle."
 		},
 		{
-			"slug": "image-de-decoration",
-			"title": "Image de décoration",
+			"slug": "document",
+			"title": "Document",
 			"referentiels": [
 				"web",
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Image n’ayant aucune fonction et ne véhiculant aucune information particulière par rapport au contenu auquel elle est associée.\n\nExemples :\n\n- Une image précédant chaque item d’une liste ;\n- Une image servant à caler la mise en page ;\n- Une image de coin arrondie pour habiller un bloc d’information ;\n- Une image d’illustration n’apportant aucune information nécessaire à la compréhension du texte auquel elle est associée.\n\nNote : les balises possédant un attribut WAI-ARIA `role=\"img\"` ne peuvent faire office d’image de décoration qu’à la condition qu’elles possèdent un attribut WAI-ARIA `aria-hidden=\"true\"`."
+			"definition": "Tout élément d'un service numérique.\n\nUn document peut être tout aussi bien une page web, un écran d'une application mobile ou un document bureautique."
+		},
+		{
+			"slug": "documentation",
+			"title": "Documentation",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "La documentation d’un service numérique ou d’un service d’assistance peut être :\n\n- une **page** d’aide ;\n- une [déclaration d’accessibilité](https://accessibilite.public.lu/fr/obligations.html#d%C3%A9claration-d%E2%80%99accessibilit%C3%A9) ;\n- tout autre contenu qui fait office de documentation (document PDF, page HTML externe lisible dans un navigateur web)."
+		},
+		{
+			"slug": "element-graphique",
+			"title": "Élément graphique",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Élément faisant appel à une représentation visuelle telle que des images, des pictogrammes, des caractères textuels utilisés comme symboles ou des graphiques.\n\nCet élément peut être composé d’une ou plusieurs parties dont la visibilité est nécessaire à sa compréhension (par exemple chaque point sur chaque ligne d’un graphique de statistiques)."
+		},
+		{
+			"slug": "element-graphique-legende",
+			"title": "Élément graphique légendé",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Lorsqu’un texte, adjacent à un élément graphique, contient des informations sur l’élément graphique (par exemple un copyright, une date, une autrice…) ou est destiné à compléter les informations apportées par l’élément graphique (par exemple un texte associé à une image dans une galerie d’images), on parle d’élément graphique légendé.\n\nLorsqu’un élément graphique est légendé, il est nécessaire d’associer la légende à l’élément graphique, de telle sorte que les technologies d’assistance puissent traiter l’élément graphique et sa légende comme un ensemble unique."
+		},
+		{
+			"slug": "en-tete-de-colonne-ou-de-ligne",
+			"title": "En-tête de colonne ou de ligne",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Contenu d’une cellule dans un tableau de données (la première cellule d’une colonne ou d’une ligne, généralement) qui sert d’intitulé pour la totalité ou une partie des cellules de la colonne (ou groupe de colonnes) ou de la ligne (ou groupe de colonnes). Une colonne ou une ligne peut contenir plusieurs en-têtes (en-tête intermédiaire)."
+		},
+		{
+			"slug": "ensemble-de-pages",
+			"title": "Ensemble de pages",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Pages web liées les unes aux autres par des liens et constituant un ensemble cohérent à l’intérieur d’un site web. Par exemple, les pages d’une rubrique spécifique, les pages d’un blog, les pages d’administration d’un compte client sont autant d’ensembles de page.\n\nNote : la page d’accueil d’un site web peut constituer, à elle seule, un « ensemble de pages » du fait de son unicité."
+		},
+		{
+			"slug": "environnement-maitrise",
+			"title": "Environnement maîtrisé",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Tout environnement dans lequel l’accès à l’information, les technologies, les conditions d’utilisation et le profil des personnes utilisatrices peuvent être connus et maîtrisés. Les principaux éléments dont la maîtrise est essentielle sont :\n\n- Le type et la version des navigateurs ;\n- Les technologies supportées, leur version et leur activation (JavaScript, WAI-ARIA, …) ;\n- Les technologies d’assistance et tout dispositif utilisé de manière spécifique par les personnes utilisatrices handicapées ;\n- Les systèmes d’exploitation et les APIs d’accessibilité supportées ;\n- La formation des personnes utilisatrices de technologies d’assistance à l’utilisation de tout dispositif particulier (interface, application en ligne…).\n\nLes personnes autrices et les administratrices doivent garantir la compatibilité des technologies utilisées et de leurs usages par les personnes utilisatrices et leurs technologies (y compris les technologies d’assistance). \\\nLes services d’information, les sites Web et les applications mobiles, quel que soit leur statut, qui offrent un accès public ne peuvent pas être considérés comme des environnements maîtrisés."
+		},
+		{
+			"slug": "etiquette-de-champ-de-formulaire",
+			"title": "Étiquette de champ de formulaire",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Texte à proximité du champ de formulaire décrivant la nature, le type ou le format des informations attendues."
+		},
+		{
+			"slug": "feuille-de-style",
+			"title": "Feuille de style",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Ensemble des styles d’un document.\n\nPour le web, le langage CSS destiné à la mise en forme des éléments du contenu (exemples : couleur du fond de la page, taille / police / couleur des caractères, positionnement de l’information dans la page web…). Les styles CSS peuvent être externes (fichier CSS), embarqués (déclarés dans l’en-tête de la page) ou en ligne (déclarés via l’attribut style d’une balise).\n\nPour la bureautique, les styles sont utilisés pour la mise en forme et pour la structure sémantique du document."
+		},
+		{
+			"slug": "fonctionnalite-d-accessibilite",
+			"title": "Fonctionnalité d'accessibilité",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Exemples de fonctionnalité d’accessibilité :\n\n- un dispositif permettant de charger une palette de couleurs plus contrastées pour les personnes utilisatrices ;\n- un dispositif d’agrandissement de taille des caractères ;\n- un composant permettant d’accéder à une version en langage simplifié ;\n- des gestes ou mouvements d’appareil qui déclenchent des fonctionnalités.\n- certaines technologies d’assistance proposent :\n  - une fonctionnalité qui permet une navigation rapide entre des éléments d’un même type (titre, lien, région, etc.) ;\n  - des raccourcis clavier spéciaux, des gestes ou des commandes vocales.\n\nNote : certaines plateformes permettent de définir des éléments de navigation rapide spécifique à une application."
+		},
+		{
+			"slug": "fonctionnalites-principales-d-un-media-temporel",
+			"title": "Fonctionnalités principales (d'un média temporel)",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Les fonctionnalités principales de contrôle sont les fonctionnalités de base d’un lecteur multimédia : lecture, pause, stop, contrôle du son."
+		},
+		{
+			"slug": "fonctionnalites-vocales",
+			"title": "Fonctionnalités vocales",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Dans un système de communication orale (téléphonie par exemple), des fonctionnalités peuvent être mises à disposition, par exemple :\n\n- une messagerie vocale (répondeur) ;\n- un standard téléphonique automatique qui demande d’énoncer un chiffre entre 1 et 4 pour être redirigé vers un service ;\n- ou tout autre serveur vocal interactif."
+		},
+		{
+			"slug": "forme-complexe",
+			"title": "Forme complexe",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Il s’agit des contenus comme des diagrammes ou des schémas créés par les outils de dessin, de génération de schéma et de diagramme proposés par les outils d’édition bureautique.\n\n**Note au sujet des outils de génération automatique de formes complexes** : certains outils d’édition bureautique proposent des composants permettant de générer des schémas automatiques. Ces composants ne devraient pas être utilisés, car leur restitution n’est généralement pas satisfaisante. Une solution consiste à les remplacer par des images."
+		},
+		{
+			"slug": "formulaire",
+			"title": "Formulaire",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Le formulaire est un moyen d'interaction entre une personne et un site web ou une application mobile. Il permet à la personne utilisatrice d'envoyer des données au site web ou à l’application mobile.\n\nUn formulaire est composé d'un ou plusieurs éléments tels que zone de texte, champ de sélection, bouton, case à cocher ou bouton radio. La plupart du temps, ces éléments sont associés à un libellé qui décrit leur rôle."
+		},
+		{
+			"slug": "geste-simples",
+			"title": "Geste simples",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Un geste simple implique un contact unique du dispositif de pointage. Il peut s’agir d’une pression simple, double ou prolongée, ou d’un simple ou double clic."
+		},
+		{
+			"slug": "gestes-complexes",
+			"title": "Gestes complexes",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Un geste complexe peut être un geste multipoints ou un geste basé sur un tracé ou plus rarement les deux.\n\n(exemple : un geste avec deux doigts sur l’écran pour zoomer ou dézoomer une carte ou une action de glisser-déposer)"
+		},
+		{
+			"slug": "ignore-par-les-technologies-d-assistance",
+			"title": "Ignoré par les technologies d’assistance",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "La restitution d’éléments comme des éléments graphiques de décoration qui n’apportent pas d’information pertinente peut créer des conditions de consultation complexes en surchargeant d’informations inutiles la restitution par les technologies d’assistance.\n\nIl est donc important de pouvoir empêcher la restitution de ces éléments. La plupart des API d’accessibilité possèdent des propriétés ou des méthodes permettant d’empêcher la restitution de ce type d’élément."
+		},
+		{
+			"slug": "image-decorative",
+			"title": "Image décorative",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Image n’ayant aucune fonction et ne véhiculant aucune information particulière par rapport au contenu auquel elle est associée.\n\nExemples :\n\n- Une image précédant chaque item d’une liste ;\n- Une image servant à caler la mise en page ;\n- Une image d’illustration n’apportant aucune information nécessaire à la compréhension du texte auquel elle est associée.\n\nNote 1 : Les images décoratives ayant un attribut WAI-ARIA role=\"img\" doivent avoir un attribut WAI-ARIA aria-hidden=\"true\".\n\nNote 2 : L’image est déclarée « décorative » (par exemple dans Microsoft Office ou LibreOffice) ou « artefact » (Acrobat Pro), de telle sorte qu’elle ne fait pas partie du contenu mis à disposition pour la restitution."
+		},
+		{
+			"slug": "image-informative",
+			"title": "Image informative",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Image qui véhicule une information nécessaire à la compréhension du contenu auquel elle est associée.\n\nNote 1 : lorsque l’image est le seul contenu d’un lien, son alternative est l’intitulé du lien. Dans ce cas, l’alternative de l’image devrait être évaluée avec la thématique « Liens ».\n\nNote 2 : Lorsqu’un bouton de formulaire, inséré avec l’élément `<button>`, ne contient qu’une image (balise `<img>`, `<object>`, `<embed>`, `<canvas>` ou `<svg>`), l’alternative de l’image est l’intitulé du bouton. Deux cas peuvent se présenter :\n\n- Le bouton est contrôlé par son type, par exemple, le type submit ou reset, et fait partie d’un formulaire. Dans ce cas, le bouton image doit être évalué avec la thématique « Formulaires » ;\n- Le bouton est contrôlé par un dispositif JavaScript. Dans ce cas, le bouton image doit être évalué avec la thématique « Scripts et composants interactifs »."
 		},
 		{
 			"slug": "image-objet",
@@ -95,16 +545,6 @@
 			"definition": "Image incorporée ou générée par une balise `<object>`."
 		},
 		{
-			"slug": "image-porteuse-d-information",
-			"title": "Image porteuse d’information",
-			"referentiels": [
-				"web",
-				"mobile",
-				"bureautique"
-			],
-			"definition": "Image qui véhicule une information nécessaire à la compréhension du contenu auquel elle est associée.\n\nNote 1 : lorsque l’image est le seul contenu d’un lien, son alternative est l’intitulé du lien. Dans ce cas, l’alternative de l’image devrait être évaluée avec la thématique « Liens ».\n\nNote 2 : lorsqu’un bouton de formulaire, inséré avec l’élément `<button>`, ne contient qu’une image (balise `<img>`, `<object>`, `<embed>`, `<canvas>` ou `<svg>`), l’alternative de l’image est l’intitulé du bouton. Deux cas peuvent se présenter :\n\n- Le bouton est contrôlé par son type, par exemple, le type `submit` ou `reset`, et fait partie d’un formulaire. Dans ce cas, le bouton image doit être évalué avec la thématique « Formulaires » ;\n- Le bouton est contrôlé par un dispositif JavaScript. Dans ce cas, le bouton image doit être évalué avec la thématique « Scripts »."
-		},
-		{
 			"slug": "image-reactive",
 			"title": "Image réactive",
 			"referentiels": [
@@ -112,7 +552,7 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "- Image réactive côté client (attribut `usemap`) : image divisée en zones cliquables ou neutres (attribut `nohref`) ;\n- Image réactive côté serveur (attribut `ismap`) : image pour laquelle le navigateur transmet au serveur les coordonnées du pointeur, chaque jeu de coordonnées correspondant à une ressource (page web). L’image réactive côté serveur est extrêmement rare.\n\nNote : en HTML5, l’attribut `ismap` est obsolète et non conforme pour les boutons de type `image` (`input type=\"image\"`)."
+			"definition": "- Image réactive côté client : image divisée en zones cliquables ou neutres ;\n- Image réactive côté serveur : image pour laquelle le navigateur transmet au serveur les coordonnées du pointeur, chaque jeu de coordonnées correspondant à une ressource. L’image réactive côté serveur est extrêmement rare.\n\nNote : en HTML5, l’attribut ismap est obsolète et non conforme pour les boutons de type image (input type=\"image\")."
 		},
 		{
 			"slug": "image-test",
@@ -122,7 +562,7 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Image servant dans un test, captcha ou une image servant de test dans un quiz ou un jeu.\n\nExemple : une série d’images présente un détail issu de tableaux célèbres ; il faut reconnaître le titre et le peintre de chaque tableau. Dans cette situation, il n’est pas possible de donner une alternative pertinente (par exemple le nom du tableau et/ou du peintre) sans rendre le test inutilisable. L’alternative doit alors se contenter de donner la possibilité d’identifier l’image, par exemple “image 1 du test”."
+			"definition": "Image utilisée dans un captcha ou un test dans un quiz ou un jeu.\n\nExemple : une série d’images présente un détail issu de tableaux célèbres ; il faut reconnaître le titre et le peintre de chaque tableau. Dans cette situation, il n’est pas possible de donner une alternative pertinente (par exemple le nom du tableau et/ou du peintre) sans rendre le test inutilisable. L’alternative doit alors se contenter de donner la possibilité d’identifier l’image, par exemple “image 1 du test”."
 		},
 		{
 			"slug": "image-texte",
@@ -132,7 +572,107 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Image affichant du texte.\n\nNote : il n’est pas recommandé d’utiliser des images-textes. Lorsqu’il est possible de reproduire les mêmes effets en CSS, le critère 1.8 impose que le texte soit reproduit en texte CSS, ou qu’un mécanisme de remplacement permette à l’utilisateur de remplacer ces images par du [texte stylé](https://accessibilite.numerique.gouv.fr/rgaa/glossaire#texte-style) en CSS."
+			"definition": "Image affichant du texte.\n\nNote : il est fortement déconseillé d’utiliser une image texte. Le critère 1.6 impose que le texte soit reproduit en texte stylé ou qu’il existe un mécanisme de remplacement."
+		},
+		{
+			"slug": "image-texte-objet",
+			"title": "Image texte objet",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Image générée par la balise `<object>` et affichant du texte."
+		},
+		{
+			"slug": "image-vehiculant-une-information-donnee-par-la-couleur",
+			"title": "Image véhiculant une information (donnée par la couleur)",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Image dont tout ou partie du contenu transmet visuellement une information par l’intermédiaire d’une couleur uniquement."
+		},
+		{
+			"slug": "indication-de-champ-obligatoire",
+			"title": "Indication de champ obligatoire",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Indication textuelle ou graphique (icône) permettant à la personne utilisatrice de savoir que la saisie d’un champ est obligatoire [ou facultative] préalablement à la saisie.\n\nNote : Dans le cas où cette indication n’est pas réalisée de manière textuelle explicite (icône, “\\*”, “!”, etc.), l’explication de la signification de cette indication doit se situer, visuellement et dans l’ordre du code de lecture, avant la première utilisation de l’indication."
+		},
+		{
+			"slug": "indication-donnee-par-la-forme-la-taille-ou-la-position",
+			"title": "Indication donnée par la forme, la taille ou la position",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Il peut s’agir, par exemple :\n\n- De la présence d’un marqueur visuel, pour indiquer le document actif dans un menu de navigation (indication donnée par la position) ;\n- D’une mise en avant-plan pour indiquer un onglet actif (indication donnée par la forme) ;\n- D’une modification de la taille de police dans un nuage de tags (indication donnée par la taille).\n\nOu de tout autre effet graphique similaire."
+		},
+		{
+			"slug": "information-donnee-par-la-couleur",
+			"title": "Information (donnée par la couleur)",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Information transmise visuellement par l’intermédiaire d’une couleur. L’indication que les champs en rouge sont obligatoires dans un formulaire, l’utilisation d’un fond bleu pour indiquer la page en cours de consultation dans un menu avec le fond vert, le changement de couleur d’un nom d’article pour indiquer son indisponibilité dans une liste d’articles sont autant d’exemples d’indication donnée par la couleur."
+		},
+		{
+			"slug": "intitule-ou-nom-accessible-de-lien",
+			"title": "Intitulé (ou nom accessible) de lien",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "« Nom accessible » restitué par les technologies d’assistance.\n\nDans le cas d’un lien HTML, le « nom accessible » est obtenu selon l’ordre de priorité suivant :\n\n- passage de texte associé par l’attribut WAI-ARIA aria-labelledby ;\n- sinon, contenu de l’attribut WAI-ARIA aria-label ;\n- sinon, contenu du lien.\n\nNote : Un intitulé de lien sera considéré comme non explicite dans le cas où le « nom accessible » ne reprend pas l’[intitulé visible](https://accessibilite.numerique.gouv.fr/rgaa/glossaire#intitule-visible) du lien."
+		},
+		{
+			"slug": "intitule-visible",
+			"title": "Intitulé visible",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Texte visible à l’écran au sein d’un bouton, d’un lien ou faisant office d’étiquette pour un champ de formulaire.\n\nCet intitulé peut être constitué de texte ou d’une image texte."
+		},
+		{
+			"slug": "items-de-meme-nature-d-une-liste-de-choix",
+			"title": "Items de même nature d’une liste de choix",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Dans une liste déroulante, ensemble d’items pouvant être regroupés par leur nature. Le regroupement vise à identifier les items devant être traités comme un ensemble (par exemple, une liste de départements regroupés par régions).\n\nPour le web, il s’agit d’utiliser les balises `<select>`, `<option>` et `<optgroup>`."
+		},
+		{
+			"slug": "landmarks",
+			"title": "Landmarks",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Voir \"Zones principales\""
+		},
+		{
+			"slug": "langue-par-defaut",
+			"title": "Langue par défaut",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Indication de la langue principale du document.\n\nSur le web, l’attribut lang doit être présent sur l’élément html.\n\nSur les applications mobiles, les contenus doivent être restitués par les technologies d’assistance dans la langue principale de l'application.\n\nEn bureautique, la langue principale du document est définie dans ses propriétés ou dans les outils de langue du logiciel."
 		},
 		{
 			"slug": "legende-d-image",
@@ -142,7 +682,57 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Lorsqu’un texte, adjacent à une image, contient des informations sur l’image (par exemple un copyright, une date, un auteur…) ou est destiné à compléter les informations apportées par l’image (par exemple un texte associé à une image dans une galerie d’images), on parle de légende d’image.\n\nLorsqu’une image est légendée il est nécessaire d’associer la légende de l’image à l’image par une relation de structure, de telle sorte que les technologies d’assistance puissent traiter l’image et sa légende comme un ensemble unique.\n\nHTML5 propose d’associer une légende à une image via les éléments `figure` (l’ensemble de l’image et la légende) et `figcaption` (la légende).\n\nUne image sans légende peut définir :\n\n- Une image qui n’est pas insérée dans un élément `figure` ;\n- Une image insérée dans un élément `figure` sans élément `figcaption`.\n\nNote : lorsque le texte adjacent à l’image peut faire office de texte de remplacement, il n’est pas obligatoire de recourir à l’ensemble `figure`, `figcaption`, l’image pouvant être simplement traitée comme une image de décoration.\n\nVous pouvez consulter, à ce sujet, la note en anglais <span lang=\"en\">[Requirements for providing text to act as an alternative for images](https://www.w3.org/TR/html51/semantics-embedded-content.html#alt-text)</span> du W3C."
+			"definition": "Lorsqu’un texte, adjacent à une image, contient des informations sur l’image (par exemple un copyright, une date, un auteur…) ou est destiné à compléter les informations apportées par l’image (par exemple un texte associé à une image dans une galerie d’images), on parle de légende d’image.\n\nLorsqu’une image est légendée il est nécessaire d’associer la légende de l’image à l’image par une relation de structure, de telle sorte que les technologies d’assistance puissent traiter l’image et sa légende comme un ensemble unique.\n\nPour le web, HTML5 propose d’associer une légende à une image via les éléments figure (l’ensemble de l’image et la légende) et figcaption (la légende).\n\nUne image sans légende peut définir :\n\n- Une image qui n’est pas insérée dans un élément figure ;\n- Une image insérée dans un élément figure sans élément figcaption.\n\nNote : lorsque le texte adjacent à l’image peut faire office de texte de remplacement, il n’est pas obligatoire de recourir à l’ensemble figure, figcaption, l’image pouvant être simplement traitée comme une image de décoration.\n\nVous pouvez consulter, à ce sujet, la note en anglais [Requirements for providing text to act as an alternative for images](https://www.w3.org/TR/html51/semantics-embedded-content.html#alt-text) du W3C.\n\nEn bureautique, il est possible d’associer une légende à une image, un tableau, un cadre ou un objet."
+		},
+		{
+			"slug": "legende-regroupement-de-formulaire",
+			"title": "Légende (regroupement de formulaire)",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Dispositif permettant de titrer les groupes de champs de même nature.\n\nPour le web, en utilisant les éléments `<fieldset>` et `<legend>`. Il est également possible de créer des regroupements avec le rôle WAI-ARIA group et un passage de texte, faisant office de légende, lié par l’attribut WAI-ARIA aria-labelledby ou fourni par un attribut WAI-ARIA aria-label.\n\nNote 1 : Les regroupements de champs peuvent utiliser d’autres méthodes qui associent l’information du regroupement directement dans l’étiquette du champ. Par exemple, d’un attribut WAI-ARIA aria-label, d’une liaison aria-labelledby faisant office d’étiquette ou encore par l’attribut WAI-ARIA aria-describedby associant un texte complémentaire. Dans ce cas, le regroupement de champs devient inutile puisque les labels sont suffisamment pertinents.\n\nNote 2 : Lorsque le formulaire est constitué d’un seul bloc d’informations de même nature (l’identité et l’adresse de l’utilisateur, par exemple) ou d’un champ unique (un moteur de recherche, par exemple), le regroupement des champs n’est pas obligatoire."
+		},
+		{
+			"slug": "lien",
+			"title": "Lien",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Il existe plusieurs types de liens ; lien texte, lien image, lien composite et lien svg.\n\nSur le web :\n\n- Balise `<a>` possédant un attribut href ;\n- Balise possédant un attribut WAI-ARIA role=\"link\" et dont l’action de navigation est prise en charge par un script."
+		},
+		{
+			"slug": "lien-composite",
+			"title": "Lien composite",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Lien contenant à la fois du texte et un ou plusieurs enfants de type image.\n\nSur le web, il s’agit des éléments suivants :\n\n- Image (balise `<img>` ou balise ouvrante ayant l’attribut WAI-ARIA role=\"img\") ;\n- Zone cliquable (balise `<area>`) possédant un attribut href ;\n- Image objet (balise `<object>`) ;\n- Image bitmap (balise `<canvas>`) ;\n- Image vectorielle (balise `<svg>`).\n\nVous pouvez consulter à ce sujet la technique [H2 : Combining adjacent image and text links for the same resource](https://www.w3.org/WAI/WCAG22/Techniques/html/H2)."
+		},
+		{
+			"slug": "lien-dont-la-nature-n-est-pas-evidente",
+			"title": "Lien dont la nature n’est pas évidente",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Lien qui peut être confondu avec le texte environnant lorsqu’il est signalé uniquement par la couleur notamment par certaines personnes utilisatrices ne percevant pas ou mal les couleurs.\n\nUn lien souligné est facilement identifiable.\n\nNote : « signalés uniquement par la couleur » signifie que le lien n’est accompagné d’aucun marqueur visuel (icône, soulignement, bordure…). En conséquence, un lien de la même couleur que le texte environnant est concerné par ce critère."
+		},
+		{
+			"slug": "lien-image",
+			"title": "Lien image",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Lien contenant uniquement un ou plusieurs enfants de type image.\n\nSur le web, il s’agit des éléments suivants :\n\n- Image (balise `<img>` ou balise ouvrante ayant l’attribut WAI-ARIA role=\"img\") ;\n- Image vectorielle (balise `<svg>`) ;\n- Image bitmap (balise `<canvas>`) ;\n- Image objet (balise `<object>`) ;\n- Zone cliquable (balise `<area>`) possédant un attribut href."
 		},
 		{
 			"slug": "lien-ou-bouton-adjacent",
@@ -152,7 +742,67 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Lien ou bouton présenté de manière adjacente à un élément dans la page. Le lien ou bouton doit être adjacent visuellement dans la représentation graphique (CSS activé) et dans le code HTML. Dans le code HTML, le lien ou bouton doit se situer juste avant ou juste après l’élément auquel il est adjacent."
+			"definition": "Lien ou bouton présenté de manière adjacente à un élément dans le document. Le lien ou bouton doit être adjacent visuellement et dans la restitution aux technologies d’assistance."
+		},
+		{
+			"slug": "lien-svg",
+			"title": "Lien SVG",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Lien contenu dans un élément `<svg>` réalisé par une balise `<a>` possédant un attribut xlink:href en SVG 1.1.\n\nLe « nom accessible » est obtenu comme suit :\n\n- Passage de texte associé par l’attribut WAI-ARIA aria-labelledby ;\n- Sinon, contenu de l’attribut WAI-ARIA aria-label ;\n- Sinon, contenu de l’élément `<title>` enfant direct du lien ;\n- Sinon, contenu texte d’un ou plusieurs éléments `<text>`.Lien texte\n\nLien constitué uniquement d’élément textuel."
+		},
+		{
+			"slug": "lien-texte",
+			"title": "Lien texte",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Lien constitué uniquement d’élément textuel."
+		},
+		{
+			"slug": "liens-d-evitement-ou-d-acces-rapide",
+			"title": "Liens d’évitement ou d’accès rapide",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Liens dont la fonction est de permettre de naviguer à l’intérieur de la page (lien d’évitement, lien d’accès au formulaire de recherche ou au menu…). Ces liens peuvent soit permettre d’accéder à une zone de la page (lien d’accès rapide) ou de sauter une zone dans la page (lien d’évitement).\n\nNote 1 : Un lien d’évitement ou d’accès rapide fonctionnel est un lien dont l’activation permet de reprendre la lecture et la navigation clavier à partir de la cible du lien lors de l’utilisation des navigateurs et des technologies d’assistance retenus dans l’environnement de test (ou « base de référence ») de l’audit.\n\nNote 2 : les liens d’évitements ou d’accès rapide doivent être situés à la même place dans la présentation et dans le même ordre relatif dans le code source afin de satisfaire au critère 12.5."
+		},
+		{
+			"slug": "liens-identiques",
+			"title": "Liens identiques",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Liens dont les intitulés, associés à leur contexte (titre précédent, phrase) sont identiques.\n\nCette définition s’applique à tous les types de liens : lien texte, lien image (les liens ont alors la même image) et lien composite.\n\nExemple :\n\n- Dans les deux phrases suivantes, les deux liens « cliquez ici » ne sont pas identiques, car ils bénéficient d’un contexte différent : « Pour les critères et tests du RGAA : cliquez ici » et « Pour nous contacter : cliquez ici ».\n- Dans la phrase suivante, les deux liens « sur cette page » sont identiques, car le contexte ne permet pas de les différencier : « Vous pouvez nous contacter sur cette page ou sur cette page. »"
+		},
+		{
+			"slug": "liste-des-valeurs-possibles-pour-l-attribut-autocomplete",
+			"title": "Liste des valeurs possibles pour l’attribut `autocomplete`",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "[La liste des valeurs](https://www.w3.org/Translations/WCAG22-fr/#input-purposes) disponibles est fournie par la spécification WCAG 2.2.\n\n- `name` — Nom complet\n- `honorific-prefix` — Préfixe, civilité ou titre (par exemple, « M. », « Mme », « Dr »)\n- `given-name` — Prénom\n- `additional-name` — Prénoms additionnels (dans certaines cultures occidentales, également appelés deuxième, voire troisième prénoms)\n- `family-name` — Nom de famille (dans certaines cultures occidentales, également appelé nom)\n- `honorific-suffix` — Suffixe (par exemple, « Jr. », « B.Sc. », « MBASW », « II », « Fils », « L’ancien », « Président d’honneur », « Docteur honoris causa », « Grand-croix de la Légion d’honneur »)\n- `nickname` — Surnom, pseudonyme, identifiant : un nom généralement court utilisé à la place du nom complet\n- `organization-title` — Titre du poste (par exemple, « Ingénieure logiciel », « Première vice-présidente », « Directeur général adjoint »)\n- `username` — Un nom d’utilisateur\n- `new-password` — Un nouveau mot de passe (par exemple, lors de la création d’un compte ou de la modification d’un mot de passe)\n- `current-password` — Le mot de passe actuel du compte identifié par le champ `username` (par exemple, lors de l’ouverture de session)\n- `organization` — Nom de l’organisme correspondant à la personne, à l’adresse ou aux coordonnées figurant dans les autres champs associés à ce champ\n- `street-address` — Adresse postale (plusieurs lignes, les retours à la ligne sont conservés)\n- `address-line1` — Adresse postale (une ligne par champ, ligne 1)\n- `address-line2` — Adresse postale (une ligne par champ, ligne 2)\n- `address-line3` — Adresse postale (une ligne par champ, ligne 3)\n- `address-level4` — Le niveau administratif le plus détaillé, dans les adresses comportant quatre niveaux administratifs\n- `address-level3` — Le troisième niveau administratif, dans les adresses comportant trois niveaux administratifs ou plus\n- `address-level2` — Le deuxième niveau administratif, dans les adresses comportant deux niveaux administratifs ou plus ; dans les pays comportant deux niveaux administratifs, il s’agit généralement de la ville, du village ou de toute autre localité dans laquelle se trouve l’adresse de la rue concernée\n- `address-level1` — Le niveau administratif le plus général de l’adresse, c’est-à-dire la province dans laquelle se trouve la localité ; par exemple, aux États-Unis, il s’agit de l’État ; en Suisse, du canton ; au Royaume-Uni, de la ville postale\n- `country` — Code du pays\n- `country-name` — Nom du pays\n- `postal-code` — Code postal, code ZIP, code CEDEX (s’il s’agit d’un CEDEX, ajoutez « CEDEX » ainsi que l’arrondissement, le cas échéant, dans le champ `address-level2`)\n- `cc-name` — Nom complet tel qu’il figure sur le moyen de paiement\n- `cc-given-name` — Prénom tel qu’il figure sur le moyen de paiement\n- `cc-additional-name` — Prénoms additionnels indiqués sur le moyen de paiement (dans certaines cultures occidentales, également appelés deuxième, voire troisième prénoms)\n- `cc-family-name` — Nom de famille indiqué sur le moyen de paiement (dans certaines cultures occidentales, également appelé nom)\n- `cc-number` — Code identifiant le moyen de paiement (par exemple, le numéro de carte de crédit)\n- `cc-exp` — Date d’expiration du moyen de paiement\n- `cc-exp-month` — Mois de la date d’expiration du moyen de paiement\n- `cc-exp-year` — Année de la date d’expiration du moyen de paiement\n- `cc-csc` — Code de sécurité du moyen de paiement (également appelé code de sécurité de la carte (CSC), code de validation de la carte (CVC), valeur de vérification de la carte (CVV), code du panneau de signature (SPC), ID de la carte de crédit (CCID), etc.)\n- `cc-type` — Type de moyen de paiement\n- `transaction-currency` — La devise que l’utilisateur préfère utiliser pour la transaction\n- `transaction-amount` — Le montant que l’utilisateur souhaite pour la transaction (par exemple, lors de la saisie d’une offre de prix ou d’un prix de vente)\n- `language` — Langue préférée\n- `bday` — Date de naissance\n- `bday-day` — Jour de naissance\n- `bday-month` — Mois de naissance\n- `bday-year` — Année de naissance\n- `sex` — Identité de genre (par exemple, féminin, Māhū)\n- `url` — Page d’accueil ou autre page web correspondant à l’organisme, à la personne, à l’adresse ou aux coordonnées figurant dans les autres champs associés à ce champ\n- `photo` — Photographie, icône ou autre image correspondant à l’organisme, à la personne, à l’adresse ou aux coordonnées figurant dans les autres champs associés à ce champ\n- `tel` — Numéro de téléphone complet, y compris l’indicatif du pays\n- `tel-country-code` — Indicatif du pays du numéro de téléphone\n- `tel-national` — Numéro de téléphone sans l’indicatif du pays, avec un préfixe interne au pays le cas échéant\n- `tel-area-code` — Indicatif régional du numéro de téléphone, avec un préfixe interne au pays appliqué le cas échéant\n- `tel-local` — Numéro de téléphone sans l’indicatif du pays ni l’indicatif régional\n- `tel-local-prefix` — Première partie du numéro de téléphone qui suit l’indicatif régional, lorsque cet élément est scindé en deux composantes\n- `tel-local-suffix` — Deuxième partie du numéro de téléphone qui suit l’indicatif régional, lorsque cet élément est scindé en deux composantes\n- `tel-extension` — Code d’extension interne du numéro de téléphone\n- `email` — Adresse de courrier électronique\n- `impp` — URL représentant un point de terminaison du protocole de messagerie instantanée (par exemple, « `aim:goim?screenname=example` » ou « `xmpp:fred@example.net`»)"
+		},
+		{
+			"slug": "listes",
+			"title": "Listes",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Suite d’éléments pouvant être regroupés sous la forme d’une liste structurée ordonnée, non ordonnée ou de définition . Par exemple la suite des liens d’un menu de navigation est une liste de liens, les différentes étapes d’une procédure sont une liste d’éléments.\n\nLa notion de « regroupés visuellement sous forme de liste » se caractérise par :\n\n- La présence d’un marqueur visuel permettant de faire comprendre qu’il s’agit d’une liste non ordonnée par exemple -, •, \\*, etc. ;\n- La présence d’un marqueur visuel permettant de faire comprendre qu’il s’agit d’une liste ordonnée par exemple un chiffre, une lettre grecque, etc. ;\n- La présence d’une série d’éléments se suivant visuellement les uns les autres, avec une forme visuelle, une nature et un fonctionnement identique, mais sans avoir directement de marqueur visuel de liste, par exemple un menu de navigation.\n\nAttention cependant toutes les listes ne nécessitent pas obligatoirement une structure de liste, par exemple une série de termes séparés par une virgule.\n\nPour le web, les listes utilisent les balises suivantes :\n\n- Liste ordonnée : balises `<ol>` et `<li>` (chaque élément de la liste est affecté d’un marqueur indexé) ;\n- Liste non ordonnée : balises `<ul>` et `<li>` (chaque élément de la liste est affecté d’un marqueur non-indexé ;\n- Liste de description : balises `<dl>`, `<dt>` (terme à décrire) et `<dd>` (description).\n\nNote : En HTML5, la balise `<dl>` ne représente plus seulement une liste de définition, mais de manière générique toute liste de description qui peut comprendre comme groupe de termes-descriptions des noms et des définitions, des questions et réponses, des catégories et des sujets, etc."
 		},
 		{
 			"slug": "mecanisme-de-remplacement",
@@ -162,7 +812,147 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Mécanisme généralement basé sur CSS, permettant à l’utilisateur de remplacer du texte par du texte en image et inversement sur le principe du style switcher. Le mécanisme peut utiliser un langage de script côté serveur ou un langage de script côté client."
+			"definition": "Un mécanisme de remplacement est un dispositif permettant à l’utilisateur d’accéder à une version de l’application avec certains paramètres (généralement d’affichage) modifiés (par exemple, les couleurs de police et de fond).\n\nPour le web, le mécanisme est généralement basé sur CSS, permettant à la personne utilisatrice de remplacer du texte par du texte en image et inversement sur le principe du style switcher. Le mécanisme peut utiliser un langage de script côté serveur ou un langage de script côté client.\n\nPour les applications mobiles, ce mécanisme peut être fourni par la plateforme elle-même ou par l’application. Lorsque la plateforme possède un mécanisme de remplacement robuste, les auteurs doivent privilégier son utilisation à un mécanisme de remplacement propre à l’application.\n\nLes plateformes proposent aux personnes utilisatrices plusieurs mécanismes de remplacement. L’activation de ces mécanismes de remplacement est détectable par les applications qui peuvent en retour servir des informations et présentations particulières.\n\n#### Mécanismes de remplacement disponibles dans iOS\n\n- **Augmenter le contraste** : L’option est disponible depuis le chemin : Réglages > Accessibilité > Affichage et taille du texte > Augmenter le contraste. Lorsqu’elle est activée, cette option permet de charger des styles différents qui auraient été définis par l’auteur pour cette option précise afin d’offrir une version plus contrastée aux personnes utilisatrices qui en auraient besoin. De plus, cette option permet d’augmenter le contraste des composants natifs d’iOS comme les boutons switch.\n- **Différencier sans couleur** : L’option est disponible depuis le chemin : Réglages > Accessibilité > Affichage et taille du texte > Différencier sans couleur. Lorsqu’elle est activée, cette option permet de charger des informations visuelles supplémentaires autres que la couleur (par exemple, forme ou taille) qui auraient été définies par l’auteur pour cette option précise afin de mettre en évidence un élément graphique dont la mise en couleur est porteuse d’information (un bouton actif par exemple).\n\n#### Mécanismes de remplacement disponibles dans Android\n\nIl n’existe pas de mécanisme de remplacement dans Android équivalent à ceux d’iOS, ou qui soit suffisamment robuste.\n\nLe mécanisme de remplacement disponible sur Android (« **Texte avec contraste élevé** ») est encore expérimental. Son utilisation n’est pour l’instant pas recommandée.\n\n#### Autres mécanismes de remplacement non délivrés par les plateformes\n\nLorsque la plateforme ne propose pas de mécanisme de remplacement pour certains paramètres, l’application peut en proposer depuis son interface.\n\nPour les documents bureautiques, méthode qui permet à la personne utilisatrice d’obtenir une version du document avec des contrastes suffisants.\n\nLa version alternative peut être proposée sous la forme d’un document aux formats bureautique (DOCX, ODT, PDF) ou HTML.\n\nLe document alternatif doit être consultable à partir du document PDF original sous la forme d’un lien de téléchargement ou permettant d’afficher la page dans un navigateur lorsqu’il s’agit d’un document au format HTML"
+		},
+		{
+			"slug": "mecanisme-qui-permet-d-afficher-un-rapport-de-contraste-conforme",
+			"title": "Mécanisme qui permet d’afficher un rapport de contraste conforme",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Composant d’interface dont l’activation permet de modifier l’apparence du site ou de la page de manière à afficher les contenus avec un ratio de contraste suffisant. Le design de ce composant d’interface devra être conforme au [critère 3.2](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#3.2) et au [critère 3.3](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#3.3) sans avoir recours lui-même à un mécanisme permettant d’afficher un rapport de contraste conforme. Ce mécanisme doit conserver à l’identique les contenus et les fonctionnalités du site ou de la page qu’il modifie."
+		},
+		{
+			"slug": "media-non-temporel",
+			"title": "Média non temporel",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Contenu qui ne se déroule pas dans le temps, par exemple, une animation interactive. Un média non temporel peut contenir des médias temporels (un diaporama qui propose une liste de vidéos à consulter, par exemple).\n\nPour le web, contenu qui s’appuie sur les éléments svg et canvas."
+		},
+		{
+			"slug": "media-temporel-type-son-video-et-synchronise",
+			"title": "Média temporel (type son, vidéo et synchronisé)",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "- Média temporel seulement audio : contenu sonore (Wav, MP3…).\n\n- Média temporel seulement vidéo : images ou photos en mouvement ou en séquence.\n- Média temporel synchronisé : flux audio ou vidéo synchronisé avec un autre format pour présenter de l’information et/ou comportant des composants temporels interactifs. Un média temporel peut être consulté de 2 manières différentes :\n- fichier à télécharger consultable avec un logiciel externe ;\n- contenu embarqué dans le logiciel et consultable depuis l’interface.\n  - Pour le web, il s’agit des éléments HTML suivants :\n  - L’élément `<video>` (par exemple une vidéo) ;\n  - L’élément `<audio>` (par exemple un podcast) ;\n  - L’élément `<svg>` (par exemple un dessin animé vectoriel) ;\n  - L’élément `<canvas>` (par exemple un dessin animé en image bitmap) ;\n\nUn média temporel peut être diffusé en temps réel ou être proposé en lecture de manière asynchrone (média préenregistré).\n\n**Note 1 :** les gif animés, les animations d’images par un script dans l’application ne sont pas considérés comme étant des médias temporels."
+		},
+		{
+			"slug": "menu-et-barre-de-navigation",
+			"title": "Menu et barre de navigation",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Liste de liens permettant une navigation spécifique dans le site ou l’application mobile, dans une rubrique ou dans un ensemble de documents.\n\nLes principales barres de navigation ([critère 12.2](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.2)) sont :\n\n- Un menu de navigation ;\n- Un fil d’ariane ;\n- Une liste de navigation d’une liste de résultats ;\n- Des liens d’évitement.\n\nIl existe différents types de menu de navigation :\n\n- Menu de navigation principal ;\n- Menu de sous-rubrique ;\n- Menu contextuel ;\n- Table des matières concernant un ensemble de documents.\n\nNote : Sur le web, les liens de pied de page renvoyant vers les mentions légales, plan du site et autres informations concernant le site ne sont pas considérés comme un menu de navigation principal."
+		},
+		{
+			"slug": "message-de-statut",
+			"title": "Message de statut",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Un message de statut informe la personne utilisatrice d’un changement de contenu dans la page sans interrompre son activité principale (il n’y a pas de changement de contexte par exemple un repositionnement du focus sur le message).\n\nUn message de statut peut informer sur :\n\n- Le succès ou le résultat d’une action ;\n\n- L’état occupé d’une application ;\n\n- L’état de progression d’un processus ;\n\n- L’existence d’erreur.\n\nUn message de statut n’est pas nécessairement visible à l’écran, mais il doit toujours être accessible aux technologies d’assistance."
+		},
+		{
+			"slug": "mode-operatoire",
+			"title": "Mode opératoire",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Mode de fonctionnement du service numérique qui est obtenu par modification d’un réglage dans les préférences de la personne utilisatrice."
+		},
+		{
+			"slug": "modele",
+			"title": "Modèle",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Un modèle est un format de document qui possède des paramètres prédéfinis. Il est utilisé pour insérer les contenus édités par l’auteur ou l’autrice. Un modèle possède des paramètres de présentation, d’utilisation ou encore des paramètres techniques non perceptibles.\n\nUn modèle peut concerner un document entier (modèle de page d’accueil, etc.) ou des types de contenus particuliers (formulaires, images, vidéos…)\n\nUn ensemble de modèles est un groupe de modèles qui permettent des mises en forme différentes d’un même élément. Par exemple :\n\n- modèles pour l’écran d’accueil de l’application ;\n- modèles pour les écrans contenant des éléments interactifs ;\n- modèles pour la création d’un PDF."
+		},
+		{
+			"slug": "modifier-ou-annuler-les-donnees-et-les-actions-effectuees",
+			"title": "Modifier ou annuler les données et les actions effectuées",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Procédés par lesquels une personne peut modifier les données qu’elle a saisies, faire annuler sa saisie ou faire annuler les actions découlant de sa saisie par exemple annuler une commande ou un virement bancaire.\n\nNote : Le document contenant un formulaire qui modifie ou supprime des données, ou qui transmet des réponses à un test ou un examen, ou dont la validation a des conséquences financières ou juridiques, doit indiquer explicitement la durée pendant laquelle la personne utilisatrice peut demander l’annulation de sa saisie. Elle devra également contenir la procédure à effectuer pour annuler cette saisie. Cette procédure n’a pas à être obligatoirement réalisable en ligne même si cela reste recommandé."
+		},
+		{
+			"slug": "moteur-de-recherche",
+			"title": "Moteur de recherche",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Zone donnant accès directement (formulaire) ou indirectement (élément d’interface donnant accès au formulaire) au moteur de recherche qui permet d’effectuer des recherches sur les contenus de l’ensemble du site.\n\nNote : Attention à ne pas confondre cette zone de recherche, unique dans le site, avec tout autre moteur de recherche permettant par exemple de faire des recherches sur une partie restreinte du site : un catalogue, les offres sur une section marchés publics…\n\nPour les sites web, voir la définition technique de zone d’en-tête fournie par WAI-ARIA [search(role)](https://www.w3.org/TR/wai-aria-1.1/#search)."
+		},
+		{
+			"slug": "motif-de-conception",
+			"title": "Motif de conception",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Un motif de conception (Design Pattern) est un modèle défini dans le document WAI-ARIA 1.1 Authoring Practices qui décrit la structure, les rôles et propriétés et le comportement clavier que doit respecter un composant JavaScript (widget).\n\nIl est recommandé que les composants développés en JavaScript utilisant des attributs WAI-ARIA correspondant à un motif de conception respectent celui-ci.\n\nNote 1 : compte tenu du manque de support de certaines propriétés et de certains rôles WAI-ARIA et de la grande variabilité des situations dans lesquelles un composant JavaScript peut être proposé, il est possible d’adapter des motifs de conception à des contextes ou des utilisations particulières. Dans ce cas, le motif de conception adapté doit :\n\n- Respecter la structure générale : par exemple un ensemble de panneaux (rôle WAI-ARIA tabpanel) d’un système d’onglets est forcément lié à un ensemble d’onglets (rôle WAI-ARIA tablist) ;\n- Utiliser en remplacement d’un rôle ou d’une propriété WAI-ARIA mal supporté, un rôle ou une propriété WAI-ARIA équivalent, offrant un comportement et une restitution similaire.\n\nNote 2 : Le fait d’enrichir un motif de conception de rôles ou propriétés WAI-ARIA supplémentaires dont la compatibilité avec l’accessibilité est contrôlée par le test de restitution sur l’environnement de test (ou « base de référence ») ne constitue pas une adaptation d’un motif de conception. Par exemple l’ajout de l’attribut WAI-ARIA aria-hidden sur les panneaux (rôle WAI-ARIA tabpanel) d’un système d’onglets ne définit pas un motif de conception adapté."
+		},
+		{
+			"slug": "nom-role-valeur-parametrage-et-changements-d-etats",
+			"title": "Nom, rôle, valeur, paramétrage et changements d’états",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Un composant doit avoir un rôle et un nom appropriés. Ses valeurs, états et paramètres éventuels doivent également être accessibles et correctement transmis aux APIs d’accessibilité notamment.\n\nUn composant peut s’appuyer sur un élément interactif HTML ou sur un élément non interactif surchargé par WAI-ARIA via un rôle ad hoc. Important : les boutons (balises `<button>` ou `<input type=\"button\">`) lorsqu’ils sont contrôlés via JavaScript sont à évaluer avec le [critère 7.1](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.1).\n\nLe nom peut être l’intitulé du composant (l’intitulé d’un bouton, par exemple).\n\nLa valeur est, par exemple, l’élément sélectionné d’une liste déroulante ou la valeur actuelle d’un curseur (`slider`).\n\nLe rôle correspond au type d’élément défini par la spécification HTML ou WAI-ARIA (comme la balise `<button>` ou l’attribut WAI-ARIA `role=\"button\"`).\n\nLe paramétrage correspond aux informations particulières d’un composant, généralement mis à disposition par WAI-ARIA. Par exemple `aria-controls` est un paramètre qui transmet aux APIs l’information que le composant contrôle tel ou tel contenu (référencé par son identifiant -- attribut `id`).\n\nLes changements d’état sont également mis à disposition par WAI-ARIA. Par exemple `aria-expanded` est un état permettant de signaler aux APIs que le composant est « ouvert » ou « fermé ». À noter qu’un état peut également être transmis via le nom, lorsque l’intitulé est changé dynamiquement pour correspondre à l’état de la zone contrôlée notamment.\n\nCes paramètres ne sont pas obligatoires mais peuvent être requis s’ils sont indispensables pour rendre le composant accessible. C’est à l’auditeur de considérer les cas où ces paramètres sont indispensables en fonction du contexte lié à l’utilisation du composant.\n\nL’auditeur doit également vérifier que, lorsqu’ils sont présents, ces paramètres sont correctement utilisés.\n\nPour ce faire (s’il juge cela pertinent compte tenu du contexte d’implémentation des composants et des choix ergonomiques mis en œuvre) il peut s’appuyer sur les recommandations d’utilisation de WAI-ARIA pour les composants ayant des attributs WAI-ARIA correspondant à un motif de conception tel que décrit dans le document [WAI-ARIA 1.1 Authoring Practices](http://www.w3.org/TR/wai-aria-practices/).\n\nNote : les rôles, propriétés et états WAI-ARIA s’implémentent via des attributs, par exemple `role=\"banner\"`, `aria-hidden=\"true\"`."
+		},
+		{
+			"slug": "ordre-de-tabulation",
+			"title": "Ordre de tabulation",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Ordre dans lequel le focus se déplace (vers un élément suivant ou vers un élément précédent). Par défaut, c’est celui du code source.\n\nPour le web, lorsqu’il est modifié par l’utilisation de l’attribut tabindex ou d’une commande JavaScript, c’est l’ordre modifié qui fait référence.\n\nAttention : lorsqu’un élément initie un changement dans la page (changement de contexte, gestion de zones cachées, ajout de contenu, gestion de champs de formulaire…) il est nécessaire d’activer l’élément qui initie le changement pour tester la cohérence de l’ordre de tabulation."
+		},
+		{
+			"slug": "outil-d-edition",
+			"title": "Outil d’édition",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Application web ou composant d’édition présent dans une page web permettant de créer ou modifier du contenu. Un outil d’édition peut être utilisé par une ou plusieurs personnes utilisatrices travaillant en collaboration.\n\nUn outil d’édition peut être :\n\n- l’outil tel qu’il est délivré par l’éditeur ;\n\n- l’outil augmenté d’extensions non développées par l’éditeur ;\n\n- un ensemble d’outils.\n\nExemples d’outils d’édition :\n\n- application permettant d’éditer et de contrôler le contenu de sites web ou application, par exemple, les CMS (Content Management System), LMS (Learning Management System), LCMS (Learning Content Management System), agrégateur de contenus ;\n\n- application permettant de créer des documents bureautiques (par exemple pour une diffusion au format PDF) ;\n\n- outils d’édition multimédia ;\n\n- application permettant la création d’applications web ;\n\n- application permettant l’édition de code ;\n\n- application permettant d’exporter au format d’une technologie web (par exemple, un logiciel qui permet de sauvegarder en HTML) ;\n\n- application qui génère du contenu sur la base de gabarits, scripts, ligne de commande, etc. ;\n\n- application ou fonctionnalité d’une page web [application] permettant d’éditer des portions de pages web ou d’applications (typiquement, les systèmes de blog, les fonctionnalités de commentaires sur les sites web, les forums ou encore les systèmes wiki) ;\n\n- application mail permettant d’envoyer des e-mails.\n\nExemples d’outils d’édition qui ne sont pas inclus dans le champ d’application :\n\n- Une application dont le contenu créé n’est pas mis à disposition d’autres personnes utilisatrices (application de prise de note sans fonctionnalité de partage par exemple). Dans ce cas, le contenu édité n’est disponible que pour le propriétaire et n’est pas mis à destination d’autres personnes utilisatrices.\n\n- Les formulaires à destination des personnes utilisatrices. Par exemple, un formulaire de commande d’une application e-commerce. Bien que les formulaires permettent d’éditer des contenus, ces contenus ne sont pas mis à disposition d’autres personnes utilisatrices.\n\n- Les outils de contrôles d’accessibilité indépendants : ces outils ne modifient pas le contenu qu’ils contrôlent.\n\nLes outils d’édition ne sont pas à intégrer systématiquement dans l’échantillon. Par exemple, lors de l’audit d’un site web d’actualités, le RAWeb ne réclame pas à ce que l’outil d’édition (par exemple un CMS) qui permet de créer les contenus, soit lui-même audité. Si l’objet de l’audit est d’évaluer l’interface publique de consultation, l’échantillon ne doit contenir que les pages publiques représentatives, mais pas l’outil de gestion des contenus."
+		},
+		{
+			"slug": "page-plan-du-site",
+			"title": "Page « plan du site »",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Page dédiée présentant l’arborescence d’un site web, généralement sous forme de listes de liens organisées en rubriques et sous-rubriques donnant accès à l’ensemble des pages du site.\n\nNote : il n’est pas nécessaire que le plan du site contienne les liens vers toutes les pages du site, en revanche il est nécessaire qu’à partir du plan du site, la personne utilisatrice puisse atteindre l’ensemble des pages du site."
 		},
 		{
 			"slug": "passage-de-texte-lie-par-aria-labelledby-ou-aria-describedby",
@@ -172,7 +962,297 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Il s’agit d’un ou de plusieurs passages de texte identifiés par des `id` dont la valeur est unique dans la page et associés à un élément (champ de formulaire, bouton, etc.) par les attributs WAI-ARIA `aria-labelledby` ou `aria-describedby` sur le modèle suivant : `aria-labelledby=\"ID1 ID2 ID3…\"` où la valeur de l’attribut utilisé est égale à la liste des valeurs d’attributs `id` des passages de texte à associer présents dans la page.\n\nNote 1 : pour assurer une compatibilité maximum avec les agents utilisateurs, notamment Internet Explorer 11, il est recommandé d’implémenter un `tabindex=\"-1\"` sur les passages de textes qui ne sont pas des éléments interactifs (bouton, liens, éléments de formulaires, etc.).\n\nNote 2 : la valeur des attributs WAI-ARIA `aria-labelledby` ou `aria-describedby` ne doivent pas créer de référence récursive (A référence B qui référence A) ou traversante (A qui référence B qui référence C)."
+			"definition": "Il s’agit d’un ou de plusieurs passages de texte identifiés par des id dont la valeur est unique dans la page et associés à un élément (champ de formulaire, bouton, etc.) par les attributs WAI-ARIA aria-labelledby ou aria-describedby sur le modèle suivant : aria-labelledby=\"ID1 ID2 ID3…\" où la valeur de l’attribut utilisé est égale à la liste des valeurs d’attributs id des passages de texte à associer présents dans la page.\n\nNote : la valeur des attributs WAI-ARIA aria-labelledby ou aria-describedby ne doit pas créer de référence récursive (A référence B qui référence A) ou traversante (A qui référence B qui référence C)."
+		},
+		{
+			"slug": "piege-au-clavier",
+			"title": "Piège au clavier",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "On parle de piège au clavier lorsqu’une personne qui navigue au clavier, depuis une position dans le document (par exemple un champ de formulaire, un bouton, un composant complexe), ne peut pas atteindre le composant suivant ou précédent.\n\nIl existe des cas particuliers pour lesquels il est nécessaire de capturer le focus du clavier et d’empêcher l’utilisateur d’atteindre les éléments suivants ou précédents l’élément en cours de consultation. Par exemple, dans une fenêtre modale il est impératif que l’utilisateur qui navigue au clavier ne puisse pas atteindre les composants en dehors de la fenêtre modale tant que cette dernière est active."
+		},
+		{
+			"slug": "presentation-de-l-information",
+			"title": "Présentation de l’information",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Restitution visuelle des contenus via un navigateur en mode graphique. La présentation concerne le style, la position et les dimensions des éléments HTML et de leur contenu. La présentation de l’information doit être réalisée via CSS. Les éléments (basefont, big, blink, center, font, marquee, s, strike et tt) et les attributs (align, alink, background, bgcolor, border, cellpadding, cellspacing, char, charoff, clear, compact, color, frameborder, hspace, link, marginheight, marginwidth, text, valign, vlink, vspace) sont interdits.\n\nNotes :\n\n- Les attributs width et height sont interdits sauf sur les éléments `<canvas>`, `<embed>`, `<iframe>`, `<img>`, `<object>`, `<source>` ainsi que `<svg>` et ses enfants ;\n- L’attribut size utilisé sur d’autres éléments que l’élément `<select>` est également interdit ;\n- L’élément `<u>` est interdit uniquement si le DOCTYPE du document ne correspond pas à HTML 5."
+		},
+		{
+			"slug": "presse-ou-pose",
+			"title": "Pressé ou posé",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Correspond aux gestionnaires d’événement considérés comme des événements descendants :\n\n- Pour le web, gestionnaires d’événement JavaScript (mousedown, touchstart par exemple).\n- Pour le mobile, ACTION_DOWN sur Android ou UITouch.Phase.began sur iOS."
+		},
+		{
+			"slug": "prise-de-focus",
+			"title": "Prise de focus",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "La prise de focus est l’état renvoyé par un élément qui reçoit l’attention suite à une action de la personne utilisatrice.\n\nIl y a plusieurs moyens de donner le focus à un élément :\n\n- en activant l’élément par un dispositif de pointage (au toucher sur l’écran ou avec une souris par exemple) ;\n- en atteignant l’élément par une touche d’un clavier physique (tabulation, flèche de direction) ou un mécanisme qui simule cet appui ;\n- en atteignant l’élément en utilisant un commutateur externe (switch, joystick) pour une application mobile ;\n- En activant l’élément par un raccourci clavier (accesskey) pour le web.\n\n**Le critère 10.5 ne s’intéresse qu’au focus du clavier (tabulation, majuscule + tabulation, raccourci clavier).**\n\nCertains éléments reçoivent nativement le focus, par exemple : `<a href>`, `<area href>`, `<button>`, `<input>`, `<object>`, `<select>`, `<label>`, `<legend>`, `<optgroup>`, `<option>` et `<textarea>`. Le comportement de l’élément, lors de la prise de focus, dépend de sa nature ; un lien, par exemple, devra être activé après la prise de focus (sauf utilisation de script). En revanche, un élément de formulaire, comme `<textarea>`, devra autoriser la saisie suite à la prise de focus. Les éléments `<label>` et `<legend>` ne reçoivent la prise de focus que via le pointeur souris. Pour l’élément `<label>`, le comportement attendu est de transférer la prise de focus sur l’élément qui lui est associé.\n\nNote 1 : la spécification WAI-ARIA étend le rôle attribué à l’attribut tabindex en définissant que tout élément HTML peut acquérir la possibilité de recevoir le focus en lui attribuant la valeur tabindex=\"0\". En revanche, aucun comportement n’est attribué via la seule présence de tabindex. Lorsque la valeur d’un élément recevant le focus est définie à tabindex=-1, celui-ci est retiré du plan de tabulation car a prise de focus est inhibée. L’utilisation de tabindex, conformément à la spécification WAI-ARIA, peut valider certains tests relatifs à la gestion du focus de tabulation, notamment.\n\nNote 2 : l’indication visuelle du focus du navigateur ne doit pas être supprimée ou dégradée sauf si un style du focus défini par l’auteur est visible et suffisamment contrasté au regard du [critère 3.3](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#3.3)."
+		},
+		{
+			"slug": "procede-de-rafraichissement",
+			"title": "Procédé de rafraîchissement",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Technique visant à modifier le contenu d’un ou de plusieurs éléments du document. La personne utilisatrice doit pouvoir contrôler chaque procédé de rafraîchissement de manière indépendante.\n\nPour le web, le procédé de rafraîchissement peut s’effectuer par rechargement automatique de la page ou de manière dynamique sans rechargement de la page (via AJAX, par exemple)."
+		},
+		{
+			"slug": "propriete-css-determinant-une-couleur",
+			"title": "Propriété CSS déterminant une couleur",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Cela concerne les propriétés suivantes : color, background-color, background, border-color, border, outline-color, outline.\n\nNote : l’utilisation d’une image de fond pour insérer une couleur (propriété background:url…) est également concernée."
+		},
+		{
+			"slug": "qvga",
+			"title": "QVGA",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "La résolution QVGA (Quarter Video Graphics Array) est une norme d’affichage qui correspond à une taille de 320 pixels X 240 pixels (soit 76 800 pixels)."
+		},
+		{
+			"slug": "raccourci-clavier",
+			"title": "Raccourci clavier",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Un moyen de déclencher une action associée à un composant de l’interface utilisateur en appuyant sur une ou plusieurs touches.\n\nNote : les « Access keys » (attribut HTML accesskey) sont bien des raccourcis clavier, mais ils ne sont pas concernés par le critère 12.9 dans la mesure où leur activation nécessite déjà l’usage de touches de modification (variables suivant les navigateurs)."
+		},
+		{
+			"slug": "redirection",
+			"title": "Redirection",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Procédé qui consiste pour l’affichage d’une page sur le poste client à rediriger la personne utilisatrice vers une autre page, sur le même domaine ou sur un domaine différent."
+		},
+		{
+			"slug": "reference-explicite-a-une-legende-d-image-ou-a-une-forme-complexe",
+			"title": "Référence explicite (à une légende d’image ou à une forme complexe)",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Indication explicite (exemple : « Voir la légende ci-après ») ou terme commun (par exemple « Image : [alternative] » et « Image : [légende] ») entre l’alternative et la légende qui permet de comprendre que la légende est associée à l’image."
+		},
+		{
+			"slug": "regles-d-accessibilite-numerique",
+			"title": "Règles d’accessibilité numérique",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "La dénomination générique « règles d’accessibilité numérique » désigne le RGAA ou la norme EN 301 549 selon le contexte d’utilisation."
+		},
+		{
+			"slug": "relache-ou-releve",
+			"title": "Relâché ou relevé",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Correspond aux gestionnaires d’événement JavaScript considérés comme des événements ascendants (mouseup, touchend par exemple).\n\nCorrespond aux gestionnaires d’événement considérés comme des événements ascendants :\n\n- Pour le web, gestionnaires d’événement JavaScript (mouseup, touchend par exemple).\n- Pour le mobile, ACTION_UP sur Android ou UITouch.Phase.ended sur iOS."
+		},
+		{
+			"slug": "repetition-des-touches",
+			"title": "Répétition des touches",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Fonctionnalité qui consiste à imprimer (à l’écran, dans une zone de saisie par exemple) un caractère plusieurs fois tant que la touche correspondante sur le clavier (visuel ou physique) est activée.\n\nLorsque les touches sont associées à des fonctionnalités dans une application, ce n’est plus le caractère qui est imprimé plusieurs fois, mais la fonctionnalité qui peut alors être répétée plusieurs fois.\n\nLe délai de déclenchement et le délai entre deux répétitions de touches est un paramètre qui peut se définir au niveau de la plateforme, mais une application pourrait permettre de configurer également ce paramètre. Voir [les paramètres de configuration possible sur iOS](https://support.apple.com/fr-fr/guide/iphone/ipha7c3927eb/ios) par exemple."
+		},
+		{
+			"slug": "restitue-aux-technologies-d-assistance",
+			"title": "Restitué aux technologies d’assistance",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Pour qu’une information soit accessible aux technologies d’assistance, il faut qu’elle soit mise à disposition de ces dernières, au travers du logiciel lui-même ou par l’intermédiaire d’une API d’accessibilité, cette dernière méthode étant la plus répandue.\n\nCeci peut être réalisé au travers des propriétés descriptives parfois non visibles sur l’interface mais restituées par les technologies d’assistance, soit au travers des paramètres de l’API définissant par exemple des états (sélectionné, actif, désactivé, etc.)"
+		},
+		{
+			"slug": "resume-de-tableau",
+			"title": "Résumé (de tableau)",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Un résumé est un passage de texte associé à un tableau de données complexe. Il permet de donner des informations sur la nature et la structure du tableau afin d’en faciliter l’utilisation par les personnes utilisatrices de technologies d’assistance par exemple.\n\n**Note** : Sur le web, en HTML5, la seule technique utilisable actuellement est celle qui consiste à insérer le résumé directement dans le titre (balise `<caption>`) en masquant le résumé via CSS si nécessaire.\n\nDans les versions précédentes de HTML, le résumé peut être inséré via un attribut summary sur la balise `<table>`.\n\nDans le cas d’une balise avec l’attribut WAI-ARIA role=\"table\", le résumé doit être fourni au moyen d’un attribut aria-describedby et être correctement restitué par les technologies d’assistance.\n\n**Note :** En mobile, si les personnes utilisatrices principalement impactés sont les personnes qui utilisent des lecteurs d’écran, d’autres personnes utilisatrices peuvent bénéficier également de ces indications, comme par exemple certaines personnes déficientes visuelles ou intellectuelles. Dans ce cas le résumé, s’il est masqué par défaut, aurait vocation à être rendu visible par l’intermédiaire d’un bouton par exemple."
+		},
+		{
+			"slug": "role-calcule",
+			"title": "Rôle calculé",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Le rôle ARIA d’un élément peut être calculé de deux façons :\n\n- sur la base du rôle implicite de l’élément. Par exemple, l’élément `<header>` a le rôle implicite de banner, l’élément `<nav>` a le rôle implicite de navigation, etc.\n\n- sur la base du rôle explicite donné par la valeur de l’attribut WAI-ARIA role sur la balise ouvrante : `<div role=\"banner\">`.\n\nLorsque le référentiel indique qu’un élément « a le rôle calculé de », cela peut être dû à un rôle implicite ou explicite.\n\nPar exemple : « L’élément a un rôle calculé de banner » indique que l’élément peut-être un élément HTML5 `<header>` ou tout autre élément possédant l’attribut WAI-ARIA role=\"banner\". À l’inverse, s’il est indiqué « L’élément est pourvu d’un attribut WAI-ARIA role=\"banner\" », alors c’est bien l’attribut role uniquement qui est attendu.\n\nVoir la documentation : [Implicit WAI-ARIA semantics](https://www.w3.org/TR/wai-aria-1.2/#implicit_semantics).\n\nCi-dessous la liste des rôles implicites WAI-ARIA des éléments HTML5 permettant de structurer le document :\n\n- `<footer>` : role=\"contentinfo\"\n\n- `<header>` : role=\"banner\"\n\n- `<main>` : role=\"main\"\n\n- `<nav>` : role=\"navigation\"\n\n- `<search>` : role=\"search\"\n\nNote : Pour `<footer>` et `<header>`, le rôle ne sera calculé que s’ils ne sont pas inclus dans un élément ayant le rôle calculé de article, complementary, main, navigation ou section."
+		},
+		{
+			"slug": "script",
+			"title": "Script",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Code généralement écrit sous forme d’une liste de commandes (par exemple JavaScript). Les langages interprétés côté client nécessitent un navigateur compatible sur lequel l’exécution du langage est active. Les commandes d’un langage de script côté client peuvent être embarquées ou contenues dans un fichier externe. Dans les deux cas, l’insertion se fait via la balise `<script>`."
+		},
+		{
+			"slug": "sens-de-lecture",
+			"title": "Sens de lecture",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Indique le sens de lecture du document ou d’un passage de texte.\n\nPour le web, on utilise l’attribut dir, dir=\"ltr\", par exemple. Les deux valeurs reconnues sont :\n\n- ltr (left to right) indique un sens de lecture de gauche à droite ;\n- rtl (right to left) indique un sens de lecture de droite à gauche.\n\nNote : en l’absence d’indication de sens de lecture via l’attribut dir sur l’élément html, body, ou un des parents du texte analysé, le sens de lecture par défaut est de gauche à droite (valeur ltr)."
+		},
+		{
+			"slug": "seuils-de-flash-ordinaire-et-de-flash-rouge",
+			"title": "Seuils de flash ordinaire et de flash rouge",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Un flash ou une séquence d’images changeant rapidement est en dessous du seuil de flash (c’est-à-dire que le contenu est conforme) si l’une des conditions suivantes est satisfaite :\n\n1. il n’y a pas plus de trois flashs génériques et pas plus de trois flashs rouges par seconde ; ou\n2. la surface d’affichage combinée des flashs simultanés ne représente pas plus de 0,006 stéradian dans chaque champ visuel de 10 degrés sur l’écran (soit 25% de chaque champ visuel de 10 degrés sur l’écran) à une distance habituelle de visualisation \\\n   où : \\\n   • un flash générique est défini comme une alternance de luminance relative de 10% ou plus par rapport à la luminance relative maximum (1.0), où la luminance relative de l’image la plus sombre est en dessous de 0,80 et où « une alternance » est définie comme étant une augmentation suivie d’une diminution ou une diminution suivie d’une augmentation, et \\\n   • un flash rouge est défini comme toute alternance de transition impliquant un rouge saturé. \\\n   Exception : Le flash qui suit un modèle précis et équilibré comme du bruit blanc ou un modèle de damier alterné avec des « carrés » dont les côtés font moins de 0,1 degré (du champ visuel à une distance habituelle de visualisation) ne dépasse pas le seuil de flash. \\\n   Note 1 :\\\n   Pour les logiciels ou le contenu Web, un rectangle de 341 x 256 pixels n’importe où sur la surface d’affichage de l’écran, quand la résolution est à 1024 x 768 pixels, fournit une bonne estimation de ce que représente 10 degrés du champ visuel sur l’écran pour un écran et une distance habituelle de visualisation. Par exemple des écrans de 38 à 43 centimètres (15 à 17 pouces) à une distance de 55 à 65 centimètres (22-26 pouces). Cette résolution de 75 à 85 ppp est connue pour être plus basse, et donc plus conservatrice que la résolution nominale du pixel CSS de 96 ppp dans les spécifications CSS. Un affichage à une résolution supérieure du même contenu produirait des images plus petites et plus sûres, c’est pourquoi des résolutions inférieures sont utilisées pour définir le seuil. \\\n   Note 2 :\\\n   Une transition est le changement, dans un temps donné, de luminance relative (ou de luminance relative ou de couleur pour le flash rouge) entre les pics et les creux adjacents dans un ensemble de mesures de luminance relative (ou de luminance relative ou de couleur pour le flash rouge). Un flash est constitué de deux transitions opposées. \\\n   Note 3 :\\\n   La nouvelle définition utilisée dans le domaine pour « deux transitions opposées de rouge saturé » (provenant des WCAG 2.2) est : une paire de transitions opposées où une transition depuis ou vers un état avec une valeur R/(R + G + B) qui est supérieure ou égale à 0,8, et la différence entre les états est de plus de 0,2 (sans unité) sur le diagramme de chromaticité CIE 1976 UCS. [ISO_9241-391] \\\n   Note 4 :\\\n   Des outils sont disponibles pour effectuer l’analyse depuis des captures vidéos. Cependant, aucun outil n’est nécessaire pour évaluer cette condition si le flash est inférieur ou égal à 3 flashs par seconde. Le contenu est automatiquement conforme (voir #1 et #2 ci-dessus)."
+		},
+		{
+			"slug": "site-web",
+			"title": "Site web",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Ensemble de toutes les pages web :\n\n- Reliées par des liens web ;\n\n- Appartenant au même nom de domaine (ex : [design.numerique.gouv.fr](https://design.numerique.gouv.fr)) ;\n\n- Qui constituent un ensemble cohérent du point de vue de la personne utilisatrice.\n\nCas particulier des pages web d’un sous-domaine ; un sous-domaine peut :\n\n- Soit appartenir au site web attaché au nom de domaine, si la personne utilisatrice en a une perception cohérente avec les autres pages du site web (par exemple : même structure, même navigation…) ;\n\n- Soit ne pas appartenir au site web attaché au nom de domaine (par exemple : différents blogs en sous-domaine d’un nom de domaine et sans relation les uns avec les autres)."
+		},
+		{
+			"slug": "sous-titres-de-traduction",
+			"title": "Sous-titres de traduction",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Les sous-titres de traduction sont des sous-titres dans une langue différente de la langue de la vidéo.\n\nLes sous-titres de traduction (subtitles) sont différents des sous-titres synchronisés (pour personnes sourdes et malentendantes)(captions)."
+		},
+		{
+			"slug": "sous-titres-synchronises-objet-multimedia",
+			"title": "Sous-titres synchronisés (objet multimédia)",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Texte des informations audio (paroles d’un personnage, bruit important pour comprendre l’action…) présentes dans un média temporel et affiché de manière synchrone avec le flux de l’objet multimédia.\n\nNote 1 : pour différencier les sources sonores (différents personnages, voix off…), il est recommandé d’utiliser un mécanisme approprié (mise entre crochets, mise en italique, annonce explicite du type “voix off : …”).\n\nNote 2 : il ne faut pas confondre le sous-titrage pour la traduction (attribut kind=\"subtitles\" de la balise `<track>` en HTML5, par exemple) et le sous-titrage synchronisé (pour personnes sourdes et malentendantes) (attribut kind=\"captions\" de la balise `<track>` en HTML5, par exemple). Ces deux types de sous-titrage poursuivent des buts différents. Seule la présence et la pertinence d’un sous-titrage pour sourds et malentendants permet d’être conforme."
+		},
+		{
+			"slug": "structure-du-document",
+			"title": "Structure du document",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Ensemble d’éléments permettant de définir les grandes zones d’un document telles que la zone d’en-tête de la page, les zones de navigation principale et secondaire, la zone de contenu principal et la zone de pied de page."
+		},
+		{
+			"slug": "systeme-de-navigation",
+			"title": "Système de navigation",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Tout procédé permettant une navigation dans un document, les systèmes de navigation retenus sont :\n\n- Menu de navigation principal ;\n\n- Table des matières ;\n\n- Plan du site ;\n\n- Moteur de recherche.\n\nEn bureautique, le table des matières est le seul système de navigation."
+		},
+		{
+			"slug": "tableau-de-donnees",
+			"title": "Tableau de données",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Élément permettant de structurer des informations en lignes et en colonnes via des cellules de données et des cellules d’en-têtes.\n\nSur le web, un tableau de données est introduit par une balise `<table>` ou par une balise pourvue d’un attribut WAI-ARIA role=\"table\"."
+		},
+		{
+			"slug": "tableau-de-donnees-ayant-un-titre",
+			"title": "Tableau de données ayant un titre",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Le titre d'un tableau de données peut être indiqué :\n\n- Par le contenu d'un attribut ou d'une balise du tableau de données\n- Par un passage de texte précédant ou suivant le tableau de données, et associé à celui-ci\n\nDans la mesure où il est bien correctement restitué et associé par les technologies d’assistance au tableau de données, le titre associé peut être :\n\n- Dans une balise `<caption>` ;\n\n- Dans un attribut WAI-ARIA aria-label ;\n\n- Dans une balise associée au tableau de données via un attribut WAI-ARIA aria-labelledby sur le tableau.\n\nNote : seule la balise `<caption>` étant complètement supporté par l’ensemble des technologies d’assistance, il est fortement recommandé de privilégier cette solution lors de la mise en œuvre afin d’éviter de nombreuses vérifications dans les différentes combinaisons prévues par l’environnement de test (ou « base de référence »)."
+		},
+		{
+			"slug": "tableau-de-donnees-complexe",
+			"title": "Tableau de données complexe",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Voir \"Tableau de données\"\n\nLorsqu’un tableau de données contient des en-têtes qui sont répartis sur plusieurs lignes et/ou plusieurs colonnes de la grille ou dont la portée n’est pas valable pour l’ensemble de la colonne ou de la ligne, on parle de tableau de données complexe. Il est alors nécessaire de fournir un « résumé » permettant d’en expliquer sa nature et sa structure afin d’en faciliter la consultation pour des personnes utilisatrices de technologies d’assistance par exemple."
+		},
+		{
+			"slug": "tableau-de-mise-en-forme",
+			"title": "Tableau de mise en forme",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Tableau qui sert à afficher des informations au moyen des cellules sans que ces informations nécessitent la présence d’en-tête de ligne ou de colonne.\n\nSur le web, la balise `<table>` est utilisée sans entête ou avec l’attribut \"role=presentation\"."
+		},
+		{
+			"slug": "taille-des-caracteres",
+			"title": "Taille des caractères",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Valeur attribuée aux polices de caractères présentes sur une page web."
 		},
 		{
 			"slug": "texte-style",
@@ -182,7 +1262,127 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Texte dont la mise en forme est contrôlée par une feuille de styles."
+			"definition": "Texte dont l’apparence est contrôlée par la technologie de mise en forme de la plateforme (comme CSS pour les pages HTML).\n\nNote : Le texte ne doit pas être une image."
+		},
+		{
+			"slug": "titre",
+			"title": "Titre",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Élément textuel permettant de structurer et hiérarchiser l’information d’un contenu.\n\nAssurer une stricte hiérarchie entre les titres d’une page web est une bonne pratique, mais la présence de sauts hiérarchiques n’invalide pas le critère tant que cette hiérarchie plus lâche reste cohérente (un titre de niveau 3 peut ainsi venir directement après un titre de niveau 1, par exemple). La hiérarchie de titres ne doit pas obligatoirement contenir un titre de niveau 1. Même si ces pratiques ne sont pas encouragées, elles n’invalident pas le critère.\n\nExemple 1 (web) : Élément HTML (balise h) à 6 niveaux de hiérarchie (de h1 pour le titre le plus important à h6 pour le moins important) ou élément HTML ayant les attributs WAI-ARIA role=\"heading\" et aria-level :\n\nExemple 2 (bureautique) : Élément textuel porteur d’un style de titre."
+		},
+		{
+			"slug": "titre-de-cadre",
+			"title": "Titre de cadre",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Contenu de l’attribut title de la balise `<iframe>` ou `<frame>` permettant de connaître la nature du contenu diffusé via le cadre lorsque la personne utilisatrice navigue de cadre en cadre ou affiche la liste des cadres de la page par exemple.\n\nNote 1 : Certains cadres servent uniquement à des opérations techniques tels que des traitements applicatifs destinés à préparer ou piloter des contenus affichés dans la page comme les cadres utilisés par certains réseaux sociaux comme Facebook par exemple.\n\nSi ces cadres sont dépourvus de titre de cadre fournis par le service distant, ou si les titres de cadres sont jugés non pertinents, des mentions génériques peuvent être utilisées, par exemple title=\"contenus techniques Facebook\"."
+		},
+		{
+			"slug": "titre-metadonnee",
+			"title": "Titre (métadonnée)",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Métadonnée permettant d’identifier de manière claire, concise et unique le contenu ou la nature du document.\n\nExemple 1 (web) : balise `<title>` de l’entête `<head>` d’une page web « Plan du site – [www.nomdusite.fr](https://www.nomdusite.fr) » pour une page présentant le plan du site web, par exemple).\n\nExemple 2 (bureautique) : élément Titre des propriétés du document."
+		},
+		{
+			"slug": "transcription-textuelle-media-temporel",
+			"title": "Transcription textuelle (média temporel)",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Contenu textuel associé à un média temporel par la technique appropriée :\n\n- texte qui se trouve dans la même page ou le même écran\n- fichier consultable suivant un lien ou un bouton.\n\nCe contenu donne accès à la personne utilisatrice (de manière indépendante de la consultation de l’objet multimédia) à :\n\n- La totalité de ce qui y est exprimé oralement ;\n\n- Toutes les informations descriptives nécessaires à une compréhension équivalente de l’action.\n\nCes informations textuelles doivent être présentées dans l’ordre chronologique de leur apparition dans le média temporel."
+		},
+		{
+			"slug": "transformation",
+			"title": "Transformation",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Procédé géré automatiquement par l’outil d’édition. On distingue deux types de transformation :\n\n- des restructurations de contenus : transformation pendant laquelle la technologie d’entrée (ex. HTML, XML…) n’est pas modifiée en sortie, la restructuration modifie seulement des éléments du balisage. Par exemple : la linéarisation d'un tableau, le découpage d’un document en plusieurs pages.\n\n- des recodages de contenu : transformation pendant laquelle la technologie d’entrée est modifiée en sortie (ex. HTML vers XHTML, HTML vers PDF). Ceci concerne notamment les zones d’édition qui utilisent une syntaxe différente de celle qui sera utilisée pour l’affichage public."
+		},
+		{
+			"slug": "type-de-document",
+			"title": "Type de document",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Ensemble de données de référence qui permet aux agents utilisateurs de connaître les caractéristiques techniques des langages utilisés sur la page web (balise doctype)."
+		},
+		{
+			"slug": "type-et-format-de-donnees",
+			"title": "Type et format de données",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Indication textuelle concernant le type et le format des données attendus lors de la saisie d’un champ de formulaire. Par exemple :\n\n- Date (jj/mm/aaaa) ;\n\n- Montant en euros ;\n\n- Code postal (5 chiffres : ex. 75001).\n\nNote importante : lorsque le type de champ de formulaire propose un masque de saisie, par exemple les champs date ou un champ texte pour un IBAN, l’indication de format n’est pas nécessaire."
+		},
+		{
+			"slug": "uniquement-a-des-fins-de-presentation",
+			"title": "Uniquement à des fins de présentation",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Utilisation des éléments d’interface pour une finalité différente de celle prévue dans les spécifications.\n\nNotamment en HTML WAI-ARIA propose un rôle présentation permettant de supprimer la sémantique d’un élément tout en conservant son apparence visuelle. L’utilisation du rôle présentation peut être requise lorsque l’on utilise un [motif de conception](https://accessibilite.numerique.gouv.fr/rgaa/glossaire#motif-de-conception) WAI-ARIA.\n\nExemples :\n\nExemple 1 : Pour un élément `<h1 role=\"presentation\">`Titre`</h1>` le texte sera correctement restitué mais son rôle de titre ne le sera plus.\n\nExemple 2 : utilisation des éléments de titre (balise h en HTML, style de titre en traitement de texte…) à seule fin de créer un effet typographique ; utilisation du bloc de citation (balise `<blockquote>` en HTML…) à seule fin de mettre un paragraphe en retrait, etc.\n\nExemple 3 : l’utilisation d’éléments `<div>` ou `<span>` ou d’un ou plusieurs éléments `<br>` (en HTML) ou sauts de ligne vides (en bureautique) pour simuler visuellement un paragraphe est considérée comme non conforme et invalide le critère.\n\nExemple 4 (mobile) : une utilisation détournée dans une application pourrait être l’utilisation d’un élément interactif (bouton par exemple) comme texte simple."
+		},
+		{
+			"slug": "unite-de-saisie",
+			"title": "Unité de saisie",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Pour la saisie caractère par caractère, la plus petite unité de saisie de texte est le caractère.\n\nPour un système qui dispose d’une fonctionnalité de prédiction de mots, la plus petite unité de saisie est le mot.\n\nPour certains systèmes de reconnaissance vocale, le texte n’est pas retranscrit tant qu’un mot entier ou une phrase entière n’ont pas été prononcés. Dans ce cas, la plus petite unité de saisie est le mot ou la phrase."
+		},
+		{
+			"slug": "version-accessible-pour-un-document",
+			"title": "Version accessible (pour un document)",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Les documents de format suivant doivent être conformes au RGAA - Bureautique :\n\n- Microsoft Office : DOC, DOCX ;\n- LibreOffice : ODT ;\n- PDF ;\n- EPUB/Daisy.\n\nLes autres types de contenus doivent être conformes aux critères de la [section 10 Non-web documents](https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf#page=52) de la norme européenne EN 301 549 dans sa version en vigueur.\n\nNote : le format texte (txt) ne peut pas être utilisé pour produire une version accessible pour un document en téléchargement."
+		},
+		{
+			"slug": "version-alternative-audio-seulement",
+			"title": "Version alternative « audio seulement »",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Une version « audio seulement » est une version sonore, sous la forme d’un simple fichier au format MP3 par exemple, utilisée comme alternative à un contenu seulement vidéo (vidéo sans information sonore). Les seules personnes impactées par l’accessibilité étant les personnes aveugles, qui ne peuvent pas voir la vidéo, WCAG considère comme acceptable de proposer en alternative une version sonore.\n\nLa version « audio seulement » doit contenir toutes les informations visuelles importantes de la vidéo.\n\nGénéralement il est plus simple de produire une version sonore qu’une version textuelle lorsque la vidéo est très descriptive (la transcription textuelle nécessitant souvent un travail rédactionnel important). Il est rappelé, néanmoins, que seule la transcription textuelle assure un accès universel aux informations diffusées par la vidéo, dans le cas où une personne utilisatrice ne serait pas en capacité de lancer la vidéo par exemple."
+		},
+		{
+			"slug": "version-alternative-textuelle",
+			"title": "Version alternative textuelle",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Il s’agit d’un texte identique au contenu d’une image texte. La version alternative peut être mise à disposition par l’intermédiaire d’une ancre adjacente à l’image ou d’un lien permettant de consulter une version alternative du document dans lequel les images textes sont remplacées par du texte."
 		},
 		{
 			"slug": "zone-cliquable",
@@ -192,7 +1392,17 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Région d’une image réactive à laquelle une action a été associée ; par exemple, le déclenchement d’un événement en cliquant sur un lien (pour une zone cliquable côté client : balise `<area>` avec l’attribut `href`). Les balises `<area>` sont contenues dans la balise `<map>`.\n\nPour les images réactives côté serveur, les coordonnées sont détenues sur le serveur."
+			"definition": "Région d’une image réactive à laquelle une action a été associée ; par exemple, le déclenchement d’un événement en cliquant sur un lien (pour une zone cliquable côté client : balise `<area>` avec l’attribut href). Les balises `<area>` sont contenues dans la balise `<map>`.\n\nPour les images réactives côté serveur, les coordonnées sont détenues sur le serveur."
+		},
+		{
+			"slug": "zone-d-en-tete",
+			"title": "Zone d’en-tête",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Zone située en haut du document et contenant généralement le titre du document, un logo, un slogan…\n\nNote : Attention à ne pas confondre cette zone d’en-tête, unique dans le site, avec tout contenu pouvant être balisé en HTML5 avec l’élément `<header>`.\n\nVoir la définition technique fournie par WAI-ARIA : [Banner (role)](https://www.w3.org/TR/wai-aria-1.1/#banner)."
 		},
 		{
 			"slug": "zone-d-une-image-reactive",
@@ -203,6 +1413,46 @@
 				"bureautique"
 			],
 			"definition": "Zone cliquable ou zone non cliquable d’une image réactive côté client ou zone cliquable d’une image réactive côté serveur."
+		},
+		{
+			"slug": "zone-de-contenu-principal",
+			"title": "Zone de contenu principal",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Zone contenant les principaux contenus de la page, là où se trouvent les informations et fonctionnalités de fond (donc en dehors des menus, de la recherche ou des zones secondaires de publicités, actualités connexes…).\n\nVoir la définition technique fournie par WAI-ARIA : [Main (role)](https://www.w3.org/TR/wai-aria-1.1/#main)."
+		},
+		{
+			"slug": "zone-de-pied-de-page",
+			"title": "Zone de pied de page",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Il s’agit des informations concernant le fonctionnement du site ou les informations légales. On y trouve par exemple les mentions légales, les crédits, les conditions d’utilisation, le plan du site et éventuellement la page accessibilité.\n\nNote : Attention à ne pas confondre cette zone de pied de page, unique dans le site, avec tout contenu pouvant être balisé en HTML5 avec l’élément `<footer>`.\n\nVoir la définition technique fournie par WAI-ARIA : [Contentinfo (role)](https://www.w3.org/TR/wai-aria-1.1/#contentinfo)."
+		},
+		{
+			"slug": "zone-non-cliquable",
+			"title": "Zone non cliquable",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "Région d’une image réactive à laquelle aucune action n’est associée. Une zone non cliquable côté client est contenue dans une balise `<area>` :\n\n- Avec l’attribut nohref lorsque le code HTML de la page n’est pas du HTML5 ;\n\n- Sans attribut href en HTML5.\n\nLes balises `<area>` sont contenues dans la balise `<map>`."
+		},
+		{
+			"slug": "zones-principales-landmarks",
+			"title": "Zones principales (Landmarks)",
+			"referentiels": [
+				"web",
+				"mobile",
+				"bureautique"
+			],
+			"definition": "WAI-ARIA propose des rôles permettant d’identifier des repères de navigation. Ces rôles sont très profitables aux utilisateurs de lecteurs d’écran notamment, mais également aux utilisateurs de la navigation au clavier qui peuvent ainsi bénéficier de fonctionnalités de navigation rapide.\n\nLes rôles doivent être définis dans le document en fonction de la nature de la zone (grâce à l’attribut WAI-ARIA `role` ou une balise HTML ayant un rôle implicite, voir la notion de [rôle calculé](https://accessibilite.public.lu/fr/raweb1.1/glossaire.html#role-calcule) à ce sujet). WAI-ARIA désigne 8 landmarks.\n\n5 landmarks sont exploités dans la structure du document (critère 9.2) :\n\n- `banner`\n- `contentinfo`\n- `main`\n- `navigation`\n- `search`\n\n3 landmarks sont disponibles pour identifier d’autres régions :\n\n- `form` (`<form>` ou `role=\"form\"`)\n- `complementary` (`<aside>` ou `role=\"complementary\"`)\n- `region` (`<section>` ou `role=\"region\"`).\n\nLes landmarks `form` et `region` ne sont identifiés comme repère de navigation que s’ils possèdent un nom accessible.\n\nVoir la section [Landmark Roles](https://www.w3.org/TR/wai-aria-1.1/#landmark_roles) dans la documentation.\n\nNote 1 : compte tenu du support variable des landmarks `form`, `complementary` et `region`, s’ils sont utilisés dans la page en tant que repères de navigation, ils devront faire l’objet de tests de navigation et de restitution sur l’environnement de test.\n\nNote 2 : Il n’est pas obligatoire d’identifier des repères de navigation autre que ceux requis par le critère 9.2 si le contexte ne le nécessite pas. Par exemple, il n’est pas obligatoire d’identifier tous les formulaires avec un élément `form`, mais seulement si un contexte de navigation plus ou moins complexe (applicatif par exemple) nécessiterait d’offrir plus de repères de navigation que ne le réclame déjà le critère 9.2."
 		}
 	]
 }

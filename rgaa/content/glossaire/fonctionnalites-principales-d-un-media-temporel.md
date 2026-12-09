@@ -1,0 +1,5 @@
+---
+title: "Fonctionnalités principales (d'un média temporel)"
+---
+
+Les fonctionnalités principales de contrôle sont les fonctionnalités de base d’un lecteur multimédia : lecture, pause, stop, contrôle du son.

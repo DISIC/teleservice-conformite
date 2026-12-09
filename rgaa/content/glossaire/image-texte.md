@@ -1,7 +1,7 @@
 ---
-title: Image texte
+title: "Image texte"
 ---
 
 Image affichant du texte.
 
-Note : il n’est pas recommandé d’utiliser des images-textes. Lorsqu’il est possible de reproduire les mêmes effets en CSS, le critère 1.8 impose que le texte soit reproduit en texte CSS, ou qu’un mécanisme de remplacement permette à l’utilisateur de remplacer ces images par du [texte stylé](#texte-style) en CSS.
+Note : il est fortement déconseillé d’utiliser une image texte. Le critère 1.6 impose que le texte soit reproduit en texte stylé ou qu’il existe un mécanisme de remplacement.

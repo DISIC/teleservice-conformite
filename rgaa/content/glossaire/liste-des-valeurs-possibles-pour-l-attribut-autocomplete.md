@@ -1,0 +1,59 @@
+---
+title: "Liste des valeurs possibles pour l’attribut `autocomplete`"
+---
+
+[La liste des valeurs](https://www.w3.org/Translations/WCAG22-fr/#input-purposes) disponibles est fournie par la spécification WCAG 2.2.
+
+- `name` — Nom complet
+- `honorific-prefix` — Préfixe, civilité ou titre (par exemple, « M. », « Mme », « Dr »)
+- `given-name` — Prénom
+- `additional-name` — Prénoms additionnels (dans certaines cultures occidentales, également appelés deuxième, voire troisième prénoms)
+- `family-name` — Nom de famille (dans certaines cultures occidentales, également appelé nom)
+- `honorific-suffix` — Suffixe (par exemple, « Jr. », « B.Sc. », « MBASW », « II », « Fils », « L’ancien », « Président d’honneur », « Docteur honoris causa », « Grand-croix de la Légion d’honneur »)
+- `nickname` — Surnom, pseudonyme, identifiant : un nom généralement court utilisé à la place du nom complet
+- `organization-title` — Titre du poste (par exemple, « Ingénieure logiciel », « Première vice-présidente », « Directeur général adjoint »)
+- `username` — Un nom d’utilisateur
+- `new-password` — Un nouveau mot de passe (par exemple, lors de la création d’un compte ou de la modification d’un mot de passe)
+- `current-password` — Le mot de passe actuel du compte identifié par le champ `username` (par exemple, lors de l’ouverture de session)
+- `organization` — Nom de l’organisme correspondant à la personne, à l’adresse ou aux coordonnées figurant dans les autres champs associés à ce champ
+- `street-address` — Adresse postale (plusieurs lignes, les retours à la ligne sont conservés)
+- `address-line1` — Adresse postale (une ligne par champ, ligne 1)
+- `address-line2` — Adresse postale (une ligne par champ, ligne 2)
+- `address-line3` — Adresse postale (une ligne par champ, ligne 3)
+- `address-level4` — Le niveau administratif le plus détaillé, dans les adresses comportant quatre niveaux administratifs
+- `address-level3` — Le troisième niveau administratif, dans les adresses comportant trois niveaux administratifs ou plus
+- `address-level2` — Le deuxième niveau administratif, dans les adresses comportant deux niveaux administratifs ou plus ; dans les pays comportant deux niveaux administratifs, il s’agit généralement de la ville, du village ou de toute autre localité dans laquelle se trouve l’adresse de la rue concernée
+- `address-level1` — Le niveau administratif le plus général de l’adresse, c’est-à-dire la province dans laquelle se trouve la localité ; par exemple, aux États-Unis, il s’agit de l’État ; en Suisse, du canton ; au Royaume-Uni, de la ville postale
+- `country` — Code du pays
+- `country-name` — Nom du pays
+- `postal-code` — Code postal, code ZIP, code CEDEX (s’il s’agit d’un CEDEX, ajoutez « CEDEX » ainsi que l’arrondissement, le cas échéant, dans le champ `address-level2`)
+- `cc-name` — Nom complet tel qu’il figure sur le moyen de paiement
+- `cc-given-name` — Prénom tel qu’il figure sur le moyen de paiement
+- `cc-additional-name` — Prénoms additionnels indiqués sur le moyen de paiement (dans certaines cultures occidentales, également appelés deuxième, voire troisième prénoms)
+- `cc-family-name` — Nom de famille indiqué sur le moyen de paiement (dans certaines cultures occidentales, également appelé nom)
+- `cc-number` — Code identifiant le moyen de paiement (par exemple, le numéro de carte de crédit)
+- `cc-exp` — Date d’expiration du moyen de paiement
+- `cc-exp-month` — Mois de la date d’expiration du moyen de paiement
+- `cc-exp-year` — Année de la date d’expiration du moyen de paiement
+- `cc-csc` — Code de sécurité du moyen de paiement (également appelé code de sécurité de la carte (CSC), code de validation de la carte (CVC), valeur de vérification de la carte (CVV), code du panneau de signature (SPC), ID de la carte de crédit (CCID), etc.)
+- `cc-type` — Type de moyen de paiement
+- `transaction-currency` — La devise que l’utilisateur préfère utiliser pour la transaction
+- `transaction-amount` — Le montant que l’utilisateur souhaite pour la transaction (par exemple, lors de la saisie d’une offre de prix ou d’un prix de vente)
+- `language` — Langue préférée
+- `bday` — Date de naissance
+- `bday-day` — Jour de naissance
+- `bday-month` — Mois de naissance
+- `bday-year` — Année de naissance
+- `sex` — Identité de genre (par exemple, féminin, Māhū)
+- `url` — Page d’accueil ou autre page web correspondant à l’organisme, à la personne, à l’adresse ou aux coordonnées figurant dans les autres champs associés à ce champ
+- `photo` — Photographie, icône ou autre image correspondant à l’organisme, à la personne, à l’adresse ou aux coordonnées figurant dans les autres champs associés à ce champ
+- `tel` — Numéro de téléphone complet, y compris l’indicatif du pays
+- `tel-country-code` — Indicatif du pays du numéro de téléphone
+- `tel-national` — Numéro de téléphone sans l’indicatif du pays, avec un préfixe interne au pays le cas échéant
+- `tel-area-code` — Indicatif régional du numéro de téléphone, avec un préfixe interne au pays appliqué le cas échéant
+- `tel-local` — Numéro de téléphone sans l’indicatif du pays ni l’indicatif régional
+- `tel-local-prefix` — Première partie du numéro de téléphone qui suit l’indicatif régional, lorsque cet élément est scindé en deux composantes
+- `tel-local-suffix` — Deuxième partie du numéro de téléphone qui suit l’indicatif régional, lorsque cet élément est scindé en deux composantes
+- `tel-extension` — Code d’extension interne du numéro de téléphone
+- `email` — Adresse de courrier électronique
+- `impp` — URL représentant un point de terminaison du protocole de messagerie instantanée (par exemple, « `aim:goim?screenname=example` » ou « `xmpp:fred@example.net`»)
