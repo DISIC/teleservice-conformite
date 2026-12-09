@@ -338,7 +338,7 @@ describe("validateDeclaration", () => {
 			}),
 			"contact",
 		);
-		expect(errors.map((e) => e.field)).toEqual(["name", "email", "url"]);
+		expect(errors.map((e) => e.field)).toEqual(["email", "url"]);
 	});
 
 	it("still asks for an item when Linked replaces a Skipped schema", () => {

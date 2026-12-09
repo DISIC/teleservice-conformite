@@ -1,6 +1,6 @@
 import z from "zod";
 import { changeFormOptions } from "~/forms/formOptions";
-import { optionalUrlIssue, requiredIssue } from "~/forms/rules";
+import { optionalUrlIssue } from "~/forms/rules";
 import type { Contact } from "~/payload/payload-types";
 import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
 
@@ -14,7 +14,6 @@ const contactFields = z.object({
 });
 
 export const contact = contactFields.superRefine((data, ctx) => {
-	requiredIssue(ctx, ["name"], data.name, "Le nom du contact est requis");
 	optionalUrlIssue(ctx, ["url"], data.url);
 	if (data.email && !z.email().safeParse(data.email).success)
 		ctx.addIssue({

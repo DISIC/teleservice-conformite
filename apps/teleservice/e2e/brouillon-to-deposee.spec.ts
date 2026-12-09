@@ -60,10 +60,6 @@ test("Brouillon to Déposée through the sequential walkthrough", async ({
 
 	// Contact without a channel: the one thing left for the gate to catch.
 	await goToNextSection(page, "contact");
-	await page
-		.getByLabel("Nom de l’entité responsable du service en ligne")
-		.fill("Référent accessibilité");
-	await waitForSave(page, "contact.upsert", "Référent accessibilité");
 
 	// The terminal gate validates the whole Declaration and lists what blocks.
 	await footer(page)

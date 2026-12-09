@@ -48,10 +48,16 @@ describe("walkthrough navigation", () => {
 });
 
 describe("isSectionToComplete (À compléter badges)", () => {
-	it("flags contact until it has a name", () => {
+	it("flags contact until it has an email or a form URL", () => {
 		expect(
 			isSectionToComplete(
 				completeDeclaration({ contact: {} } as never),
+				"contact",
+			),
+		).toBe(true);
+		expect(
+			isSectionToComplete(
+				completeDeclaration({ contact: { name: "Référent" } } as never),
 				"contact",
 			),
 		).toBe(true);

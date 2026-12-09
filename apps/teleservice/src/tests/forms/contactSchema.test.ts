@@ -24,9 +24,10 @@ describe("contact (strict)", () => {
 		).toBe(true);
 	});
 
-	it("requires the name", () => {
-		const result = contact.safeParse({ name: "", email: "a@b.fr", url: "" });
-		expect(issuesAt(result)).toContain("name");
+	it("does not require a name", () => {
+		expect(
+			contact.safeParse({ name: "", email: "a@b.fr", url: "" }).success,
+		).toBe(true);
 	});
 
 	it("requires at least one of email or url, flagging both fields", () => {

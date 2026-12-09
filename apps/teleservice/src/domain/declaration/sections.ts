@@ -115,13 +115,12 @@ export const SECTIONS: Record<SectionSlug, SectionMeta> = {
 	},
 	contact: {
 		title: "Point de contact accessibilité",
-		isToComplete: (d) => !d.contact?.name,
+		isToComplete: (d) => !d.contact?.email && !d.contact?.url,
 		isToVerify: (d) => d.contact?.toVerify === true,
 		validation: {
 			schema: contactForm,
 			fromDeclaration: declarationToContactValues,
 			fieldLabels: {
-				name: "Nom du contact",
 				email: "Email de contact",
 				url: "URL du formulaire",
 			},
