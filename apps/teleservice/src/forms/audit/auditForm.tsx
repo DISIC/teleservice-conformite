@@ -65,8 +65,8 @@ function AuditRealisedBadge({ isRealised }: { isRealised: boolean }) {
 
 export const AuditGeneralForm = withForm({
 	...auditGeneralFormOptions,
-	props: { readOnly: false },
-	render: function Render({ form, readOnly }) {
+	props: { readOnly: false, rgaa5Only: false },
+	render: function Render({ form, readOnly, rgaa5Only }) {
 		return (
 			<form.Subscribe selector={(state) => state.values.isAuditRealised}>
 				{(isAuditRealised) => (
@@ -173,6 +173,9 @@ export const AuditGeneralForm = withForm({
 											options={rgaaVersionOptions.map((option) => ({
 												label: option.label,
 												value: option.value,
+												nativeInputProps: {
+													disabled: rgaa5Only && option.value !== "rgaa_5",
+												},
 											}))}
 											readOnlyField={readOnly}
 											required

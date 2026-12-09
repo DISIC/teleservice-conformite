@@ -190,6 +190,21 @@ describe("audit merge rules", () => {
 		});
 	});
 
+	it("keeps a mobile app audit on RGAA 5 whatever the patch says", async () => {
+		const declaration = { ...realised(), app_kind: "mobile_app" as const };
+		const { payload } = seeded(declaration);
+
+		const result = await saveSection(payload, declaration, "audit", {
+			rgaa_version: "rgaa_4",
+		});
+
+		expect(result.audit).toMatchObject({
+			rgaa_version: "rgaa_5",
+			hasBlockingElements: true,
+			blockingElements: "Navigation au clavier impossible",
+		});
+	});
+
 	it("drops the blocking elements when the audit reports none", async () => {
 		const declaration = realised();
 		const { payload } = seeded(declaration);
@@ -276,6 +291,24 @@ describe("infos merge rules", () => {
 		expect(website).toMatchObject({
 			app_kind: "website",
 			mobile_platform: null,
+		});
+	});
+
+	it("moves a realised audit to RGAA 5 when the service becomes a mobile app", async () => {
+		const declaration = completeDeclaration({
+			audit: { isRealised: true, rgaa_version: "rgaa_4", rate: 80 },
+		} as never);
+		const { payload } = seeded(declaration);
+
+		const result = await saveSection(payload, declaration, "infos", {
+			...general,
+			kind: "mobile_app",
+			mobilePlatform: "ios",
+		});
+
+		expect(result.audit).toMatchObject({
+			rgaa_version: "rgaa_5",
+			rate: 80,
 		});
 	});
 

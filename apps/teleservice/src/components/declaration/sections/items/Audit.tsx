@@ -1,7 +1,10 @@
 import type { StandardSchemaV1 } from "@tanstack/react-form";
 import type { ComponentProps, ReactNode } from "react";
 import type { AuditSubSectionSlug } from "~/domain/declaration/auditSubSections";
-import { requiresUsedTools } from "~/domain/declaration/rgaaVersion";
+import {
+	requiresRgaa5,
+	requiresUsedTools,
+} from "~/domain/declaration/rgaaVersion";
 import { isSectionToComplete } from "~/domain/declaration/sections";
 import {
 	AuditGeneralForm,
@@ -41,7 +44,10 @@ const isRealised = (declaration: PopulatedDeclaration) =>
 function auditSubSection<TValues, TForm>(config: {
 	slug: AuditSubSectionSlug;
 	schema: StandardSchemaV1<TValues, unknown>;
-	toValues: (audit: Audit) => TValues;
+	toValues: (
+		audit: Audit,
+		appKind: PopulatedDeclaration["app_kind"],
+	) => TValues;
 	toPatch: (values: TValues) => SectionPatch<"audit">;
 	/** Only meaningful once the audit is realised; a notice replaces the form until then. */
 	requiresRealised: boolean;
@@ -51,7 +57,8 @@ function auditSubSection<TValues, TForm>(config: {
 	return defineSection<TValues, TForm>({
 		slug: config.slug,
 		schema: config.schema,
-		toValues: (declaration) => config.toValues(declaration.audit),
+		toValues: (declaration) =>
+			config.toValues(declaration.audit, declaration.app_kind),
 		useSave: (declaration, options) => {
 			const { mutateAsync, isPending } = api.audit.update.useMutation(options);
 			return {
@@ -104,8 +111,12 @@ export const auditGeneralSection = auditSubSection<
 	// Hold autosave until the realisation question is answered: an undefined
 	// answer would otherwise persist as realised.
 	autosaveWhen: (values) => values.isAuditRealised !== undefined,
-	renderForm: ({ form, readOnly }) => (
-		<AuditGeneralForm form={form} readOnly={readOnly} />
+	renderForm: ({ form, readOnly, declaration }) => (
+		<AuditGeneralForm
+			form={form}
+			readOnly={readOnly}
+			rgaa5Only={requiresRgaa5(declaration.app_kind)}
+		/>
 	),
 });
 

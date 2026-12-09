@@ -1,3 +1,4 @@
+import type { Declaration } from "~/payload/payload-types";
 import type { rgaaVersionOptions } from "~/payload/selectOptions";
 import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
 
@@ -17,3 +18,7 @@ export const reportsBlockingElements = (
 		| null
 		| undefined,
 ) => audit?.rgaa_version === "rgaa_5" && audit.hasBlockingElements === true;
+
+// A mobile application is always audited against RGAA 5.
+export const requiresRgaa5 = (appKind: Declaration["app_kind"] | undefined) =>
+	appKind === "mobile_app";

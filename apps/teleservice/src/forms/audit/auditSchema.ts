@@ -3,8 +3,10 @@ import z from "zod";
 import {
 	type RgaaVersion,
 	reportsBlockingElements,
+	requiresRgaa5,
 	requiresUsedTools,
 } from "~/domain/declaration/rgaaVersion";
+import type { Declaration } from "~/payload/payload-types";
 import { submitFormOptions } from "~/forms/formOptions";
 import { invalidDateIssue, notFutureDateIssue } from "~/forms/rules";
 import {
@@ -24,9 +26,13 @@ import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
 
 type Audit = PopulatedDeclaration["audit"];
 
-const rgaaVersionOf = (audit: Audit): RgaaVersion =>
-	rgaaVersionOptions.find((opt) => opt.value === audit?.rgaa_version)?.value ??
-	"rgaa_4";
+type AppKind = Declaration["app_kind"] | undefined;
+
+const rgaaVersionOf = (audit: Audit, appKind?: AppKind): RgaaVersion =>
+	requiresRgaa5(appKind)
+		? "rgaa_5"
+		: (rgaaVersionOptions.find((opt) => opt.value === audit?.rgaa_version)
+				?.value ?? "rgaa_4");
 
 // ── Réalisation de l'audit (slug `audit-general`) ───────────────────────────
 // When the audit is realised, the date fields become required; otherwise they
@@ -116,13 +122,16 @@ export const auditGeneralFormOptions = submitFormOptions(
 	auditGeneral,
 );
 
-export function auditToGeneralValues(audit: Audit): ZAuditGeneral {
+export function auditToGeneralValues(
+	audit: Audit,
+	appKind?: AppKind,
+): ZAuditGeneral {
 	return {
 		isAuditRealised: audit?.isRealised ?? undefined,
 		date: audit?.date ? new Date(audit.date).toLocaleDateString("en-CA") : "",
 		isInternal: audit?.isInternal ?? undefined,
 		realisedBy: audit?.realisedBy ?? "",
-		rgaa_version: rgaaVersionOf(audit),
+		rgaa_version: rgaaVersionOf(audit, appKind),
 		hasBlockingElements: audit?.hasBlockingElements ?? undefined,
 		rate: audit?.rate ?? null,
 	};
@@ -167,9 +176,12 @@ export const auditToolsFormOptions = submitFormOptions(
 	auditTools,
 );
 
-export function auditToToolsValues(audit: Audit): ZAuditTools {
+export function auditToToolsValues(
+	audit: Audit,
+	appKind?: AppKind,
+): ZAuditTools {
 	return {
-		rgaa_version: rgaaVersionOf(audit),
+		rgaa_version: rgaaVersionOf(audit, appKind),
 		usedTools: (audit?.usedTools ?? []).map(
 			(tool) =>
 				toolOptions.find((opt) => opt.value === tool.name)?.value ?? tool.name,

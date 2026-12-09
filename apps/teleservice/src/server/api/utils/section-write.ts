@@ -1,6 +1,7 @@
 import type { Payload } from "payload";
 import z from "zod";
 import { NO_AUDIT } from "~/domain/declaration/deposited/noAudit";
+import { requiresRgaa5 } from "~/domain/declaration/rgaaVersion";
 import type { LibrarySectionKind } from "~/domain/declaration/sourceMode";
 import {
 	getDeclarationStatus,
@@ -74,13 +75,21 @@ const MERGERS: { [K in SectionKind]: SectionMerger<K> } = {
 						general.kind === "mobile_app" ? general.mobilePlatform : null,
 				}
 			: {}),
+		...(requiresRgaa5(general.kind) &&
+			current.audit?.isRealised &&
+			current.audit.rgaa_version !== "rgaa_5" && {
+				audit: { ...current.audit, rgaa_version: "rgaa_5" as const },
+			}),
 		url: general.url,
 		// The initial publication date is frozen by the first deposit action.
 		...(general.firstPublishedAt && getDeclarationStatus(current) === "draft"
 			? { first_published_at: general.firstPublishedAt }
 			: {}),
 	}),
-	audit: (current, values) => {
+	audit: (current, patch) => {
+		const values = requiresRgaa5(current.app_kind)
+			? { ...patch, rgaa_version: "rgaa_5" as const }
+			: patch;
 		const { usedTools, testEnvironments, technologies, date, ...scalars } =
 			values;
 		return {

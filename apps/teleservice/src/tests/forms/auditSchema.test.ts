@@ -207,6 +207,19 @@ describe("auditToGeneralValues", () => {
 		expect(values.rgaa_version).toBe("rgaa_5");
 	});
 
+	it("always selects rgaa_5 for a mobile app", () => {
+		expect(
+			auditToGeneralValues(
+				{ isRealised: true, rgaa_version: "rgaa_4" } as Audit,
+				"mobile_app",
+			).rgaa_version,
+		).toBe("rgaa_5");
+		expect(
+			auditToGeneralValues({ rgaa_version: "rgaa_4" } as Audit, "website")
+				.rgaa_version,
+		).toBe("rgaa_4");
+	});
+
 	it("falls back to rgaa_4 for an unknown persisted version", () => {
 		expect(
 			auditToGeneralValues({ rgaa_version: "rgaa_99" } as unknown as Audit)
