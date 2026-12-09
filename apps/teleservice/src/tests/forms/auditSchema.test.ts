@@ -7,6 +7,7 @@ import {
 	auditGeneralDefaultValues,
 	auditToGeneralValues,
 	auditTools,
+	auditToolsToPatch,
 	auditToToolsValues,
 } from "~/forms/audit/auditSchema";
 
@@ -249,5 +250,28 @@ describe("auditToToolsValues", () => {
 		expect(values.usedTools).toMatch(/^- .+\n- Mon outil$/);
 		expect(values.usedTools).not.toContain("- wave");
 		expect(values.testEnvironments).toMatch(/^- .+$/);
+	});
+});
+
+describe("auditToolsToPatch", () => {
+	it("saves the list lines as rows, known labels as their stored value", () => {
+		const audit = {
+			usedTools: [{ name: "wave" }, { name: "Mon outil" }],
+			testEnvironments: [{ name: "voiceover_safari" }],
+		} as unknown as Audit;
+		expect(auditToolsToPatch(auditToToolsValues(audit))).toEqual({
+			usedTools: ["wave", "Mon outil"],
+			testEnvironments: ["voiceover_safari"],
+		});
+	});
+
+	it("leaves an invalid list out of the patch", () => {
+		expect(
+			auditToolsToPatch({
+				rgaa_version: "rgaa_4",
+				usedTools: "Wave",
+				testEnvironments: "- Firefox",
+			}),
+		).toEqual({ usedTools: undefined, testEnvironments: ["Firefox"] });
 	});
 });

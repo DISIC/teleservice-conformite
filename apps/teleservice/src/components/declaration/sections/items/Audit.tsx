@@ -20,6 +20,7 @@ import {
 	auditToGeneralValues,
 	auditToNonConformitiesValues,
 	auditTools,
+	auditToolsToPatch,
 	auditToToolsValues,
 	type ZAuditContents,
 	type ZAuditGeneral,
@@ -30,7 +31,7 @@ import { api } from "~/lib/api";
 import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
 import type { SectionPatch } from "~/server/api/utils/section-write";
 import { defineSection, type SectionRenderArgs } from "../defineSection";
-import { isValidDate, parseBulletList } from "~/forms/rules";
+import { isValidDate } from "~/forms/rules";
 
 type Audit = PopulatedDeclaration["audit"];
 
@@ -128,10 +129,7 @@ export const auditOutilsSection = auditSubSection<
 	schema: auditTools,
 	toValues: auditToToolsValues,
 	// A list left in an invalid format keeps its saved items.
-	toPatch: (value) => ({
-		usedTools: parseBulletList(value.usedTools) ?? undefined,
-		testEnvironments: parseBulletList(value.testEnvironments) ?? undefined,
-	}),
+	toPatch: auditToolsToPatch,
 	requiresRealised: true,
 	renderForm: ({ form, readOnly, declaration }) => (
 		<ToolsForm
