@@ -1,5 +1,4 @@
 import { fr } from "@codegouvfr/react-dsfr";
-import Table from "@codegouvfr/react-dsfr/Table";
 import { cloneElement, Fragment, isValidElement, type ReactNode } from "react";
 import { slugify } from "~/lib/slugify";
 import Code from "./Code";
@@ -129,23 +128,49 @@ export function renderMarkdown(
 	const flushTable = () => {
 		if (!table.length) return;
 		const hasHeader = TABLE_DIVIDER.test(table[1] ?? "");
+		const headers = hasHeader ? tableCells(table[0] ?? "") : undefined;
 		const rows = (hasHeader ? table.slice(2) : table).map(tableCells);
+		// An empty top-left header cell means the first column labels its row (RGAA 5.7).
+		const rowHeaders = headers?.[0] === "";
 		blocks.push(
-			<Table
+			<div
 				key={`t${blocks.length}`}
-				caption={lastHeading ? toPlainText(lastHeading) : undefined}
-				noCaption
-				headers={
-					hasHeader
-						? tableCells(table[0] ?? "").map((cell) =>
-								renderMarkdownInline(cell),
-							)
-						: undefined
-				}
-				data={rows.map((cells) =>
-					cells.map((cell) => renderMarkdownInline(cell)),
-				)}
-			/>,
+				className={fr.cx("fr-table", "fr-table--no-caption")}
+			>
+				<table>
+					{lastHeading && <caption>{toPlainText(lastHeading)}</caption>}
+					{headers && (
+						<thead>
+							<tr>
+								{headers.map((cell, j) =>
+									rowHeaders && j === 0 ? (
+										<td key={j} />
+									) : (
+										<th key={j} scope="col">
+											{renderMarkdownInline(cell)}
+										</th>
+									),
+								)}
+							</tr>
+						</thead>
+					)}
+					<tbody>
+						{rows.map((cells, i) => (
+							<tr key={i}>
+								{cells.map((cell, j) =>
+									rowHeaders && j === 0 ? (
+										<th key={j} scope="row">
+											{renderMarkdownInline(cell)}
+										</th>
+									) : (
+										<td key={j}>{renderMarkdownInline(cell)}</td>
+									),
+								)}
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>,
 		);
 		table = [];
 	};
