@@ -1,4 +1,5 @@
 import { fr } from "@codegouvfr/react-dsfr";
+import Table from "@codegouvfr/react-dsfr/Table";
 import { Fragment, type ReactNode } from "react";
 import { slugify } from "~/lib/slugify";
 import Code from "./Code";
@@ -20,6 +21,15 @@ const CLASSED_PARAGRAPH = /^<p class="([^"]+)">(.*)<\/p>$/;
 // "> " lines form a DSFR quote; a last line starting with "— " is its source.
 const QUOTE_LINE = /^>\s?/;
 const QUOTE_SOURCE = /^—\s+/;
+// "| a | b |" lines form a table; a "| --- |" second line makes the first one its header row.
+const TABLE_ROW = /^\|.*\|$/;
+const TABLE_DIVIDER = /^\|(?:\s*:?-+:?\s*\|)+$/;
+
+const tableCells = (row: string) =>
+	row
+		.slice(1, -1)
+		.split(/(?<!\\)\|/)
+		.map((cell) => cell.trim().replace(/\\\|/g, "|"));
 
 type ListItem = { text: string; children: string[] };
 type List = { ordered: boolean; items: ListItem[] };
@@ -94,6 +104,33 @@ export function renderMarkdown(
 	let paragraph: string[] = [];
 	let list: List | undefined;
 	let quote: string[] = [];
+	let table: string[] = [];
+	let lastHeading = "";
+
+	// A data table needs a title (RGAA 5.3): the heading it sits under, visually hidden.
+	const flushTable = () => {
+		if (!table.length) return;
+		const hasHeader = TABLE_DIVIDER.test(table[1] ?? "");
+		const rows = (hasHeader ? table.slice(2) : table).map(tableCells);
+		blocks.push(
+			<Table
+				key={`t${blocks.length}`}
+				caption={lastHeading ? toPlainText(lastHeading) : undefined}
+				noCaption
+				headers={
+					hasHeader
+						? tableCells(table[0] ?? "").map((cell) =>
+								renderMarkdownInline(cell),
+							)
+						: undefined
+				}
+				data={rows.map((cells) =>
+					cells.map((cell) => renderMarkdownInline(cell)),
+				)}
+			/>,
+		);
+		table = [];
+	};
 
 	const flushQuote = () => {
 		if (!quote.length) return;
@@ -121,6 +158,7 @@ export function renderMarkdown(
 
 	const flush = () => {
 		flushQuote();
+		flushTable();
 		if (paragraph.length)
 			blocks.push(
 				<p key={`p${blocks.length}`}>
@@ -168,6 +206,12 @@ export function renderMarkdown(
 			flush();
 			continue;
 		}
+		if (!indented && TABLE_ROW.test(line)) {
+			if (paragraph.length || list || quote.length) flush();
+			table.push(line);
+			continue;
+		}
+		flushTable();
 		if (QUOTE_LINE.test(line)) {
 			if (paragraph.length || list) flush();
 			const quoted = line.replace(QUOTE_LINE, "");
@@ -214,6 +258,7 @@ export function renderMarkdown(
 		if (heading) {
 			flush();
 			const [, hashes = "###", text = ""] = heading;
+			lastHeading = text;
 			const Tag = `h${hashes.length}` as HeadingTag;
 			blocks.push(
 				<Tag key={`h${blocks.length}`} id={slugify(text)}>
