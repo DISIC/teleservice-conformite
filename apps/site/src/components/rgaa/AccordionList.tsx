@@ -11,6 +11,8 @@ import { useNumberedHeadingStyles } from "./helpers/styles";
 import { getReferentielStyle } from "./referentiels";
 import type { ReferentielInfos } from "./referentiels";
 
+const SHORT_VIEWPORT = "(max-height: 34em)";
+
 interface AccordionListProps {
 	referentiel: ReferentielInfos;
 	criterias: Criterias;
@@ -32,19 +34,28 @@ export default function AccordionList({
 		);
 		if (!headings) return;
 
+		const publish = (heading: HTMLElement) => {
+			const sticky = getComputedStyle(heading).position === "sticky";
+			heading.parentElement?.style.setProperty(
+				"--topic-heading-height",
+				`${sticky ? heading.offsetHeight : 0}px`,
+			);
+		};
+		const publishAll = () => headings.forEach(publish);
+
 		const observer = new ResizeObserver((entries) => {
-			for (const { target } of entries) {
-				const heading = target as HTMLElement;
-				const sticky = getComputedStyle(heading).position === "sticky";
-				heading.parentElement?.style.setProperty(
-					"--topic-heading-height",
-					`${sticky ? heading.offsetHeight : 0}px`,
-				);
-			}
+			for (const { target } of entries) publish(target as HTMLElement);
 		});
 		for (const heading of headings) observer.observe(heading);
 
-		return () => observer.disconnect();
+		// Crossing this height turns the heading sticky or static without resizing it.
+		const shortViewport = matchMedia(SHORT_VIEWPORT);
+		shortViewport.addEventListener("change", publishAll);
+
+		return () => {
+			observer.disconnect();
+			shortViewport.removeEventListener("change", publishAll);
+		};
 	}, []);
 
 	return (
@@ -110,7 +121,7 @@ const useStyles = tss
 			paddingRight: fr.spacing("4v"),
 			paddingLeft: fr.spacing("6v"),
 			marginBottom: 0,
-			"@media (max-height: 34em)": {
+			[`@media ${SHORT_VIEWPORT}`]: {
 				position: "static",
 			},
 		},
