@@ -35,9 +35,10 @@ export default function AccordionList({
 		const observer = new ResizeObserver((entries) => {
 			for (const { target } of entries) {
 				const heading = target as HTMLElement;
+				const sticky = getComputedStyle(heading).position === "sticky";
 				heading.parentElement?.style.setProperty(
 					"--topic-heading-height",
-					`${heading.offsetHeight}px`,
+					`${sticky ? heading.offsetHeight : 0}px`,
 				);
 			}
 		});
@@ -109,5 +110,8 @@ const useStyles = tss
 			paddingRight: fr.spacing("4v"),
 			paddingLeft: fr.spacing("6v"),
 			marginBottom: 0,
+			"@media (max-height: 34em)": {
+				position: "static",
+			},
 		},
 	}));

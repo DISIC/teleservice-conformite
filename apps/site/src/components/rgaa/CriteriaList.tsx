@@ -116,6 +116,9 @@ const useStyles = tss
 			gap: fr.spacing("3w"),
 			[fr.breakpoints.down("md")]: {
 				flexDirection: "column-reverse",
+				"& .fr-sidemenu": {
+					marginInline: 0,
+				},
 			},
 		},
 		rightContent: {

@@ -212,8 +212,8 @@ const useAccordionStyles = tss
 			"& > .fr-accordion__title > .fr-accordion__btn": {
 				fontFamily: "Marianne",
 				fontWeight: 400,
-				fontSize: "20px",
-				lineHeight: "32px",
+				fontSize: "1.25rem",
+				lineHeight: "2rem",
 				letterSpacing: 0,
 				color: fr.colors.decisions.text.title.grey.default,
 			},
@@ -254,16 +254,16 @@ const useStyles = tss.withName("CriteriumReferenceAppendix").create({
 	titleIcon: {
 		color: fr.colors.decisions.text.actionHigh.blueFrance.default,
 		"&::before": {
-			width: "24px",
-			height: "24px",
+			width: "1.5rem",
+			height: "1.5rem",
 		},
 	},
 	titleText: {
 		flex: 1,
 		fontFamily: "Marianne",
 		fontWeight: 700,
-		fontSize: "20px",
-		lineHeight: "28px",
+		fontSize: "1.25rem",
+		lineHeight: "1.75rem",
 		letterSpacing: 0,
 		color: fr.colors.decisions.text.default.grey.default,
 		marginBottom: 0,
@@ -276,8 +276,8 @@ const useStyles = tss.withName("CriteriumReferenceAppendix").create({
 	standard: {
 		fontFamily: "Marianne",
 		fontWeight: 700,
-		fontSize: "18px",
-		lineHeight: "28px",
+		fontSize: "1.125rem",
+		lineHeight: "1.75rem",
 		letterSpacing: 0,
 		color: fr.colors.decisions.text.default.grey.default,
 		marginBottom: 0,
@@ -299,8 +299,8 @@ const useStyles = tss.withName("CriteriumReferenceAppendix").create({
 	fieldLabel: {
 		fontFamily: "Marianne",
 		fontWeight: 700,
-		fontSize: "16px",
-		lineHeight: "24px",
+		fontSize: "1rem",
+		lineHeight: "1.5rem",
 		letterSpacing: 0,
 		color: fr.colors.decisions.text.default.grey.default,
 		marginBottom: 0,
@@ -319,8 +319,8 @@ const useStyles = tss.withName("CriteriumReferenceAppendix").create({
 	},
 	prose: {
 		fontFamily: "Marianne",
-		fontSize: "16px",
-		lineHeight: "24px",
+		fontSize: "1rem",
+		lineHeight: "1.5rem",
 		letterSpacing: 0,
 		color: fr.colors.decisions.text.default.grey.default,
 

@@ -120,10 +120,12 @@ const useStyles = tss
 		hero: {
 			backgroundColor,
 			// Same height on every page: the breadcrumb takes from the content area, never adds to it.
-			height: "448px",
+			display: "flex",
+			flexDirection: "column",
+			minHeight: "28rem",
 			paddingBlock: fr.spacing("3v"),
 			[fr.breakpoints.down("md")]: {
-				height: "auto",
+				minHeight: "auto",
 				paddingBlock: fr.spacing("6v"),
 			},
 		},
@@ -131,7 +133,7 @@ const useStyles = tss
 			display: "flex",
 			flexDirection: "column",
 			justifyContent: "center",
-			height: "100%",
+			flex: 1,
 			// The breadcrumb sits out of flow so the content is centred on the whole hero, with or without it.
 			[fr.breakpoints.up("md")]: {
 				position: "relative",

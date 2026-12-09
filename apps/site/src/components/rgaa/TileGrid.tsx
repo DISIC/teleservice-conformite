@@ -60,7 +60,7 @@ const useStyles = tss.withName({ TileGrid }).create({
 			alignItems: "flex-start",
 		},
 		"&.fr-tile.fr-enlarge-link:not(.fr-tile--no-icon) .fr-tile__content": {
-			paddingBottom: "80px",
+			paddingBottom: "5rem",
 		},
 		"& .fr-tile__title::before, & .fr-tile__title a::before": {
 			backgroundImage: "none",
@@ -72,8 +72,8 @@ const useStyles = tss.withName({ TileGrid }).create({
 		"& .fr-tile__desc": {
 			fontFamily: "Marianne, arial, sans-serif",
 			fontWeight: 400,
-			fontSize: "14px",
-			lineHeight: "24px",
+			fontSize: "0.875rem",
+			lineHeight: "1.5rem",
 			letterSpacing: 0,
 			color: fr.colors.decisions.text.default.grey.default,
 		},
