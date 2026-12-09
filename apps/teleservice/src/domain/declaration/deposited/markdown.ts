@@ -281,9 +281,9 @@ const feedbackAndContact = (d: DepositedDeclaration): string[] => {
 		"",
 		"Plusieurs moyens sont à votre disposition :",
 		"",
-		`- Écrire un message au [Défenseur des droits](${DEFENSEUR_URL})`,
+		`- Envoyer un message au [Défenseur des droits](${DEFENSEUR_URL})`,
 		`- Contacter le [délégué](${DELEGUE_URL}) du Défenseur des droits dans votre région`,
-		"- Envoyer un courrier par la poste (gratuit, ne pas mettre de timbre) :<br/>Défenseur des droits<br/>Libre réponse 71120<br/>75342 Paris CEDEX 07",
+		"- Envoyer un courrier par voie postale (gratuit, ne pas mettre de timbre) :<br/>Défenseur des droits<br/>Libre réponse 71120<br/>75342 Paris CEDEX 07",
 	];
 };
 
