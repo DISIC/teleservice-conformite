@@ -1,1 +1,1 @@
-Chaque fonctionnalité permettant des échanges écrits en temps réel (RTT) et vocaux en direct permet de consulter l'ensemble des échanges textuels
+Chaque fonctionnalité permettant de communiquer oralement en direct est évaluée en utilisant le chapitre 6 de la norme EN301549 pour les communications bidirectionnelles en temps réel.

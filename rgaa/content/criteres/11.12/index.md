@@ -1,1 +1,1 @@
-Chaque information précédemment saisie par la personne utilisatrice est préremplie ou sélectionnable (hors cas particuliers)
+La saisie est facilitée pour chaque champ qui attend une donnée de la personne utilisatrice

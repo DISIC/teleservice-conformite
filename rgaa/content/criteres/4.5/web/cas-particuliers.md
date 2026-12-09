@@ -2,7 +2,7 @@ Il existe une gestion de cas particulier lorsque :
 
 - Le média temporel est utilisé à des fins décoratives (c’est-à-dire qu’il n’apporte aucune information) ;
 
-- Le média temporel est lui-même une alternative à un contenu de la page (une vidéo en langue des signes ou la vocalisation d’un texte, par exemple) ;
+- Le média temporel est lui-même une alternative à un contenu de la page (une vidéo en langue des signes ou la vocalisation d’un texte, par exemple) et il est identifié comme tel ;
 
 - Le média temporel est utilisé pour accéder à une version agrandie ;
 

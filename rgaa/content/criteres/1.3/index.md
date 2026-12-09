@@ -1,1 +1,1 @@
-Le nom accessible de chaque image informative est pertinente (hors cas particuliers)
+Le nom accessible de chaque image informative est pertinent (hors cas particuliers)
