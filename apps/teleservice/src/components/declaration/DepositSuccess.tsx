@@ -17,7 +17,7 @@ import { newTabLinkProps, newTabTitle } from "~/lib/newTabLink";
 import type { Declaration } from "~/payload/payload-types";
 
 type DepositSuccessProps = {
-	declaration: Pick<Declaration, "id">;
+	declaration: Pick<Declaration, "id" | "app_kind">;
 	audit: DepositedDeclaration["audit"];
 };
 
@@ -27,17 +27,55 @@ const DECLARATIONS_LIST = "/dashboard/declarations";
 const JDMA_URL =
 	"https://jedonnemonavis.numerique.gouv.fr/Demarches/4385?button=5139";
 
+type PublicationCopy = {
+	title: string;
+	intro: string;
+	integrateTitle: string;
+	integrateIntro: ReactNode;
+	placementRules: [string, string];
+	/** A mobile app has no page footer to paste HTML into. */
+	showSnippet: boolean;
+};
+
+const SITE_COPY: PublicationCopy = {
+	title: "Publiez la déclaration sur votre site",
+	intro:
+		"La déclaration d’accessibilité doit être disponible depuis toutes les pages de votre site.",
+	integrateTitle: "Intégrez le lien sur votre site",
+	integrateIntro:
+		"Vous devez le publier sur votre site, en respectant les règles suivantes :",
+	placementRules: [
+		"Il doit être disponible depuis toutes les pages du site, à la place de votre précédente déclaration d’accessibilité, par exemple en pied de page.",
+		"Il doit être signalé comme étant un lien externe, pointant vers la déclaration hébergée sur la plateforme du téléservice.",
+	],
+	showSnippet: true,
+};
+
+const MOBILE_APP_COPY: PublicationCopy = {
+	title: "Publiez la déclaration sur votre application",
+	intro:
+		"La déclaration d’accessibilité doit être disponible depuis votre application mobile.",
+	integrateTitle: "Intégrez le lien sur votre application mobile",
+	integrateIntro: (
+		<>
+			Vous devez le publier sur votre application mobile,
+			<br />
+			en respectant les règles suivantes :
+		</>
+	),
+	placementRules: [
+		"Il doit être disponible dans la page ou écran permettant le téléchargement de l’application mobile.",
+		"Il doit aussi être disponible au sein de l’application mobile.",
+	],
+	showSnippet: false,
+};
+
 const publicationRules = (
+	copy: PublicationCopy,
 	mention: string,
 ): { iconId: FrIconClassName; text: ReactNode }[] => [
-	{
-		iconId: "fr-icon-computer-line",
-		text: "Il doit être disponible depuis toutes les pages du site, à la place de votre précédente déclaration d’accessibilité, par exemple en pied de page.",
-	},
-	{
-		iconId: "fr-icon-external-link-line",
-		text: "Il doit être signalé comme étant un lien externe, pointant vers la déclaration hébergée sur la plateforme du téléservice.",
-	},
+	{ iconId: "fr-icon-computer-line", text: copy.placementRules[0] },
+	{ iconId: "fr-icon-external-link-line", text: copy.placementRules[1] },
 	{
 		iconId: "fr-icon-bookmark-line",
 		text: (
@@ -52,6 +90,8 @@ const publicationRules = (
 export function DepositSuccess({ declaration, audit }: DepositSuccessProps) {
 	const { classes, cx } = useStyles();
 	const confirmation = useRef<HTMLDivElement>(null);
+	const copy =
+		declaration.app_kind === "mobile_app" ? MOBILE_APP_COPY : SITE_COPY;
 
 	useEffect(() => {
 		confirmation.current?.focus();
@@ -74,13 +114,8 @@ export function DepositSuccess({ declaration, audit }: DepositSuccessProps) {
 			</div>
 			<div className={classes.card}>
 				<section className={classes.part}>
-					<h2 className={cx(fr.cx("fr-h3"), classes.center)}>
-						Publiez la déclaration sur votre site
-					</h2>
-					<p className={cx("fr-mt-3v", classes.center)}>
-						La déclaration d’accessibilité doit être disponible depuis toutes
-						les pages de votre site.
-					</p>
+					<h2 className={cx(fr.cx("fr-h3"), classes.center)}>{copy.title}</h2>
+					<p className={cx("fr-mt-3v", classes.center)}>{copy.intro}</p>
 					<ol className={classes.steps}>
 						<li className={classes.step}>
 							<span className={classes.stepNumber} aria-hidden>
@@ -112,14 +147,11 @@ export function DepositSuccess({ declaration, audit }: DepositSuccessProps) {
 								2
 							</span>
 							<h3 className={cx(fr.cx("fr-h5", "fr-mb-0"), classes.center)}>
-								Intégrez le lien sur votre site
+								{copy.integrateTitle}
 							</h3>
-							<p className={classes.center}>
-								Vous devez le publier sur votre site, en respectant les règles
-								suivantes :
-							</p>
+							<p className={classes.center}>{copy.integrateIntro}</p>
 							<ul className={classes.rules}>
-								{publicationRules(mention).map(({ iconId, text }) => (
+								{publicationRules(copy, mention).map(({ iconId, text }) => (
 									<li key={iconId} className={classes.rule}>
 										<span
 											className={cx(fr.cx(iconId), classes.ruleIcon)}
@@ -129,32 +161,36 @@ export function DepositSuccess({ declaration, audit }: DepositSuccessProps) {
 									</li>
 								))}
 							</ul>
-							<p className={classes.center}>
-								Vous pouvez copier ce code et l’envoyer à votre équipe technique
-								pour l’intégrer sur votre site. Les classes CSS proposées ici
-								sont celles du DSFR.
-							</p>
-							<Input
-								label="Code du lien vers la déclaration"
-								textArea
-								classes={{
-									root: classes.field,
-									label: fr.cx("fr-sr-only"),
-								}}
-								nativeTextAreaProps={{
-									value: snippet,
-									readOnly: true,
-									rows: 4,
-								}}
-							/>
-							<Button
-								priority="secondary"
-								iconId="ri-file-copy-line"
-								iconPosition="right"
-								onClick={() => copyToClipboard(snippet, () => void 0)}
-							>
-								Copier le code
-							</Button>
+							{copy.showSnippet && (
+								<>
+									<p className={classes.center}>
+										Vous pouvez copier ce code et l’envoyer à votre équipe
+										technique pour l’intégrer sur votre site. Les classes CSS
+										proposées ici sont celles du DSFR.
+									</p>
+									<Input
+										label="Code du lien vers la déclaration"
+										textArea
+										classes={{
+											root: classes.field,
+											label: fr.cx("fr-sr-only"),
+										}}
+										nativeTextAreaProps={{
+											value: snippet,
+											readOnly: true,
+											rows: 4,
+										}}
+									/>
+									<Button
+										priority="secondary"
+										iconId="ri-file-copy-line"
+										iconPosition="right"
+										onClick={() => copyToClipboard(snippet, () => void 0)}
+									>
+										Copier le code
+									</Button>
+								</>
+							)}
 						</li>
 					</ol>
 				</section>
