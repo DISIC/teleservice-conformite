@@ -21,19 +21,28 @@ export default function NotFound() {
 			backgroundColor={fr.colors.decisions.background.alt.blueEcume.default}
 			ellipseColor={fr.colors.decisions.background.actionLow.blueFrance.default}
 		>
-			<p className={fr.cx("fr-text--sm", "fr-mt-3v", "fr-mb-3v")}>
-				Si vous avez tapé l’adresse web dans le navigateur, vérifiez qu’elle est
-				correcte. La page n’est peut-être plus disponible. Pour continuer votre
-				visite vous pouvez consulter notre page d’accueil, ou retourner à la
-				page précédente.
-			</p>
-			<Button
-				iconId="fr-icon-home-4-line"
-				iconPosition="left"
-				linkProps={{ href: "/" }}
+			<div
+				style={{
+					display: "flex",
+					flexDirection: "column",
+					alignItems: "flex-start",
+					gap: fr.spacing("6v"),
+				}}
 			>
-				Aller à la page d’accueil
-			</Button>
+				<p className={fr.cx("fr-text--sm", "fr-mt-3v", "fr-mb-0")}>
+					Si vous avez tapé l’adresse web dans le navigateur, vérifiez qu’elle
+					est correcte. La page n’est peut-être plus disponible. Pour continuer
+					votre visite vous pouvez consulter notre page d’accueil, ou retourner
+					à la page précédente.
+				</p>
+				<Button
+					iconId="fr-icon-home-4-line"
+					iconPosition="left"
+					linkProps={{ href: "/" }}
+				>
+					Aller à la page d’accueil
+				</Button>
+			</div>
 		</PageHero>
 	);
 }
