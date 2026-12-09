@@ -1,6 +1,7 @@
 "use client";
 
 import { fr } from "@codegouvfr/react-dsfr";
+import Badge from "@codegouvfr/react-dsfr/Badge";
 import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
 import Button from "@codegouvfr/react-dsfr/Button";
 import type { ReactNode } from "react";
@@ -27,10 +28,12 @@ type PageHeroProps = HeroIllustration & {
 		};
 	}[];
 	title: string;
+	badge?: string;
 	description?: string | ReactNode;
 	linkButtons?: LinkButtonsProps[];
 	backgroundColor: string;
 	ellipseColor?: string;
+	children?: ReactNode;
 };
 
 export default function PageHero(props: PageHeroProps) {
@@ -38,10 +41,12 @@ export default function PageHero(props: PageHeroProps) {
 		breadcrumbCurrentPageLabel,
 		breadcrumbSegments,
 		title,
+		badge,
 		description,
 		linkButtons,
 		backgroundColor,
 		ellipseColor,
+		children,
 	} = props;
 	const illustration: IllustrationContent | undefined = props.pictogram
 		? { pictogram: props.pictogram }
@@ -71,6 +76,11 @@ export default function PageHero(props: PageHeroProps) {
 					)}
 					<div className={classes.heroText}>
 						<h1 className={classes.title}>{title}</h1>
+						{badge && (
+							<Badge severity="info" small noIcon>
+								{badge}
+							</Badge>
+						)}
 						{description && (
 							<p className={classes.description}>
 								{typeof description === "string"
@@ -95,6 +105,7 @@ export default function PageHero(props: PageHeroProps) {
 								))}
 							</ul>
 						)}
+						{children}
 					</div>
 				</div>
 			</div>

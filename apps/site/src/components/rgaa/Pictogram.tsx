@@ -11,6 +11,7 @@ import Catalog from "@codegouvfr/react-dsfr/picto/Catalog";
 import Archive from "@codegouvfr/react-dsfr/picto/Archive";
 import Accessibility from "@codegouvfr/react-dsfr/picto/Accessibility";
 import Ecosystem from "@codegouvfr/react-dsfr/picto/Ecosystem";
+import Warning from "@codegouvfr/react-dsfr/picto/Warning";
 
 // Pictograms are named, not passed as components: server pages can only hand serialisable props to client components.
 const PICTOGRAMS = {
@@ -24,6 +25,7 @@ const PICTOGRAMS = {
 	archive: Archive,
 	accessibility: Accessibility,
 	ecosystem: Ecosystem,
+	warning: Warning,
 };
 
 export type PictogramId = keyof typeof PICTOGRAMS;
