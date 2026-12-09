@@ -26,7 +26,7 @@ describe("deposited markdown rendering", () => {
 
 		expect(html).toContain('<div class="declaration-obsolete">');
 		expect(html).toContain(
-			'<p class="fr-badge fr-badge--error fr-badge--sm fr-badge--no-icon">',
+			'<p class="fr-badge fr-badge--error fr-badge--sm">Obsolète</p>',
 		);
 		expect(html).toContain('<p class="fr-h6">');
 		expect(html).toContain("<br/>");

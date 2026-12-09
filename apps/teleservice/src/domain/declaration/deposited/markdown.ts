@@ -44,8 +44,12 @@ export const depositLabel = (
 const hasText = (value: string | null | undefined): value is string =>
 	!!value && value.trim().length > 0;
 
-const badge = (label: string, severity: ConformitySeverity) =>
-	`<p class="fr-badge fr-badge--${severity} fr-badge--sm fr-badge--no-icon">${label}</p>`;
+const badge = (
+	label: string,
+	severity: ConformitySeverity,
+	{ icon = false }: { icon?: boolean } = {},
+) =>
+	`<p class="fr-badge fr-badge--${severity} fr-badge--sm${icon ? "" : " fr-badge--no-icon"}">${label}</p>`;
 
 const SERVICE_WORDING = {
 	website: {
@@ -292,9 +296,9 @@ export const OBSOLETE_NOTICE_CLASS = "declaration-obsolete";
 const obsoleteNotice = () =>
 	[
 		`<div class="${OBSOLETE_NOTICE_CLASS}">`,
-		badge("Obsolète", "error"),
+		badge("Obsolète", "error", { icon: true }),
 		'<p class="fr-h6">Cette déclaration est obsolète.</p>',
-		`<p>Cette déclaration a été publiée il y a plus de ${OBSOLESCENCE_YEARS} ans. Conformément à la législation, elle doit être actualisée et publiée à nouveau.</p>`,
+		`<p>Cette déclaration a plus de ${OBSOLESCENCE_YEARS} ans. Conformément à la législation, elle doit être actualisée.</p>`,
 		"</div>",
 	].join("\n");
 

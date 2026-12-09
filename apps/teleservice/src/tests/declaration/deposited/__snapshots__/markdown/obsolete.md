@@ -1,9 +1,9 @@
 # Déclaration d’accessibilité de Impôts particulier (SIP)
 
 <div class="declaration-obsolete">
-<p class="fr-badge fr-badge--error fr-badge--sm fr-badge--no-icon">Obsolète</p>
+<p class="fr-badge fr-badge--error fr-badge--sm">Obsolète</p>
 <p class="fr-h6">Cette déclaration est obsolète.</p>
-<p>Cette déclaration a été publiée il y a plus de 3 ans. Conformément à la législation, elle doit être actualisée et publiée à nouveau.</p>
+<p>Cette déclaration a plus de 3 ans. Conformément à la législation, elle doit être actualisée.</p>
 </div>
 
 **La Direction Générale des Finances (DGFIP)** s’engage à rendre ses sites internet, intranet, extranet et ses progiciels accessibles (et ses applications mobiles et mobilier urbain numérique) conformément à l’article 47 de la loi n°2005-102 du 11 février 2005.

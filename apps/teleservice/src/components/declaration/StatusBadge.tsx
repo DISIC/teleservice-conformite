@@ -23,7 +23,7 @@ type StatusBadgeProps = {
 export function StatusBadge({ declaration }: StatusBadgeProps) {
 	if (getObsolescence(declaration, new Date()) === "obsolete") {
 		return (
-			<Badge as="span" small severity="warning">
+			<Badge as="span" small severity="error">
 				Obsolète
 			</Badge>
 		);
