@@ -32,8 +32,9 @@ export const METHODE_LINKS: NavLink[] = [
 export const RESSOURCES_LINKS: NavLink[] = [
 	{
 		text: "Documents de référence",
-		href: "#",
-		description: PLACEHOLDER_DESCRIPTION,
+		href: "/ressources/reference",
+		description:
+			"Le RGAA a été établi en utilisant un certain nombre de références et de sources documentaires.",
 	},
 	{
 		text: "Ara - Outil d’audit d’accessibilité",
