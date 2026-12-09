@@ -1,6 +1,6 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import type { Metadata } from "next";
-import { renderMarkdown } from "~/components/rgaa/helpers/markdown";
+import { renderMarkdownPage } from "~/components/rgaa/helpers/markdown";
 import MarkdownSections from "~/components/rgaa/MarkdownSections";
 import PageHero from "~/components/rgaa/PageHero";
 import SectionSidebarList from "~/components/rgaa/SectionSidebarList";
@@ -37,7 +37,9 @@ export default function EnvironnementPage() {
 					</div>
 					<div className={fr.cx("fr-col-12", "fr-col-md-8")}>
 						{intro && (
-							<div className={fr.cx("fr-mb-6w")}>{renderMarkdown(intro)}</div>
+							<div className={fr.cx("fr-mb-6w")}>
+								{renderMarkdownPage(intro)}
+							</div>
 						)}
 						<MarkdownSections sections={sections} />
 					</div>

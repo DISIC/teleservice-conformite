@@ -1,6 +1,6 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import Table from "@codegouvfr/react-dsfr/Table";
-import { Fragment, type ReactNode } from "react";
+import { cloneElement, Fragment, isValidElement, type ReactNode } from "react";
 import { slugify } from "~/lib/slugify";
 import Code from "./Code";
 
@@ -299,4 +299,27 @@ export function renderMarkdown(
 
 	flush();
 	return blocks;
+}
+
+// Editorial pages: same space under every block, so a heading always sits at the same distance from what precedes it.
+export function renderMarkdownPage(
+	source: string,
+	namedBlocks: Record<string, ReactNode> = {},
+): ReactNode[] {
+	const blocks = renderMarkdown(source, namedBlocks);
+	return blocks.map((block, index) =>
+		isValidElement<{ className?: string }>(block) && block.type !== Fragment
+			? cloneElement(block, {
+					className: [
+						block.props.className,
+						fr.cx(
+							"fr-mt-0",
+							index === blocks.length - 1 ? "fr-mb-0" : "fr-mb-3w",
+						),
+					]
+						.filter(Boolean)
+						.join(" "),
+				})
+			: block,
+	);
 }

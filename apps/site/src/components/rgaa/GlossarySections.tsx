@@ -5,7 +5,7 @@ import Button from "@codegouvfr/react-dsfr/Button";
 import { tss } from "tss-react";
 import type { GlossaryLetter } from "~/lib/rgaa-data";
 import { glossaryLetterId } from "./GlossaryAlphabet";
-import { renderMarkdown, toPlainText } from "./helpers/markdown";
+import { renderMarkdownPage, toPlainText } from "./helpers/markdown";
 import { useNumberedHeadingStyles } from "./helpers/styles";
 
 interface GlossarySectionsProps {
@@ -51,7 +51,7 @@ export default function GlossarySections({ letters }: GlossarySectionsProps) {
 								/>
 							</h3>
 							<div className={classes.definition}>
-								{renderMarkdown(definition)}
+								{renderMarkdownPage(definition)}
 							</div>
 						</div>
 					))}
