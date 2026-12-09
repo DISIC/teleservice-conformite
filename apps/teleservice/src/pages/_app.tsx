@@ -47,11 +47,6 @@ const FEEDBACK_FORM_URL =
 const NAVIGATION = [
 	{ text: "Accueil", href: "/" },
 	{ text: "Mes déclarations", href: "/dashboard/declarations" },
-	{ text: "Mes points de contacts accessibilité", href: "/dashboard/contacts" },
-	{
-		text: "Mes schémas pluriannuels et plans d’actions",
-		href: "/dashboard/schemas",
-	},
 	{
 		text: "Toutes les déclarations de l’organisation",
 		href: "/dashboard/organisation",
