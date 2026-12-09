@@ -1,5 +1,6 @@
 import type { Declaration } from "~/payload/payload-types";
 import {
+	type DepositedDeclaration,
 	extractDeclarationContentToDeposit,
 	parseDepositedDeclaration,
 } from "~/domain/declaration/deposited/snapshot";
@@ -26,19 +27,34 @@ export function getDeclarationStatus(
 	return declaration.link_verified_at ? "published" : "deposited";
 }
 
-/** Returns `false` when no snapshot exists — a draft has nothing to differ from. */
-export function hasContentChangedSinceDeposit(
+/** The last deposited snapshot next to what depositing now would produce; `null` for a draft, `"unreadable"` for a broken snapshot. */
+export function compareWithDeposit(
 	declaration: PopulatedDeclaration,
-): boolean {
-	if (!declaration.depositedContent) return false;
+):
+	| { deposited: DepositedDeclaration; current: DepositedDeclaration }
+	| "unreadable"
+	| null {
+	if (!declaration.depositedContent) return null;
 	const deposited = parseDepositedDeclaration(declaration.depositedContent);
-	// An unreadable snapshot can only be repaired by redepositing.
-	if (!deposited) return true;
+	if (!deposited) return "unreadable";
 	// The deposit date is set by depositing itself, so it is never a content change.
 	const current = extractDeclarationContentToDeposit(declaration, {
 		depositedAt: new Date(deposited.depositedAt),
 	});
-	return JSON.stringify(current) !== JSON.stringify(deposited);
+	return { deposited, current };
+}
+
+/** Returns `false` when no snapshot exists — a draft has nothing to differ from. */
+export function hasContentChangedSinceDeposit(
+	declaration: PopulatedDeclaration,
+): boolean {
+	const comparison = compareWithDeposit(declaration);
+	if (comparison === null) return false;
+	// An unreadable snapshot can only be repaired by redepositing.
+	if (comparison === "unreadable") return true;
+	return (
+		JSON.stringify(comparison.current) !== JSON.stringify(comparison.deposited)
+	);
 }
 
 // Deposited: Modifiée when the row drifts from its snapshot, clean again when restored. Brouillon: unchanged.
