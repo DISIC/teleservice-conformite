@@ -76,6 +76,17 @@ describe("hasContentChangedSinceDeposit", () => {
 		expect(hasContentChangedSinceDeposit(depositedDeclaration())).toBe(false);
 	});
 
+	it("ignores the row ids Payload gives technologies", () => {
+		const declaration = depositedDeclaration({
+			audit: {
+				isRealised: true,
+				rate: 80,
+				technologies: [{ id: "row-1", name: "HTML5" }],
+			},
+		} as never);
+		expect(hasContentChangedSinceDeposit(declaration)).toBe(false);
+	});
+
 	it("detects an edit to deposited content", () => {
 		const declaration = depositedDeclaration();
 		expect(

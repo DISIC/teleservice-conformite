@@ -130,7 +130,7 @@ export const extractDeclarationContentToDeposit = (
 			disproportionnedCharge: audit.disproportionnedCharge ?? "",
 			optionalElements: audit.optionalElements ?? "",
 			compliantElements: audit.compliantElements ?? "",
-			technologies: audit.technologies ?? [],
+			technologies: (audit.technologies ?? []).map(({ name }) => ({ name })),
 			testEnvironments: (audit.testEnvironments ?? []).map(
 				(env) =>
 					testEnvironmentOptions.find((option) => option.value === env.name)
