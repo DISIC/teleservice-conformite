@@ -33,6 +33,7 @@ type PageHeroProps = HeroIllustration & {
 	linkButtons?: LinkButtonsProps[];
 	backgroundColor: string;
 	ellipseColor?: string;
+	fillPage?: boolean;
 	children?: ReactNode;
 };
 
@@ -46,6 +47,7 @@ export default function PageHero(props: PageHeroProps) {
 		linkButtons,
 		backgroundColor,
 		ellipseColor,
+		fillPage = false,
 		children,
 	} = props;
 	const illustration: IllustrationContent | undefined = props.pictogram
@@ -53,7 +55,7 @@ export default function PageHero(props: PageHeroProps) {
 		: props.imageSrc
 			? { imageSrc: props.imageSrc, imageAlt: props.imageAlt }
 			: undefined;
-	const { classes, cx } = useStyles({ backgroundColor });
+	const { classes, cx } = useStyles({ backgroundColor, fillPage });
 
 	return (
 		<div className={classes.hero}>
@@ -115,10 +117,11 @@ export default function PageHero(props: PageHeroProps) {
 
 const useStyles = tss
 	.withName({ PageHero })
-	.withParams<{ backgroundColor: string }>()
-	.create(({ backgroundColor }) => ({
+	.withParams<{ backgroundColor: string; fillPage: boolean }>()
+	.create(({ backgroundColor, fillPage }) => ({
 		hero: {
 			backgroundColor,
+			flex: fillPage ? 1 : undefined,
 			display: "flex",
 			flexDirection: "column",
 			minHeight: "28rem",

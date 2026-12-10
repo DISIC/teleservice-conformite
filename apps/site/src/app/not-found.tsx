@@ -21,6 +21,7 @@ export default function NotFound() {
 					</>
 				}
 				pictogram="warning"
+				fillPage
 				backgroundColor={fr.colors.decisions.background.alt.blueEcume.default}
 				ellipseColor={
 					fr.colors.decisions.background.actionLow.blueFrance.default
