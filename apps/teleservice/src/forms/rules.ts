@@ -11,6 +11,31 @@ type IssueCtx = {
 
 const URL_MESSAGE = "Lien invalide (ex: https://www.example.fr)";
 
+export const SHORT_TEXT_MAX = 300;
+export const URL_MAX = 2048;
+export const EMAIL_MAX = 320;
+export const LONG_TEXT_MAX = 15_000;
+export const LIST_MAX = 50;
+
+const tooLong = (max: number) =>
+	`${max.toLocaleString("fr-FR")} caractères maximum`;
+
+export const shortText = () =>
+	z.string().max(SHORT_TEXT_MAX, tooLong(SHORT_TEXT_MAX));
+export const urlText = () => z.string().max(URL_MAX, tooLong(URL_MAX));
+export const emailText = () => z.string().max(EMAIL_MAX, tooLong(EMAIL_MAX));
+export const longText = () =>
+	z.string().max(LONG_TEXT_MAX, tooLong(LONG_TEXT_MAX));
+
+/** The length is checked before any item, so an oversized list costs one issue, not one per item. */
+export const boundedList = <T extends z.ZodType>(item: T) =>
+	z
+		.custom<z.input<T>[]>(
+			(value) => Array.isArray(value) && value.length <= LIST_MAX,
+			`${LIST_MAX} éléments maximum`,
+		)
+		.pipe(z.array(item));
+
 const httpUrl = z.url({ protocol: /^https?$/ });
 
 /** Only http(s) URLs are links: any other scheme (javascript:, data:…) can run code when clicked. */
@@ -64,6 +89,7 @@ export function isValidDate(value: string | undefined): value is string {
 /** Optional date field: empty, or a valid date from {@link MIN_DATE} on. */
 export const optionalDateField = z
 	.string()
+	.max("YYYY-MM-DD".length, INVALID_DATE_MESSAGE)
 	.refine((value) => value === "" || isValidDate(value), {
 		message: INVALID_DATE_MESSAGE,
 	});

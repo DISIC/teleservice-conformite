@@ -1,10 +1,9 @@
 import z from "zod";
-import { requiredUrlIssue } from "~/forms/rules";
+import { requiredUrlIssue, shortText, urlText } from "~/forms/rules";
 import { mobilePlatformOptions } from "~/payload/selectOptions";
 
 export const manualNameSchema = z.object({
-	name: z
-		.string()
+	name: shortText()
 		.trim()
 		.min(1, { message: "Le nom du service numérique est requis" }),
 });
@@ -15,7 +14,7 @@ export type ZManualName = z.infer<typeof manualNameSchema>;
 export const manualKindSchema = z
 	.object({
 		kind: z.enum(["website", "mobile_app"]).optional(),
-		url: z.string(),
+		url: urlText(),
 		mobilePlatform: z
 			.enum(mobilePlatformOptions.map((option) => option.value))
 			.optional(),
@@ -42,7 +41,7 @@ export const manualCreationInput = z
 	.object({
 		name: manualNameSchema.shape.name,
 		kind: z.enum(["website", "mobile_app"]),
-		url: z.string().optional(),
+		url: urlText().optional(),
 		mobilePlatform: manualKindSchema.shape.mobilePlatform,
 	})
 	.superRefine((data, ctx) => {
