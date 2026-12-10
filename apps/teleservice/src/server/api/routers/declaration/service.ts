@@ -1,8 +1,10 @@
+import type { AuditOutcome } from "~/domain/declaration/conformity";
 import { TRPCError } from "@trpc/server";
 import type { Payload } from "payload";
 import type z from "zod";
 import { appKindOptions, rgaaVersionOptions } from "~/payload/selectOptions";
 import {
+	type DeclarationRow,
 	getDefaultDeclarationName,
 	getPopulatedDeclaration,
 	type PopulatedDeclaration,
@@ -15,6 +17,7 @@ import {
 } from "~/server/api/utils/section-write";
 import {
 	extractDeclarationContentToDeposit,
+	depositedAuditOutcome,
 	parseDepositedDeclaration,
 } from "~/domain/declaration/deposited/snapshot";
 import { requiresRgaa5 } from "~/domain/declaration/rgaaVersion";
@@ -198,6 +201,60 @@ export const listOwnedDeclarations = async (
 		totalDocs: result.totalDocs,
 		limit: DECLARATIONS_PER_PAGE,
 	};
+};
+
+// A row only needs to know a deposit exists: the snapshot stays on the server.
+const DEPOSITED = "deposited";
+
+const depositedOutcomeOf = (
+	content: string | null | undefined,
+): AuditOutcome | null => {
+	const deposited = parseDepositedDeclaration(content);
+	return deposited ? depositedAuditOutcome(deposited.audit) : null;
+};
+
+/** Every declaration of the entity, reduced to its list row: colleagues without an access right see no content. */
+export const listEntityDeclarationRows = async (
+	payload: Payload,
+	entityId: number,
+): Promise<DeclarationRow[]> => {
+	const result = await payload.find({
+		collection: "declarations",
+		depth: 0,
+		where: { entity: { equals: entityId } },
+		limit: 1000,
+		select: {
+			name: true,
+			app_kind: true,
+			depositedContent: true,
+			deposited_at: true,
+			link_verified_at: true,
+			audit: {
+				isRealised: true,
+				rate: true,
+				rgaa_version: true,
+				hasBlockingElements: true,
+			},
+		},
+	});
+
+	return result.docs.map((doc) => ({
+		id: doc.id,
+		name: doc.name ?? null,
+		app_kind: doc.app_kind ?? null,
+		depositedContent: doc.depositedContent ? DEPOSITED : null,
+		auditOutcome: depositedOutcomeOf(doc.depositedContent),
+		deposited_at: doc.deposited_at ?? null,
+		link_verified_at: doc.link_verified_at ?? null,
+		audit: doc.audit
+			? {
+					isRealised: doc.audit.isRealised ?? null,
+					rate: doc.audit.rate ?? null,
+					rgaa_version: doc.audit.rgaa_version ?? null,
+					hasBlockingElements: doc.audit.hasBlockingElements ?? null,
+				}
+			: null,
+	}));
 };
 
 /** Fetches and normalizes an ARA report (fetch-only; no declaration created). */

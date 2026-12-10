@@ -1,3 +1,4 @@
+import type { AuditOutcome } from "~/domain/declaration/conformity";
 import { getPayload, type Payload } from "payload";
 import payloadConfig from "~/payload/payload.config";
 import type {
@@ -53,6 +54,24 @@ export type PopulatedDeclaration = Omit<
 > & {
 	created_by: PublicUser | null;
 	entity: Entity | null;
+};
+
+/** The fields the declaration list renders, and nothing else. */
+export type DeclarationRow = Pick<
+	Declaration,
+	| "id"
+	| "name"
+	| "app_kind"
+	| "depositedContent"
+	| "deposited_at"
+	| "link_verified_at"
+> & {
+	audit?: Pick<
+		NonNullable<Declaration["audit"]>,
+		"isRealised" | "rate" | "rgaa_version" | "hasBlockingElements"
+	> | null;
+	/** Set when `depositedContent` is withheld from the browser. */
+	auditOutcome?: AuditOutcome | null;
 };
 
 /** The only user fields that may reach the browser. */
