@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { CancelButton, SubscribeButton } from "~/components/form/ActionButtons";
 
+import { BulletListField } from "~/components/form/fields/BulletListField";
 import { CheckboxField } from "~/components/form/fields/CheckboxField";
 import { CheckboxGroupField } from "~/components/form/fields/CheckboxGroupField";
 import { NumberField } from "~/components/form/fields/NumberField";
@@ -19,6 +20,7 @@ export const { fieldContext, formContext, useFieldContext, useFormContext } =
 export const { useAppForm, withForm } = createFormHook({
 	fieldComponents: {
 		TextField,
+		BulletListField,
 		UploadField,
 		SelectField,
 		CheckboxField,

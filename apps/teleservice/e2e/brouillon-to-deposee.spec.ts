@@ -33,11 +33,7 @@ test("Brouillon to Déposée through the sequential walkthrough", async ({
 	await page.reload();
 	await expect(stateNotice(page, "incomplete")).toBeVisible();
 
-	// The sector lives on the entity shared by every UI-created row: always set it.
-	await checkRadio(page, /^Site web/);
-	await page
-		.getByLabel("URL de la page d’accueil du site concerné")
-		.fill("https://www.example.fr");
+	// The kind and URL come from the creation modal; the sector lives on the shared entity: always set it.
 	await page
 		.getByLabel("Secteur d’activité du service")
 		.selectOption({ label: "Protection sociale" });

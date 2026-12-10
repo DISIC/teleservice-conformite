@@ -57,7 +57,7 @@ export const AUDIT_SUB_SECTIONS: Record<
 		isToComplete: (d) => isAuditMissing(d),
 		validation: {
 			schema: auditGeneral,
-			fromDeclaration: (d) => auditToGeneralValues(d.audit),
+			fromDeclaration: (d) => auditToGeneralValues(d.audit, d.app_kind),
 			fieldLabels: {
 				isAuditRealised:
 					"Avez-vous réalisé un audit d’accessibilité de votre service numérique ?",
@@ -74,16 +74,19 @@ export const AUDIT_SUB_SECTIONS: Record<
 		isToComplete: realisedSubSectionToComplete(
 			(d) =>
 				(!requiresUsedTools(d.audit?.rgaa_version) ||
-					(d.audit?.usedTools?.length ?? 0) > 0) &&
+					((d.audit?.usedTools?.length ?? 0) > 0 &&
+						(d.audit?.technologies?.length ?? 0) > 0)) &&
 				(d.audit?.testEnvironments?.length ?? 0) > 0,
 		),
 		validation: {
 			schema: auditTools,
-			fromDeclaration: (d) => auditToToolsValues(d.audit),
+			fromDeclaration: (d) => auditToToolsValues(d.audit, d.app_kind),
 			fieldLabels: {
 				usedTools: "Liste des outils utilisés pour évaluer l’accessibilité",
 				testEnvironments:
 					"Liste des environnements utilisés pour évaluer l’accessibilité",
+				technologies:
+					"Liste des technologies utilisées pour la réalisation du site",
 			},
 			isApplicable: (d) => d.audit?.isRealised === true,
 		},

@@ -1,6 +1,5 @@
 import MainSend from "@codegouvfr/react-dsfr/picto/MainSend";
 import type { ComponentProps } from "react";
-import DocumentUser from "~/components/ui/picto/DocumentUser";
 import { ContactTypeForm } from "~/forms/contact/contactForm";
 import {
 	contactForm,
@@ -13,12 +12,6 @@ import { defineSection, type SourceModeOption } from "../defineSection";
 type ContactFormApi = ComponentProps<typeof ContactTypeForm>["form"];
 
 const CONTACT_OPTIONS: SourceModeOption[] = [
-	{
-		value: "linked",
-		label: "Utiliser un point de contact existant",
-		hintText: "Enregistré dans vos documents.",
-		illustration: <DocumentUser fontSize="3rem" viewBox="0 0 56 56" />,
-	},
 	{
 		value: "custom",
 		label: "Définir un point de contact",

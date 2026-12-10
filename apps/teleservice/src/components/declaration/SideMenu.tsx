@@ -3,12 +3,13 @@ import {
 	SideMenu as DsfrSideMenu,
 	type SideMenuProps as DsfrSideMenuProps,
 } from "@codegouvfr/react-dsfr/SideMenu";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { tss } from "tss-react";
 import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
 import { SectionBadge } from "~/components/declaration/SectionBadge";
 import { useShowToComplete } from "~/components/declaration/ToCompleteGuidance";
 import { usePendingSourceModes } from "~/components/declaration/sections/PendingSourceModes";
+import { getModifiedSections } from "~/domain/declaration/modifiedSections";
 import type { BadgeVariant } from "~/domain/declaration/state";
 import {
 	isAuditSubSection,
@@ -33,6 +34,10 @@ export function SideMenu({ declaration, currentSection }: SideMenuProps) {
 	const { classes } = useStyles();
 	const declarationId = declaration.id;
 	const visibleAuditSubSections = SECTION_SLUGS.filter(isAuditSubSection);
+	const modifiedSlugs = useMemo(
+		() => getModifiedSections(declaration),
+		[declaration],
+	);
 	const incompleteSlugs = new Set(
 		showToComplete
 			? SECTION_SLUGS.filter((slug) =>
@@ -70,6 +75,7 @@ export function SideMenu({ declaration, currentSection }: SideMenuProps) {
 
 	const sectionBadges = (slug: SectionSlug): BadgeVariant[] => {
 		const variants: BadgeVariant[] = [];
+		if (modifiedSlugs.has(slug)) variants.push("modified");
 		if (incompleteSlugs.has(slug)) variants.push("to-complete");
 		if (isSectionToVerify(declaration, slug)) variants.push("to-verify");
 		if (isSectionNotApplicable(declaration, slug))
@@ -91,6 +97,9 @@ export function SideMenu({ declaration, currentSection }: SideMenuProps) {
 		sectionItem("infos"),
 		{
 			text: renderLabel("Audit", [
+				...(visibleAuditSubSections.some((slug) => modifiedSlugs.has(slug))
+					? (["modified"] as const)
+					: []),
 				...(visibleAuditSubSections.some((slug) => incompleteSlugs.has(slug))
 					? (["to-complete"] as const)
 					: []),

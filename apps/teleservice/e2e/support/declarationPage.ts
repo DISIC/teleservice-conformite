@@ -11,6 +11,7 @@ import {
 	type DeclarationState,
 	STATE_PRESENTATION,
 } from "~/domain/declaration/state";
+import { siteUrlOf } from "./siteUrl";
 
 /** DSFR draws radios on the label, which overlays the real input: click through it. */
 export const checkRadio = (scope: Page | Locator, name: string | RegExp) =>
@@ -62,6 +63,16 @@ export async function createManualDeclaration(
 	await checkRadio(dialog, /Je n’ai pas de déclaration d’accessibilité/);
 	await dialog.getByLabel("Nom du service numérique concerné").fill(name);
 	await dialog.getByRole("button", { name: "Continuer" }).click();
+
+	// The kind step replaces the situation question.
+	const kindStep = page
+		.getByRole("dialog", { name: "Déposer une déclaration" })
+		.filter({ has: page.getByRole("radio", { name: /^Site web/ }) });
+	await checkRadio(kindStep, /^Site web/);
+	await kindStep
+		.getByLabel("URL de la page d’accueil du site concerné")
+		.fill(siteUrlOf(name));
+	await kindStep.getByRole("button", { name: "Continuer" }).click();
 	await page.waitForURL(/\/dashboard\/declarations\/\d+$/);
 	return Number(new URL(page.url()).pathname.split("/").pop());
 }

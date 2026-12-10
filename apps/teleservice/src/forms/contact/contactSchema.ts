@@ -14,7 +14,12 @@ const contactFields = z.object({
 });
 
 export const contact = contactFields.superRefine((data, ctx) => {
-	requiredIssue(ctx, ["name"], data.name, "Le nom du contact est requis");
+	requiredIssue(
+		ctx,
+		["name"],
+		data.name,
+		"Le nom de l’entité responsable est requis",
+	);
 	optionalUrlIssue(ctx, ["url"], data.url);
 	if (data.email && !z.email().safeParse(data.email).success)
 		ctx.addIssue({

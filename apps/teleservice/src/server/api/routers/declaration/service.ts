@@ -17,7 +17,10 @@ import {
 	extractDeclarationContentToDeposit,
 	parseDepositedDeclaration,
 } from "~/domain/declaration/deposited/snapshot";
+import { requiresRgaa5 } from "~/domain/declaration/rgaaVersion";
+import { DUPLICATE_SITE_MESSAGE, siteKey } from "~/domain/declaration/siteUrl";
 import { validateDeclaration } from "~/domain/declaration/validate";
+import type { Declaration } from "~/payload/payload-types";
 import type { declarationGeneral } from "~/forms/declaration/declarationSchema";
 import { analyzeUrlWithAlbert } from "../albert";
 import {
@@ -74,14 +77,15 @@ const createDeclarationFromImportedData = async (
 				})
 			).id;
 
+		const appKind = appKindOptions.find(
+			(option) => option.value === data.service.type,
+		)?.value;
 		const declaration = await payload.create({
 			collection: "declarations",
 			data: {
 				name: declarationName,
 				url: data.service.url ?? "",
-				app_kind:
-					appKindOptions.find((option) => option.value === data.service.type)
-						?.value ?? undefined,
+				app_kind: appKind,
 				status: "undeposited",
 				entity: entityId,
 				created_by: userId,
@@ -89,8 +93,10 @@ const createDeclarationFromImportedData = async (
 				audit: {
 					isRealised: true,
 					realisedBy: data.auditRealizedBy || "-",
-					rgaa_version: (data.rgaaVersion ??
-						"rgaa_4") as (typeof rgaaVersionOptions)[number]["value"],
+					rgaa_version: requiresRgaa5(appKind)
+						? "rgaa_5"
+						: ((data.rgaaVersion ??
+								"rgaa_4") as (typeof rgaaVersionOptions)[number]["value"]),
 					rate: Number(data.taux?.replace("%", "")) || 0,
 					testEnvironments: data.testEnvironments.map((name) => ({ name })),
 					usedTools: data.usedTools.map((name) => ({ name })),
@@ -209,9 +215,24 @@ export const getAraReportData = async (
 export const createManualDeclaration = async (
 	payload: Payload,
 	userId: number,
-	input: { name: string; entityId?: number },
+	input: {
+		name: string;
+		entityId?: number;
+		kind: "website" | "mobile_app";
+		url?: string;
+		mobilePlatform?: NonNullable<Declaration["mobile_platform"]>;
+	},
 ): Promise<number> => {
-	const { name, entityId } = input;
+	const { name, entityId, kind } = input;
+	if (
+		kind === "website" &&
+		input.url &&
+		(await isSiteAlreadyDeposited(payload, input.url))
+	)
+		throw new TRPCError({
+			code: "CONFLICT",
+			message: DUPLICATE_SITE_MESSAGE,
+		});
 
 	const declarationEntityId =
 		entityId ??
@@ -232,6 +253,9 @@ export const createManualDeclaration = async (
 			created_by: userId,
 			status: "undeposited",
 			fromSource: "manual",
+			app_kind: kind,
+			url: kind === "website" ? (input.url ?? "") : "",
+			mobile_platform: kind === "mobile_app" ? input.mobilePlatform : null,
 		},
 	});
 
@@ -410,4 +434,35 @@ export const revertToDeposited = async (
 	});
 
 	return declaration.id;
+};
+
+/** A website Declaration, from any organisation, has already been deposited for this site. */
+export const isSiteAlreadyDeposited = async (
+	payload: Payload,
+	url: string,
+): Promise<boolean> => {
+	const key = siteKey(url);
+	if (!key) return false;
+	const host = key.split("/")[0];
+	const candidates = await payload.find({
+		collection: "declarations",
+		where: {
+			and: [
+				{ app_kind: { equals: "website" } },
+				{ depositedContent: { exists: true } },
+				{
+					or: [
+						{ url: { contains: `://${host}` } },
+						{ url: { contains: `://www.${host}` } },
+					],
+				},
+			],
+		},
+		select: { url: true },
+		pagination: false,
+		depth: 0,
+	});
+	return candidates.docs.some(
+		(candidate) => !!candidate.url && siteKey(candidate.url) === key,
+	);
 };

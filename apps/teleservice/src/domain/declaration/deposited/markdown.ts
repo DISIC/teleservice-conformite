@@ -44,8 +44,12 @@ export const depositLabel = (
 const hasText = (value: string | null | undefined): value is string =>
 	!!value && value.trim().length > 0;
 
-const badge = (label: string, severity: ConformitySeverity) =>
-	`<p class="fr-badge fr-badge--${severity} fr-badge--sm fr-badge--no-icon">${label}</p>`;
+const badge = (
+	label: string,
+	severity: ConformitySeverity,
+	{ icon = false }: { icon?: boolean } = {},
+) =>
+	`<p class="fr-badge fr-badge--${severity} fr-badge--sm${icon ? "" : " fr-badge--no-icon"}">${label}</p>`;
 
 const SERVICE_WORDING = {
 	website: {
@@ -129,7 +133,7 @@ const introduction = (d: DepositedDeclaration): string[] => {
 	];
 };
 
-const conformity = (d: DepositedDeclaration, obsolete: boolean): string[] => {
+const conformity = (d: DepositedDeclaration): string[] => {
 	const subject = `${serviceWording(d.appKindLabel).subject} **${d.name}**`;
 	const version = rgaaVersionNumber(d.audit.rgaa_version);
 	const rgaa = `avec le référentiel général d’amélioration de l’accessibilité (RGAA)`;
@@ -148,16 +152,12 @@ const conformity = (d: DepositedDeclaration, obsolete: boolean): string[] => {
 	}
 
 	const status = getAuditConformity(depositedAuditOutcome(d.audit));
-	const badgeStatus = obsolete ? NON_CONFORME : status;
-	const sentence = obsolete
-		? `Conformément à la législation, cette déclaration ayant été publiée il y a plus de ${OBSOLESCENCE_YEARS} ans, ${lowerFirst(subject)} est réputé **non conforme** ${rgaa}, version ${version}.`
-		: `${subject} est **${status.label.toLowerCase()}** ${rgaa}, version ${version}.`;
 
 	return section(
 		"## État de conformité",
-		badge(badgeStatus.label, badgeStatus.severity),
+		badge(status.label, status.severity),
 		"",
-		sentence,
+		`${subject} est **${status.label.toLowerCase()}** ${rgaa}, version ${version}.`,
 		"",
 		"### Résultats des tests",
 		"",
@@ -200,8 +200,22 @@ const establishment = (
 			? `${established} Elle a été mise à jour le **${formatFrDate(d.depositedAt)}**.`
 			: established;
 
+	// Technologies belong to the RGAA 4 declaration model only.
+	const technologies =
+		d.audit.rgaa_version === "RGAA 4"
+			? d.audit.technologies.map((technology) => technology.name)
+			: [];
+
 	const auditDetails = d.audit.isRealised
 		? [
+				...(technologies.length > 0
+					? [
+							"### Technologies utilisées pour la réalisation du site",
+							"",
+							...bulletList(technologies),
+							"",
+						]
+					: []),
 				...(d.audit.testEnvironments.length > 0
 					? [
 							"### Environnement de test",
@@ -271,9 +285,9 @@ const feedbackAndContact = (d: DepositedDeclaration): string[] => {
 		"",
 		"Plusieurs moyens sont à votre disposition :",
 		"",
-		`- Écrire un message au [Défenseur des droits](${DEFENSEUR_URL})`,
+		`- Envoyer un message au [Défenseur des droits](${DEFENSEUR_URL})`,
 		`- Contacter le [délégué](${DELEGUE_URL}) du Défenseur des droits dans votre région`,
-		"- Envoyer un courrier par la poste (gratuit, ne pas mettre de timbre) :<br/>Défenseur des droits<br/>Libre réponse 71120<br/>75342 Paris CEDEX 07",
+		"- Envoyer un courrier par voie postale (gratuit, ne pas mettre de timbre) :<br/>Défenseur des droits<br/>Libre réponse 71120<br/>75342 Paris CEDEX 07",
 	];
 };
 
@@ -282,9 +296,9 @@ export const OBSOLETE_NOTICE_CLASS = "declaration-obsolete";
 const obsoleteNotice = () =>
 	[
 		`<div class="${OBSOLETE_NOTICE_CLASS}">`,
-		badge("Obsolète", "error"),
+		badge("Obsolète", "error", { icon: true }),
 		'<p class="fr-h6">Cette déclaration est obsolète.</p>',
-		`<p>Cette déclaration a été publiée il y a plus de ${OBSOLESCENCE_YEARS} ans. Conformément à la législation, elle doit être actualisée et publiée à nouveau.</p>`,
+		`<p>Cette déclaration a plus de ${OBSOLESCENCE_YEARS} ans. Conformément à la législation, elle doit être actualisée.</p>`,
 		"</div>",
 	].join("\n");
 
@@ -301,7 +315,7 @@ export function buildDepositedMarkdown(
 		"",
 		...(obsolete ? [obsoleteNotice(), ""] : []),
 		...introduction(declaration),
-		...conformity(declaration, obsolete),
+		...conformity(declaration),
 		...nonAccessibleContent(declaration),
 		...establishment(declaration, obsolete),
 		...feedbackAndContact(declaration),

@@ -21,7 +21,8 @@ export type SectionValidation<TSchema extends z.ZodType = z.ZodType> = {
 	sourceMode?: {
 		kind: LibrarySectionKind;
 		field: string;
-		message: string;
+		/** Absent when the Section offers no alternative to Custom: Undecided then means Custom. */
+		message?: string;
 		/** Error once Linked is chosen while no Library item is picked yet. */
 		linkMessage: string;
 	};

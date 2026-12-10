@@ -1,5 +1,6 @@
 import z from "zod";
 import { declarationGeneral } from "~/forms/declaration/declarationSchema";
+import { manualCreationInput } from "~/forms/declaration/manualCreationSchema";
 import {
 	createTRPCRouter,
 	declarationProcedure,
@@ -25,18 +26,23 @@ export const declarationRouter = createTRPCRouter({
 			data: await service.getAraReportData(input.id),
 		})),
 	createManual: userProtectedProcedure
-		.input(z.object({ name: z.string().min(1) }))
+		.input(manualCreationInput)
 		.mutation(async ({ input, ctx }) => {
 			const userId = Number(ctx.session.user.id);
 			const entity = await getUserEntity(ctx.payload, userId);
 
 			return {
 				data: await service.createManualDeclaration(ctx.payload, userId, {
-					name: input.name,
+					...input,
 					entityId: entity?.id,
 				}),
 			};
 		}),
+	isSiteAlreadyDeposited: userProtectedProcedure
+		.input(z.object({ url: z.string().max(2048) }))
+		.query(({ input, ctx }) =>
+			service.isSiteAlreadyDeposited(ctx.payload, input.url),
+		),
 	createFromAra: userProtectedProcedure
 		.input(z.object({ araUrl: z.string().min(1) }))
 		.mutation(async ({ input, ctx }) => ({

@@ -3,10 +3,17 @@ import z from "zod";
 import {
 	type RgaaVersion,
 	reportsBlockingElements,
-	requiresUsedTools,
+	requiresRgaa5,
 } from "~/domain/declaration/rgaaVersion";
+import type { Declaration } from "~/payload/payload-types";
 import { submitFormOptions } from "~/forms/formOptions";
-import { invalidDateIssue, notFutureDateIssue } from "~/forms/rules";
+import {
+	invalidDateIssue,
+	LIST_FORMAT_MESSAGE,
+	notFutureDateIssue,
+	parseBulletList,
+	toBulletList,
+} from "~/forms/rules";
 import {
 	rgaaVersionOptions,
 	testEnvironmentOptions,
@@ -24,9 +31,13 @@ import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
 
 type Audit = PopulatedDeclaration["audit"];
 
-const rgaaVersionOf = (audit: Audit): RgaaVersion =>
-	rgaaVersionOptions.find((opt) => opt.value === audit?.rgaa_version)?.value ??
-	"rgaa_4";
+type AppKind = Declaration["app_kind"] | undefined;
+
+const rgaaVersionOf = (audit: Audit, appKind?: AppKind): RgaaVersion =>
+	requiresRgaa5(appKind)
+		? "rgaa_5"
+		: (rgaaVersionOptions.find((opt) => opt.value === audit?.rgaa_version)
+				?.value ?? "rgaa_4");
 
 // ── Réalisation de l'audit (slug `audit-general`) ───────────────────────────
 // When the audit is realised, the date fields become required; otherwise they
@@ -116,50 +127,65 @@ export const auditGeneralFormOptions = submitFormOptions(
 	auditGeneral,
 );
 
-export function auditToGeneralValues(audit: Audit): ZAuditGeneral {
+export function auditToGeneralValues(
+	audit: Audit,
+	appKind?: AppKind,
+): ZAuditGeneral {
 	return {
 		isAuditRealised: audit?.isRealised ?? undefined,
 		date: audit?.date ? new Date(audit.date).toLocaleDateString("en-CA") : "",
 		isInternal: audit?.isInternal ?? undefined,
 		realisedBy: audit?.realisedBy ?? "",
-		rgaa_version: rgaaVersionOf(audit),
+		rgaa_version: rgaaVersionOf(audit, appKind),
 		hasBlockingElements: audit?.hasBlockingElements ?? undefined,
 		rate: audit?.rate ?? null,
 	};
 }
 
 // ── Outils et environnements (slug `audit-outils`) ──────────────────────────
-export const auditTools = z
-	.object({
-		// Carried from the `audit-general` answer, never edited here: it decides
-		// whether the tools list is required.
-		rgaa_version: z.enum(rgaaVersionOptions.map((option) => option.value)),
-		usedTools: z.array(z.string()),
-		testEnvironments: z.array(z.string()),
-	})
-	.superRefine((data, ctx) => {
-		if (requiresUsedTools(data.rgaa_version) && data.usedTools.length === 0) {
-			ctx.addIssue({
-				code: "custom",
-				message: "Au moins un outil d'assistance est requis",
-				path: ["usedTools"],
-			});
-		}
-		if (data.testEnvironments.length === 0) {
-			ctx.addIssue({
-				code: "custom",
-				message: "Au moins un environnement de test est requis",
-				path: ["testEnvironments"],
-			});
-		}
+const bulletList = (requiredMessage?: string) =>
+	z.string().superRefine((text, ctx) => {
+		const items = parseBulletList(text);
+		if (items === null)
+			ctx.addIssue({ code: "custom", message: LIST_FORMAT_MESSAGE });
+		else if (requiredMessage && items.length === 0)
+			ctx.addIssue({ code: "custom", message: requiredMessage });
 	});
+
+// Shapes list fields in form order, so errors read top to bottom.
+const auditToolsCommon = {
+	testEnvironments: bulletList("Au moins un environnement de test est requis"),
+};
+
+// RGAA 4 also declares the technologies of the site and the assistive tools.
+const auditToolsRgaa4 = z.object({
+	rgaa_version: z.literal("rgaa_4"),
+	technologies: bulletList("Au moins une technologie est requise"),
+	usedTools: bulletList("Au moins un outil d'assistance est requis"),
+	...auditToolsCommon,
+});
+
+// RGAA 5 has neither: their saved values are kept, never checked.
+const auditToolsRgaa5 = z.object({
+	rgaa_version: z.literal("rgaa_5"),
+	technologies: z.string(),
+	usedTools: z.string(),
+	...auditToolsCommon,
+});
+
+// `rgaa_version` is carried from the `audit-general` answer, never edited here.
+export const auditTools = z.discriminatedUnion("rgaa_version", [
+	auditToolsRgaa4,
+	auditToolsRgaa5,
+]);
 
 export type ZAuditTools = z.infer<typeof auditTools>;
 
 export const auditToolsDefaultValues: ZAuditTools = {
 	rgaa_version: "rgaa_4",
-	usedTools: [],
-	testEnvironments: [],
+	usedTools: "",
+	testEnvironments: "",
+	technologies: "",
 };
 
 export const auditToolsFormOptions = submitFormOptions(
@@ -167,17 +193,48 @@ export const auditToolsFormOptions = submitFormOptions(
 	auditTools,
 );
 
-export function auditToToolsValues(audit: Audit): ZAuditTools {
+const valueOf =
+	(options: readonly { label: string; value: string }[]) => (item: string) =>
+		options.find((option) => option.label === item)?.value ?? item;
+
+export function auditToolsToPatch(values: ZAuditTools): {
+	usedTools?: string[];
+	testEnvironments?: string[];
+	technologies?: string[];
+} {
+	const testEnvironments = parseBulletList(values.testEnvironments)?.map(
+		valueOf(testEnvironmentOptions),
+	);
+	if (values.rgaa_version === "rgaa_5") return { testEnvironments };
 	return {
-		rgaa_version: rgaaVersionOf(audit),
-		usedTools: (audit?.usedTools ?? []).map(
-			(tool) =>
-				toolOptions.find((opt) => opt.value === tool.name)?.value ?? tool.name,
+		testEnvironments,
+		usedTools: parseBulletList(values.usedTools)?.map(valueOf(toolOptions)),
+		technologies: parseBulletList(values.technologies) ?? undefined,
+	};
+}
+
+export function auditToToolsValues(
+	audit: Audit,
+	appKind?: AppKind,
+): ZAuditTools {
+	return {
+		rgaa_version: rgaaVersionOf(audit, appKind),
+		usedTools: toBulletList(
+			(audit?.usedTools ?? []).map(
+				(tool) =>
+					toolOptions.find((opt) => opt.value === tool.name)?.label ??
+					tool.name,
+			),
 		),
-		testEnvironments: (audit?.testEnvironments ?? []).map(
-			(env) =>
-				testEnvironmentOptions.find((opt) => opt.value === env.name)?.value ??
-				env.name,
+		testEnvironments: toBulletList(
+			(audit?.testEnvironments ?? []).map(
+				(env) =>
+					testEnvironmentOptions.find((opt) => opt.value === env.name)?.label ??
+					env.name,
+			),
+		),
+		technologies: toBulletList(
+			(audit?.technologies ?? []).map((technology) => technology.name),
 		),
 	};
 }

@@ -1,7 +1,6 @@
 import Calendar from "@codegouvfr/react-dsfr/picto/Calendar";
 import Error from "@codegouvfr/react-dsfr/picto/Error";
 import type { ComponentProps } from "react";
-import DocumentCalendar from "~/components/ui/picto/DocumentCalendar";
 import { SchemaForm as DeclarationSchemaForm } from "~/forms/schema/schemaForm";
 import {
 	declarationToSchemaValues,
@@ -14,12 +13,6 @@ import { defineSection, type SourceModeOption } from "../defineSection";
 type SchemaFormApi = ComponentProps<typeof DeclarationSchemaForm>["form"];
 
 const SCHEMA_OPTIONS: SourceModeOption[] = [
-	{
-		value: "linked",
-		label: "Utiliser un schéma pluriannuel existant",
-		hintText: "Enregistré dans vos documents.",
-		illustration: <DocumentCalendar fontSize="3rem" viewBox="0 0 56 56" />,
-	},
 	{
 		value: "custom",
 		label: "Définir un schéma pluriannuel",

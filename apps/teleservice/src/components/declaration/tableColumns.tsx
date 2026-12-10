@@ -9,9 +9,14 @@ import { ObsolescenceLine } from "~/components/declaration/ObsolescenceLine";
 import { StatusBadge } from "~/components/declaration/StatusBadge";
 import { EmptyValue } from "~/components/ui/EmptyValue";
 import {
+	type AuditOutcome,
 	formatRate,
 	getAuditConformity,
 } from "~/domain/declaration/conformity";
+import {
+	depositedAuditOutcome,
+	parseDepositedDeclaration,
+} from "~/domain/declaration/deposited/snapshot";
 import { reportsBlockingElements } from "~/domain/declaration/rgaaVersion";
 import { getDeclarationStatus } from "~/domain/declaration/status";
 import { copyToClipboard } from "~/lib/clipboard";
@@ -20,6 +25,22 @@ import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
 import { newTabLinkProps, newTabTitle } from "~/lib/newTabLink";
 
 const columnHelper = createColumnHelper<PopulatedDeclaration>();
+
+// A deposited Declaration shows the outcome it was deposited with, not its pending edits.
+const auditOutcomeOf = (
+	declaration: PopulatedDeclaration,
+): AuditOutcome | null => {
+	const deposited = parseDepositedDeclaration(declaration.depositedContent);
+	if (deposited) return depositedAuditOutcome(deposited.audit);
+	const { audit } = declaration;
+	if (audit?.isRealised == null) return null;
+	if (audit.isRealised && audit.rate == null) return null;
+	return {
+		isRealised: audit.isRealised,
+		rate: audit.rate ?? 0,
+		hasBlockingElements: reportsBlockingElements(audit),
+	};
+};
 
 const publicUrl = (declaration: PopulatedDeclaration) =>
 	`/declarations/${declaration.id}/publish`;
@@ -93,20 +114,14 @@ function buildColumns(
 		},
 	);
 
-	const conformityRateColumn = columnHelper.accessor((row) => row.audit?.rate, {
+	const conformityRateColumn = columnHelper.accessor(auditOutcomeOf, {
 		id: "rate",
 		header: "Taux de conformité",
 		cell: (info) => {
-			const rate = info.getValue();
-			const audit = info.row.original.audit;
-			const isRealised = audit?.isRealised;
-			if (isRealised == null || (isRealised && rate == null))
-				return <EmptyValue />;
-			const conformity = getAuditConformity({
-				isRealised,
-				rate: rate ?? 0,
-				hasBlockingElements: reportsBlockingElements(audit),
-			});
+			const outcome = info.getValue();
+			if (!outcome) return <EmptyValue />;
+			const conformity = getAuditConformity(outcome);
+			const rate = outcome.isRealised ? outcome.rate : null;
 			return (
 				<div className={classes.rate}>
 					<Badge as="span" noIcon small severity={conformity.severity}>

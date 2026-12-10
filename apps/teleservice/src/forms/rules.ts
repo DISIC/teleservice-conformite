@@ -96,3 +96,28 @@ export function notFutureDateIssue(
 	if (value && value > todayIsoDate())
 		ctx.addIssue({ code: "custom", path, message });
 }
+
+export const LIST_FORMAT_MESSAGE = "Le format est invalide";
+
+export const BULLET_PREFIX = "- ";
+
+const ITEM = /^[-•–—](?:\s+(.*))?$/;
+
+/** One "- item" per line; blank lines and empty bullets are ignored. `null` when any other line is present. */
+export function parseBulletList(text: string): string[] | null {
+	const items: string[] = [];
+	for (const line of text.split("\n")) {
+		const trimmed = line.trim();
+		if (trimmed === "") continue;
+		const match = ITEM.exec(trimmed);
+		if (!match) return null;
+		if (match[1]) items.push(match[1].trim());
+	}
+	return items;
+}
+
+// An item spanning several lines would break the one-item-per-line format.
+export const toBulletList = (items: readonly string[]): string =>
+	items
+		.map((item) => `${BULLET_PREFIX}${item.replace(/\s*\n\s*/g, " ")}`)
+		.join("\n");

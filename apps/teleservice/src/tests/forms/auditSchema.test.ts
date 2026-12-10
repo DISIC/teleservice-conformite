@@ -7,6 +7,7 @@ import {
 	auditGeneralDefaultValues,
 	auditToGeneralValues,
 	auditTools,
+	auditToolsToPatch,
 	auditToToolsValues,
 } from "~/forms/audit/auditSchema";
 
@@ -158,33 +159,61 @@ describe("auditContents", () => {
 });
 
 describe("auditTools", () => {
-	it("requires at least one tool and one test environment", () => {
+	it("an RGAA 4 audit requires tools, technologies and a test environment", () => {
 		const result = auditTools.safeParse({
 			rgaa_version: "rgaa_4",
-			usedTools: [],
-			testEnvironments: [],
+			usedTools: "- ",
+			testEnvironments: "",
+			technologies: "",
 		});
 		expect(result.error?.issues.map((i) => i.path)).toEqual([
+			["technologies"],
 			["usedTools"],
 			["testEnvironments"],
 		]);
 		expect(
 			auditTools.safeParse({
 				rgaa_version: "rgaa_4",
-				usedTools: ["wave"],
-				testEnvironments: ["voiceover_safari"],
+				usedTools: "- Wave",
+				testEnvironments: "- NVDA avec Firefox\n- VoiceOver avec Safari",
+				technologies: "- HTML5",
 			}).success,
 		).toBe(true);
 	});
 
-	it("does not require tools for an RGAA 5 audit", () => {
+	it("rejects a line that is not a list item", () => {
+		const result = auditTools.safeParse({
+			rgaa_version: "rgaa_4",
+			usedTools: "- Wave\nAxe",
+			testEnvironments: "* Firefox",
+			technologies: "- HTML\nCSS",
+		});
+		expect(result.error?.issues.map((i) => [i.path, i.message])).toEqual([
+			[["technologies"], "Le format est invalide"],
+			[["usedTools"], "Le format est invalide"],
+			[["testEnvironments"], "Le format est invalide"],
+		]);
+	});
+
+	it("an RGAA 5 audit only checks the test environments, its hidden lists never", () => {
 		expect(
 			auditTools.safeParse({
 				rgaa_version: "rgaa_5",
-				usedTools: [],
-				testEnvironments: ["voiceover_safari"],
+				usedTools: "WAVE\nAxe",
+				testEnvironments: "- Firefox",
+				technologies: "HTML",
 			}).success,
 		).toBe(true);
+		expect(
+			auditTools
+				.safeParse({
+					rgaa_version: "rgaa_5",
+					usedTools: "",
+					testEnvironments: "",
+					technologies: "",
+				})
+				.error?.issues.map((i) => i.path),
+		).toEqual([["testEnvironments"]]);
 	});
 });
 
@@ -207,6 +236,19 @@ describe("auditToGeneralValues", () => {
 		expect(values.rgaa_version).toBe("rgaa_5");
 	});
 
+	it("always selects rgaa_5 for a mobile app", () => {
+		expect(
+			auditToGeneralValues(
+				{ isRealised: true, rgaa_version: "rgaa_4" } as Audit,
+				"mobile_app",
+			).rgaa_version,
+		).toBe("rgaa_5");
+		expect(
+			auditToGeneralValues({ rgaa_version: "rgaa_4" } as Audit, "website")
+				.rgaa_version,
+		).toBe("rgaa_4");
+	});
+
 	it("falls back to rgaa_4 for an unknown persisted version", () => {
 		expect(
 			auditToGeneralValues({ rgaa_version: "rgaa_99" } as unknown as Audit)
@@ -216,16 +258,55 @@ describe("auditToGeneralValues", () => {
 });
 
 describe("auditToToolsValues", () => {
-	it("maps persisted {name} rows to select values", () => {
-		expect(
-			auditToToolsValues({
-				usedTools: [{ name: "wave" }, { name: "nvda" }],
-				testEnvironments: [{ name: "voiceover_safari" }],
-			} as unknown as Audit),
-		).toEqual({
-			rgaa_version: "rgaa_4",
-			usedTools: ["wave", "nvda"],
+	it("lists persisted rows as a bullet list, known values by their label", () => {
+		const values = auditToToolsValues({
+			usedTools: [{ name: "wave" }, { name: "Mon outil" }],
+			testEnvironments: [{ name: "voiceover_safari" }],
+		} as unknown as Audit);
+		expect(values.usedTools).toMatch(/^- .+\n- Mon outil$/);
+		expect(values.usedTools).not.toContain("- wave");
+		expect(values.testEnvironments).toMatch(/^- .+$/);
+	});
+});
+
+describe("auditToolsToPatch", () => {
+	it("saves the list lines as rows, known labels as their stored value", () => {
+		const audit = {
+			usedTools: [{ name: "wave" }, { name: "Mon outil" }],
+			testEnvironments: [{ name: "voiceover_safari" }],
+			technologies: [{ name: "HTML5" }, { name: "CSS" }],
+		} as unknown as Audit;
+		expect(auditToToolsValues(audit).technologies).toBe("- HTML5\n- CSS");
+		expect(auditToolsToPatch(auditToToolsValues(audit))).toEqual({
+			usedTools: ["wave", "Mon outil"],
 			testEnvironments: ["voiceover_safari"],
+			technologies: ["HTML5", "CSS"],
 		});
+	});
+
+	it("leaves an invalid list out of the patch", () => {
+		expect(
+			auditToolsToPatch({
+				rgaa_version: "rgaa_4",
+				usedTools: "Wave",
+				testEnvironments: "- Firefox",
+				technologies: "HTML",
+			}),
+		).toEqual({
+			usedTools: undefined,
+			testEnvironments: ["Firefox"],
+			technologies: undefined,
+		});
+	});
+
+	it("an RGAA 5 audit only saves its test environments", () => {
+		expect(
+			auditToolsToPatch({
+				rgaa_version: "rgaa_5",
+				usedTools: "- Wave",
+				testEnvironments: "- Firefox",
+				technologies: "- HTML",
+			}),
+		).toEqual({ testEnvironments: ["Firefox"] });
 	});
 });

@@ -150,7 +150,25 @@ describe("buildDepositedMarkdown", () => {
 			).toContain("fr-badge--success");
 		});
 
-		it("deems an obsolete declaration non compliant whatever its rate", () => {
+		it("lists the technologies of an RGAA 4 audit only", () => {
+			const withVersion = (rgaa_version: string) =>
+				buildDepositedMarkdown(
+					depositedDeclaration({
+						audit: {
+							...depositedDeclaration().audit,
+							rgaa_version,
+							technologies: [{ name: "HTML5" }, { name: "CSS" }],
+						},
+					} as never),
+					{ today: TODAY },
+				);
+			expect(withVersion("RGAA 4")).toContain(
+				"### Technologies utilisées pour la réalisation du site\n\n- HTML5\n- CSS",
+			);
+			expect(withVersion("RGAA 5")).not.toContain("### Technologies");
+		});
+
+		it("keeps the audit conformity of an obsolete declaration", () => {
 			const md = buildDepositedMarkdown(
 				depositedDeclaration({
 					firstPublishedAt: "2023-03-24",
@@ -158,10 +176,30 @@ describe("buildDepositedMarkdown", () => {
 				}),
 				{ today: TODAY },
 			);
-			expect(md).toContain("est réputé **non conforme**");
+			expect(md).not.toContain("réputé **non conforme**");
+			expect(md).toContain("est **partiellement conforme**");
 			expect(md).toContain("Elle est obsolète depuis le **24/03/2026**.");
 			expect(md).toContain('<div class="declaration-obsolete">');
 			expect(md).toContain("74%");
+		});
+
+		it.each([
+			[100, "Conforme", "conforme"],
+			[74, "Partiellement conforme", "partiellement conforme"],
+			[30, "Non conforme", "non conforme"],
+		])("keeps a %i%% audit %s once obsolete", (rate, badgeLabel, wording) => {
+			const md = buildDepositedMarkdown(
+				depositedDeclaration({
+					firstPublishedAt: "2023-03-24",
+					depositedAt: "2023-03-24",
+					audit: { ...depositedDeclaration().audit, rate },
+				}),
+				{ today: TODAY },
+			);
+			expect(md).toContain('<div class="declaration-obsolete">');
+			expect(md).toContain(`no-icon">${badgeLabel}</p>`);
+			expect(md).toContain(`est **${wording}** avec le référentiel`);
+			expect(md).not.toContain("réputé **non conforme**");
 		});
 
 		it("states non-conformity in the test results when no audit was performed", () => {

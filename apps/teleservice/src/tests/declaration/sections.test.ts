@@ -48,10 +48,16 @@ describe("walkthrough navigation", () => {
 });
 
 describe("isSectionToComplete (À compléter badges)", () => {
-	it("flags contact until it has a name", () => {
+	it("flags contact until it has a name and an email or a form URL", () => {
 		expect(
 			isSectionToComplete(
 				completeDeclaration({ contact: {} } as never),
+				"contact",
+			),
+		).toBe(true);
+		expect(
+			isSectionToComplete(
+				completeDeclaration({ contact: { name: "Référent" } } as never),
 				"contact",
 			),
 		).toBe(true);
@@ -93,23 +99,23 @@ describe("isSectionToComplete (À compléter badges)", () => {
 			audit: { isRealised: true },
 		} as never);
 		expect(isSectionToComplete(realised, "audit-outils")).toBe(true);
-		// Both lists must be filled: tools alone leave the slice incomplete.
+		// RGAA 4 needs all three lists: tools and environments alone leave the slice incomplete.
+		const rgaa4 = {
+			isRealised: true,
+			rgaa_version: "rgaa_4",
+			usedTools: [{ name: "wave" }],
+			testEnvironments: [{ name: "voiceover_safari" }],
+		};
 		expect(
 			isSectionToComplete(
-				completeDeclaration({
-					audit: { isRealised: true, usedTools: [{ name: "wave" }] },
-				} as never),
+				completeDeclaration({ audit: rgaa4 } as never),
 				"audit-outils",
 			),
 		).toBe(true);
 		expect(
 			isSectionToComplete(
 				completeDeclaration({
-					audit: {
-						isRealised: true,
-						usedTools: [{ name: "wave" }],
-						testEnvironments: [{ name: "voiceover_safari" }],
-					},
+					audit: { ...rgaa4, technologies: [{ name: "HTML5" }] },
 				} as never),
 				"audit-outils",
 			),

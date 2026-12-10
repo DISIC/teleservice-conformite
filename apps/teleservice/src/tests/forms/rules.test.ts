@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { isHttpUrl, optionalUrlIssue, todayIsoDate } from "~/forms/rules";
+import {
+	isHttpUrl,
+	optionalUrlIssue,
+	parseBulletList,
+	todayIsoDate,
+	toBulletList,
+} from "~/forms/rules";
 
 describe("isHttpUrl", () => {
 	it.each(["https://www.example.fr", "http://intranet.example.fr/contact"])(
@@ -45,5 +51,38 @@ describe("todayIsoDate", () => {
 		// 23:30 UTC on 12 October is already 13 October in Paris (UTC+2).
 		expect(todayIsoDate(new Date("2026-10-12T23:30:00Z"))).toBe("2026-10-13");
 		expect(todayIsoDate(new Date("2026-10-12T12:00:00Z"))).toBe("2026-10-12");
+	});
+});
+
+describe("parseBulletList", () => {
+	it("reads one item per dash line, skipping blank lines and empty bullets", () => {
+		expect(parseBulletList("- NVDA\n\n- Firefox \n- ")).toEqual([
+			"NVDA",
+			"Firefox",
+		]);
+		expect(parseBulletList("")).toEqual([]);
+	});
+
+	it("reads lists pasted with typographic bullets", () => {
+		expect(
+			parseBulletList("• NVDA\n•\tJAWS\n– VoiceOver\n— Firefox\n•"),
+		).toEqual(["NVDA", "JAWS", "VoiceOver", "Firefox"]);
+	});
+
+	it("is null as soon as one line is not a list item", () => {
+		expect(parseBulletList("- NVDA\nFirefox")).toBeNull();
+		expect(parseBulletList("-NVDA")).toBeNull();
+		expect(parseBulletList("* NVDA")).toBeNull();
+	});
+
+	it("round-trips with toBulletList", () => {
+		expect(parseBulletList(toBulletList(["A", "B"]))).toEqual(["A", "B"]);
+	});
+
+	it("keeps an item spanning several lines on one line", () => {
+		expect(parseBulletList(toBulletList(["WAVE\nAxe", "B"]))).toEqual([
+			"WAVE Axe",
+			"B",
+		]);
 	});
 });

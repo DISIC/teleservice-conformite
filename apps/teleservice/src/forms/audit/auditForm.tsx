@@ -4,11 +4,7 @@ import Error from "@codegouvfr/react-dsfr/picto/Error";
 import { Part } from "~/components/form/Part";
 import { ReadOnlyField } from "~/components/form/fields/ReadOnlyField";
 import { AuditNotice } from "~/components/ui/AuditNotice";
-import {
-	rgaaVersionOptions,
-	testEnvironmentOptions,
-	toolOptions,
-} from "~/payload/selectOptions";
+import { rgaaVersionOptions } from "~/payload/selectOptions";
 import { withForm } from "../context";
 import {
 	auditGeneralFormOptions,
@@ -65,8 +61,8 @@ function AuditRealisedBadge({ isRealised }: { isRealised: boolean }) {
 
 export const AuditGeneralForm = withForm({
 	...auditGeneralFormOptions,
-	props: { readOnly: false },
-	render: function Render({ form, readOnly }) {
+	props: { readOnly: false, rgaa5Only: false },
+	render: function Render({ form, readOnly, rgaa5Only }) {
 		return (
 			<form.Subscribe selector={(state) => state.values.isAuditRealised}>
 				{(isAuditRealised) => (
@@ -159,7 +155,7 @@ export const AuditGeneralForm = withForm({
 											{(field) => (
 												<field.TextField
 													label="Service ou entité ayant réalisé l’audit"
-													hintText="Exemple : « Agence Audit », « Service de la Direction générale xxx »"
+													hintText="Exemple : Agence Audit, Service de la Direction générale xxx"
 													required
 												/>
 											)}
@@ -173,6 +169,9 @@ export const AuditGeneralForm = withForm({
 											options={rgaaVersionOptions.map((option) => ({
 												label: option.label,
 												value: option.value,
+												nativeInputProps: {
+													disabled: rgaa5Only && option.value !== "rgaa_5",
+												},
 											}))}
 											readOnlyField={readOnly}
 											required
@@ -228,7 +227,7 @@ export const AuditGeneralForm = withForm({
 													Indiquez le pourcentage de critères du RGAA respectés
 													<br />
 													Format attendu : le nombre seul, sans le signe
-													pourcentage. Exemple : “83” ou “83,45”.
+													pourcentage. Exemple : 83 ou 83,45.
 												</>
 											}
 											nativeInputProps={{ min: 0, max: 100 }}
@@ -254,69 +253,46 @@ export const ToolsForm = withForm({
 		return (
 			<>
 				{showUsedTools && (
-					<Part readOnly={readOnly} title="Outils d'assistances" grid={false}>
-						<form.AppField name="usedTools">
-							{(field) => {
-								const extraTools = (field.state.value || []).filter(
-									(tag) =>
-										![...toolOptions]
-											.map((option) => option.value as string)
-											.includes(tag),
-								);
-								return (
-									<>
-										<field.CheckboxGroupField
-											legend={
-												!readOnly
-													? "Liste des outils utilisés pour évaluer l’accessibilité"
-													: undefined
-											}
-											options={[...toolOptions]}
-											readOnlyField={readOnly}
-											required
-										/>
-										{!readOnly && (
-											<field.TagGroupField
-												label="Ajouter un outil"
-												tags={extraTools}
-											/>
-										)}
-									</>
-								);
-							}}
-						</form.AppField>
-					</Part>
-				)}
-				<Part readOnly={readOnly} title="Environnements de tests" grid={false}>
-					<form.AppField name="testEnvironments">
-						{(field) => {
-							const extraTestEnvironments = (field.state.value || []).filter(
-								(tag) =>
-									![...testEnvironmentOptions]
-										.map((option) => option.value as string)
-										.includes(tag),
-							);
-							return (
-								<>
-									<field.CheckboxGroupField
-										legend={
-											!readOnly
-												? "Liste des environnements utilisés pour évaluer l’accessibilité"
-												: undefined
-										}
-										options={[...testEnvironmentOptions]}
+					<>
+						<Part readOnly={readOnly} title="Technologies" grid={false}>
+							<form.AppField name="technologies">
+								{(field) => (
+									<field.BulletListField
+										label="Liste des technologies utilisées pour la réalisation du site"
+										hintText="Une technologie par ligne, précédée d’un tiret."
+										examples={["HTML5", "CSS3", "JavaScript"]}
 										readOnlyField={readOnly}
 										required
 									/>
-									{!readOnly && (
-										<field.TagGroupField
-											label="Ajouter un environnement"
-											tags={extraTestEnvironments}
-										/>
-									)}
-								</>
-							);
-						}}
+								)}
+							</form.AppField>
+						</Part>
+						<Part readOnly={readOnly} title="Outils d'assistances" grid={false}>
+							<form.AppField name="usedTools">
+								{(field) => (
+									<field.BulletListField
+										label="Liste des outils utilisés pour évaluer l’accessibilité"
+										hintText="Un outil par ligne, précédé d’un tiret."
+										examples={["WAVE", "NVDA", "Web Developer Toolbar"]}
+										readOnlyField={readOnly}
+										required
+									/>
+								)}
+							</form.AppField>
+						</Part>
+					</>
+				)}
+				<Part readOnly={readOnly} title="Environnements de tests" grid={false}>
+					<form.AppField name="testEnvironments">
+						{(field) => (
+							<field.BulletListField
+								label="Liste des environnements utilisés pour évaluer l’accessibilité"
+								hintText="Un environnement par ligne, précédé d’un tiret."
+								examples={["NVDA (Firefox)", "VoiceOver (Safari, macOS)"]}
+								readOnlyField={readOnly}
+								required
+							/>
+						)}
 					</form.AppField>
 				</Part>
 			</>
@@ -357,9 +333,7 @@ export const CompliantElementsForm = withForm({
 									si elle ne peut pas être communiquée pour des raisons de
 									sécurité.
 									<br />
-									<em>
-										Exemple : « Accueil - https://www.nomdelapage/accueil »
-									</em>
+									<em>Exemple : Accueil - https://www.nomdelapage/accueil</em>
 								</>
 							}
 							readOnlyField={readOnly}
@@ -522,9 +496,9 @@ export const NonCompliantElementsForm = withForm({
 										Renseigner, pour chaque élément, son nom, la raison de la
 										dérogation et l’alternative accessible proposée.
 										<br />
-										Exemple : “- Carte IGN de la région, trop complexe et
-										couteux à rendre accessible. Alternative : Application
-										mobile avec lecture du relief”
+										Exemple : - Carte IGN de la région, trop complexe et couteux
+										à rendre accessible. Alternative : Application mobile avec
+										lecture du relief
 									</>
 								}
 								textArea

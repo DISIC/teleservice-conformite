@@ -1,9 +1,9 @@
 # Déclaration d’accessibilité de Impôts particulier (SIP)
 
 <div class="declaration-obsolete">
-<p class="fr-badge fr-badge--error fr-badge--sm fr-badge--no-icon">Obsolète</p>
+<p class="fr-badge fr-badge--error fr-badge--sm">Obsolète</p>
 <p class="fr-h6">Cette déclaration est obsolète.</p>
-<p>Cette déclaration a été publiée il y a plus de 3 ans. Conformément à la législation, elle doit être actualisée et publiée à nouveau.</p>
+<p>Cette déclaration a plus de 3 ans. Conformément à la législation, elle doit être actualisée.</p>
 </div>
 
 **La Direction Générale des Finances (DGFIP)** s’engage à rendre ses sites internet, intranet, extranet et ses progiciels accessibles (et ses applications mobiles et mobilier urbain numérique) conformément à l’article 47 de la loi n°2005-102 du 11 février 2005.
@@ -18,9 +18,9 @@ Cette déclaration d’accessibilité s’applique au **site web [Impôts partic
 
 ## État de conformité
 
-<p class="fr-badge fr-badge--error fr-badge--sm fr-badge--no-icon">Non conforme</p>
+<p class="fr-badge fr-badge--new fr-badge--sm fr-badge--no-icon">Partiellement conforme</p>
 
-Conformément à la législation, cette déclaration ayant été publiée il y a plus de 3 ans, le site **Impôts particulier (SIP)** est réputé **non conforme** avec le référentiel général d’amélioration de l’accessibilité (RGAA), version 5.
+Le site **Impôts particulier (SIP)** est **partiellement conforme** avec le référentiel général d’amélioration de l’accessibilité (RGAA), version 5.
 
 ### Résultats des tests
 
@@ -75,6 +75,6 @@ Si vous constatez un défaut d’accessibilité vous empêchant d’accéder à 
 
 Plusieurs moyens sont à votre disposition :
 
-- Écrire un message au [Défenseur des droits](https://formulaire.defenseurdesdroits.fr/formulaire_saisine/)
+- Envoyer un message au [Défenseur des droits](https://formulaire.defenseurdesdroits.fr/formulaire_saisine/)
 - Contacter le [délégué](https://www.defenseurdesdroits.fr/saisir/delegues) du Défenseur des droits dans votre région
-- Envoyer un courrier par la poste (gratuit, ne pas mettre de timbre) :<br/>Défenseur des droits<br/>Libre réponse 71120<br/>75342 Paris CEDEX 07
+- Envoyer un courrier par voie postale (gratuit, ne pas mettre de timbre) :<br/>Défenseur des droits<br/>Libre réponse 71120<br/>75342 Paris CEDEX 07
