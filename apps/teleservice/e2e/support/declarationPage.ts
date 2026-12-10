@@ -11,6 +11,7 @@ import {
 	type DeclarationState,
 	STATE_PRESENTATION,
 } from "~/domain/declaration/state";
+import { siteUrlOf } from "./siteUrl";
 
 /** DSFR draws radios on the label, which overlays the real input: click through it. */
 export const checkRadio = (scope: Page | Locator, name: string | RegExp) =>
@@ -70,7 +71,7 @@ export async function createManualDeclaration(
 	await checkRadio(kindStep, /^Site web/);
 	await kindStep
 		.getByLabel("URL de la page d’accueil du site concerné")
-		.fill("https://www.example.fr");
+		.fill(siteUrlOf(name));
 	await kindStep.getByRole("button", { name: "Continuer" }).click();
 	await page.waitForURL(/\/dashboard\/declarations\/\d+$/);
 	return Number(new URL(page.url()).pathname.split("/").pop());

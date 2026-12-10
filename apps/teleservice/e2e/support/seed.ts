@@ -1,4 +1,5 @@
 import { getPayload, type Payload } from "payload";
+import { siteUrlOf } from "./siteUrl";
 import { OBSOLESCENCE_YEARS } from "~/domain/declaration/obsolescence";
 import { extractDeclarationContentToDeposit } from "~/domain/declaration/deposited/snapshot";
 import { declarationToGeneralValues } from "~/forms/declaration/declarationSchema";
@@ -74,7 +75,6 @@ async function complete(
 		organisation: `Administration ${declaration.name}`,
 		domain: "Protection sociale",
 		kind: "website",
-		url: "https://www.example.fr",
 	});
 	next = await saveSection(payload, next, "audit", { isRealised: false });
 	next = await skipSchema(payload, next);
@@ -141,7 +141,7 @@ export async function seedDeclaration(
 		name,
 		entityId: entity.id,
 		kind: "website",
-		url: "https://www.example.fr",
+		url: siteUrlOf(name),
 	});
 	await markVisited(payload, user.id, id);
 	const created = await loadOwnedDeclaration(payload, user.id, id);
