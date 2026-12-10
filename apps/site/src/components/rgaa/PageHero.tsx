@@ -136,6 +136,7 @@ const useStyles = tss
 			flexDirection: "column",
 			justifyContent: "center",
 			flex: 1,
+			// The breadcrumb sits out of flow so the content is centred on the whole hero, with or without it.
 			[fr.breakpoints.up("md")]: {
 				position: "relative",
 				"& .fr-breadcrumb": {
@@ -192,6 +193,7 @@ const useStyles = tss
 				},
 			},
 		},
+		// Zero layout height: the text alone sets the content height, the illustration stays centred on it.
 		illustration: {
 			height: 0,
 			[fr.breakpoints.down("md")]: {

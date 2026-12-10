@@ -7,6 +7,7 @@ import type { Appendix, Reference, ReferentielId } from "@rgaa/content";
 import type { ReactNode } from "react";
 import { tss } from "tss-react";
 import { renderMarkdown } from "./helpers/markdown";
+import { newWindowLinkProps } from "./NewWindowLink";
 import {
 	enClause,
 	techniqueUrl,
@@ -146,10 +147,10 @@ function SuccessCriteriaField({ references }: { references: Reference[] }) {
 				return (
 					<Tag
 						key={reference.reference}
-						linkProps={externalLinkProps(
-							wcagSuccessCriterionUrl(reference),
-							`${label} ${reference.title}`,
-						)}
+						linkProps={{
+							href: wcagSuccessCriterionUrl(reference),
+							...newWindowLinkProps(`${label} ${reference.title}`),
+						}}
 						className={classes.tag}
 					>
 						{label}
@@ -168,7 +169,10 @@ function TechniquesField({ techniques }: { techniques: string[] }) {
 			{techniques.map((technique) => (
 				<Tag
 					key={technique}
-					linkProps={externalLinkProps(techniqueUrl(technique), technique)}
+					linkProps={{
+						href: techniqueUrl(technique),
+						...newWindowLinkProps(technique),
+					}}
 					className={classes.tag}
 				>
 					{technique}
@@ -176,15 +180,6 @@ function TechniquesField({ techniques }: { techniques: string[] }) {
 			))}
 		</TagField>
 	);
-}
-
-function externalLinkProps(href: string, label: string) {
-	return {
-		href,
-		target: "_blank",
-		rel: "noopener noreferrer",
-		title: `${label} - nouvelle fenêtre`,
-	};
 }
 
 function TagField({ label, children }: { label: string; children: ReactNode }) {

@@ -9,7 +9,7 @@ import HighlightTiles, {
 import ReferentielCards, {
 	type ReferentielCard,
 } from "~/components/home/ReferentielCards";
-import { newWindowLinkProps } from "~/components/rgaa/helpers/markdown";
+import NewWindowLink from "~/components/rgaa/NewWindowLink";
 import PageHero from "~/components/rgaa/PageHero";
 import { getReferentielStyle } from "~/components/rgaa/referentiels";
 import { StartDsfrOnHydration } from "~/dsfr-bootstrap";
@@ -104,12 +104,9 @@ export default function HomePage() {
 					description={
 						<>
 							La version 5 du RGAA n’est pas encore applicable.{" "}
-							<a
-								href={RGAA4_URL}
-								{...newWindowLinkProps("Voir la version en vigueur")}
-							>
+							<NewWindowLink href={RGAA4_URL}>
 								Voir la version en vigueur
-							</a>
+							</NewWindowLink>
 						</>
 					}
 				/>
@@ -173,15 +170,10 @@ export default function HomePage() {
 									</li>
 									<li>
 										Intégration de la version 2.2 des WCAG, les{" "}
-										<a
-											href={WCAG_URL}
-											target="_blank"
-											rel="noopener noreferrer"
-											title="recommandations internationales pour des contenus web accessibles - nouvelle fenêtre"
-										>
+										<NewWindowLink href={WCAG_URL}>
 											recommandations internationales pour des contenus web
 											accessibles
-										</a>{" "}
+										</NewWindowLink>{" "}
 										;
 									</li>
 									<li>Reformulation et simplification des critères.</li>

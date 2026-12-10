@@ -1,6 +1,7 @@
 import { fr } from "@codegouvfr/react-dsfr";
-import { cloneElement, Fragment, isValidElement, type ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { slugify } from "~/lib/slugify";
+import { newWindowLinkProps } from "../NewWindowLink";
 import Code from "./Code";
 
 // Every published string (titles, conditions, méthodologies, annexes) is markdown: links, inline code, bold, lists.
@@ -48,13 +49,6 @@ export function toPlainText(source: string): string {
 const joinLines = (text: string, next: string) =>
 	text.endsWith("\n") ? text + next : `${text} ${next}`;
 
-// The DSFR marks a link opening a new window with its external icon; the title announces it to screen readers.
-export const newWindowLinkProps = (text: string) => ({
-	target: "_blank",
-	rel: "noopener external",
-	title: `${text} - nouvelle fenêtre`,
-});
-
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 
 export function renderMarkdownInline(text: string): ReactNode[] {
@@ -65,7 +59,7 @@ export function renderMarkdownInline(text: string): ReactNode[] {
 			<Fragment key={`line${index}`}>{renderMarkdownInline(line)}</Fragment>,
 		]);
 	const linkProps = (href: string, linkText: string) =>
-		isExternal(href) ? newWindowLinkProps(linkText) : {};
+		isExternal(href) ? newWindowLinkProps(toPlainText(linkText)) : {};
 
 	const nodes: ReactNode[] = [];
 	let cursor = 0;
@@ -109,21 +103,22 @@ type HeadingTag = "h3" | "h4" | "h5" | "h6";
 export function renderMarkdown(
 	source: string,
 	namedBlocks: Record<string, ReactNode> = {},
+	sectionTitle = "",
 ): ReactNode[] {
 	const blocks: ReactNode[] = [];
 	let paragraph: string[] = [];
 	let list: List | undefined;
 	let quote: string[] = [];
 	let table: string[] = [];
-	let lastHeading = "";
+	let lastHeading = sectionTitle;
 
-	// A data table needs a title (RGAA 5.3): the heading it sits under, visually hidden.
+	// A data table needs a title: the nearest heading above it, visually hidden.
 	const flushTable = () => {
 		if (!table.length) return;
 		const hasHeader = TABLE_DIVIDER.test(table[1] ?? "");
 		const headers = hasHeader ? tableCells(table[0] ?? "") : undefined;
 		const rows = (hasHeader ? table.slice(2) : table).map(tableCells);
-		// An empty top-left header cell means the first column labels its row (RGAA 5.7).
+		// An empty top-left header cell means the first column labels its row.
 		const rowHeaders = headers?.[0] === "";
 		blocks.push(
 			<div
@@ -317,27 +312,4 @@ export function renderMarkdown(
 
 	flush();
 	return blocks;
-}
-
-// Editorial pages: same space under every block, so a heading always sits at the same distance from what precedes it.
-export function renderMarkdownPage(
-	source: string,
-	namedBlocks: Record<string, ReactNode> = {},
-): ReactNode[] {
-	const blocks = renderMarkdown(source, namedBlocks);
-	return blocks.map((block, index) =>
-		isValidElement<{ className?: string }>(block) && block.type !== Fragment
-			? cloneElement(block, {
-					className: [
-						block.props.className,
-						fr.cx(
-							"fr-mt-0",
-							index === blocks.length - 1 ? "fr-mb-0" : "fr-mb-3w",
-						),
-					]
-						.filter(Boolean)
-						.join(" "),
-				})
-			: block,
-	);
 }

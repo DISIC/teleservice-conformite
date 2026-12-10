@@ -34,27 +34,29 @@ export default function AccordionList({
 		);
 		if (!headings) return;
 
-		const publish = (heading: HTMLElement) => {
+		const publishHeadingHeight = (heading: HTMLElement) => {
 			const sticky = getComputedStyle(heading).position === "sticky";
 			heading.parentElement?.style.setProperty(
 				"--topic-heading-height",
 				`${sticky ? heading.offsetHeight : 0}px`,
 			);
 		};
-		const publishAll = () => headings.forEach(publish);
+		const publishAllHeadingHeights = () =>
+			headings.forEach(publishHeadingHeight);
 
 		const observer = new ResizeObserver((entries) => {
-			for (const { target } of entries) publish(target as HTMLElement);
+			for (const { target } of entries)
+				publishHeadingHeight(target as HTMLElement);
 		});
 		for (const heading of headings) observer.observe(heading);
 
 		// Crossing this height turns the heading sticky or static without resizing it.
 		const shortViewport = matchMedia(SHORT_VIEWPORT);
-		shortViewport.addEventListener("change", publishAll);
+		shortViewport.addEventListener("change", publishAllHeadingHeights);
 
 		return () => {
 			observer.disconnect();
-			shortViewport.removeEventListener("change", publishAll);
+			shortViewport.removeEventListener("change", publishAllHeadingHeights);
 		};
 	}, []);
 
