@@ -143,11 +143,28 @@ export const hostnameOf = (url: string | null): string | null => {
 	}
 };
 
-/** Extracts the ARA report id from a report URL, validating it is present. */
-export const parseAraReportId = (araUrl: string): string => {
-	const id = araUrl.slice(araUrl.lastIndexOf("/") + 1).trim();
+const ARA_REPORT_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
 
-	if (!id) {
+/** Extracts the ARA report id from a report URL, validating host and format. */
+export const parseAraReportId = (araUrl: string): string => {
+	let parsed: URL;
+	try {
+		parsed = new URL(araUrl.trim());
+	} catch {
+		throw new TRPCError({
+			code: "BAD_REQUEST",
+			message: "URL de l'audit Ara invalide",
+		});
+	}
+
+	const segments = parsed.pathname.split("/").filter(Boolean);
+	const id = segments[segments.length - 1] ?? "";
+
+	if (
+		parsed.protocol !== "https:" ||
+		parsed.hostname !== "ara.numerique.gouv.fr" ||
+		!ARA_REPORT_ID_PATTERN.test(id)
+	) {
 		throw new TRPCError({
 			code: "BAD_REQUEST",
 			message: "URL de l'audit Ara invalide",
@@ -159,8 +176,17 @@ export const parseAraReportId = (araUrl: string): string => {
 
 /** Fetches a raw ARA report by id, throwing a tRPC error on failure. */
 export const fetchAraReport = async (araId: string): Promise<any> => {
+	const trimmedId = araId.trim();
+	if (!ARA_REPORT_ID_PATTERN.test(trimmedId)) {
+		throw new TRPCError({
+			code: "BAD_REQUEST",
+			message: "Identifiant de rapport Ara invalide",
+		});
+	}
+
 	const araResponse = await fetch(
-		`https://ara.numerique.gouv.fr/api/reports/${araId}`,
+		`https://ara.numerique.gouv.fr/api/reports/${encodeURIComponent(trimmedId)}`,
+		{ signal: AbortSignal.timeout(10_000) },
 	);
 
 	if (!araResponse.ok) {

@@ -15,6 +15,7 @@ export async function getEntityInfosFromSiret(siret: number): Promise<{
 					Accept: "application/json",
 					"X-INSEE-Api-Key-Integration": apiKey,
 				},
+				signal: AbortSignal.timeout(5_000),
 			},
 		);
 
