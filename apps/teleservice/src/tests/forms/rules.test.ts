@@ -63,6 +63,12 @@ describe("parseBulletList", () => {
 		expect(parseBulletList("")).toEqual([]);
 	});
 
+	it("reads lists pasted with typographic bullets", () => {
+		expect(
+			parseBulletList("• NVDA\n•\tJAWS\n– VoiceOver\n— Firefox\n•"),
+		).toEqual(["NVDA", "JAWS", "VoiceOver", "Firefox"]);
+	});
+
 	it("is null as soon as one line is not a list item", () => {
 		expect(parseBulletList("- NVDA\nFirefox")).toBeNull();
 		expect(parseBulletList("-NVDA")).toBeNull();

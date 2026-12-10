@@ -27,7 +27,23 @@ export function BulletListField(props: BulletListFieldProps) {
 	}
 
 	const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-		if (e.key !== "Enter" || e.shiftKey) return;
+		const typesFirstChar =
+			value.trim() === "" &&
+			e.key.length === 1 &&
+			!e.ctrlKey &&
+			!e.metaKey &&
+			!e.altKey;
+		if (typesFirstChar) {
+			e.preventDefault();
+			const textArea = e.currentTarget;
+			const next = `${BULLET_PREFIX}${e.key}`;
+			field.setValue(next);
+			requestAnimationFrame(() =>
+				textArea.setSelectionRange(next.length, next.length),
+			);
+			return;
+		}
+		if (e.key !== "Enter") return;
 		e.preventDefault();
 		const textArea = e.currentTarget;
 		const { selectionStart, selectionEnd } = textArea;
@@ -45,9 +61,7 @@ export function BulletListField(props: BulletListFieldProps) {
 			textArea
 			nativeTextAreaProps={{
 				rows: 4,
-				onFocus: () => {
-					if (value.trim() === "") field.setValue(BULLET_PREFIX);
-				},
+				placeholder: BULLET_PREFIX,
 				onKeyDown,
 			}}
 		/>
