@@ -39,6 +39,8 @@ async function downloadHtmlWithPlaywright(url: string): Promise<string> {
 	});
 }
 
+const ALBERT_TIMEOUT_MS = 60_000;
+
 async function extractAccessibilityRateWithAlbert(
 	htmlContent: string,
 ): Promise<any> {
@@ -87,6 +89,7 @@ async function extractAccessibilityRateWithAlbert(
 
 	const response = await fetch(`${apiUrl}/v1/chat/completions`, {
 		method: "POST",
+		signal: AbortSignal.timeout(ALBERT_TIMEOUT_MS),
 		headers: {
 			Authorization: `Bearer ${apiKey}`,
 			"Content-Type": "application/json",
@@ -101,24 +104,23 @@ async function extractAccessibilityRateWithAlbert(
 	return await response.json();
 }
 
-function parseAlbertResponse(response: any): AlbertResponse | null {
+/** The outermost `{…}` of the reply, found in linear time: model output is untrusted. */
+const extractJsonObject = (content: string): string => {
+	const start = content.indexOf("{");
+	const end = content.lastIndexOf("}");
+	return start !== -1 && end > start ? content.slice(start, end + 1) : content;
+};
+
+export function parseAlbertResponse(response: any): AlbertResponse | null {
 	if (!response) {
 		return null;
 	}
 
 	try {
-		const content = response.choices[0].message.content;
-		const jsonMatch = content.match(
-			/\{[^{}]*(?:\{[^{}]*\}|"[^"]*"|\[[^\]]*\]|[^{}])*\}/,
+		const content: string = response.choices[0].message.content;
+		const result: any = JSON.parse(
+			extractJsonObject(content).replaceAll("\n", " ").replaceAll("\r", ""),
 		);
-
-		let result: any;
-		if (jsonMatch) {
-			const jsonStr = jsonMatch[0].replace(/\n/g, " ").replace(/\r/g, "");
-			result = JSON.parse(jsonStr);
-		} else {
-			result = JSON.parse(content);
-		}
 
 		return {
 			service: {
