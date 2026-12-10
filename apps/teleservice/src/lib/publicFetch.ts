@@ -1,6 +1,8 @@
+import type { LookupAddress, LookupOptions } from "node:dns";
 import { lookup } from "node:dns/promises";
-import { BlockList, isIP } from "node:net";
+import { BlockList, isIP, type LookupFunction } from "node:net";
 import { TRPCError } from "@trpc/server";
+import { Agent, fetch, type Response } from "undici";
 
 const BLOCKED_IPV4_SUBNETS = [
 	["0.0.0.0", 8],
@@ -82,6 +84,44 @@ export const assertPublicUrl = async (url: URL): Promise<void> => {
 		throw refuse("Adresse non autorisée");
 };
 
+type Resolve = (
+	hostname: string,
+	options: LookupOptions,
+) => Promise<LookupAddress[]>;
+
+const resolveAll: Resolve = (hostname, options) =>
+	lookup(hostname, { ...options, all: true });
+
+/** Validates the very addresses the socket dials, so a second DNS answer cannot swap in a private one. */
+export const createPublicOnlyLookup =
+	(resolve: Resolve = resolveAll): LookupFunction =>
+	(hostname, options, callback) => {
+		resolve(hostname, options).then(
+			(addresses) => {
+				const first = addresses[0];
+				if (
+					!first ||
+					addresses.some(({ address }) => isBlockedAddress(address))
+				)
+					return callback(
+						Object.assign(new Error("Adresse non autorisée"), {
+							code: "EADDRBLOCKED",
+						}),
+						"",
+					);
+				if (options.all) return callback(null, addresses);
+				callback(null, first.address, first.family);
+			},
+			(error: NodeJS.ErrnoException) => callback(error, ""),
+		);
+	};
+
+const publicDispatcher = new Agent({
+	connect: { lookup: createPublicOnlyLookup() },
+});
+
+const unreachable = () => refuse("Impossible de récupérer la page");
+
 const readTextWithLimit = async (
 	response: Response,
 	maxBytes: number,
@@ -119,7 +159,7 @@ export const fetchPublicText = async (
 		maxBytes = 2 * 1024 * 1024,
 		maxRedirects = 5,
 	}: {
-		headers?: HeadersInit;
+		headers?: Record<string, string>;
 		timeoutMs?: number;
 		maxBytes?: number;
 		maxRedirects?: number;
@@ -136,7 +176,17 @@ export const fetchPublicText = async (
 	for (let redirects = 0; ; redirects++) {
 		await assertPublicUrl(url);
 
-		const response = await fetch(url, { headers, redirect: "manual", signal });
+		let response: Response;
+		try {
+			response = await fetch(url, {
+				headers,
+				redirect: "manual",
+				signal,
+				dispatcher: publicDispatcher,
+			});
+		} catch {
+			throw unreachable();
+		}
 
 		if (response.status >= 300 && response.status < 400) {
 			const location = response.headers.get("location");
@@ -149,9 +199,11 @@ export const fetchPublicText = async (
 
 		if (!response.ok) {
 			await response.body?.cancel();
-			throw new Error(`Failed to fetch URL: ${response.statusText}`);
+			throw unreachable();
 		}
 
-		return readTextWithLimit(response, maxBytes);
+		return readTextWithLimit(response, maxBytes).catch((error: unknown) => {
+			throw error instanceof TRPCError ? error : unreachable();
+		});
 	}
 };

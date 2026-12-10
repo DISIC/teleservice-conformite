@@ -1,6 +1,7 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import readAlbertPrompt from "./readPrompt";
+import { URL_MAX } from "~/forms/rules";
 import { fetchPublicText } from "~/lib/publicFetch";
 import { createTRPCRouter, userProtectedProcedure } from "~/server/api/trpc";
 
@@ -169,30 +170,31 @@ export function parseAlbertResponse(response: any): AlbertResponse | null {
 export async function analyzeUrlWithAlbert(
 	url: string,
 ): Promise<AlbertResponse> {
-	const htmlContent = await downloadHtmlWithPlaywright(url);
-	const albertResponse = await extractAccessibilityRateWithAlbert(htmlContent);
-	const parsedResult = parseAlbertResponse(albertResponse);
+	try {
+		const htmlContent = await downloadHtmlWithPlaywright(url);
+		const albertResponse =
+			await extractAccessibilityRateWithAlbert(htmlContent);
+		const parsedResult = parseAlbertResponse(albertResponse);
 
-	if (parsedResult === null) {
-		throw new Error("Failed to parse Albert response");
+		if (parsedResult === null) {
+			throw new Error("Failed to parse Albert response");
+		}
+
+		return parsedResult;
+	} catch (error) {
+		if (error instanceof TRPCError) throw error;
+		console.error("Albert analysis failed:", error);
+		throw new TRPCError({
+			code: "INTERNAL_SERVER_ERROR",
+			message: "L’analyse de la page a échoué",
+		});
 	}
-
-	return parsedResult;
 }
 
 export const albertRouter = createTRPCRouter({
 	analyzeUrl: userProtectedProcedure
-		.input(z.object({ url: z.string().url() }))
-		.mutation(async ({ input }) => {
-			try {
-				return { data: await analyzeUrlWithAlbert(input.url) };
-			} catch (error) {
-				if (error instanceof TRPCError) throw error;
-				throw new TRPCError({
-					code: "INTERNAL_SERVER_ERROR",
-					message:
-						error instanceof Error ? error.message : "Unknown error occurred",
-				});
-			}
-		}),
+		.input(z.object({ url: z.url().max(URL_MAX) }))
+		.mutation(async ({ input }) => ({
+			data: await analyzeUrlWithAlbert(input.url),
+		})),
 });
