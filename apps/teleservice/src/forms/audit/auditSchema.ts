@@ -204,7 +204,6 @@ const valueOf =
 	(options: readonly { label: string; value: string }[]) => (item: string) =>
 		options.find((option) => option.label === item)?.value ?? item;
 
-/** The list lines back to the stored rows: a known label is saved as its option value, as before. */
 export function auditToolsToPatch(values: ZAuditTools): {
 	usedTools?: string[];
 	testEnvironments?: string[];
