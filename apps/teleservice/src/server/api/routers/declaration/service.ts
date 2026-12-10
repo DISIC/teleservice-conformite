@@ -428,9 +428,15 @@ export const isSiteAlreadyDeposited = async (
 			and: [
 				{ app_kind: { equals: "website" } },
 				{ depositedContent: { exists: true } },
-				{ url: { contains: host } },
+				{
+					or: [
+						{ url: { contains: `://${host}` } },
+						{ url: { contains: `://www.${host}` } },
+					],
+				},
 			],
 		},
+		select: { url: true },
 		pagination: false,
 		depth: 0,
 	});

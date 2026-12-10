@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { appKindPictograms } from "~/components/declaration/appKindPictograms";
 import { Part } from "~/components/form/Part";
 import {
@@ -25,6 +26,7 @@ export const DeclarationGeneralForm = withForm({
 		showFirstPublishedAt,
 		isSiteAlreadyDeposited,
 	}) {
+		const [duplicateUrl, setDuplicateUrl] = useState<string | null>(null);
 		return (
 			<Part readOnly={readOnly} title="Service numérique concerné">
 				{showFirstPublishedAt && (
@@ -127,14 +129,15 @@ export const DeclarationGeneralForm = withForm({
 								return (
 									<form.AppField
 										name="general.url"
-										validators={{
-											onBlurAsync: async ({ value }) =>
-												value &&
-												(await isSiteAlreadyDeposited?.(value).catch(
-													() => false,
-												))
-													? { message: DUPLICATE_SITE_MESSAGE }
-													: undefined,
+										listeners={{
+											onBlur: async ({ value }) => {
+												const duplicate =
+													!!value &&
+													!!(await isSiteAlreadyDeposited?.(value).catch(
+														() => false,
+													));
+												setDuplicateUrl(duplicate ? value : null);
+											},
 										}}
 									>
 										{(field) => (
@@ -144,6 +147,12 @@ export const DeclarationGeneralForm = withForm({
 												hintText="Format attendu : https://www.monservice.gouv.fr"
 												readOnlyField={readOnly}
 												required
+												infoStateMessage={
+													duplicateUrl !== null &&
+													field.state.value === duplicateUrl
+														? DUPLICATE_SITE_MESSAGE
+														: undefined
+												}
 											/>
 										)}
 									</form.AppField>
