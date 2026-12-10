@@ -70,7 +70,7 @@ function validateSection(
 			pendingSourceModes[sourceMode.kind],
 		);
 		if (gate === "skipped") return [];
-		if (gate === "undecided")
+		if (gate === "undecided" && sourceMode.message)
 			return [
 				{ section: slug, field: sourceMode.field, message: sourceMode.message },
 			];

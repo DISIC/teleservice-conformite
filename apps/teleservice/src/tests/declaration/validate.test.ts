@@ -134,15 +134,22 @@ describe("validateDeclaration", () => {
 		]);
 	});
 
-	it("emits a single radio-targeting error while a source mode is Undecided", () => {
+	it("checks an Undecided contact's fields: it offers no source choice to make", () => {
 		const errors = validateDeclaration(
 			completeDeclaration({ contact: {} } as never),
 		);
 		expect(errorsFor(errors, "contact")).toEqual([
 			{
 				section: "contact",
-				field: "contact.sourceMode",
-				message: "Sélectionnez une option pour le contact",
+				field: "email",
+				label: "Email de contact",
+				message: "Renseignez au moins un email ou une URL de formulaire",
+			},
+			{
+				section: "contact",
+				field: "url",
+				label: "URL du formulaire",
+				message: "Renseignez au moins un email ou une URL de formulaire",
 			},
 		]);
 	});

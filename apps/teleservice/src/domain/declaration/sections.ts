@@ -127,7 +127,6 @@ export const SECTIONS: Record<SectionSlug, SectionMeta> = {
 			sourceMode: {
 				kind: "contact",
 				field: SOURCE_MODE_FIELD.contact,
-				message: "Sélectionnez une option pour le contact",
 				linkMessage: "Sélectionnez un contact existant",
 			},
 		},
