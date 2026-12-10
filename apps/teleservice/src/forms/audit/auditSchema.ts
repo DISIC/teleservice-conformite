@@ -10,8 +10,10 @@ import { submitFormOptions } from "~/forms/formOptions";
 import {
 	invalidDateIssue,
 	LIST_FORMAT_MESSAGE,
+	longText,
 	notFutureDateIssue,
 	parseBulletList,
+	shortText,
 	toBulletList,
 } from "~/forms/rules";
 import {
@@ -47,7 +49,7 @@ export const auditGeneral = z
 		isAuditRealised: z.boolean().optional(),
 		date: z.string().optional(),
 		isInternal: z.boolean().optional(),
-		realisedBy: z.string().optional(),
+		realisedBy: shortText().optional(),
 		rgaa_version: z.enum(rgaaVersionOptions.map((option) => option.value)),
 		hasBlockingElements: z.boolean().optional(),
 		rate: z.number().nullable(),
@@ -144,7 +146,7 @@ export function auditToGeneralValues(
 
 // ── Outils et environnements (slug `audit-outils`) ──────────────────────────
 const bulletList = (requiredMessage?: string) =>
-	z.string().superRefine((text, ctx) => {
+	longText().superRefine((text, ctx) => {
 		const items = parseBulletList(text);
 		if (items === null)
 			ctx.addIssue({ code: "custom", message: LIST_FORMAT_MESSAGE });
@@ -168,8 +170,8 @@ const auditToolsRgaa4 = z.object({
 // RGAA 5 has neither: their saved values are kept, never checked.
 const auditToolsRgaa5 = z.object({
 	rgaa_version: z.literal("rgaa_5"),
-	technologies: z.string(),
-	usedTools: z.string(),
+	technologies: longText(),
+	usedTools: longText(),
 	...auditToolsCommon,
 });
 
@@ -241,9 +243,9 @@ export function auditToToolsValues(
 
 // ── Échantillon audité (slug `audit-contenus`) ───────────────────────────────
 export const auditContents = z.object({
-	compliantElements: z
-		.string()
-		.min(1, { message: "Les éléments conformes sont requis" }),
+	compliantElements: longText().min(1, {
+		message: "Les éléments conformes sont requis",
+	}),
 });
 
 export type ZAuditContents = z.infer<typeof auditContents>;
@@ -269,10 +271,10 @@ export const auditNonConformities = z
 		// Carried from the `audit-general` answer, never edited here: it decides
 		// whether the blocking elements must be described.
 		hasBlockingElements: z.boolean().optional(),
-		blockingElements: z.string().optional(),
-		nonCompliantElements: z.string().optional(),
-		optionalElements: z.string().optional(),
-		disproportionnedCharge: z.string().optional(),
+		blockingElements: longText().optional(),
+		nonCompliantElements: longText().optional(),
+		optionalElements: longText().optional(),
+		disproportionnedCharge: longText().optional(),
 	})
 	.superRefine((data, ctx) => {
 		if (data.hasBlockingElements === true && !data.blockingElements?.trim()) {

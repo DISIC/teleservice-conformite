@@ -1,6 +1,7 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import readAlbertPrompt from "./readPrompt";
+import { URL_MAX } from "~/forms/rules";
 import { fetchPublicText } from "~/lib/publicFetch";
 import { createTRPCRouter, userProtectedProcedure } from "~/server/api/trpc";
 
@@ -38,6 +39,8 @@ async function downloadHtmlWithPlaywright(url: string): Promise<string> {
 		},
 	});
 }
+
+const ALBERT_TIMEOUT_MS = 60_000;
 
 async function extractAccessibilityRateWithAlbert(
 	htmlContent: string,
@@ -87,6 +90,7 @@ async function extractAccessibilityRateWithAlbert(
 
 	const response = await fetch(`${apiUrl}/v1/chat/completions`, {
 		method: "POST",
+		signal: AbortSignal.timeout(ALBERT_TIMEOUT_MS),
 		headers: {
 			Authorization: `Bearer ${apiKey}`,
 			"Content-Type": "application/json",
@@ -101,24 +105,23 @@ async function extractAccessibilityRateWithAlbert(
 	return await response.json();
 }
 
-function parseAlbertResponse(response: any): AlbertResponse | null {
+/** The outermost `{…}` of the reply, found in linear time: model output is untrusted. */
+const extractJsonObject = (content: string): string => {
+	const start = content.indexOf("{");
+	const end = content.lastIndexOf("}");
+	return start !== -1 && end > start ? content.slice(start, end + 1) : content;
+};
+
+export function parseAlbertResponse(response: any): AlbertResponse | null {
 	if (!response) {
 		return null;
 	}
 
 	try {
-		const content = response.choices[0].message.content;
-		const jsonMatch = content.match(
-			/\{[^{}]*(?:\{[^{}]*\}|"[^"]*"|\[[^\]]*\]|[^{}])*\}/,
+		const content: string = response.choices[0].message.content;
+		const result: any = JSON.parse(
+			extractJsonObject(content).replaceAll("\n", " ").replaceAll("\r", ""),
 		);
-
-		let result: any;
-		if (jsonMatch) {
-			const jsonStr = jsonMatch[0].replace(/\n/g, " ").replace(/\r/g, "");
-			result = JSON.parse(jsonStr);
-		} else {
-			result = JSON.parse(content);
-		}
 
 		return {
 			service: {
@@ -167,30 +170,31 @@ function parseAlbertResponse(response: any): AlbertResponse | null {
 export async function analyzeUrlWithAlbert(
 	url: string,
 ): Promise<AlbertResponse> {
-	const htmlContent = await downloadHtmlWithPlaywright(url);
-	const albertResponse = await extractAccessibilityRateWithAlbert(htmlContent);
-	const parsedResult = parseAlbertResponse(albertResponse);
+	try {
+		const htmlContent = await downloadHtmlWithPlaywright(url);
+		const albertResponse =
+			await extractAccessibilityRateWithAlbert(htmlContent);
+		const parsedResult = parseAlbertResponse(albertResponse);
 
-	if (parsedResult === null) {
-		throw new Error("Failed to parse Albert response");
+		if (parsedResult === null) {
+			throw new Error("Failed to parse Albert response");
+		}
+
+		return parsedResult;
+	} catch (error) {
+		if (error instanceof TRPCError) throw error;
+		console.error("Albert analysis failed:", error);
+		throw new TRPCError({
+			code: "INTERNAL_SERVER_ERROR",
+			message: "L’analyse de la page a échoué",
+		});
 	}
-
-	return parsedResult;
 }
 
 export const albertRouter = createTRPCRouter({
 	analyzeUrl: userProtectedProcedure
-		.input(z.object({ url: z.string().url() }))
-		.mutation(async ({ input }) => {
-			try {
-				return { data: await analyzeUrlWithAlbert(input.url) };
-			} catch (error) {
-				if (error instanceof TRPCError) throw error;
-				throw new TRPCError({
-					code: "INTERNAL_SERVER_ERROR",
-					message:
-						error instanceof Error ? error.message : "Unknown error occurred",
-				});
-			}
-		}),
+		.input(z.object({ url: z.url().max(URL_MAX) }))
+		.mutation(async ({ input }) => ({
+			data: await analyzeUrlWithAlbert(input.url),
+		})),
 });

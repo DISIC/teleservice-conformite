@@ -1,6 +1,7 @@
 import z from "zod";
 import { declarationGeneral } from "~/forms/declaration/declarationSchema";
 import { manualCreationInput } from "~/forms/declaration/manualCreationSchema";
+import { URL_MAX, shortText, urlText } from "~/forms/rules";
 import {
 	createTRPCRouter,
 	declarationProcedure,
@@ -21,7 +22,7 @@ export const declarationRouter = createTRPCRouter({
 		),
 	// Fetch-only ARA preview consumed by UpdateAuditFromAraModal.
 	getInfoFromAra: userProtectedProcedure
-		.input(z.object({ id: z.string() }))
+		.input(z.object({ id: shortText() }))
 		.mutation(async ({ input }) => ({
 			data: await service.getAraReportData(input.id),
 		})),
@@ -39,12 +40,12 @@ export const declarationRouter = createTRPCRouter({
 			};
 		}),
 	isSiteAlreadyDeposited: userProtectedProcedure
-		.input(z.object({ url: z.string().max(2048) }))
+		.input(z.object({ url: urlText() }))
 		.query(({ input, ctx }) =>
 			service.isSiteAlreadyDeposited(ctx.payload, input.url),
 		),
 	createFromAra: userProtectedProcedure
-		.input(z.object({ araUrl: z.string().min(1) }))
+		.input(z.object({ araUrl: urlText().min(1) }))
 		.mutation(async ({ input, ctx }) => ({
 			data: await service.createDeclarationFromAra(
 				ctx.payload,
@@ -53,7 +54,7 @@ export const declarationRouter = createTRPCRouter({
 			),
 		})),
 	createFromUrlAnalysis: userProtectedProcedure
-		.input(z.object({ url: z.url() }))
+		.input(z.object({ url: z.url().max(URL_MAX) }))
 		.mutation(async ({ input, ctx }) => ({
 			data: await service.createDeclarationFromUrlAnalysis(
 				ctx.payload,
@@ -74,7 +75,7 @@ export const declarationRouter = createTRPCRouter({
 			),
 		})),
 	updateName: declarationProcedure
-		.input(z.object({ name: z.string() }))
+		.input(z.object({ name: shortText() }))
 		.mutation(async ({ input, ctx }) => ({
 			data: await service.updateDeclarationName(
 				ctx.payload,

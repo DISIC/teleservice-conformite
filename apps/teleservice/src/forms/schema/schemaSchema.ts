@@ -1,9 +1,12 @@
 import z from "zod";
 import { submitFormOptions } from "~/forms/formOptions";
 import {
+	boundedList,
 	optionalUrlIssue,
 	requiredIssue,
 	requiredUrlIssue,
+	shortText,
+	urlText,
 } from "~/forms/rules";
 import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
 
@@ -11,12 +14,12 @@ import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
  *  which fields exist. Strict rules layer on top (`schemaForm`); the autosave
  *  draft (`schemaDraft`) loosens them. */
 const schemaFields = z.object({
-	name: z.string(),
-	url: z.string(),
-	actionPlanUrls: z.array(
+	name: shortText(),
+	url: urlText(),
+	actionPlanUrls: boundedList(
 		z.object({
-			name: z.string(),
-			url: z.string(),
+			name: shortText(),
+			url: urlText(),
 		}),
 	),
 });

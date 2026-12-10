@@ -17,18 +17,14 @@ import {
 } from "~/components/modal/CreateDeclarationModal";
 import EmptyState from "~/components/ui/EmptyState";
 import Table from "~/components/ui/Table";
-import type { Entity } from "~/payload/payload-types";
-import {
-	type PopulatedDeclaration,
-	publicUserSelect,
-	toPublicUser,
-} from "~/server/api/utils/payload-helper";
 import { loadEntityForPage } from "~/lib/server-guards";
+import { listEntityDeclarationRows } from "~/server/api/routers/declaration/service";
+import type { DeclarationRow } from "~/server/api/utils/payload-helper";
 import { pageTitle } from "~/lib/serviceName";
 
 interface EntityDeclarationsPageProps {
-	entity: Entity;
-	declarations: PopulatedDeclaration[];
+	entityName: string;
+	declarations: DeclarationRow[];
 }
 
 const NUMBER_PER_PAGE = 10;
@@ -36,7 +32,7 @@ const NUMBER_PER_PAGE = 10;
 const ACTIONS: DeclarationAction[] = ["view"];
 
 export default function EntityDeclarationsPage({
-	entity,
+	entityName,
 	declarations,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
 	const { classes } = useStyles();
@@ -56,7 +52,7 @@ export default function EntityDeclarationsPage({
 			<PageHeading
 				title="Toutes les déclarations de l’organisation"
 				pictogram={<Contract fontSize="3.5rem" />}
-				entityName={entity.name}
+				entityName={entityName}
 				actions={
 					<Button
 						iconId="ri-download-line"
@@ -79,7 +75,7 @@ export default function EntityDeclarationsPage({
 						<EmptyState
 							pictogram={<Contract fontSize="4rem" />}
 							title="Votre organisation n’a déposé aucune déclaration"
-							description={`Retrouvez ici toutes les déclarations créées dans votre organisation ${entity.name}`}
+							description={`Retrouvez ici toutes les déclarations créées dans votre organisation ${entityName}`}
 							faq={DECLARATION_FAQ}
 							ctaProps={{
 								onClick: () => createModalActions.open?.(),
@@ -113,22 +109,10 @@ export const getServerSideProps = (async (context) => {
 			redirect: { destination: "/dashboard/declarations", permanent: false },
 		};
 
-	const result = await payload.find({
-		collection: "declarations",
-		depth: 1,
-		populate: { users: publicUserSelect },
-		where: {
-			entity: { equals: entity.id },
+	return {
+		props: {
+			entityName: entity.name,
+			declarations: await listEntityDeclarationRows(payload, entity.id),
 		},
-		limit: 1000,
-	});
-
-	const declarations = (result?.docs ?? []).map(
-		(doc): PopulatedDeclaration => ({
-			...(doc as PopulatedDeclaration),
-			created_by: toPublicUser(doc.created_by),
-		}),
-	);
-
-	return { props: { entity, declarations } };
+	};
 }) satisfies GetServerSideProps<EntityDeclarationsPageProps>;

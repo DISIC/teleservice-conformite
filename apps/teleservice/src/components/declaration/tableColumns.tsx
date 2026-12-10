@@ -21,15 +21,14 @@ import { reportsBlockingElements } from "~/domain/declaration/rgaaVersion";
 import { getDeclarationStatus } from "~/domain/declaration/status";
 import { copyToClipboard } from "~/lib/clipboard";
 import { appKindOptions } from "~/payload/selectOptions";
-import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
+import type { DeclarationRow } from "~/server/api/utils/payload-helper";
 import { newTabLinkProps, newTabTitle } from "~/lib/newTabLink";
 
-const columnHelper = createColumnHelper<PopulatedDeclaration>();
+const columnHelper = createColumnHelper<DeclarationRow>();
 
 // A deposited Declaration shows the outcome it was deposited with, not its pending edits.
-const auditOutcomeOf = (
-	declaration: PopulatedDeclaration,
-): AuditOutcome | null => {
+const auditOutcomeOf = (declaration: DeclarationRow): AuditOutcome | null => {
+	if (declaration.auditOutcome) return declaration.auditOutcome;
 	const deposited = parseDepositedDeclaration(declaration.depositedContent);
 	if (deposited) return depositedAuditOutcome(deposited.audit);
 	const { audit } = declaration;
@@ -42,7 +41,7 @@ const auditOutcomeOf = (
 	};
 };
 
-const publicUrl = (declaration: PopulatedDeclaration) =>
+const publicUrl = (declaration: DeclarationRow) =>
 	`/declarations/${declaration.id}/publish`;
 
 export type DeclarationAction = "copy" | "view" | "edit";
