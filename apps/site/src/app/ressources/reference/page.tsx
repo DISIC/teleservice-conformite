@@ -12,6 +12,7 @@ export default function DocumentsDeReferencePage() {
 				{ label: "Ressources", linkProps: { href: "/ressources" } },
 			]}
 			title="Documents de référence"
+			description="Le RGAA a été établi en utilisant un certain nombre de références et de sources documentaires."
 			pictogram="catalog"
 		/>
 	);
