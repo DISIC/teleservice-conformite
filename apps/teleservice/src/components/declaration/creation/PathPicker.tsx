@@ -4,7 +4,7 @@ import DocumentSearch from "@codegouvfr/react-dsfr/picto/DocumentSearch";
 import Success from "@codegouvfr/react-dsfr/picto/Success";
 import { useState } from "react";
 import { tss } from "tss-react";
-import { ManualPath } from "./ManualPath";
+import { ManualPath, type ManualStep } from "./ManualPath";
 import { OnlinePath } from "./OnlinePath";
 import { withRequiredMark } from "~/components/form/RequiredField";
 
@@ -39,28 +39,39 @@ export function PathPicker({
 }) {
 	const { classes } = useStyles();
 	const [path, setPath] = useState<CreationPath>();
+	const [manualStep, setManualStep] = useState<ManualStep>("name");
+	// Once the name is given, the manual path continues on its own step.
+	const showsSituation = !(path === "manual" && manualStep === "kind");
 
 	return (
 		<div className={classes.container}>
-			<RadioButtons
-				legend={withRequiredMark(
-					"Quelle est votre situation pour ce service numérique ?",
-					true,
-				)}
-				className={fr.cx("fr-mb-0")}
-				options={PATH_OPTIONS.map((option) => ({
-					label: option.label,
-					hintText: option.hintText,
-					illustration: option.illustration,
-					nativeInputProps: {
-						value: option.value,
-						checked: path === option.value,
-						onChange: () => setPath(option.value),
-					},
-				}))}
-			/>
+			{showsSituation && (
+				<RadioButtons
+					legend={withRequiredMark(
+						"Quelle est votre situation pour ce service numérique ?",
+						true,
+					)}
+					className={fr.cx("fr-mb-0")}
+					options={PATH_OPTIONS.map((option) => ({
+						label: option.label,
+						hintText: option.hintText,
+						illustration: option.illustration,
+						nativeInputProps: {
+							value: option.value,
+							checked: path === option.value,
+							onChange: () => setPath(option.value),
+						},
+					}))}
+				/>
+			)}
 			{path === "online" && <OnlinePath onCreated={onCreated} />}
-			{path === "manual" && <ManualPath onCreated={onCreated} />}
+			{path === "manual" && (
+				<ManualPath
+					step={manualStep}
+					onStepChange={setManualStep}
+					onCreated={onCreated}
+				/>
+			)}
 		</div>
 	);
 }

@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { siteKey } from "~/domain/declaration/siteUrl";
-import { isSiteAlreadyDeposited } from "~/server/api/routers/declaration/service";
+import {
+	createManualDeclaration,
+	isSiteAlreadyDeposited,
+} from "~/server/api/routers/declaration/service";
 import { fakePayload } from "../payload.fake";
 import {
 	completeDeclaration,
@@ -32,12 +35,12 @@ describe("isSiteAlreadyDeposited", () => {
 			],
 		});
 
-		expect(
-			await isSiteAlreadyDeposited(payload, draft, "https://example.fr/"),
-		).toBe(true);
+		expect(await isSiteAlreadyDeposited(payload, "https://example.fr/")).toBe(
+			true,
+		);
 	});
 
-	it("ignores drafts, other sites, other kinds and the declaration itself", async () => {
+	it("ignores drafts, other sites and other kinds", async () => {
 		const { payload } = fakePayload({
 			declarations: [
 				completeDeclaration({ id: 1, url: "https://www.example.fr" }),
@@ -47,19 +50,35 @@ describe("isSiteAlreadyDeposited", () => {
 					app_kind: "other",
 					url: "https://www.example.fr",
 				}),
-				depositedDeclaration({ id: 2, url: "https://www.example.fr" }),
 			],
 		});
 
 		expect(
-			await isSiteAlreadyDeposited(payload, draft, "https://www.example.fr"),
+			await isSiteAlreadyDeposited(payload, "https://www.example.fr"),
 		).toBe(false);
 	});
 
 	it("is false for an invalid URL", async () => {
 		const { payload } = fakePayload({ declarations: [draft] });
-		expect(await isSiteAlreadyDeposited(payload, draft, "pas une url")).toBe(
-			false,
-		);
+		expect(await isSiteAlreadyDeposited(payload, "pas une url")).toBe(false);
+	});
+});
+
+describe("createManualDeclaration", () => {
+	it("refuses a website already deposited, from any organisation", async () => {
+		const { payload } = fakePayload({
+			declarations: [
+				depositedDeclaration({ id: 1, url: "https://www.example.fr" }),
+			],
+		});
+
+		await expect(
+			createManualDeclaration(payload, 1, {
+				name: "Mon service",
+				entityId: 1,
+				kind: "website",
+				url: "https://example.fr/",
+			}),
+		).rejects.toMatchObject({ code: "CONFLICT" });
 	});
 });

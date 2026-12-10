@@ -141,6 +141,12 @@ describe("validateDeclaration", () => {
 		expect(errorsFor(errors, "contact")).toEqual([
 			{
 				section: "contact",
+				field: "name",
+				label: "Nom de l’entité responsable du service en ligne",
+				message: "Le nom de l’entité responsable est requis",
+			},
+			{
+				section: "contact",
 				field: "email",
 				label: "Email de contact",
 				message: "Renseignez au moins un email ou une URL de formulaire",
@@ -231,6 +237,12 @@ describe("validateDeclaration", () => {
 			},
 		]);
 		expect(errorsFor(errors, "audit-outils")).toEqual([
+			{
+				section: "audit-outils",
+				field: "technologies",
+				label: "Liste des technologies utilisées pour la réalisation du site",
+				message: "Au moins une technologie est requise",
+			},
 			{
 				section: "audit-outils",
 				field: "usedTools",
@@ -345,7 +357,7 @@ describe("validateDeclaration", () => {
 			}),
 			"contact",
 		);
-		expect(errors.map((e) => e.field)).toEqual(["email", "url"]);
+		expect(errors.map((e) => e.field)).toEqual(["name", "email", "url"]);
 	});
 
 	it("still asks for an item when Linked replaces a Skipped schema", () => {

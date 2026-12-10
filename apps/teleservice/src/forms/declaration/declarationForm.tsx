@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { appKindPictograms } from "~/components/declaration/appKindPictograms";
 import { Part } from "~/components/form/Part";
 import {
@@ -6,27 +5,14 @@ import {
 	kindOptions,
 	mobilePlatformOptions,
 } from "~/payload/selectOptions";
-import { DUPLICATE_SITE_MESSAGE } from "~/domain/declaration/siteUrl";
 import { DATE_FORMAT_HINT, MIN_DATE, todayIsoDate } from "~/forms/rules";
 import { withForm } from "../context";
 import { declarationGeneralFormOptions } from "./declarationSchema";
 
 export const DeclarationGeneralForm = withForm({
 	...declarationGeneralFormOptions,
-	props: {
-		readOnly: false,
-		showFirstPublishedAt: true,
-		isSiteAlreadyDeposited: undefined as
-			| ((url: string) => Promise<boolean>)
-			| undefined,
-	},
-	render: function Render({
-		form,
-		readOnly,
-		showFirstPublishedAt,
-		isSiteAlreadyDeposited,
-	}) {
-		const [duplicateUrl, setDuplicateUrl] = useState<string | null>(null);
+	props: { readOnly: false, showFirstPublishedAt: true },
+	render: function Render({ form, readOnly, showFirstPublishedAt }) {
 		return (
 			<Part readOnly={readOnly} title="Service numérique concerné">
 				{showFirstPublishedAt && (
@@ -127,19 +113,7 @@ export const DeclarationGeneralForm = withForm({
 								);
 							case "website":
 								return (
-									<form.AppField
-										name="general.url"
-										listeners={{
-											onBlur: async ({ value }) => {
-												const duplicate =
-													!!value &&
-													!!(await isSiteAlreadyDeposited?.(value).catch(
-														() => false,
-													));
-												setDuplicateUrl(duplicate ? value : null);
-											},
-										}}
-									>
+									<form.AppField name="general.url">
 										{(field) => (
 											<field.TextField
 												label="URL de la page d’accueil du site concerné"
@@ -147,12 +121,6 @@ export const DeclarationGeneralForm = withForm({
 												hintText="Format attendu : https://www.monservice.gouv.fr"
 												readOnlyField={readOnly}
 												required
-												infoStateMessage={
-													duplicateUrl !== null &&
-													field.state.value === duplicateUrl
-														? DUPLICATE_SITE_MESSAGE
-														: undefined
-												}
 											/>
 										)}
 									</form.AppField>

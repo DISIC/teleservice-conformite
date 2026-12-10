@@ -78,4 +78,11 @@ describe("parseBulletList", () => {
 	it("round-trips with toBulletList", () => {
 		expect(parseBulletList(toBulletList(["A", "B"]))).toEqual(["A", "B"]);
 	});
+
+	it("keeps an item spanning several lines on one line", () => {
+		expect(parseBulletList(toBulletList(["WAVE\nAxe", "B"]))).toEqual([
+			"WAVE Axe",
+			"B",
+		]);
+	});
 });

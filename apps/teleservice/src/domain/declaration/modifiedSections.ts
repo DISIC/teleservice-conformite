@@ -8,13 +8,8 @@ const SECTION_SNAPSHOT: Record<
 	SectionSlug,
 	(snapshot: DepositedDeclaration) => unknown
 > = {
-	infos: (s) => [
-		s.name,
-		s.entityName,
-		s.appKindLabel,
-		s.url,
-		s.firstPublishedAt,
-	],
+	// `entityName` follows the organisation, not anything typed in this Section.
+	infos: (s) => [s.name, s.appKindLabel, s.url, s.firstPublishedAt],
 	"audit-general": (s) => [
 		s.audit.isRealised,
 		s.audit.rgaa_version,

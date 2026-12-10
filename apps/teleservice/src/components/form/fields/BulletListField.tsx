@@ -1,17 +1,19 @@
 import type { KeyboardEvent } from "react";
 import { type DefaultFieldProps, useFieldContext } from "~/forms/context";
-import { BULLET_PREFIX, parseBulletList } from "~/forms/rules";
+import { BULLET_PREFIX, parseBulletList, toBulletList } from "~/forms/rules";
 import { ReadOnlyField } from "./ReadOnlyField";
 import { TextField } from "./TextField";
 
 interface BulletListFieldProps extends DefaultFieldProps {
 	label: string;
 	hintText?: string;
+	examples: readonly string[];
 }
 
-/** A textarea holding a "- item" list: it starts with a bullet and Enter opens the next one. */
+const BULLET_KEYS = new Set(["-", "•", "–", "—"]);
+
 export function BulletListField(props: BulletListFieldProps) {
-	const { readOnlyField, label, ...rest } = props;
+	const { readOnlyField, label, examples, ...rest } = props;
 	const field = useFieldContext<string>();
 	const value = field.state.value ?? "";
 	const items = parseBulletList(value);
@@ -26,7 +28,9 @@ export function BulletListField(props: BulletListFieldProps) {
 		);
 	}
 
+	// The bullet appears on the first keystroke, not on focus: crossing an empty field must not save it.
 	const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+		if (e.nativeEvent.isComposing) return;
 		const typesFirstChar =
 			value.trim() === "" &&
 			e.key.length === 1 &&
@@ -35,11 +39,8 @@ export function BulletListField(props: BulletListFieldProps) {
 			!e.altKey;
 		if (typesFirstChar) {
 			e.preventDefault();
-			const textArea = e.currentTarget;
-			const next = `${BULLET_PREFIX}${e.key}`;
-			field.setValue(next);
-			requestAnimationFrame(() =>
-				textArea.setSelectionRange(next.length, next.length),
+			field.setValue(
+				BULLET_KEYS.has(e.key) ? BULLET_PREFIX : `${BULLET_PREFIX}${e.key}`,
 			);
 			return;
 		}
@@ -61,7 +62,7 @@ export function BulletListField(props: BulletListFieldProps) {
 			textArea
 			nativeTextAreaProps={{
 				rows: 4,
-				placeholder: BULLET_PREFIX,
+				placeholder: toBulletList(examples),
 				onKeyDown,
 			}}
 		/>

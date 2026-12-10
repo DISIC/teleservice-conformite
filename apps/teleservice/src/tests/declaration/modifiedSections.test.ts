@@ -68,14 +68,17 @@ describe("getModifiedSections", () => {
 	});
 
 	// Guards future snapshot fields: each one must belong to a Section.
-	it("assigns every snapshot field to a Section", () => {
+	it("assigns every snapshot field to a Section, except the organisation's name", () => {
 		const deposited = depositedDeclaration();
 		const snapshot = JSON.parse(
 			deposited.depositedContent as string,
 		) as DepositedDeclaration;
 		const fields: string[][] = [
 			...Object.keys(depositedDeclarationSchema.shape)
-				.filter((key) => key !== "audit" && key !== "depositedAt")
+				.filter(
+					(key) =>
+						key !== "audit" && key !== "depositedAt" && key !== "entityName",
+				)
 				.map((key) => [key]),
 			...Object.keys(depositedDeclarationSchema.shape.audit.shape).map(
 				(key) => ["audit", key],

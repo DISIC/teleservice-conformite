@@ -11,6 +11,15 @@ export const ContactTypeForm = withForm({
 	render: function Render({ form, readOnly }) {
 		return (
 			<Part readOnly={readOnly} definitionList>
+				<form.AppField name="name">
+					{(field) => (
+						<field.TextField
+							label="Nom de l’entité responsable du service en ligne"
+							readOnlyField={readOnly}
+							required
+						/>
+					)}
+				</form.AppField>
 				<ContactMeansGroup readOnly={readOnly}>
 					<form.AppField name="email">
 						{(field) => (

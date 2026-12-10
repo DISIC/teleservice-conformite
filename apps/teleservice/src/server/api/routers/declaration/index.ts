@@ -1,5 +1,6 @@
 import z from "zod";
 import { declarationGeneral } from "~/forms/declaration/declarationSchema";
+import { manualCreationInput } from "~/forms/declaration/manualCreationSchema";
 import {
 	createTRPCRouter,
 	declarationProcedure,
@@ -25,18 +26,23 @@ export const declarationRouter = createTRPCRouter({
 			data: await service.getAraReportData(input.id),
 		})),
 	createManual: userProtectedProcedure
-		.input(z.object({ name: z.string().min(1) }))
+		.input(manualCreationInput)
 		.mutation(async ({ input, ctx }) => {
 			const userId = Number(ctx.session.user.id);
 			const entity = await getUserEntity(ctx.payload, userId);
 
 			return {
 				data: await service.createManualDeclaration(ctx.payload, userId, {
-					name: input.name,
+					...input,
 					entityId: entity?.id,
 				}),
 			};
 		}),
+	isSiteAlreadyDeposited: userProtectedProcedure
+		.input(z.object({ url: z.string().max(2048) }))
+		.query(({ input, ctx }) =>
+			service.isSiteAlreadyDeposited(ctx.payload, input.url),
+		),
 	createFromAra: userProtectedProcedure
 		.input(z.object({ araUrl: z.string().min(1) }))
 		.mutation(async ({ input, ctx }) => ({
@@ -82,11 +88,6 @@ export const declarationRouter = createTRPCRouter({
 	getPreviousDepositedRate: declarationProcedure.query(({ ctx }) =>
 		service.getPreviousDepositedRate(ctx.payload, ctx.declaration),
 	),
-	isSiteAlreadyDeposited: declarationProcedure
-		.input(z.object({ url: z.string() }))
-		.query(({ input, ctx }) =>
-			service.isSiteAlreadyDeposited(ctx.payload, ctx.declaration, input.url),
-		),
 	revertToDeposited: declarationProcedure.mutation(async ({ ctx }) => ({
 		data: await service.revertToDeposited(ctx.payload, ctx.declaration),
 	})),

@@ -140,6 +140,8 @@ export async function seedDeclaration(
 	const id = await createManualDeclaration(payload, user.id, {
 		name,
 		entityId: entity.id,
+		kind: "website",
+		url: "https://www.example.fr",
 	});
 	await markVisited(payload, user.id, id);
 	const created = await loadOwnedDeclaration(payload, user.id, id);

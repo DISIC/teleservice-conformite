@@ -4,7 +4,6 @@ import {
 	type RgaaVersion,
 	reportsBlockingElements,
 	requiresRgaa5,
-	requiresUsedTools,
 } from "~/domain/declaration/rgaaVersion";
 import type { Declaration } from "~/payload/payload-types";
 import { submitFormOptions } from "~/forms/formOptions";
@@ -144,47 +143,41 @@ export function auditToGeneralValues(
 }
 
 // ── Outils et environnements (slug `audit-outils`) ──────────────────────────
-export const auditTools = z
-	.object({
-		// Carried from the `audit-general` answer, never edited here: it decides
-		// whether the tools list is required.
-		rgaa_version: z.enum(rgaaVersionOptions.map((option) => option.value)),
-		usedTools: z.string(),
-		testEnvironments: z.string(),
-		technologies: z.string(),
-	})
-	.superRefine((data, ctx) => {
-		const listIssue = (
-			path: "usedTools" | "testEnvironments" | "technologies",
-			required: boolean,
-			requiredMessage: string,
-		) => {
-			const items = parseBulletList(data[path]);
-			if (items === null)
-				ctx.addIssue({
-					code: "custom",
-					message: LIST_FORMAT_MESSAGE,
-					path: [path],
-				});
-			else if (required && items.length === 0)
-				ctx.addIssue({
-					code: "custom",
-					message: requiredMessage,
-					path: [path],
-				});
-		};
-		listIssue(
-			"usedTools",
-			requiresUsedTools(data.rgaa_version),
-			"Au moins un outil d'assistance est requis",
-		);
-		listIssue(
-			"testEnvironments",
-			true,
-			"Au moins un environnement de test est requis",
-		);
-		listIssue("technologies", false, "");
+const bulletList = (requiredMessage?: string) =>
+	z.string().superRefine((text, ctx) => {
+		const items = parseBulletList(text);
+		if (items === null)
+			ctx.addIssue({ code: "custom", message: LIST_FORMAT_MESSAGE });
+		else if (requiredMessage && items.length === 0)
+			ctx.addIssue({ code: "custom", message: requiredMessage });
 	});
+
+// Shapes list fields in form order, so errors read top to bottom.
+const auditToolsCommon = {
+	testEnvironments: bulletList("Au moins un environnement de test est requis"),
+};
+
+// RGAA 4 also declares the technologies of the site and the assistive tools.
+const auditToolsRgaa4 = z.object({
+	rgaa_version: z.literal("rgaa_4"),
+	technologies: bulletList("Au moins une technologie est requise"),
+	usedTools: bulletList("Au moins un outil d'assistance est requis"),
+	...auditToolsCommon,
+});
+
+// RGAA 5 has neither: their saved values are kept, never checked.
+const auditToolsRgaa5 = z.object({
+	rgaa_version: z.literal("rgaa_5"),
+	technologies: z.string(),
+	usedTools: z.string(),
+	...auditToolsCommon,
+});
+
+// `rgaa_version` is carried from the `audit-general` answer, never edited here.
+export const auditTools = z.discriminatedUnion("rgaa_version", [
+	auditToolsRgaa4,
+	auditToolsRgaa5,
+]);
 
 export type ZAuditTools = z.infer<typeof auditTools>;
 
@@ -209,11 +202,13 @@ export function auditToolsToPatch(values: ZAuditTools): {
 	testEnvironments?: string[];
 	technologies?: string[];
 } {
+	const testEnvironments = parseBulletList(values.testEnvironments)?.map(
+		valueOf(testEnvironmentOptions),
+	);
+	if (values.rgaa_version === "rgaa_5") return { testEnvironments };
 	return {
+		testEnvironments,
 		usedTools: parseBulletList(values.usedTools)?.map(valueOf(toolOptions)),
-		testEnvironments: parseBulletList(values.testEnvironments)?.map(
-			valueOf(testEnvironmentOptions),
-		),
 		technologies: parseBulletList(values.technologies) ?? undefined,
 	};
 }

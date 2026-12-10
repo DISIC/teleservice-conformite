@@ -99,7 +99,7 @@ export function notFutureDateIssue(
 
 export const LIST_FORMAT_MESSAGE = "Le format est invalide";
 
-const BULLET = "- ";
+export const BULLET_PREFIX = "- ";
 
 const ITEM = /^[-•–—](?:\s+(.*))?$/;
 
@@ -116,7 +116,8 @@ export function parseBulletList(text: string): string[] | null {
 	return items;
 }
 
+// An item spanning several lines would break the one-item-per-line format.
 export const toBulletList = (items: readonly string[]): string =>
-	items.map((item) => `${BULLET}${item}`).join("\n");
-
-export const BULLET_PREFIX = BULLET;
+	items
+		.map((item) => `${BULLET_PREFIX}${item.replace(/\s*\n\s*/g, " ")}`)
+		.join("\n");

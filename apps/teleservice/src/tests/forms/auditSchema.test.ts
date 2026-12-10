@@ -159,7 +159,7 @@ describe("auditContents", () => {
 });
 
 describe("auditTools", () => {
-	it("requires at least one tool and one test environment", () => {
+	it("an RGAA 4 audit requires tools, technologies and a test environment", () => {
 		const result = auditTools.safeParse({
 			rgaa_version: "rgaa_4",
 			usedTools: "- ",
@@ -167,6 +167,7 @@ describe("auditTools", () => {
 			technologies: "",
 		});
 		expect(result.error?.issues.map((i) => i.path)).toEqual([
+			["technologies"],
 			["usedTools"],
 			["testEnvironments"],
 		]);
@@ -175,7 +176,7 @@ describe("auditTools", () => {
 				rgaa_version: "rgaa_4",
 				usedTools: "- Wave",
 				testEnvironments: "- NVDA avec Firefox\n- VoiceOver avec Safari",
-				technologies: "",
+				technologies: "- HTML5",
 			}).success,
 		).toBe(true);
 	});
@@ -185,39 +186,34 @@ describe("auditTools", () => {
 			rgaa_version: "rgaa_4",
 			usedTools: "- Wave\nAxe",
 			testEnvironments: "* Firefox",
-			technologies: "",
+			technologies: "- HTML\nCSS",
 		});
 		expect(result.error?.issues.map((i) => [i.path, i.message])).toEqual([
+			[["technologies"], "Le format est invalide"],
 			[["usedTools"], "Le format est invalide"],
 			[["testEnvironments"], "Le format est invalide"],
 		]);
 	});
 
-	it("accepts an empty technologies list but not a malformed one", () => {
-		const base = {
-			rgaa_version: "rgaa_4" as const,
-			usedTools: "- Wave",
-			testEnvironments: "- Firefox",
-		};
-		expect(auditTools.safeParse({ ...base, technologies: "" }).success).toBe(
-			true,
-		);
-		expect(
-			auditTools
-				.safeParse({ ...base, technologies: "- HTML\nCSS" })
-				.error?.issues.map((i) => [i.path, i.message]),
-		).toEqual([[["technologies"], "Le format est invalide"]]);
-	});
-
-	it("does not require tools for an RGAA 5 audit", () => {
+	it("an RGAA 5 audit only checks the test environments, its hidden lists never", () => {
 		expect(
 			auditTools.safeParse({
 				rgaa_version: "rgaa_5",
-				usedTools: "",
+				usedTools: "WAVE\nAxe",
 				testEnvironments: "- Firefox",
-				technologies: "",
+				technologies: "HTML",
 			}).success,
 		).toBe(true);
+		expect(
+			auditTools
+				.safeParse({
+					rgaa_version: "rgaa_5",
+					usedTools: "",
+					testEnvironments: "",
+					technologies: "",
+				})
+				.error?.issues.map((i) => i.path),
+		).toEqual([["testEnvironments"]]);
 	});
 });
 
@@ -301,5 +297,16 @@ describe("auditToolsToPatch", () => {
 			testEnvironments: ["Firefox"],
 			technologies: undefined,
 		});
+	});
+
+	it("an RGAA 5 audit only saves its test environments", () => {
+		expect(
+			auditToolsToPatch({
+				rgaa_version: "rgaa_5",
+				usedTools: "- Wave",
+				testEnvironments: "- Firefox",
+				technologies: "- HTML",
+			}),
+		).toEqual({ testEnvironments: ["Firefox"] });
 	});
 });

@@ -74,7 +74,8 @@ export const AUDIT_SUB_SECTIONS: Record<
 		isToComplete: realisedSubSectionToComplete(
 			(d) =>
 				(!requiresUsedTools(d.audit?.rgaa_version) ||
-					(d.audit?.usedTools?.length ?? 0) > 0) &&
+					((d.audit?.usedTools?.length ?? 0) > 0 &&
+						(d.audit?.technologies?.length ?? 0) > 0)) &&
 				(d.audit?.testEnvironments?.length ?? 0) > 0,
 		),
 		validation: {

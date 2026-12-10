@@ -259,8 +259,10 @@ export const ToolsForm = withForm({
 								{(field) => (
 									<field.BulletListField
 										label="Liste des technologies utilisées pour la réalisation du site"
-										hintText="Une technologie par ligne, précédée d’un tiret. Exemple : - HTML5"
+										hintText="Une technologie par ligne, précédée d’un tiret."
+										examples={["HTML5", "CSS3", "JavaScript"]}
 										readOnlyField={readOnly}
+										required
 									/>
 								)}
 							</form.AppField>
@@ -270,7 +272,8 @@ export const ToolsForm = withForm({
 								{(field) => (
 									<field.BulletListField
 										label="Liste des outils utilisés pour évaluer l’accessibilité"
-										hintText="Un outil par ligne, précédé d’un tiret. Exemple : - NVDA"
+										hintText="Un outil par ligne, précédé d’un tiret."
+										examples={["WAVE", "NVDA", "Web Developer Toolbar"]}
 										readOnlyField={readOnly}
 										required
 									/>
@@ -284,7 +287,8 @@ export const ToolsForm = withForm({
 						{(field) => (
 							<field.BulletListField
 								label="Liste des environnements utilisés pour évaluer l’accessibilité"
-								hintText="Un environnement par ligne, précédé d’un tiret. Exemple : - NVDA (Firefox)"
+								hintText="Un environnement par ligne, précédé d’un tiret."
+								examples={["NVDA (Firefox)", "VoiceOver (Safari, macOS)"]}
 								readOnlyField={readOnly}
 								required
 							/>
