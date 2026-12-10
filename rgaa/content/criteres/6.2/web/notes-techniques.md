@@ -11,3 +11,5 @@ Par exemple, si l’on considère l’intitulé visible « Commander maintenant 
 « Produit X : commander maintenant » est valide ;
 
 « Commander produit X maintenant » est non valide.
+
+Note importante : il est rappelé que l’utilisation de deux liens adjacents (lien image et lien texte) et identiques constitue une gêne importante pour l’utilisateur. Même si cela ne constitue pas une non-conformité, cet usage devrait être évité. Une manière de traiter ce type de liens est d’inclure l’image dans le lien texte de façon à constituer un lien composite, ce qui évitera la redondance.

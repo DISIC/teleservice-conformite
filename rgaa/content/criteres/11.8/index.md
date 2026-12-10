@@ -1,1 +1,1 @@
-L’intitulé de chaque bouton est pertinent (hors cas particuliers)
+Chaque bouton a un intitulé visible et un nom accessible.

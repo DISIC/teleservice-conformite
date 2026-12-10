@@ -1,1 +1,1 @@
-Chaque lien a un intitulé
+Chaque lien a un nom accessible

@@ -1,1 +1,1 @@
-Le caractère obligatoire ou facultatif de chaque champ de saisie est identifiable (hors cas particuliers)
+L’intitulé visible et le nom accessible de chaque bouton sont pertinents (hors cas particuliers)

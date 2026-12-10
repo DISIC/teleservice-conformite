@@ -1,6 +1,7 @@
 "use client";
 
 import { fr } from "@codegouvfr/react-dsfr";
+import Badge from "@codegouvfr/react-dsfr/Badge";
 import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
 import Button from "@codegouvfr/react-dsfr/Button";
 import type { ReactNode } from "react";
@@ -27,10 +28,13 @@ type PageHeroProps = HeroIllustration & {
 		};
 	}[];
 	title: string;
+	badge?: string;
 	description?: string | ReactNode;
 	linkButtons?: LinkButtonsProps[];
 	backgroundColor: string;
 	ellipseColor?: string;
+	fillPage?: boolean;
+	children?: ReactNode;
 };
 
 export default function PageHero(props: PageHeroProps) {
@@ -38,17 +42,20 @@ export default function PageHero(props: PageHeroProps) {
 		breadcrumbCurrentPageLabel,
 		breadcrumbSegments,
 		title,
+		badge,
 		description,
 		linkButtons,
 		backgroundColor,
 		ellipseColor,
+		fillPage = false,
+		children,
 	} = props;
 	const illustration: IllustrationContent | undefined = props.pictogram
 		? { pictogram: props.pictogram }
 		: props.imageSrc
 			? { imageSrc: props.imageSrc, imageAlt: props.imageAlt }
 			: undefined;
-	const { classes, cx } = useStyles({ backgroundColor });
+	const { classes, cx } = useStyles({ backgroundColor, fillPage });
 
 	return (
 		<div className={classes.hero}>
@@ -71,6 +78,11 @@ export default function PageHero(props: PageHeroProps) {
 					)}
 					<div className={classes.heroText}>
 						<h1 className={classes.title}>{title}</h1>
+						{badge && (
+							<Badge severity="info" small noIcon>
+								{badge}
+							</Badge>
+						)}
 						{description && (
 							<p className={classes.description}>
 								{typeof description === "string"
@@ -95,6 +107,7 @@ export default function PageHero(props: PageHeroProps) {
 								))}
 							</ul>
 						)}
+						{children}
 					</div>
 				</div>
 			</div>
@@ -104,15 +117,17 @@ export default function PageHero(props: PageHeroProps) {
 
 const useStyles = tss
 	.withName({ PageHero })
-	.withParams<{ backgroundColor: string }>()
-	.create(({ backgroundColor }) => ({
+	.withParams<{ backgroundColor: string; fillPage: boolean }>()
+	.create(({ backgroundColor, fillPage }) => ({
 		hero: {
 			backgroundColor,
-			// Same height on every page: the breadcrumb takes from the content area, never adds to it.
-			height: "448px",
+			flex: fillPage ? 1 : undefined,
+			display: "flex",
+			flexDirection: "column",
+			minHeight: "28rem",
 			paddingBlock: fr.spacing("3v"),
 			[fr.breakpoints.down("md")]: {
-				height: "auto",
+				minHeight: "auto",
 				paddingBlock: fr.spacing("6v"),
 			},
 		},
@@ -120,7 +135,7 @@ const useStyles = tss
 			display: "flex",
 			flexDirection: "column",
 			justifyContent: "center",
-			height: "100%",
+			flex: 1,
 			// The breadcrumb sits out of flow so the content is centred on the whole hero, with or without it.
 			[fr.breakpoints.up("md")]: {
 				position: "relative",

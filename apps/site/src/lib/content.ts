@@ -19,6 +19,12 @@ export function readMarkdownPage(name: string): string {
 	return readFileSync(file, "utf8").replace(LEADING_TITLE, "");
 }
 
+// Text before the first h2 belongs to no section: the page shows it as an introduction.
+export function introduction(markdown: string): string {
+	const first = markdown.search(SECTION_TITLE);
+	return (first === -1 ? markdown : markdown.slice(0, first)).trim();
+}
+
 // Each h2 becomes its own section, anchored by its slug.
 export function splitSections(markdown: string): MarkdownSection[] {
 	const titles = [...markdown.matchAll(SECTION_TITLE)];

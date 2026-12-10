@@ -7,6 +7,7 @@ import type { GlossaryLetter } from "~/lib/rgaa-data";
 import { glossaryLetterId } from "./GlossaryAlphabet";
 import { renderMarkdown, toPlainText } from "./helpers/markdown";
 import { useNumberedHeadingStyles } from "./helpers/styles";
+import MarkdownFlow from "./MarkdownFlow";
 
 interface GlossarySectionsProps {
 	letters: GlossaryLetter[];
@@ -50,9 +51,9 @@ export default function GlossarySections({ letters }: GlossarySectionsProps) {
 									className={headingClasses.link}
 								/>
 							</h3>
-							<div className={classes.definition}>
+							<MarkdownFlow className={classes.definition}>
 								{renderMarkdown(definition)}
-							</div>
+							</MarkdownFlow>
 						</div>
 					))}
 				</section>
@@ -93,8 +94,5 @@ const useStyles = tss.withName({ GlossarySections }).create({
 	definition: {
 		backgroundColor: fr.colors.decisions.background.alt.blueFrance.default,
 		padding: fr.spacing("6v"),
-		"& > :last-child": {
-			marginBottom: 0,
-		},
 	},
 });

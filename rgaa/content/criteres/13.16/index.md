@@ -1,1 +1,1 @@
-Chaque fonctionnalité d’identification ou de contrôle qui repose sur l’utilisation de caractéristiques biologiques de la personne utilisatrice dispose d’une méthode alternative
+Pour chaque application qui intègre une fonctionnalité de répétition des touches, la répétition est ajustable (hors cas particuliers)

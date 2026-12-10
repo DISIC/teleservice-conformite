@@ -1,6 +1,7 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import type { MarkdownSection } from "~/lib/content";
 import { renderMarkdown } from "./helpers/markdown";
+import MarkdownFlow from "./MarkdownFlow";
 import PublishDeclarationCallOut from "./PublishDeclarationCallOut";
 
 const MARKDOWN_BLOCKS = {
@@ -19,7 +20,9 @@ export default function MarkdownSections({ sections }: MarkdownSectionsProps) {
 					<h2 id={id} className={fr.cx("fr-mb-5w")}>
 						{label}
 					</h2>
-					{renderMarkdown(body, MARKDOWN_BLOCKS)}
+					<MarkdownFlow>
+						{renderMarkdown(body, MARKDOWN_BLOCKS, label)}
+					</MarkdownFlow>
 					<div
 						style={{
 							display: "flex",

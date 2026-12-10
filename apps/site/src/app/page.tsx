@@ -9,6 +9,7 @@ import HighlightTiles, {
 import ReferentielCards, {
 	type ReferentielCard,
 } from "~/components/home/ReferentielCards";
+import NewWindowLink from "~/components/rgaa/NewWindowLink";
 import PageHero from "~/components/rgaa/PageHero";
 import { getReferentielStyle } from "~/components/rgaa/referentiels";
 import { StartDsfrOnHydration } from "~/dsfr-bootstrap";
@@ -23,8 +24,8 @@ const HIGHLIGHTS: Highlight[] = [
 		title: "Prendre en compte l’accessibilité sur tous les supports",
 		body: (
 			<p>
-				Le RGAA 5 permet d’évaluer la conformité d’un service dans sa globalité,
-				que l’on parle de web, mobile ou bureautique.
+				Le RGAA 5 permet d’évaluer la conformité d’un service, que l’on parle de
+				web, d’application mobile ou de document bureautique.
 			</p>
 		),
 	},
@@ -33,7 +34,7 @@ const HIGHLIGHTS: Highlight[] = [
 		body: (
 			<>
 				<p>
-					Le RGAA 5 intègre 40 nouveaux critères pour prendre en compte les WCAG
+					Le RGAA 5 intègre 23 nouveaux critères pour prendre en compte les WCAG
 					2.2 et la norme européenne EN 301 549 v4.1.1.
 				</p>
 				<p>
@@ -61,12 +62,12 @@ const HIGHLIGHTS: Highlight[] = [
 ];
 
 const CARD_DESCRIPTIONS: Record<ReferentielCard["id"], ReactNode> = {
-	web: "142 critères pour évaluer les services numériques utilisables à l’aide d’un navigateur web : site internet, intranet et extranet.",
+	web: "129 critères pour évaluer les services numériques utilisables à l’aide d’un navigateur web : site internet, intranet et extranet.",
 	mobile:
-		"115 critères pour évaluer les applications mobiles natives installées sur mobile ou tablette.",
+		"109 critères pour évaluer les applications mobiles natives installées sur mobile ou tablette.",
 	bureautique: (
 		<>
-			38 critères pour évaluer les documents bureautiques : formats DOC, DOCX,
+			51 critères pour évaluer les documents bureautiques : formats DOC, DOCX,
 			ODT et PDF.
 			<br />
 			Les formulaires PDF ne sont pas pris en compte.
@@ -103,7 +104,9 @@ export default function HomePage() {
 					description={
 						<>
 							La version 5 du RGAA n’est pas encore applicable.{" "}
-							<a href={RGAA4_URL}>Voir la version en vigueur</a>
+							<NewWindowLink href={RGAA4_URL}>
+								Voir la version en vigueur
+							</NewWindowLink>
 						</>
 					}
 				/>
@@ -167,15 +170,10 @@ export default function HomePage() {
 									</li>
 									<li>
 										Intégration de la version 2.2 des WCAG, les{" "}
-										<a
-											href={WCAG_URL}
-											target="_blank"
-											rel="noopener noreferrer"
-											title="recommandations internationales pour des contenus web accessibles - nouvelle fenêtre"
-										>
+										<NewWindowLink href={WCAG_URL}>
 											recommandations internationales pour des contenus web
 											accessibles
-										</a>{" "}
+										</NewWindowLink>{" "}
 										;
 									</li>
 									<li>Reformulation et simplification des critères.</li>

@@ -160,8 +160,8 @@ const useStyles = tss
 			"& > .fr-accordion__title > .fr-accordion__btn": {
 				fontFamily: "Marianne",
 				fontWeight: 400,
-				fontSize: "20px",
-				lineHeight: "32px",
+				fontSize: "1.25rem",
+				lineHeight: "2rem",
 				letterSpacing: 0,
 				color: fr.colors.decisions.text.title.grey.default,
 			},
@@ -180,7 +180,7 @@ const useStyles = tss
 
 			"& > h5": {
 				fontWeight: 400,
-				fontSize: "16px",
+				fontSize: "1rem",
 				marginBottom: 0,
 			},
 

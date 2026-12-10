@@ -55,6 +55,8 @@ export default function PictogramIllustration({
 	);
 }
 
+const rem = (px: number) => `${px / 16}rem`;
+
 const useStyles = tss
 	.withName({ PictogramIllustration })
 	.withParams<{ size: number; ellipseColor?: string }>()
@@ -71,10 +73,10 @@ const useStyles = tss
 			alignItems: "center",
 			justifyContent: "center",
 			flexShrink: 0,
-			width: size,
-			height: size,
-			marginRight: -size / 2,
-			fontSize: size * PICTOGRAM_RATIO,
+			width: rem(size),
+			height: rem(size),
+			marginRight: rem(-size / 2),
+			fontSize: rem(size * PICTOGRAM_RATIO),
 			borderRadius: "50%",
 			backgroundColor: fr.colors.decisions.background.default.grey.default,
 		},
@@ -86,8 +88,8 @@ const useStyles = tss
 		ellipse: {
 			display: "block",
 			flexShrink: 0,
-			width: size * ELLIPSE_WIDTH_RATIO,
-			height: size * ELLIPSE_HEIGHT_RATIO,
+			width: rem(size * ELLIPSE_WIDTH_RATIO),
+			height: rem(size * ELLIPSE_HEIGHT_RATIO),
 			backgroundColor: ellipseColor,
 			maskImage: `url(${ellipse.src})`,
 			maskRepeat: "no-repeat",

@@ -1,1 +1,1 @@
-Chaque intitulé de lien est pertinent
+Chaque lien est explicite

@@ -1,6 +1,7 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import { Fragment, type ReactNode } from "react";
 import { slugify } from "~/lib/slugify";
+import { newWindowLinkProps } from "../NewWindowLink";
 import Code from "./Code";
 
 // Every published string (titles, conditions, méthodologies, annexes) is markdown: links, inline code, bold, lists.
@@ -20,6 +21,15 @@ const CLASSED_PARAGRAPH = /^<p class="([^"]+)">(.*)<\/p>$/;
 // "> " lines form a DSFR quote; a last line starting with "— " is its source.
 const QUOTE_LINE = /^>\s?/;
 const QUOTE_SOURCE = /^—\s+/;
+// "| a | b |" lines form a table; a "| --- |" second line makes the first one its header row.
+const TABLE_ROW = /^\|.*\|$/;
+const TABLE_DIVIDER = /^\|(?:\s*:?-+:?\s*\|)+$/;
+
+const tableCells = (row: string) =>
+	row
+		.slice(1, -1)
+		.split(/(?<!\\)\|/)
+		.map((cell) => cell.trim().replace(/\\\|/g, "|"));
 
 type ListItem = { text: string; children: string[] };
 type List = { ordered: boolean; items: ListItem[] };
@@ -39,6 +49,8 @@ export function toPlainText(source: string): string {
 const joinLines = (text: string, next: string) =>
 	text.endsWith("\n") ? text + next : `${text} ${next}`;
 
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+
 export function renderMarkdownInline(text: string): ReactNode[] {
 	const lines = text.replace(/\n+$/, "").split("\n");
 	if (lines.length > 1)
@@ -46,6 +58,8 @@ export function renderMarkdownInline(text: string): ReactNode[] {
 			...(index > 0 ? [<br key={`br${index}`} />] : []),
 			<Fragment key={`line${index}`}>{renderMarkdownInline(line)}</Fragment>,
 		]);
+	const linkProps = (href: string, linkText: string) =>
+		isExternal(href) ? newWindowLinkProps(toPlainText(linkText)) : {};
 
 	const nodes: ReactNode[] = [];
 	let cursor = 0;
@@ -57,7 +71,7 @@ export function renderMarkdownInline(text: string): ReactNode[] {
 		if (start > cursor) nodes.push(text.slice(cursor, start));
 		if (linkText && href)
 			nodes.push(
-				<a key={`${start}`} href={href}>
+				<a key={`${start}`} href={href} {...linkProps(href, linkText)}>
 					{linkText}
 				</a>,
 			);
@@ -71,7 +85,7 @@ export function renderMarkdownInline(text: string): ReactNode[] {
 			);
 		else if (autolink)
 			nodes.push(
-				<a key={`${start}`} href={autolink}>
+				<a key={`${start}`} href={autolink} {...linkProps(autolink, autolink)}>
 					{autolink}
 				</a>,
 			);
@@ -89,11 +103,65 @@ type HeadingTag = "h3" | "h4" | "h5" | "h6";
 export function renderMarkdown(
 	source: string,
 	namedBlocks: Record<string, ReactNode> = {},
+	sectionTitle = "",
 ): ReactNode[] {
 	const blocks: ReactNode[] = [];
 	let paragraph: string[] = [];
 	let list: List | undefined;
 	let quote: string[] = [];
+	let table: string[] = [];
+	let lastHeading = sectionTitle;
+
+	// A data table needs a title: the nearest heading above it, visually hidden.
+	const flushTable = () => {
+		if (!table.length) return;
+		const hasHeader = TABLE_DIVIDER.test(table[1] ?? "");
+		const headers = hasHeader ? tableCells(table[0] ?? "") : undefined;
+		const rows = (hasHeader ? table.slice(2) : table).map(tableCells);
+		// An empty top-left header cell means the first column labels its row.
+		const rowHeaders = headers?.[0] === "";
+		blocks.push(
+			<div
+				key={`t${blocks.length}`}
+				className={fr.cx("fr-table", "fr-table--no-caption")}
+			>
+				<table>
+					{lastHeading && <caption>{toPlainText(lastHeading)}</caption>}
+					{headers && (
+						<thead>
+							<tr>
+								{headers.map((cell, j) =>
+									rowHeaders && j === 0 ? (
+										<td key={j} />
+									) : (
+										<th key={j} scope="col">
+											{renderMarkdownInline(cell)}
+										</th>
+									),
+								)}
+							</tr>
+						</thead>
+					)}
+					<tbody>
+						{rows.map((cells, i) => (
+							<tr key={i}>
+								{cells.map((cell, j) =>
+									rowHeaders && j === 0 ? (
+										<th key={j} scope="row">
+											{renderMarkdownInline(cell)}
+										</th>
+									) : (
+										<td key={j}>{renderMarkdownInline(cell)}</td>
+									),
+								)}
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>,
+		);
+		table = [];
+	};
 
 	const flushQuote = () => {
 		if (!quote.length) return;
@@ -121,6 +189,7 @@ export function renderMarkdown(
 
 	const flush = () => {
 		flushQuote();
+		flushTable();
 		if (paragraph.length)
 			blocks.push(
 				<p key={`p${blocks.length}`}>
@@ -168,6 +237,12 @@ export function renderMarkdown(
 			flush();
 			continue;
 		}
+		if (!indented && TABLE_ROW.test(line)) {
+			if (paragraph.length || list || quote.length) flush();
+			table.push(line);
+			continue;
+		}
+		flushTable();
 		if (QUOTE_LINE.test(line)) {
 			if (paragraph.length || list) flush();
 			const quoted = line.replace(QUOTE_LINE, "");
@@ -214,6 +289,7 @@ export function renderMarkdown(
 		if (heading) {
 			flush();
 			const [, hashes = "###", text = ""] = heading;
+			lastHeading = text;
 			const Tag = `h${hashes.length}` as HeadingTag;
 			blocks.push(
 				<Tag key={`h${blocks.length}`} id={slugify(text)}>

@@ -65,8 +65,8 @@ const useStyles = tss.withName({ AraContent }).create({
 	paragraph: {
 		fontFamily: "Marianne",
 		fontWeight: 400,
-		fontSize: "18px",
-		lineHeight: "28px",
+		fontSize: "1.125rem",
+		lineHeight: "1.75rem",
 		"& ul": {
 			paddingInline: fr.spacing("5v"),
 		},

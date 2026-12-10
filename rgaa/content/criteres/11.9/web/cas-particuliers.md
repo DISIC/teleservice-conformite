@@ -1,7 +1,3 @@
-Le test 11.9.1 et le test 11.9.2 seront considérés comme non applicables lorsque :
+Pour ce critère et le test 11.9.6, il existe une gestion de cas particulier lorsque le texte fait partie du logo, d’une dénomination commerciale, d’un CAPTCHA, d’une image-test ou d’une image dont l’exactitude graphique serait considérée comme essentielle à la bonne transmission de l’information véhiculée par l’image.
 
-- le formulaire comporte un seul champ de formulaire ;
-
-- le formulaire comporte uniquement un champ d’identifiant et un champ de mot de passe (dans le cas d’un formulaire d’identification).
-
-Dans le cas où l’ensemble des champs d’un formulaire sont obligatoires, les tests 11.9.1 et 11.9.2 restent applicables.
+Dans ces situations, le critère est non applicable pour ces éléments.

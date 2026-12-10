@@ -44,7 +44,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 							]}
 						/>
 						<RgaaHeader navigation={HEADER_NAVIGATION} />
-						<main id="contenu" style={{ flex: 1 }}>
+						<main
+							id="contenu"
+							style={{ flex: 1, display: "flex", flexDirection: "column" }}
+						>
 							{children}
 						</main>
 						<Footer

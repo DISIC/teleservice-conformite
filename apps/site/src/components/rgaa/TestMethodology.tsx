@@ -35,8 +35,8 @@ const useStyles = tss.withName({ TestMethodology }).create({
 		"& > .fr-accordion__title > .fr-accordion__btn": {
 			fontFamily: "Marianne",
 			fontWeight: 400,
-			fontSize: "18px",
-			lineHeight: "32px",
+			fontSize: "1.125rem",
+			lineHeight: "2rem",
 			letterSpacing: 0,
 			color: fr.colors.decisions.text.title.grey.default,
 		},

@@ -13,7 +13,7 @@
 - number: 6
   title: Liens
 - number: 7
-  title: Scripts et composants interactifs
+  title: Scripts et composants d’interfaces
 - number: 8
   title: Éléments obligatoires
 - number: 9
@@ -31,6 +31,6 @@
 - number: 15
   title: Outils d’édition
 - number: 16
-  title: Captcha
+  title: Authentification et captcha
 - number: 17
   title: Communication en temps réel
