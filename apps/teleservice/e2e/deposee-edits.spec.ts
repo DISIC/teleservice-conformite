@@ -1,3 +1,4 @@
+import { declarationPagePath } from "~/domain/declaration/pagePath";
 import { CONTACT } from "./support/seed";
 import {
 	declarationPath,
@@ -62,6 +63,6 @@ test("Déposée: an edit makes it Modifiée, revert restores it, redeposit clear
 	await page.goto(`/dashboard/declarations/${declaration.id}`);
 	await expect(stateNotice(page, "deposited-modified")).toHaveCount(0);
 
-	await page.goto(`/declarations/${declaration.id}/publish`);
+	await page.goto(declarationPagePath(declaration, "publish"));
 	await expect(page.getByText(NEW_EMAIL)).toBeVisible();
 });

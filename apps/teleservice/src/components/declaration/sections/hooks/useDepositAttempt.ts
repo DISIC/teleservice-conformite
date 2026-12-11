@@ -1,6 +1,7 @@
 import { useRouter } from "next/router";
 import { useCallback } from "react";
 import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
+import { declarationPagePath } from "~/domain/declaration/pagePath";
 import { sectionHref } from "~/domain/declaration/sections";
 import { validateDeclaration } from "~/domain/declaration/validate";
 import { usePendingSourceModes } from "../PendingSourceModes";
@@ -26,7 +27,7 @@ export function useDepositAttempt({
 	const { pending } = usePendingSourceModes();
 
 	const goToPreview = useCallback(() => {
-		router.push(`/dashboard/declarations/${declaration.id}/preview`);
+		router.push(declarationPagePath(declaration, "preview"));
 	}, [router, declaration.id]);
 
 	// Arms the error summary and moves to the first errored field; true when nothing blocks the deposit.

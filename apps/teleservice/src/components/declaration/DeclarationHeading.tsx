@@ -12,6 +12,7 @@ import {
 	type ConfirmationModalActions,
 } from "~/components/modal/ConfirmationModal";
 import { BackButton } from "~/components/ui/BackButton";
+import { declarationPagePath } from "~/domain/declaration/pagePath";
 import { getDeclarationStatus } from "~/domain/declaration/status";
 import { api } from "~/lib/api";
 import { copyToClipboard } from "~/lib/clipboard";
@@ -35,7 +36,7 @@ export function DeclarationHeading({
 	const [confirmationModalActions] = useState<ConfirmationModalActions>({});
 
 	const isDeposited = getDeclarationStatus(declaration) !== "draft";
-	const publicHref = `/declarations/${declaration.id}/publish`;
+	const publicHref = declarationPagePath(declaration, "publish");
 
 	const { mutate: deleteDeclaration } = api.declaration.delete.useMutation({
 		onSuccess: () => {
