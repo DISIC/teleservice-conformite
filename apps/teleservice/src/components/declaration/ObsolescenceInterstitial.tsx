@@ -3,6 +3,7 @@ import { Button } from "@codegouvfr/react-dsfr/Button";
 import Warning from "@codegouvfr/react-dsfr/picto/Warning";
 import type { ReactNode } from "react";
 import { tss } from "tss-react";
+import { declarationPagePath } from "~/domain/declaration/pagePath";
 import type { Declaration } from "~/payload/payload-types";
 import {
 	OBSOLESCENCE_YEARS,
@@ -87,7 +88,7 @@ export function ObsolescenceInterstitial({
 				{ timeZone: "UTC" },
 			)
 		: null;
-	const publicUrl = `/declarations/${declaration.id}/publish`;
+	const publicUrl = declarationPagePath(declaration, "publish");
 	const copy = COPY[obsolescence];
 
 	return (
