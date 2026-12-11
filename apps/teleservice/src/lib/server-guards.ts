@@ -9,14 +9,20 @@ import type {
 } from "~/components/layout/NotFoundPage";
 import type { Contact, Entity, Schema } from "~/payload/payload-types";
 import {
+	findDeclarationIdBySlug,
 	loadOwnedDeclaration,
 	trackDeclarationVisit,
 } from "~/server/api/utils/declaration-access";
 import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
 import { authPages } from "~/lib/auth";
+import {
+	type DeclarationPage,
+	declarationPagePath,
+} from "~/domain/declaration/pagePath";
 
 export interface DeclarationParams extends ParsedUrlQuery {
-	id: string;
+	id?: string;
+	slug?: string;
 }
 
 export interface DeclarationProps {
@@ -86,27 +92,40 @@ export async function loadEntityForPage(context: GetServerSidePropsContext) {
 }
 
 /** Page-side counterpart of `declarationProcedure`: resolves the session and the
- *  owned declaration from `[id]`, or `null` when either is missing. */
+ *  owned declaration from `[id]` or `[slug]`, or `null` when either is missing. */
 export async function loadDeclarationForPage(
 	context: GetServerSidePropsContext,
-	options: { trash?: boolean } = {},
+	options: {
+		trash?: boolean;
+		/** The `[id]` segment carries a slug, as on the preview beside the details page;
+		 *  a numeric id is not accepted there. */
+		bySlug?: boolean;
+	} = {},
 ) {
-	const { id } = (context.params ?? {}) as DeclarationParams;
-	const declarationId = Number.parseInt(id ?? "", 10);
+	const { bySlug = false, ...accessOptions } = options;
+	const { id, slug = bySlug ? id : undefined } = (context.params ??
+		{}) as DeclarationParams;
 
 	const [payload, session] = await Promise.all([
 		getPayload({ config }),
 		readPageSession(context),
 	]);
 
-	if (!session || Number.isNaN(declarationId))
+	if (!session) return { payload, session, declaration: null };
+
+	const declarationId =
+		slug !== undefined
+			? await findDeclarationIdBySlug(payload, slug, { acceptId: !bySlug })
+			: Number.parseInt(id ?? "", 10);
+
+	if (declarationId === null || Number.isNaN(declarationId))
 		return { payload, session, declaration: null };
 
 	const declaration = await loadOwnedDeclaration(
 		payload,
 		Number(session.user.id),
 		declarationId,
-		options,
+		accessOptions,
 	).catch(() => null);
 
 	return { payload, session, declaration };
@@ -118,17 +137,22 @@ export async function guardDeclaration(
 		includeLibrary?: boolean;
 		/** Marks this visit and returns `hasVisitedBefore` alongside the declaration. */
 		trackVisit?: boolean;
+		bySlug?: boolean;
 	},
 ): Promise<
 	| { redirect: Redirect }
 	| { props: NotFoundProps }
 	| { props: DeclarationProps & Partial<LibraryProps> & Partial<VisitProps> }
 > {
-	const { includeLibrary = false, trackVisit = false } = options ?? {};
+	const {
+		includeLibrary = false,
+		trackVisit = false,
+		bySlug = false,
+	} = options ?? {};
 
 	const { payload, session, declaration } = await loadDeclarationForPage(
 		context,
-		{ trash: true },
+		{ trash: true, bySlug },
 	);
 
 	if (!session) return { redirect: { destination: "/", permanent: false } };
@@ -168,4 +192,20 @@ export async function guardDeclaration(
 	}
 
 	return { props };
+}
+
+/** Sends a pre-slug numeric URL to the declaration's slug URL. */
+export function slugRedirect(
+	context: GetServerSidePropsContext,
+	declaration: { id: number; slug?: string | null },
+	page: DeclarationPage,
+): { redirect: Redirect } | null {
+	const { slug } = (context.params ?? {}) as DeclarationParams;
+	if (!declaration.slug || slug === declaration.slug) return null;
+	return {
+		redirect: {
+			destination: declarationPagePath(declaration, page),
+			permanent: true,
+		},
+	};
 }

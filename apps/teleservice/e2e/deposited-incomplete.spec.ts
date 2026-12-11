@@ -1,3 +1,4 @@
+import { declarationPagePath } from "~/domain/declaration/pagePath";
 import { SECTION_TITLES } from "~/domain/declaration/sections";
 import { SECTION_BADGE } from "~/domain/declaration/state";
 import { declarationPath, stateNotice } from "./support/declarationPage";
@@ -25,7 +26,7 @@ test("deposited-incomplete: notice, À compléter badge, deposit refused by the 
 	await a11y.check("details page with the deposited-incomplete notice");
 
 	// The gate is enforced server-side: a direct deposit from the preview is refused.
-	await page.goto(`${declarationPath(declaration.id)}/preview`);
+	await page.goto(declarationPagePath(declaration, "preview"));
 	await page.getByRole("button", { name: "Déposer la déclaration" }).click();
 	await expect(page.getByText("Dépôt impossible")).toBeVisible();
 	await a11y.check("preview with the refused deposit alert");

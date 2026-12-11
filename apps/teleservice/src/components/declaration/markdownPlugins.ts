@@ -2,7 +2,10 @@ import type { Options } from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
-import { OBSOLETE_NOTICE_CLASS } from "~/domain/declaration/deposited/markdown";
+import {
+	DECLARATION_DATES_CLASS,
+	OBSOLETE_NOTICE_CLASS,
+} from "~/domain/declaration/deposited/markdown";
 
 const BADGE_CLASSES = [
 	"fr-badge",
@@ -15,7 +18,7 @@ const BADGE_CLASSES = [
 	"fr-badge--no-icon",
 ];
 
-// The generated markdown embeds badges, the obsolete notice and <br/>; user-typed HTML must not survive.
+// The generated markdown embeds badges, the obsolete notice, the dates line and <br/>; user-typed HTML must not survive.
 const schema = {
 	...defaultSchema,
 	attributes: {
@@ -26,7 +29,7 @@ const schema = {
 		],
 		p: [
 			...(defaultSchema.attributes?.p ?? []),
-			["className", ...BADGE_CLASSES, "fr-h6"],
+			["className", ...BADGE_CLASSES, "fr-h6", DECLARATION_DATES_CLASS],
 		],
 	},
 };

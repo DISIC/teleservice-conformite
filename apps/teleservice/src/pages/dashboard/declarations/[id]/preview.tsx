@@ -205,7 +205,7 @@ const useStyles = tss.withName({ DeclarationPreviewPage }).create({
 });
 
 export const getServerSideProps = (async (context) => {
-	const guarded = await guardDeclaration(context);
+	const guarded = await guardDeclaration(context, { bySlug: true });
 	if ("redirect" in guarded) return guarded;
 	if ("notFound" in guarded.props) return { props: guarded.props };
 

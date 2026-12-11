@@ -15,6 +15,7 @@ import * as migration_20261124_105644_link_verified_at from './20261124_105644_l
 import * as migration_20261201_125717_add_audit_is_internal from './20261201_125717_add_audit_is_internal';
 import * as migration_20261202_135931_admins_reset_password_requested_at from './20261202_135931_admins_reset_password_requested_at';
 import * as migration_20261202_142401_users_image from './20261202_142401_users_image';
+import * as migration_20261211_104259_declaration_slug from './20261211_104259_declaration_slug';
 
 export const migrations = [
   {
@@ -100,6 +101,11 @@ export const migrations = [
   {
     up: migration_20261202_142401_users_image.up,
     down: migration_20261202_142401_users_image.down,
-    name: '20261202_142401_users_image'
+    name: '20261202_142401_users_image',
+  },
+  {
+    up: migration_20261211_104259_declaration_slug.up,
+    down: migration_20261211_104259_declaration_slug.down,
+    name: '20261211_104259_declaration_slug'
   },
 ];
