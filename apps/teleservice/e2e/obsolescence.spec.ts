@@ -1,3 +1,4 @@
+import { declarationPagePath } from "~/domain/declaration/pagePath";
 import {
 	deadlineOf,
 	declarationPath,
@@ -62,7 +63,7 @@ test("Obsolescence: list, header, interstitial, notice, public page and renewal"
 	await expectPreview(page);
 
 	// Citizens see the obsolete notice and a Non conforme badge; the content itself is untouched.
-	await page.goto(`/declarations/${obsolete.id}/publish`);
+	await page.goto(declarationPagePath(obsolete, "publish"));
 	await expect(page.getByText("Cette déclaration est obsolète.")).toBeVisible();
 	await expect(
 		page.getByText("Non conforme", { exact: true }).first(),
@@ -84,7 +85,7 @@ test("Obsolescence: list, header, interstitial, notice, public page and renewal"
 	await expect(sectionHeading(page, "infos")).toBeVisible();
 	await expect(obsolescenceNotice(page, "obsolete")).toHaveCount(0);
 
-	await page.goto(`/declarations/${obsolete.id}/publish`);
+	await page.goto(declarationPagePath(obsolete, "publish"));
 	await expect(
 		page.getByRole("heading", { level: 1, name: obsolete.name }),
 	).toBeVisible();
