@@ -97,7 +97,8 @@ export async function loadDeclarationForPage(
 	context: GetServerSidePropsContext,
 	options: {
 		trash?: boolean;
-		/** The `[id]` segment carries a slug, as on the preview beside the details page. */
+		/** The `[id]` segment carries a slug, as on the preview beside the details page;
+		 *  a numeric id is not accepted there. */
 		bySlug?: boolean;
 	} = {},
 ) {
@@ -114,7 +115,7 @@ export async function loadDeclarationForPage(
 
 	const declarationId =
 		slug !== undefined
-			? await findDeclarationIdBySlug(payload, slug)
+			? await findDeclarationIdBySlug(payload, slug, { acceptId: !bySlug })
 			: Number.parseInt(id ?? "", 10);
 
 	if (declarationId === null || Number.isNaN(declarationId))
@@ -199,7 +200,7 @@ export function slugRedirect(
 	declaration: { id: number; slug?: string | null },
 	page: DeclarationPage,
 ): { redirect: Redirect } | null {
-	const { id, slug = id } = (context.params ?? {}) as DeclarationParams;
+	const { slug } = (context.params ?? {}) as DeclarationParams;
 	if (!declaration.slug || slug === declaration.slug) return null;
 	return {
 		redirect: {
