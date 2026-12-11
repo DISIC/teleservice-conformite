@@ -57,6 +57,23 @@ export async function loadOwnedDeclaration(
 	return getPopulatedDeclaration(declaration);
 }
 
+export async function findDeclarationIdBySlug(
+	payload: Payload,
+	slug: string,
+): Promise<number | null> {
+	const found = await payload.find({
+		collection: "declarations",
+		where: { slug: { equals: slug } },
+		trash: true,
+		limit: 1,
+		depth: 0,
+		select: { slug: true },
+	});
+	const id = found.docs[0]?.id;
+	if (id !== undefined) return Number(id);
+	return /^\d+$/.test(slug) ? Number(slug) : null;
+}
+
 /** The mark lives on the caller's own access right, so co-declarants each get
  *  their own first pass through the walkthrough. */
 export async function trackDeclarationVisit(

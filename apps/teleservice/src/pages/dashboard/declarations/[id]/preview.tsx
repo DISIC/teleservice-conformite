@@ -21,7 +21,7 @@ import {
 	orNotFound,
 } from "~/components/layout/NotFoundPage";
 import { api } from "~/lib/api";
-import { guardDeclaration } from "~/lib/server-guards";
+import { guardDeclaration, slugRedirect } from "~/lib/server-guards";
 import type { DepositedDeclaration } from "~/domain/declaration/deposited/snapshot";
 import { getDeclarationState } from "~/domain/declaration/state";
 import { getObsolescence } from "~/domain/declaration/obsolescence";
@@ -205,11 +205,14 @@ const useStyles = tss.withName({ DeclarationPreviewPage }).create({
 });
 
 export const getServerSideProps = (async (context) => {
-	const guarded = await guardDeclaration(context);
+	const guarded = await guardDeclaration(context, { bySlug: true });
 	if ("redirect" in guarded) return guarded;
 	if ("notFound" in guarded.props) return { props: guarded.props };
 
 	const { declaration } = guarded.props;
+	const toSlug = slugRedirect(context, declaration, "preview");
+	if (toSlug) return toSlug;
+
 	const { entity, created_by } = declaration;
 
 	if (!entity || !created_by) {
