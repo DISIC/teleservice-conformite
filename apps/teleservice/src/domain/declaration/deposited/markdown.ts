@@ -25,6 +25,8 @@ export type DepositedMarkdownOptions = {
 const DEFENSEUR_URL =
 	"https://formulaire.defenseurdesdroits.fr/formulaire_saisine/";
 const DELEGUE_URL = "https://www.defenseurdesdroits.fr/saisir/delegues";
+const ARCOM_URL =
+	"https://www.arcom.fr/signaler-ou-alerter/probleme-accessibilite";
 
 export const formatFrDate = (date: IsoDate): string => {
 	const [year, month, day] = date.split("-");
@@ -54,15 +56,21 @@ const badge = (
 const SERVICE_WORDING = {
 	website: {
 		subject: "Le site",
-		scope: (service: string) => `au **site web ${service}**`,
+		scope: "au site web",
+		of: "du site",
+		for: "pour le site",
 	},
 	mobile_app: {
 		subject: "L’application mobile",
-		scope: (service: string) => `à **l’application mobile ${service}**`,
+		scope: "à l’application mobile",
+		of: "de l’application mobile",
+		for: "pour l’application mobile",
 	},
 	other: {
 		subject: "Le service",
-		scope: (service: string) => `à **${service}**`,
+		scope: "à",
+		of: "du service",
+		for: "pour le service",
 	},
 };
 
@@ -80,6 +88,12 @@ const rgaaVersionNumber = (label: string) => label.replace(/^RGAA\s*/, "");
 
 const bulletList = (items: string[]) => items.map((item) => `- ${item}`);
 
+// French enumerations close each item but the last with « ; ».
+const enumeration = (items: string[]) =>
+	bulletList(
+		items.map((item, index) => (index < items.length - 1 ? `${item} ;` : item)),
+	);
+
 const escapeLinkText = (text: string) => text.replace(/[\\[\]]/g, "\\$&");
 
 // A URL without a scheme, like "www.site.gouv.fr", links over https.
@@ -94,6 +108,11 @@ const linkDestination = (url: string) =>
 const link = (label: string, url: string) =>
 	`[${escapeLinkText(label)}](${linkDestination(absoluteUrl(url.trim()))})`;
 
+const urlLink = (url: string) => link(url.trim(), url);
+
+const emailLink = (email: string) =>
+	link(email.trim(), `mailto:${email.trim()}`);
+
 const section = (heading: string, ...lines: (string | null)[]) => [
 	heading,
 	"",
@@ -101,40 +120,68 @@ const section = (heading: string, ...lines: (string | null)[]) => [
 	"",
 ];
 
-const introduction = (d: DepositedDeclaration): string[] => {
-	const entity = `**${d.entityName}**`;
-	const schemaLinks = [
-		hasText(d.schema.schemaUrl)
-			? `**${link(hasText(d.schema.schemaName) ? d.schema.schemaName : "Schéma pluriannuel de mise en accessibilité", d.schema.schemaUrl)}**`
-			: null,
-		...d.schema.actionPlanUrls
-			.filter((plan) => hasText(plan.url))
-			.map(
-				(plan) =>
-					`**${link(hasText(plan.name) ? plan.name : "Plan d’actions", plan.url)}**`,
-			),
-	].filter((line): line is string => line !== null);
+const filled = <T>(items: (T | null)[]): T[] =>
+	items.filter((item): item is T => item !== null);
 
-	const service = hasText(d.url) ? link(d.name, d.url) : d.name;
+const schemaLinks = (
+	d: DepositedDeclaration,
+	label: (name: string) => string,
+): string[] =>
+	filled([
+		hasText(d.schema.schemaUrl)
+			? `${label(hasText(d.schema.schemaName) ? d.schema.schemaName : "Schéma pluriannuel de mise en accessibilité")} : ${urlLink(d.schema.schemaUrl)}`
+			: null,
+		...d.schema.actionPlanUrls.map((plan) =>
+			hasText(plan.url)
+				? `${label(hasText(plan.name) ? plan.name : "Plan d’actions")} : ${urlLink(plan.url)}`
+				: null,
+		),
+	]);
+
+const contactChannels = (d: DepositedDeclaration): string[] =>
+	filled([
+		hasText(d.contact.url)
+			? `**Envoyer un message sur le formulaire**<br/>${urlLink(d.contact.url)}`
+			: null,
+		hasText(d.contact.email)
+			? `**Contacter la personne responsable de l’accessibilité**<br/>${emailLink(d.contact.email)}`
+			: null,
+	]);
+
+const DEFENSEUR_POSTAL_ADDRESS =
+	"Défenseur des droits<br/>Libre réponse 71120<br/>75342 Paris CEDEX 07";
+
+const nonAccessibleParts = (
+	parts: [string, string | null | undefined][],
+): string[] =>
+	parts
+		.filter((part): part is [string, string] => hasText(part[1]))
+		.flatMap(([heading, text]) => [heading, "", text.trim(), ""]);
+
+const rgaa4Introduction = (d: DepositedDeclaration): string[] => {
+	const links = schemaLinks(d, (name) => name);
+	const service = hasText(d.url) ? urlLink(d.url) : `**${d.name}**`;
 
 	return [
-		`${entity} s’engage à rendre ses sites internet, intranet, extranet et ses progiciels accessibles (et ses applications mobiles et mobilier urbain numérique) conformément à l’article 47 de la loi n°2005-102 du 11 février 2005.`,
+		`${d.entityName} s’engage à rendre ses sites internet, intranet, extranet et ses progiciels accessibles (et ses applications mobiles et mobilier urbain numérique) conformément à l’article 47 de la loi n°2005-102 du 11 février 2005.`,
 		"",
-		...(schemaLinks.length > 0
+		...(links.length > 0
 			? [
-					`À cette fin, ${entity} met en œuvre la stratégie et les actions suivantes :`,
+					`À cette fin, ${d.entityName} met en œuvre la stratégie et les actions suivantes :`,
 					"",
-					...bulletList(schemaLinks),
+					...enumeration(links),
 					"",
 				]
 			: []),
-		`Cette déclaration d’accessibilité s’applique ${serviceWording(d.appKindLabel).scope(service)}`,
+		`Cette déclaration d’accessibilité s’applique ${serviceWording(d.appKindLabel).scope} ${service}`,
 		"",
 	];
 };
 
-const conformity = (d: DepositedDeclaration): string[] => {
-	const subject = `${serviceWording(d.appKindLabel).subject} **${d.name}**`;
+const rgaa4Conformity = (d: DepositedDeclaration): string[] => {
+	const wording = serviceWording(d.appKindLabel);
+	const name = `**${hasText(d.url) ? link(d.name, d.url) : d.name}**`;
+	const subject = `${wording.subject} ${name}`;
 	const version = rgaaVersionNumber(d.audit.rgaa_version);
 	const rgaa = `avec le référentiel général d’amélioration de l’accessibilité (RGAA)`;
 
@@ -147,7 +194,7 @@ const conformity = (d: DepositedDeclaration): string[] => {
 			"",
 			"### Résultats des tests",
 			"",
-			`En l’absence d’audit, ${lowerFirst(subject)} est **non conforme** ${rgaa}.`,
+			`En l’absence d’audit, ${lowerFirst(wording.subject)} **${d.name}** est **non conforme** ${rgaa}.`,
 		);
 	}
 
@@ -162,14 +209,14 @@ const conformity = (d: DepositedDeclaration): string[] => {
 		"### Résultats des tests",
 		"",
 		status === NON_CONFORME
-			? `${subject} est **non conforme** avec le référentiel général d’amélioration de l’accessibilité version ${version}.`
+			? `${wording.subject} **${d.name}** est **non conforme** avec le référentiel général d’amélioration de l’accessibilité version ${version}.`
 			: `L’audit de conformité réalisé par **${d.audit.realised_by}** révèle que **${d.audit.rate}%** des critères du **RGAA version ${version}** sont respectés.`,
 	);
 };
 
-const nonAccessibleContent = (d: DepositedDeclaration): string[] => {
+const rgaa4NonAccessibleContent = (d: DepositedDeclaration): string[] => {
 	if (!d.audit.isRealised) return [];
-	const parts = [
+	const parts = nonAccessibleParts([
 		["### Éléments bloquants", d.audit.blockingElements],
 		["### Non-conformités", d.audit.nonCompliantElements],
 		[
@@ -180,16 +227,13 @@ const nonAccessibleContent = (d: DepositedDeclaration): string[] => {
 			"### Contenus non soumis à l’obligation d’accessibilité",
 			d.audit.optionalElements,
 		],
-	].filter((part): part is [string, string] => hasText(part[1]));
-
-	if (parts.length === 0) return [];
-	return section(
-		"## Contenus non accessibles",
-		...parts.flatMap(([heading, text]) => [heading, "", text.trim(), ""]),
-	);
+	]);
+	return parts.length > 0
+		? section("## Contenus non accessibles", ...parts)
+		: [];
 };
 
-const establishment = (
+const rgaa4Establishment = (
 	d: DepositedDeclaration,
 	obsolete: boolean,
 ): string[] => {
@@ -200,11 +244,9 @@ const establishment = (
 			? `${established} Elle a été mise à jour le **${formatFrDate(d.depositedAt)}**.`
 			: established;
 
-	// Technologies belong to the RGAA 4 declaration model only.
-	const technologies =
-		d.audit.rgaa_version === "RGAA 4"
-			? d.audit.technologies.map((technology) => technology.name)
-			: [];
+	const technologies = d.audit.technologies.map(
+		(technology) => technology.name,
+	);
 
 	const auditDetails = d.audit.isRealised
 		? [
@@ -212,7 +254,7 @@ const establishment = (
 					? [
 							"### Technologies utilisées pour la réalisation du site",
 							"",
-							...bulletList(technologies),
+							...enumeration(technologies),
 							"",
 						]
 					: []),
@@ -254,42 +296,186 @@ const establishment = (
 	];
 };
 
-const feedbackAndContact = (d: DepositedDeclaration): string[] => {
-	const channels = [
-		hasText(d.contact.url)
-			? `Envoyer un message sur le formulaire : ${d.contact.url}`
-			: null,
-		hasText(d.contact.email)
-			? `Contacter le responsable de l’accessibilité : ${d.contact.email}`
-			: null,
-	].filter((line): line is string => line !== null);
+const rgaa4FeedbackAndContact = (d: DepositedDeclaration): string[] => {
+	const channels = contactChannels(d);
 
 	return [
 		"## Retour d’information et contact",
 		"",
-		`Si vous n’arrivez pas à accéder à un contenu ou à un service, vous pouvez contacter le responsable de **${d.name}** pour être orienté vers une alternative accessible ou obtenir le contenu sous une autre forme.`,
+		`Si vous n’arrivez pas à accéder à un contenu ou à un service, vous pouvez contacter la personne responsable de ${d.name} pour être orienté vers une alternative accessible ou obtenir le contenu sous une autre forme.`,
 		"",
-		...(channels.length > 0
-			? [
-					...bulletList(
-						channels.map((line, index) =>
-							index < channels.length - 1 ? `${line} ;` : line,
-						),
-					),
-					"",
-				]
-			: []),
+		...(channels.length > 0 ? [...bulletList(channels), ""] : []),
 		"### Voies de recours",
 		"",
 		"Si vous constatez un défaut d’accessibilité vous empêchant d’accéder à un contenu ou une fonctionnalité du site, que vous nous le signalez et que vous ne parvenez pas à obtenir une réponse de notre part, vous êtes en droit de faire parvenir vos doléances ou une demande de saisine au Défenseur des droits.",
 		"",
 		"Plusieurs moyens sont à votre disposition :",
 		"",
-		`- Envoyer un message au [Défenseur des droits](${DEFENSEUR_URL})`,
+		`- Écrire un message au [Défenseur des droits](${DEFENSEUR_URL})`,
 		`- Contacter le [délégué](${DELEGUE_URL}) du Défenseur des droits dans votre région`,
-		"- Envoyer un courrier par voie postale (gratuit, ne pas mettre de timbre) :<br/>Défenseur des droits<br/>Libre réponse 71120<br/>75342 Paris CEDEX 07",
+		`- Envoyer un courrier par la poste (gratuit, ne pas mettre de timbre) :<br/>${DEFENSEUR_POSTAL_ADDRESS}`,
 	];
 };
+
+const rgaa4Body = (d: DepositedDeclaration, obsolete: boolean): string[] => [
+	`# Déclaration d’accessibilité de ${d.name}`,
+	"",
+	...(obsolete ? [obsoleteNotice(), ""] : []),
+	...rgaa4Introduction(d),
+	...rgaa4Conformity(d),
+	...rgaa4NonAccessibleContent(d),
+	...rgaa4Establishment(d, obsolete),
+	...rgaa4FeedbackAndContact(d),
+];
+
+export const DECLARATION_DATES_CLASS = "fr-text--sm";
+
+const rgaa5Dates = (d: DepositedDeclaration): string => {
+	const lines = [
+		`Date de déclaration initiale : ${formatFrDate(d.firstPublishedAt)}`,
+		...(d.depositedAt !== d.firstPublishedAt
+			? [`Mise à jour : ${formatFrDate(d.depositedAt)}`]
+			: []),
+	];
+	return `<p class="${DECLARATION_DATES_CLASS}">${lines.join("<br/>")}</p>`;
+};
+
+const rgaa5FeedbackAndContact = (d: DepositedDeclaration): string[] => {
+	const channels = contactChannels(d);
+	const service = hasText(d.url) ? urlLink(d.url) : `**${d.name}**`;
+
+	return section(
+		"## Retour d’information et contact",
+		`Après avoir consulté la page relative à l’accessibilité ${serviceWording(d.appKindLabel).of} ${service}, si vous n’arrivez pas à accéder à un contenu ou à un service, vous pouvez contacter son responsable pour être orienté vers une solution alternative accessible ou obtenir le contenu sous une autre forme${channels.length > 0 ? " :" : "."}`,
+		"",
+		...bulletList(channels),
+	);
+};
+
+const rgaa5Remedies = (): string[] =>
+	section(
+		"## Voies de recours",
+		"### Contacter l’Arcom",
+		"",
+		"Pour signaler un défaut de conformité et en l’absence d’une solution alternative accessible, vous pouvez saisir l’Autorité de régulation de la communication audiovisuelle et numérique (ARCOM) :",
+		"",
+		...bulletList([
+			`**Envoyer un message à l’Arcom**<br/>${urlLink(ARCOM_URL)}`,
+			"**Envoyer un courrier par voie postale**<br/>ARCOM<br/>2-10 rue Brahms<br/>75012 Paris",
+		]),
+		"",
+		"### Contacter le Défenseur des droits",
+		"",
+		"Si vous vous estimez lésé dans vos droits et libertés ou victime de discrimination, vous pouvez saisir le Défenseur des droits :",
+		"",
+		...bulletList([
+			`**Envoyer un message au Défenseur des droits**<br/>${urlLink(DEFENSEUR_URL)}`,
+			`**Contacter le délégué du Défenseur des droits dans votre région**<br/>${urlLink(DELEGUE_URL)}`,
+			`**Envoyer un courrier par voie postale** (gratuit, ne pas mettre de timbre)<br/>${DEFENSEUR_POSTAL_ADDRESS}`,
+		]),
+	);
+
+const rgaa5Commitment = (d: DepositedDeclaration): string[] => {
+	const links = schemaLinks(d, (name) => `**${name}**`);
+
+	return section(
+		"## Engagement en matière d’accessibilité numérique",
+		`**${d.entityName}** s’engage à rendre ses services de communication au public en ligne accessibles conformément à l’article 47 de la loi n° 2005-102 du 11 février 2005.`,
+		...(links.length > 0
+			? [
+					"",
+					"À cette fin, il met en œuvre la stratégie et les actions suivantes :",
+					"",
+					...bulletList(links),
+				]
+			: []),
+	);
+};
+
+const rgaa5Conformity = (d: DepositedDeclaration): string[] => {
+	const status = getAuditConformity(depositedAuditOutcome(d.audit));
+	const version = rgaaVersionNumber(d.audit.rgaa_version);
+
+	return section(
+		"## État de conformité",
+		badge(status.label, status.severity),
+		"",
+		`**${d.name}** est **${status.label.toLowerCase()}** avec le référentiel général d’amélioration de l’accessibilité version **${version}**${status.label === "Conforme" ? "." : " en raison des non-conformités énumérées ci-dessous."}`,
+	);
+};
+
+const rgaa5AuditedSample = (d: DepositedDeclaration): string[] =>
+	hasText(d.audit.compliantElements)
+		? section(
+				"## Échantillon audité",
+				"Éléments du site ayant fait l’objet de la vérification de conformité :",
+				"",
+				d.audit.compliantElements.trim(),
+			)
+		: [];
+
+const rgaa5TestResults = (d: DepositedDeclaration): string[] => {
+	const auditor = `réalisé${d.audit.isInternal ? " en interne" : ""} par **${d.audit.realised_by}**`;
+	const when = hasText(d.audit.date)
+		? `, le **${formatFrDate(d.audit.date)}**,`
+		: "";
+
+	return section(
+		"## Résultats des tests",
+		`L’audit de conformité ${auditor}${when} révèle que :`,
+		"",
+		`- **${d.audit.rate}%** des critères RGAA version **${rgaaVersionNumber(d.audit.rgaa_version)}** sont respectés.`,
+	);
+};
+
+const rgaa5NonAccessibleContent = (d: DepositedDeclaration): string[] => {
+	const parts = nonAccessibleParts([
+		["### Non-conformités bloquantes", d.audit.blockingElements],
+		["### Non-conformités non bloquantes", d.audit.nonCompliantElements],
+		[
+			"### Dérogations pour charge disproportionnée",
+			d.audit.disproportionnedCharge,
+		],
+		[
+			"### Contenus non soumis à l’obligation d’accessibilité",
+			d.audit.optionalElements,
+		],
+	]);
+	return parts.length > 0
+		? section(
+				"## Contenus non accessibles",
+				"Les contenus du site listés ci-dessous ne sont pas conformes aux exigences d’accessibilité pour les raisons suivantes :",
+				"",
+				...parts,
+			)
+		: [];
+};
+
+const rgaa5TestEnvironment = (d: DepositedDeclaration): string[] =>
+	d.audit.testEnvironments.length > 0
+		? section(
+				"## Environnement de test",
+				"Les tests de conformité ont été effectués avec les combinaisons de logiciels de navigation et outils d’assistance suivants :",
+				"",
+				...bulletList(d.audit.testEnvironments),
+			)
+		: [];
+
+const rgaa5Body = (d: DepositedDeclaration, obsolete: boolean): string[] => [
+	`# Déclaration d’accessibilité ${serviceWording(d.appKindLabel).for} ${d.name}`,
+	"",
+	rgaa5Dates(d),
+	"",
+	...(obsolete ? [obsoleteNotice(), ""] : []),
+	...rgaa5FeedbackAndContact(d),
+	...rgaa5Remedies(),
+	...rgaa5Commitment(d),
+	...rgaa5Conformity(d),
+	...rgaa5AuditedSample(d),
+	...rgaa5TestResults(d),
+	...rgaa5NonAccessibleContent(d),
+	...rgaa5TestEnvironment(d),
+];
 
 export const OBSOLETE_NOTICE_CLASS = "declaration-obsolete";
 
@@ -310,16 +496,13 @@ export function buildDepositedMarkdown(
 		hasText(declaration.depositedAt) &&
 		obsolescenceOf(new Date(declaration.depositedAt), today) === "obsolete";
 
-	return [
-		`# Déclaration d’accessibilité de ${declaration.name}`,
-		"",
-		...(obsolete ? [obsoleteNotice(), ""] : []),
-		...introduction(declaration),
-		...conformity(declaration),
-		...nonAccessibleContent(declaration),
-		...establishment(declaration, obsolete),
-		...feedbackAndContact(declaration),
-	]
+	// Without an audit there is no RGAA version to follow: the RGAA 4 model states the non-conformity.
+	const body =
+		declaration.audit.isRealised && declaration.audit.rgaa_version === "RGAA 5"
+			? rgaa5Body(declaration, obsolete)
+			: rgaa4Body(declaration, obsolete);
+
+	return body
 		.join("\n")
 		.replace(/\n{3,}/g, "\n\n")
 		.trimEnd()

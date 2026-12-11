@@ -7,7 +7,7 @@ import {
 
 const TODAY = new Date("2026-09-07T12:00:00.000Z");
 
-/** The Figma reference declaration: full audit, schema links, both contact channels. */
+/** The Figma RGAA 4 reference declaration: full audit, schema links, both contact channels. */
 function depositedDeclaration(
 	overrides: Partial<DepositedDeclaration> = {},
 ): DepositedDeclaration {
@@ -34,7 +34,9 @@ function depositedDeclaration(
 		depositedAt: "2025-03-27",
 		audit: {
 			isRealised: true,
-			rgaa_version: "RGAA 5",
+			rgaa_version: "RGAA 4",
+			date: "2025-02-03",
+			isInternal: false,
 			realised_by: "Orion audit",
 			rate: 74,
 			blockingElements: "",
@@ -50,7 +52,7 @@ function depositedDeclaration(
 				"- page d’accueil : https://www.lienschemaannuell.gouv.fr",
 				"- page contact : https://www.lienschemaannuell.gouv.fr",
 			].join("\n"),
-			technologies: [{ name: "HTML" }],
+			technologies: [{ name: "HTML 5" }, { name: "CSS 3" }],
 			testEnvironments: ["Firefox et NVDA", "Safari et VoiceOver"],
 			usedTools: ["NVDA", "Web Developer Toolbar"],
 		},
@@ -62,6 +64,24 @@ function depositedDeclaration(
 	};
 }
 
+/** The Figma RGAA 5 reference: blocking elements, an internal audit, no tools list. */
+const rgaa5Declaration = (
+	overrides: Partial<DepositedDeclaration["audit"]> = {},
+): DepositedDeclaration =>
+	depositedDeclaration({
+		audit: {
+			...depositedDeclaration().audit,
+			rgaa_version: "RGAA 5",
+			isInternal: true,
+			realised_by: "le service numérique",
+			rate: 78,
+			blockingElements: "Le paiement en ligne n’est pas utilisable au clavier.",
+			technologies: [],
+			usedTools: [],
+			...overrides,
+		},
+	});
+
 const snapshot = (name: string) => `./__snapshots__/markdown/${name}.md`;
 
 describe("buildDepositedMarkdown", () => {
@@ -69,6 +89,12 @@ describe("buildDepositedMarkdown", () => {
 		await expect(
 			buildDepositedMarkdown(depositedDeclaration(), { today: TODAY }),
 		).toMatchFileSnapshot(snapshot("full-redeposited"));
+	});
+
+	it("renders the full, redeposited RGAA 5 declaration", async () => {
+		await expect(
+			buildDepositedMarkdown(rgaa5Declaration(), { today: TODAY }),
+		).toMatchFileSnapshot(snapshot("rgaa5-full-redeposited"));
 	});
 
 	it("renders a declaration whose audit was not performed", async () => {
@@ -80,6 +106,8 @@ describe("buildDepositedMarkdown", () => {
 					audit: {
 						isRealised: false,
 						rgaa_version: "RGAA 4",
+						date: "",
+						isInternal: false,
 						realised_by: "",
 						rate: 0,
 						blockingElements: "",
@@ -163,7 +191,7 @@ describe("buildDepositedMarkdown", () => {
 					{ today: TODAY },
 				);
 			expect(withVersion("RGAA 4")).toContain(
-				"### Technologies utilisées pour la réalisation du site\n\n- HTML5\n- CSS",
+				"### Technologies utilisées pour la réalisation du site\n\n- HTML5 ;\n- CSS",
 			);
 			expect(withVersion("RGAA 5")).not.toContain("### Technologies");
 		});
@@ -231,36 +259,9 @@ describe("buildDepositedMarkdown", () => {
 				{ today: TODAY },
 			);
 			expect(md).toContain(
-				"### Résultats des tests\n\nLe site **Impôts particulier (SIP)** est **non conforme** avec le référentiel général d’amélioration de l’accessibilité version 5.",
+				"### Résultats des tests\n\nLe site **Impôts particulier (SIP)** est **non conforme** avec le référentiel général d’amélioration de l’accessibilité version 4.",
 			);
 			expect(md).not.toContain("révèle que");
-		});
-
-		it("states non-conformity from 50% when there are blocking elements", () => {
-			const md = buildDepositedMarkdown(
-				depositedDeclaration({
-					audit: {
-						...depositedDeclaration().audit,
-						rate: 80,
-						blockingElements: "Paiement inaccessible au clavier",
-					},
-				}),
-				{ today: TODAY },
-			);
-			expect(md).toContain(
-				"### Résultats des tests\n\nLe site **Impôts particulier (SIP)** est **non conforme** avec le référentiel général d’amélioration de l’accessibilité version 5.",
-			);
-			expect(md).not.toContain("révèle que");
-			expect(md).toContain(
-				'<p class="fr-badge fr-badge--error fr-badge--sm fr-badge--no-icon">Non conforme</p>',
-			);
-			expect(md).toContain(
-				"Le site **Impôts particulier (SIP)** est **non conforme** avec le référentiel général d’amélioration de l’accessibilité (RGAA), version 5.",
-			);
-			expect(md).not.toContain("partiellement conforme");
-			expect(md).toContain(
-				"### Éléments bloquants\n\nPaiement inaccessible au clavier",
-			);
 		});
 
 		it("reports the audit rate from 50%", () => {
@@ -279,7 +280,7 @@ describe("buildDepositedMarkdown", () => {
 			expect(
 				buildDepositedMarkdown(depositedDeclaration(), { today: TODAY }),
 			).toContain(
-				"s’applique au **site web [Impôts particulier (SIP)](https://www.impotspparticulier.gouv.fr)**",
+				"s’applique au site web [www.impotspparticulier.gouv.fr](https://www.impotspparticulier.gouv.fr)",
 			);
 		});
 
@@ -289,7 +290,7 @@ describe("buildDepositedMarkdown", () => {
 				{ today: TODAY },
 			);
 			expect(md).toContain(
-				"s’applique à **l’application mobile [Impôts particulier (SIP)](https://www.impotspparticulier.gouv.fr)**",
+				"s’applique à l’application mobile [www.impotspparticulier.gouv.fr](https://www.impotspparticulier.gouv.fr)",
 			);
 		});
 
@@ -299,10 +300,10 @@ describe("buildDepositedMarkdown", () => {
 				{ today: TODAY },
 			);
 			expect(md).toContain(
-				"s’applique à **[Impôts particulier (SIP)](https://www.impotspparticulier.gouv.fr)**",
+				"s’applique à [www.impotspparticulier.gouv.fr](https://www.impotspparticulier.gouv.fr)",
 			);
 			expect(md).not.toContain("Autre");
-			expect(md).toContain("Le service **Impôts particulier (SIP)");
+			expect(md).toContain("Le service **[Impôts particulier (SIP)]");
 		});
 
 		it("names the service without a link when it has no URL", () => {
@@ -310,7 +311,7 @@ describe("buildDepositedMarkdown", () => {
 				today: TODAY,
 			});
 			expect(md).toContain(
-				"s’applique au **site web Impôts particulier (SIP)**",
+				"s’applique au site web **Impôts particulier (SIP)**",
 			);
 			expect(md).not.toContain("]()");
 		});
@@ -341,9 +342,78 @@ describe("buildDepositedMarkdown", () => {
 			{ today: TODAY },
 		);
 		expect(md).toContain(
-			"- **[Schéma pluriannuel de mise en accessibilité](https://schema.gouv.fr)**",
+			"- Schéma pluriannuel de mise en accessibilité : [https://schema.gouv.fr](https://schema.gouv.fr) ;",
 		);
-		expect(md).toContain("- **[Plan d’actions](https://plan.gouv.fr)**");
+		expect(md).toContain(
+			"- Plan d’actions : [https://plan.gouv.fr](https://plan.gouv.fr)",
+		);
+	});
+});
+
+describe("buildDepositedMarkdown, RGAA 5 model", () => {
+	const render = (overrides: Partial<DepositedDeclaration["audit"]> = {}) =>
+		buildDepositedMarkdown(rgaa5Declaration(overrides), { today: TODAY });
+
+	it("orders the sections as the RGAA 5 model does", () => {
+		const headings = render()
+			.split("\n")
+			.filter((line) => line.startsWith("## "));
+		expect(headings).toEqual([
+			"## Retour d’information et contact",
+			"## Voies de recours",
+			"## Engagement en matière d’accessibilité numérique",
+			"## État de conformité",
+			"## Échantillon audité",
+			"## Résultats des tests",
+			"## Contenus non accessibles",
+			"## Environnement de test",
+		]);
+	});
+
+	it("dates the declaration under its title", () => {
+		expect(render()).toContain(
+			"# Déclaration d’accessibilité pour le site Impôts particulier (SIP)\n\n" +
+				'<p class="fr-text--sm">Date de déclaration initiale : 24/03/2025<br/>Mise à jour : 27/03/2025</p>',
+		);
+	});
+
+	it("states the rate even when blocking elements make it non conforme", () => {
+		const md = render();
+		expect(md).toContain(
+			'<p class="fr-badge fr-badge--error fr-badge--sm fr-badge--no-icon">Non conforme</p>',
+		);
+		expect(md).toContain(
+			"**Impôts particulier (SIP)** est **non conforme** avec le référentiel général d’amélioration de l’accessibilité version **5** en raison des non-conformités énumérées ci-dessous.",
+		);
+		expect(md).toContain(
+			"L’audit de conformité réalisé en interne par **le service numérique**, le **03/02/2025**, révèle que :\n\n- **78%** des critères RGAA version **5** sont respectés.",
+		);
+		expect(md).toContain(
+			"### Non-conformités bloquantes\n\nLe paiement en ligne n’est pas utilisable au clavier.",
+		);
+	});
+
+	it("words an external, undated audit", () => {
+		expect(render({ isInternal: false, date: "" })).toContain(
+			"L’audit de conformité réalisé par **le service numérique** révèle que :",
+		);
+	});
+
+	it("drops the RGAA 4 only lists", () => {
+		const md = render({
+			technologies: [{ name: "HTML" }],
+			usedTools: ["NVDA"],
+		});
+		expect(md).not.toContain("Technologies");
+		expect(md).not.toContain("Outils pour évaluer");
+		expect(md).not.toContain("Établissement de cette déclaration");
+	});
+
+	it("names both remedies, Arcom first", () => {
+		const md = render();
+		expect(md.indexOf("### Contacter l’Arcom")).toBeLessThan(
+			md.indexOf("### Contacter le Défenseur des droits"),
+		);
 	});
 });
 

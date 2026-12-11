@@ -105,6 +105,7 @@ describe("getModifiedSections", () => {
 			// Fields limited to fixed values must stay valid, or the snapshot no longer parses.
 			const replacements: Record<string, () => unknown> = {
 				firstPublishedAt: () => "2020-01-01",
+				date: () => "2020-01-01",
 				appKindLabel: () =>
 					value === "Application mobile" ? "Site web" : "Application mobile",
 				rgaa_version: () => (value === "RGAA 4" ? "RGAA 5" : "RGAA 4"),

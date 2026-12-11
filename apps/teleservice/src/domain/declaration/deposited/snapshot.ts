@@ -39,6 +39,9 @@ export const depositedDeclarationSchema = z.object({
 	audit: z.object({
 		isRealised: z.boolean(),
 		rgaa_version: z.enum(rgaaVersionLabels),
+		// Snapshots deposited before these fields read as undated, external audits.
+		date: z.union([z.iso.date(), z.literal("")]).default(""),
+		isInternal: z.boolean().default(false),
 		realised_by: z.string(),
 		rate: z.number(),
 		// A snapshot without this field reads as "no blocking element".
@@ -121,6 +124,8 @@ export const extractDeclarationContentToDeposit = (
 			rgaa_version:
 				rgaaVersionOptions.find((option) => option.value === audit.rgaa_version)
 					?.label ?? "RGAA 4",
+			date: toIsoDate(audit.date) ?? "",
+			isInternal: audit.isInternal === true,
 			realised_by: audit.realisedBy ?? "",
 			rate: audit.rate ?? 0,
 			blockingElements: reportsBlockingElements(audit)
