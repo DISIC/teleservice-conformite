@@ -11,6 +11,9 @@ on:
       - "rgaa/content/**"
       - "packages/content/**"
 
+permissions:
+  contents: read
+
 jobs:
   check:
     name: Vérifier rgaa/content
