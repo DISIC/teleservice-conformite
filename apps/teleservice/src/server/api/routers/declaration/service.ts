@@ -6,7 +6,6 @@ import { appKindOptions, rgaaVersionOptions } from "~/payload/selectOptions";
 import {
 	type DeclarationRow,
 	getDefaultDeclarationName,
-	getPopulatedDeclaration,
 	type PopulatedDeclaration,
 	publicUserSelect,
 	toPublicUser,
@@ -422,6 +421,7 @@ export const depositDeclaration = async (
 	const result = await payload.update({
 		collection: "declarations",
 		id: declaration.id,
+		depth: 0,
 		data: {
 			status: "deposited",
 			depositedContent: JSON.stringify(
@@ -433,7 +433,11 @@ export const depositDeclaration = async (
 		},
 	});
 
-	return getPopulatedDeclaration(result);
+	return {
+		...result,
+		created_by: declaration.created_by,
+		entity: declaration.entity,
+	};
 };
 
 export const getPreviousDepositedRate = async (

@@ -7,6 +7,9 @@ import { upsertEntityToUser } from "~/lib/proconnectEntity";
 
 const pool = new Pool({
 	connectionString: process.env.POSTGRESQL_ADDON_URI,
+	max: Number(process.env.PG_AUTH_POOL_MAX) || 5,
+	idleTimeoutMillis: 30_000,
+	connectionTimeoutMillis: 5_000,
 });
 
 const genericOAuthPlugin = genericOAuth({

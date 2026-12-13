@@ -12,10 +12,7 @@ import { declarationGeneral } from "~/forms/declaration/declarationSchema";
 import { schemaDraft } from "~/forms/schema/schemaSchema";
 import type { Declaration } from "~/payload/payload-types";
 import { kindOptions } from "~/payload/selectOptions";
-import {
-	getPopulatedDeclaration,
-	type PopulatedDeclaration,
-} from "./payload-helper";
+import type { PopulatedDeclaration } from "./payload-helper";
 import {
 	boundedList,
 	longText,
@@ -155,10 +152,15 @@ export async function writeDeclaration(
 	const updated = await payload.update({
 		collection: "declarations",
 		id: declaration.id,
+		depth: 0,
 		data: status === declaration.status ? data : { ...data, status },
 	});
 
-	return getPopulatedDeclaration(updated);
+	return {
+		...updated,
+		created_by: declaration.created_by,
+		entity: declaration.entity,
+	};
 }
 
 /** Saves one Section: merge the patch under that Section's rules, then write. */

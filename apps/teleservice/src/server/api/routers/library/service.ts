@@ -119,6 +119,18 @@ function findLinked(
 	});
 }
 
+const PROPAGATION_CONCURRENCY = 5;
+
+async function runInChunks<T>(
+	items: readonly T[],
+	concurrency: number,
+	worker: (item: T) => Promise<void>,
+) {
+	for (let i = 0; i < items.length; i += concurrency) {
+		await Promise.all(items.slice(i, i + concurrency).map(worker));
+	}
+}
+
 /** Linked groups are read-only in the UI and writable only here — the single
  *  choke point that keeps copies in sync with their parent. */
 async function propagateToLinkedDeclarations<K extends LibrarySectionKind>(
@@ -130,8 +142,8 @@ async function propagateToLinkedDeclarations<K extends LibrarySectionKind>(
 ) {
 	const linked = await findLinked(payload, kind, parentId, userId);
 
-	for (const doc of linked.docs) {
-		const declaration = await getPopulatedDeclaration(doc);
+	await runInChunks(linked.docs, PROPAGATION_CONCURRENCY, async (doc) => {
+		const declaration = await getPopulatedDeclaration(doc, payload);
 		await writeDeclaration(
 			payload,
 			declaration,
@@ -142,7 +154,7 @@ async function propagateToLinkedDeclarations<K extends LibrarySectionKind>(
 				toVerify: false,
 			}),
 		);
-	}
+	});
 }
 
 /** Detaches library references owned by a revoked collaborator without altering
@@ -256,14 +268,14 @@ export async function deleteParent(
 
 	const linked = await findLinked(payload, kind, id);
 
-	for (const doc of linked.docs) {
-		const declaration = await getPopulatedDeclaration(doc);
+	await runInChunks(linked.docs, PROPAGATION_CONCURRENCY, async (doc) => {
+		const declaration = await getPopulatedDeclaration(doc, payload);
 		await writeDeclaration(
 			payload,
 			declaration,
 			groupData(kind, { ...declaration[kind], parent: null }),
 		);
-	}
+	});
 
 	await payload.delete({ collection: LIBRARY_COLLECTION[kind], id });
 	return { id };

@@ -54,7 +54,7 @@ export async function loadOwnedDeclaration(
 		});
 	}
 
-	return getPopulatedDeclaration(declaration);
+	return getPopulatedDeclaration(declaration, payload);
 }
 
 /** The mark lives on the caller's own access right, so co-declarants each get
