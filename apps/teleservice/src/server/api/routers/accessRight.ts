@@ -166,7 +166,7 @@ export const accessRightRouter = createTRPCRouter({
 		}),
 
 	validateInvite: userProtectedProcedure
-		.input(z.object({ token: z.string() }))
+		.input(z.object({ token: z.string().regex(/^[0-9a-f]{64}$/) }))
 		.mutation(async ({ input, ctx }) => {
 			const { token } = input;
 
@@ -202,7 +202,9 @@ export const accessRightRouter = createTRPCRouter({
 
 			if (
 				(invite.user && invite.user.id !== currentUser.id) ||
-				(!invite.user && invite.tmpUserEmail !== currentUser.email)
+				(!invite.user &&
+					invite.tmpUserEmail?.toLowerCase() !==
+						currentUser.email.toLowerCase())
 			)
 				throw new TRPCError({ code: "UNAUTHORIZED" });
 
