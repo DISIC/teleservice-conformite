@@ -56,15 +56,22 @@ async function extractAccessibilityRateWithAlbert(
 	const footerStart = htmlContent.indexOf("<footer");
 	let footerContent = "";
 	if (footerStart !== -1) {
-		const footerEnd = htmlContent.indexOf("</footer>", footerStart) + 9;
-		footerContent = htmlContent.substring(footerStart, footerEnd);
+		const footerClose = htmlContent.indexOf("</footer>", footerStart);
+		if (footerClose !== -1) {
+			footerContent = htmlContent
+				.substring(footerStart, footerClose + 9)
+				.substring(0, 5000);
+		}
 	}
 
 	const mainStart = htmlContent.indexOf("<main");
 	let mainContent = "";
 	if (mainStart !== -1) {
-		const mainEnd = htmlContent.indexOf("</main>", mainStart) + 7;
-		mainContent = htmlContent.substring(mainStart, mainEnd);
+		const mainClose = htmlContent.indexOf("</main>", mainStart);
+		mainContent =
+			mainClose !== -1
+				? htmlContent.substring(mainStart, mainClose + 7)
+				: htmlContent.substring(mainStart, mainStart + 20000);
 	} else {
 		mainContent = htmlContent.substring(0, 20000);
 	}
