@@ -57,22 +57,20 @@ export async function loadOwnedDeclaration(
 	return getPopulatedDeclaration(declaration);
 }
 
-export async function findDeclarationIdBySlug(
+export async function findDeclarationIdByHash(
 	payload: Payload,
-	slug: string,
-	{ acceptId = true }: { acceptId?: boolean } = {},
+	hash: string,
 ): Promise<number | null> {
 	const found = await payload.find({
 		collection: "declarations",
-		where: { slug: { equals: slug } },
+		where: { hash: { equals: hash } },
 		trash: true,
 		limit: 1,
 		depth: 0,
-		select: { slug: true },
+		select: { hash: true },
 	});
 	const id = found.docs[0]?.id;
-	if (id !== undefined) return Number(id);
-	return acceptId && /^\d+$/.test(slug) ? Number(slug) : null;
+	return id === undefined ? null : Number(id);
 }
 
 /** The mark lives on the caller's own access right, so co-declarants each get

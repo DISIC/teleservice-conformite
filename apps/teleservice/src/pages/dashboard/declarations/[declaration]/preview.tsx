@@ -21,6 +21,7 @@ import {
 	orNotFound,
 } from "~/components/layout/NotFoundPage";
 import { api } from "~/lib/api";
+import { declarationPagePath } from "~/domain/declaration/pagePath";
 import { guardDeclaration } from "~/lib/server-guards";
 import type { DepositedDeclaration } from "~/domain/declaration/deposited/snapshot";
 import { getDeclarationState } from "~/domain/declaration/state";
@@ -133,7 +134,7 @@ function DeclarationPreviewPage({
 										<>
 											La déclaration ne peut pas être déposée car elle est
 											incomplète.{" "}
-											<Link href={`/dashboard/declarations/${declaration.id}`}>
+											<Link href={declarationPagePath(declaration, "details")}>
 												Retournez à la déclaration
 											</Link>{" "}
 											pour compléter les sections manquantes.
@@ -150,7 +151,7 @@ function DeclarationPreviewPage({
 									priority="secondary"
 									size="large"
 									linkProps={{
-										href: `/dashboard/declarations/${declaration.id}`,
+										href: declarationPagePath(declaration, "details"),
 									}}
 								>
 									Revenir au formulaire
@@ -205,7 +206,9 @@ const useStyles = tss.withName({ DeclarationPreviewPage }).create({
 });
 
 export const getServerSideProps = (async (context) => {
-	const guarded = await guardDeclaration(context, { bySlug: true });
+	const guarded = await guardDeclaration(context, {
+		hash: context.params?.declaration ?? "",
+	});
 	if ("redirect" in guarded) return guarded;
 	if ("notFound" in guarded.props) return { props: guarded.props };
 
@@ -215,7 +218,7 @@ export const getServerSideProps = (async (context) => {
 	if (!entity || !created_by) {
 		return {
 			redirect: {
-				destination: `/dashboard/declarations/${declaration.id}`,
+				destination: declarationPagePath(declaration, "details"),
 				permanent: false,
 			},
 		};
@@ -228,7 +231,7 @@ export const getServerSideProps = (async (context) => {
 	) {
 		return {
 			redirect: {
-				destination: `/dashboard/declarations/${declaration.id}`,
+				destination: declarationPagePath(declaration, "details"),
 				permanent: false,
 			},
 		};
@@ -240,7 +243,8 @@ export const getServerSideProps = (async (context) => {
 		},
 	};
 }) satisfies GetServerSideProps<
-	{ declaration: RequiredPopulatedDeclaration } | NotFoundProps
+	{ declaration: RequiredPopulatedDeclaration } | NotFoundProps,
+	{ declaration: string }
 >;
 
 export default orNotFound(DeclarationPreviewPage);

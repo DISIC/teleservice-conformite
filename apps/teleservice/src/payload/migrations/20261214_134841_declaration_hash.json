@@ -1239,8 +1239,8 @@
           "primaryKey": false,
           "notNull": false
         },
-        "slug": {
-          "name": "slug",
+        "hash": {
+          "name": "hash",
           "type": "varchar",
           "primaryKey": false,
           "notNull": false
@@ -1494,11 +1494,11 @@
         }
       },
       "indexes": {
-        "declarations_slug_idx": {
-          "name": "declarations_slug_idx",
+        "declarations_hash_idx": {
+          "name": "declarations_hash_idx",
           "columns": [
             {
-              "expression": "slug",
+              "expression": "hash",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -2070,8 +2070,8 @@
           "primaryKey": false,
           "notNull": false
         },
-        "version_slug": {
-          "name": "version_slug",
+        "version_hash": {
+          "name": "version_hash",
           "type": "varchar",
           "primaryKey": false,
           "notNull": false
@@ -2352,11 +2352,11 @@
           "method": "btree",
           "with": {}
         },
-        "_declarations_v_version_version_slug_idx": {
-          "name": "_declarations_v_version_version_slug_idx",
+        "_declarations_v_version_version_hash_idx": {
+          "name": "_declarations_v_version_version_hash_idx",
           "columns": [
             {
-              "expression": "version_slug",
+              "expression": "version_hash",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -4496,6 +4496,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "6eaa1a8f-0039-4a65-8ac2-863f43c49be6",
+  "id": "c70d69d1-52cb-4211-b7c6-ed33c9743681",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

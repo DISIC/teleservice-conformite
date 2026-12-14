@@ -1,3 +1,4 @@
+import { declarationPagePath } from "~/domain/declaration/pagePath";
 import { STATE_PRESENTATION } from "~/domain/declaration/state";
 import {
 	checkRadio,
@@ -15,6 +16,7 @@ import { expect, test } from "./support/fixtures";
 
 test("Brouillon to Déposée through the sequential walkthrough", async ({
 	page,
+	payload,
 	uniqueName,
 	a11y,
 }) => {
@@ -91,7 +93,7 @@ test("Brouillon to Déposée through the sequential walkthrough", async ({
 	await depositFromPreview(page);
 	await a11y.check("deposit confirmation screen");
 
-	await page.goto(`/dashboard/declarations/${id}`);
+	await page.goto(declarationPagePath({ id }, "details"));
 	await a11y.check("details page after depositing");
 
 	// Déposée: standalone mode, no notice, public page live, list badge swapped.
@@ -101,8 +103,12 @@ test("Brouillon to Déposée through the sequential walkthrough", async ({
 	).toBeVisible();
 	await expect(stateNotice(page, "ready")).toHaveCount(0);
 
-	await page.goto(`/declarations/${id}/publish`);
-	await expect(page).toHaveURL(/\/declarations\/[0-9a-f]{16}\/publish$/);
+	const deposited = await payload.findByID({
+		collection: "declarations",
+		id,
+		select: { hash: true },
+	});
+	await page.goto(declarationPagePath(deposited, "publish"));
 	await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
 	await a11y.check("public page of a Déposée declaration");
 

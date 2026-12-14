@@ -1,5 +1,6 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import { tss } from "tss-react";
+import { declarationPagePath } from "~/domain/declaration/pagePath";
 import type { ConfirmationModalActions } from "~/components/modal/ConfirmationModal";
 import { api } from "~/lib/api";
 import { newTabLinkProps } from "~/lib/newTabLink";
@@ -68,7 +69,7 @@ export function useConfirmLibraryEdit({
 						{linked.map((declaration) => (
 							<li key={declaration.id}>
 								<a
-									href={`/dashboard/declarations/${declaration.id}`}
+									href={declarationPagePath(declaration, "details")}
 									{...newTabLinkProps(declaration.name)}
 									className={classes.link}
 								>

@@ -265,9 +265,16 @@ const useStyles = tss.withName({ DeclarationPage }).create({
 });
 
 export const getServerSideProps = (async (context) =>
-	guardDeclaration(context, {
-		includeLibrary: true,
-		trackVisit: true,
-	})) satisfies GetServerSideProps<DeclarationPageProps | NotFoundProps>;
+	guardDeclaration(
+		context,
+		{ id: context.params?.declaration ?? "" },
+		{
+			includeLibrary: true,
+			trackVisit: true,
+		},
+	)) satisfies GetServerSideProps<
+	DeclarationPageProps | NotFoundProps,
+	{ declaration: string }
+>;
 
 export default orNotFound(DeclarationPage);

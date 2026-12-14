@@ -8,6 +8,7 @@ import { createModal } from "@codegouvfr/react-dsfr/Modal";
 import { useRouter } from "next/router";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { tss } from "tss-react";
+import { declarationPagePath } from "~/domain/declaration/pagePath";
 import { PathPicker } from "~/components/declaration/creation/PathPicker";
 import { RequiredFieldsNotice } from "~/components/form/RequiredField";
 import { useAccessibleModal } from "~/hooks/useAccessibleModal";
@@ -163,7 +164,7 @@ export function CreateDeclarationModal({
 						onCreated={(declarationId) => {
 							// A modal left open keeps DSFR's focus trap and scroll lock on the next page.
 							modal.close();
-							push(`/dashboard/declarations/${declarationId}`);
+							push(declarationPagePath({ id: declarationId }, "details"));
 						}}
 					/>
 				</>

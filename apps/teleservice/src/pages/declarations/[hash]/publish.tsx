@@ -10,11 +10,7 @@ import {
 	orNotFound,
 } from "~/components/layout/NotFoundPage";
 import type { PageWithHeader } from "~/components/layout/pageHeader";
-import {
-	loadDeclarationForPage,
-	notFoundResponse,
-	slugRedirect,
-} from "~/lib/server-guards";
+import { loadDeclarationForPage, notFoundResponse } from "~/lib/server-guards";
 import {
 	parseDepositedDeclaration,
 	type DepositedDeclaration,
@@ -75,24 +71,24 @@ const useStyles = tss.withName("PublishPage").create({
 });
 
 export const getServerSideProps: GetServerSideProps<
-	PublishPageProps | NotFoundProps
+	PublishPageProps | NotFoundProps,
+	{ hash: string }
 > = async (context) => {
 	const redirect: Redirect = {
 		destination: "/",
 		permanent: false,
 	};
 
-	const { session, declaration } = await loadDeclarationForPage(context, {
-		trash: true,
-	});
+	const { session, declaration } = await loadDeclarationForPage(
+		context,
+		{ hash: context.params?.hash ?? "" },
+		{ trash: true },
+	);
 
 	if (!session) return { redirect };
 
 	if (declaration?.deletedAt)
 		return notFoundResponse(context, "deletedDeclaration", true);
-
-	const toSlug = declaration && slugRedirect(context, declaration, "publish");
-	if (toSlug) return toSlug;
 
 	const depositedContent = parseDepositedDeclaration(
 		declaration?.depositedContent,

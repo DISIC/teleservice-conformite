@@ -12,7 +12,13 @@ The main entity of the application: an accessibility declaration ("déclaration 
 
 A Declaration aggregates four pieces of content (its [[section]]s) plus identity fields (name, entity/administration, app_kind, url) and a lifecycle (see [[status]]).
 
-**See also:** [[section]], [[status]], ADR-0001.
+**See also:** [[section]], [[status]], [[declaration-hash]], ADR-0001.
+
+### Declaration hash
+
+The opaque public identifier of a [[declaration]]: 16 hex characters of a SHA-256 over its id and its name at creation (`hash` field). It addresses the preview (`/dashboard/declarations/<hash>/preview`) and the public page (`/declarations/<hash>/publish`); the details page stays addressed by the numeric id. Set once at creation and never recomputed, so a rename or a restored version never breaks a published link. A numeric id in its place is a 404.
+
+**Avoid:** "slug" — reserved for a [[section]]'s URL key. "Public id" — reads as an integer.
 
 ### Section
 
@@ -23,7 +29,7 @@ One of the four top-level content areas of a Declaration, surfaced as items in t
 - **Schéma et plans d'action** — multi-year accessibility plan (slug `schema`)
 - **Point de contact accessibilité** — contact method for accessibility issues (slug `contact`)
 
-Every Section's content lives on the `declarations` row itself: Infos as top-level fields, Audit/Schéma/Contact as group fields (ADR-0004). Contact and Schéma may additionally reference a [[library|Library]] parent. The URL of the details page encodes the active Section as `?section=<slug>` — see ADR-0001.
+Every Section's content lives on the `declarations` row itself: Infos as top-level fields, Audit/Schéma/Contact as group fields (ADR-0004). Contact and Schéma may additionally reference a [[library|Library]] parent. The URL of the details page encodes the active Section as `?section=<slug>` — see ADR-0001. "Slug" always means this Section key; a Declaration's own URL identifier is its [[declaration-hash]].
 
 **Avoid:** "block" — used colloquially in conversation but not in code. "Tab" — current code uses `Tabs` for Démarche/Membres at the parent level, which is unrelated to Section navigation.
 

@@ -1,9 +1,9 @@
 import type { CollectionConfig } from "payload";
 
 import {
-	assignDeclarationSlug,
-	keepDeclarationSlug,
-} from "../../server/api/utils/declaration-slug";
+	assignDeclarationHash,
+	keepDeclarationHash,
+} from "../../server/api/utils/declaration-hash";
 import { auditGroup } from "../fields/audit";
 import { contactGroup } from "../fields/contact";
 import { schemaGroup } from "../fields/schema";
@@ -23,8 +23,8 @@ export const Declarations: CollectionConfig = {
 		useAsTitle: "name",
 	},
 	hooks: {
-		beforeChange: [keepDeclarationSlug],
-		afterChange: [assignDeclarationSlug],
+		beforeChange: [keepDeclarationHash],
+		afterChange: [assignDeclarationHash],
 	},
 	labels: {
 		singular: {
@@ -41,9 +41,9 @@ export const Declarations: CollectionConfig = {
 			label: { fr: "Nom de la déclaration" },
 		},
 		{
-			name: "slug",
+			name: "hash",
 			type: "text",
-			label: { fr: "Identifiant public" },
+			label: { fr: "Empreinte publique" },
 			unique: true,
 			index: true,
 			access: { update: () => false },

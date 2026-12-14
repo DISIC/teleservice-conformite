@@ -43,9 +43,6 @@ const auditOutcomeOf = (
 	};
 };
 
-const publicUrl = (declaration: PopulatedDeclaration) =>
-	declarationPagePath(declaration, "publish");
-
 export type DeclarationAction = "copy" | "view" | "edit";
 
 const ALL_ACTIONS: DeclarationAction[] = ["copy", "view", "edit"];
@@ -166,7 +163,7 @@ function buildColumns(
 								title={copyTitle}
 								onClick={() =>
 									copyToClipboard(
-										`${process.env.NEXT_PUBLIC_FRONT_URL}${publicUrl(declaration)}`,
+										`${process.env.NEXT_PUBLIC_FRONT_URL}${declarationPagePath(declaration, "publish")}`,
 										() => options.onCopySuccess?.(declaration.name || ""),
 									)
 								}
@@ -179,7 +176,7 @@ function buildColumns(
 								size="small"
 								title={newTabTitle(viewLabel)}
 								linkProps={{
-									href: publicUrl(declaration),
+									href: declarationPagePath(declaration, "publish"),
 									...newTabLinkProps(viewLabel),
 								}}
 							/>
@@ -191,7 +188,7 @@ function buildColumns(
 								size="small"
 								title={`Modifier la déclaration ${declaration.name}`}
 								linkProps={{
-									href: `/dashboard/declarations/${declaration.id}`,
+									href: declarationPagePath(declaration, "details"),
 								}}
 							/>
 						)}

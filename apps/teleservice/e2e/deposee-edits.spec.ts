@@ -1,7 +1,7 @@
 import { declarationPagePath } from "~/domain/declaration/pagePath";
+import { sectionHref } from "~/domain/declaration/sections";
 import { CONTACT } from "./support/seed";
 import {
-	declarationPath,
 	depositFromPreview,
 	expectPreview,
 	stateNotice,
@@ -29,7 +29,7 @@ test("Déposée: an edit makes it Modifiée, revert restores it, redeposit clear
 	a11y,
 }) => {
 	const declaration = await seed.declaration("deposee");
-	await page.goto(declarationPath(declaration.id, "contact"));
+	await page.goto(sectionHref(declaration.id, "contact"));
 
 	// A clean Déposée row shows no notice and edits Section by Section.
 	await expect(stateNotice(page, "deposited-modified")).toHaveCount(0);
@@ -60,7 +60,7 @@ test("Déposée: an edit makes it Modifiée, revert restores it, redeposit clear
 	await expectPreview(page);
 	await depositFromPreview(page);
 
-	await page.goto(`/dashboard/declarations/${declaration.id}`);
+	await page.goto(declarationPagePath(declaration, "details"));
 	await expect(stateNotice(page, "deposited-modified")).toHaveCount(0);
 
 	await page.goto(declarationPagePath(declaration, "publish"));
