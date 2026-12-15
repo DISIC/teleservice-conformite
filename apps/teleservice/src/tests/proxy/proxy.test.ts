@@ -47,7 +47,7 @@ describe("proxy", () => {
 		for (const path of [
 			"/admin/collections",
 			"/api/trpc/x",
-			"/declarations/12/publish",
+			"/declarations/ab12cd34ef56ab78/publish",
 			"/accept-invite",
 		]) {
 			expect(run(path, signedIn).status).toBe(200);

@@ -20,7 +20,7 @@ export type ContentModel = {
 	terms: Terme[];
 };
 
-const GLOSSARY_LINK = /\]\(#([^)\s]+)\)/g;
+const GLOSSARY_LINK = /\]\(#([^)\s#(\]]+)\)/g;
 
 type Ctx = { problems: Problem[]; termes: Map<string, SourceTerme> };
 

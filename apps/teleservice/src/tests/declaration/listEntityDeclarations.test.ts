@@ -9,6 +9,7 @@ import {
 const ROW_KEYS = [
 	"id",
 	"name",
+	"slug",
 	"app_kind",
 	"depositedContent",
 	"deposited_at",

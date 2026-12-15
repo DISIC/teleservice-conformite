@@ -102,6 +102,7 @@ test("Brouillon to Déposée through the sequential walkthrough", async ({
 	await expect(stateNotice(page, "ready")).toHaveCount(0);
 
 	await page.goto(`/declarations/${id}/publish`);
+	await expect(page).toHaveURL(/\/declarations\/[0-9a-f]{16}\/publish$/);
 	await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
 	await a11y.check("public page of a Déposée declaration");
 

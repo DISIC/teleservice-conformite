@@ -10,7 +10,11 @@ import {
 	orNotFound,
 } from "~/components/layout/NotFoundPage";
 import type { PageWithHeader } from "~/components/layout/pageHeader";
-import { loadDeclarationForPage, notFoundResponse } from "~/lib/server-guards";
+import {
+	loadDeclarationForPage,
+	notFoundResponse,
+	slugRedirect,
+} from "~/lib/server-guards";
 import {
 	parseDepositedDeclaration,
 	type DepositedDeclaration,
@@ -86,6 +90,9 @@ export const getServerSideProps: GetServerSideProps<
 
 	if (declaration?.deletedAt)
 		return notFoundResponse(context, "deletedDeclaration", true);
+
+	const toSlug = declaration && slugRedirect(context, declaration, "publish");
+	if (toSlug) return toSlug;
 
 	const depositedContent = parseDepositedDeclaration(
 		declaration?.depositedContent,

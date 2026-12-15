@@ -31,7 +31,7 @@ export const DEFAULT_PUBLISH_OPTIONS: PublishOptions = {
 		"https://github.com/DISIC/teleservice-conformite/tree/main/rgaa/content",
 };
 
-const GLOSSARY_LINK = /\]\(#([^)\s]+)\)/g;
+const GLOSSARY_LINK = /\]\(#([^)\s#(\]]+)\)/g;
 
 // Published texts carry absolute links: a JSON consumer has no page to resolve "#slug" against.
 export function toPublished(

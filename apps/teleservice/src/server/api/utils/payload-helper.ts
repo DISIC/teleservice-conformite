@@ -61,6 +61,7 @@ export type DeclarationRow = Pick<
 	Declaration,
 	| "id"
 	| "name"
+	| "slug"
 	| "app_kind"
 	| "depositedContent"
 	| "deposited_at"
