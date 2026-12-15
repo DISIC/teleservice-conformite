@@ -29,6 +29,10 @@ const DECLARATION_MOBILIER_URL = new URL(
 	"../../docs/Declaration-d-accessibilite-Referentiel-mobilier-urbain-numerique.odt",
 	import.meta.url,
 ).pathname;
+const SCHEMA_URL = new URL(
+	"../../docs/Schema-pluriannuel-d-accessibilite.odt",
+	import.meta.url,
+).pathname;
 
 const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
 
@@ -99,8 +103,8 @@ const SECTIONS = {
 		downloads: [
 			{
 				label: "Schéma pluriannuel",
-				detail: "Format ODT - 61,88 Ko",
-				href: "#",
+				detail: "Format ODT - 4,23 Ko",
+				href: SCHEMA_URL,
 			},
 		],
 	},
