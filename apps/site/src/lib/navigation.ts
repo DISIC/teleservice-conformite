@@ -7,9 +7,6 @@ export type NavEntry<Link extends NavItem = NavLink> =
 	| Link
 	| { text: string; links: Link[] };
 
-const PLACEHOLDER_DESCRIPTION =
-	"Ici un texte décrivant le fait que le RGAA s’appuie désormais sur 3 référentiels  Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. ";
-
 export const METHODE_LINKS: NavLink[] = [
 	...getAllReferentiels().map(({ id, title, description }) => ({
 		text: title,
@@ -25,7 +22,6 @@ export const METHODE_LINKS: NavLink[] = [
 	{
 		text: "Environnement de test",
 		href: "/environnement",
-		description: PLACEHOLDER_DESCRIPTION,
 	},
 ];
 
@@ -45,8 +41,6 @@ export const RESSOURCES_LINKS: NavLink[] = [
 	{
 		text: "Kit d’audit",
 		href: "/kit",
-		description:
-			"La partie «Évaluation de la conformité à la norme» du RGAA contient les instructions pour mener à bien l’audit d’un site internet, intranet ou extranet (échantillonnage des pages, critères applicables, taux de conformité…). Voici en complément, des modèles de documents pour réaliser un audit.",
 	},
 	{
 		text: "Annexes",
@@ -55,8 +49,6 @@ export const RESSOURCES_LINKS: NavLink[] = [
 	{
 		text: "Note de révision du RGAA 4.12 vers le RGAA 5",
 		href: "/notes",
-		description:
-			"Cette édition comporte les apportés à la version 5 du Référentiel général d’amélioration de l’accessibilité (RGAA). Ils n’invalident pas les audits déjà réalisés.",
 	},
 ];
 
