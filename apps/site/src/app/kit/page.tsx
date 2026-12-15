@@ -10,9 +10,6 @@ export const metadata: Metadata = { title: "Kit d’audit" };
 
 const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
 
-const EVALUATION_URL =
-	"/obligations/#evaluation-de-la-conformite-a-la-norme-de-reference";
-
 // TODO: add download links
 const SECTIONS = {
 	grille: {
@@ -90,7 +87,6 @@ export default function TemplatesPage() {
 					{ label: "Ressources", linkProps: { href: "/ressources" } },
 				]}
 				title="Kit d’audit"
-				description={`La partie [« Évaluation de la conformité à la norme »](${EVALUATION_URL}) du RGAA contient les instructions pour mener à bien l’audit d’un site internet, intranet ou extranet (échantillonnage des pages, critères applicables, taux de conformité…).`}
 				pictogram="coding"
 				backgroundColor={fr.colors.decisions.background.alt.blueEcume.default}
 				ellipseColor={
@@ -127,7 +123,6 @@ export default function TemplatesPage() {
 										"Ara, l’outil d’audit RGAA de la DINUM, nouvelle fenêtre",
 								},
 								enlargeLink: true,
-								iconId: "ri-external-link-line",
 								horizontal: true,
 								titleAs: "h3",
 								background: true,
