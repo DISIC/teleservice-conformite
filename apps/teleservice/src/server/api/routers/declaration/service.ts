@@ -24,6 +24,7 @@ import { DUPLICATE_SITE_MESSAGE, siteKey } from "~/domain/declaration/siteUrl";
 import { validateDeclaration } from "~/domain/declaration/validate";
 import type { Declaration } from "~/payload/payload-types";
 import type { declarationGeneral } from "~/forms/declaration/declarationSchema";
+import { SHORT_TEXT_MAX } from "~/forms/rules";
 import { analyzeUrlWithAlbert } from "../albert";
 import {
 	fetchAraReport,
@@ -120,7 +121,7 @@ const createDeclarationFromImportedData = async (
 						: new Date().toISOString(),
 				contact: {
 					name: data.service.name
-						? `Contact - ${data.service.name}`
+						? `Contact - ${data.service.name}`.slice(0, SHORT_TEXT_MAX)
 						: "Contact de la déclaration",
 					email: data.contact.email || undefined,
 					url: data.contact.url || undefined,
@@ -128,7 +129,7 @@ const createDeclarationFromImportedData = async (
 				},
 				schema: {
 					name: data.service.name
-						? `Schéma - ${data.service.name}`
+						? `Schéma - ${data.service.name}`.slice(0, SHORT_TEXT_MAX)
 						: "Schéma pluriannuel",
 					url: data.schema.currentYearSchemaUrl ?? undefined,
 					actionPlanUrls: [],
@@ -196,7 +197,8 @@ export const listOwnedDeclarations = async (
 		},
 	});
 	return {
-		docs: result.docs.map((doc) => ({
+		// With joins off the join field comes back undefined, which getServerSideProps cannot serialize.
+		docs: result.docs.map(({ accessRights: _accessRights, ...doc }) => ({
 			...(doc as PopulatedDeclaration),
 			created_by: toPublicUser(doc.created_by),
 		})),

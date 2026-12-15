@@ -10,9 +10,13 @@ import { submitFormOptions } from "~/forms/formOptions";
 import {
 	invalidDateIssue,
 	LIST_FORMAT_MESSAGE,
+	LIST_ITEM_TOO_LONG_MESSAGE,
+	LIST_MAX,
+	LIST_TOO_LONG_MESSAGE,
 	longText,
 	notFutureDateIssue,
 	parseBulletList,
+	SHORT_TEXT_MAX,
 	shortText,
 	toBulletList,
 } from "~/forms/rules";
@@ -152,6 +156,11 @@ const bulletList = (requiredMessage?: string) =>
 			ctx.addIssue({ code: "custom", message: LIST_FORMAT_MESSAGE });
 		else if (requiredMessage && items.length === 0)
 			ctx.addIssue({ code: "custom", message: requiredMessage });
+		// Same bounds as the server's audit patch, so an oversized list fails on its field.
+		else if (items.length > LIST_MAX)
+			ctx.addIssue({ code: "custom", message: LIST_TOO_LONG_MESSAGE });
+		else if (items.some((item) => item.length > SHORT_TEXT_MAX))
+			ctx.addIssue({ code: "custom", message: LIST_ITEM_TOO_LONG_MESSAGE });
 	});
 
 // Shapes list fields in form order, so errors read top to bottom.

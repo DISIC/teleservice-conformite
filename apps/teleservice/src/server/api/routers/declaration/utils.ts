@@ -1,6 +1,13 @@
 import { TRPCError } from "@trpc/server";
 import type { Payload } from "payload";
 import z from "zod";
+import {
+	EMAIL_MAX,
+	LIST_MAX,
+	LONG_TEXT_MAX,
+	SHORT_TEXT_MAX,
+	URL_MAX,
+} from "~/forms/rules";
 import { testEnvironmentOptions, toolOptions } from "~/payload/selectOptions";
 import type { AlbertResponse } from "../albert";
 
@@ -71,55 +78,118 @@ export type ImportedDeclarationData = z.infer<
 	typeof importedDeclarationDataSchema
 >;
 
-/** Maps a raw ARA report (GET /api/reports/:id) into the normalized shape. */
-export const normalizeAraReport = (araJson: any): ImportedDeclarationData => ({
+// ARA and Albert payloads are untyped: a non-string value is passed through as-is.
+const clip = (max: number, value: string | null) =>
+	typeof value === "string" ? value.slice(0, max) : value;
+
+// A cut URL or email would point elsewhere: an over-long one is dropped instead.
+const dropOverLong = (max: number, value: string | null) =>
+	typeof value === "string" && value.length > max ? null : value;
+
+const clipList = (items: string[]) =>
+	items
+		.slice(0, LIST_MAX)
+		.map((item) =>
+			typeof item === "string" ? item.slice(0, SHORT_TEXT_MAX) : item,
+		);
+
+/** Pages are joined as one bullet line each: keep whole lines while the text fits. */
+const fitPages = (pages: string[]) => {
+	const kept: string[] = [];
+	let length = 0;
+	for (const page of pages) {
+		length += (kept.length > 0 ? 1 : 0) + `- ${page}`.length;
+		if (length > LONG_TEXT_MAX) break;
+		kept.push(page);
+	}
+	return kept;
+};
+
+/** Imported data is cut to the section save bounds, or an over-long field
+ *  would block every later save of its section; imports are flagged À vérifier. */
+export const fitToSaveBounds = (
+	data: ImportedDeclarationData,
+): ImportedDeclarationData => ({
+	...data,
 	service: {
-		name: araJson.procedureName ?? null,
-		type: null,
-		url: araJson.procedureUrl ?? null,
+		...data.service,
+		name: clip(SHORT_TEXT_MAX, data.service.name),
+		url: dropOverLong(URL_MAX, data.service.url),
 	},
-	taux:
-		araJson.accessibilityRate != null ? `${araJson.accessibilityRate}%` : null,
-	rgaaVersion: "rgaa_4",
-	auditRealizedBy: araJson.context?.auditorOrganisation ?? null,
-	publishedAt: araJson.publishDate ?? null,
-	responsibleEntity: araJson.procedureInitiator ?? null,
-	compliantElements: (araJson.pageDistributions ?? []).map(
-		(page: any) => page?.name,
-	),
-	technologies: araJson.context?.technologies ?? [],
-	testEnvironments: canonicalizeOptionValues(
-		(araJson.context?.environments ?? []).map(
-			(env: any) => env?.assistiveTechnology,
-		),
-		testEnvironmentOptions,
-	),
-	usedTools: canonicalizeOptionValues(
-		araJson.context?.tools ?? [],
-		toolOptions,
-	),
-	nonCompliantElements: araJson.notCompliantContent ?? null,
-	disproportionnedCharge: araJson.derogatedContent ?? null,
-	optionalElements: araJson.notInScopeContent ?? null,
+	auditRealizedBy: clip(SHORT_TEXT_MAX, data.auditRealizedBy),
+	responsibleEntity: clip(SHORT_TEXT_MAX, data.responsibleEntity),
+	compliantElements: fitPages(data.compliantElements),
+	technologies: clipList(data.technologies),
+	testEnvironments: clipList(data.testEnvironments),
+	usedTools: clipList(data.usedTools),
+	nonCompliantElements: clip(LONG_TEXT_MAX, data.nonCompliantElements),
+	disproportionnedCharge: clip(LONG_TEXT_MAX, data.disproportionnedCharge),
+	optionalElements: clip(LONG_TEXT_MAX, data.optionalElements),
 	contact: {
-		email: araJson.contactEmail ?? null,
-		url: araJson.contactFormUrl ?? null,
+		email: dropOverLong(EMAIL_MAX, data.contact.email),
+		url: dropOverLong(URL_MAX, data.contact.url),
 	},
-	schema: { currentYearSchemaUrl: araJson.context?.schemaUrl ?? null },
+	schema: {
+		currentYearSchemaUrl: dropOverLong(
+			URL_MAX,
+			data.schema.currentYearSchemaUrl,
+		),
+	},
 });
+
+/** Maps a raw ARA report (GET /api/reports/:id) into the normalized shape. */
+export const normalizeAraReport = (araJson: any): ImportedDeclarationData =>
+	fitToSaveBounds({
+		service: {
+			name: araJson.procedureName ?? null,
+			type: null,
+			url: araJson.procedureUrl ?? null,
+		},
+		taux:
+			araJson.accessibilityRate != null
+				? `${araJson.accessibilityRate}%`
+				: null,
+		rgaaVersion: "rgaa_4",
+		auditRealizedBy: araJson.context?.auditorOrganisation ?? null,
+		publishedAt: araJson.publishDate ?? null,
+		responsibleEntity: araJson.procedureInitiator ?? null,
+		compliantElements: (araJson.pageDistributions ?? []).map(
+			(page: any) => page?.name,
+		),
+		technologies: araJson.context?.technologies ?? [],
+		testEnvironments: canonicalizeOptionValues(
+			(araJson.context?.environments ?? []).map(
+				(env: any) => env?.assistiveTechnology,
+			),
+			testEnvironmentOptions,
+		),
+		usedTools: canonicalizeOptionValues(
+			araJson.context?.tools ?? [],
+			toolOptions,
+		),
+		nonCompliantElements: araJson.notCompliantContent ?? null,
+		disproportionnedCharge: araJson.derogatedContent ?? null,
+		optionalElements: araJson.notInScopeContent ?? null,
+		contact: {
+			email: araJson.contactEmail ?? null,
+			url: araJson.contactFormUrl ?? null,
+		},
+		schema: { currentYearSchemaUrl: araJson.context?.schemaUrl ?? null },
+	});
 
 /** Maps an Albert response into the normalized shape (tool labels canonicalized). */
 export const normalizeAlbertResponse = (
 	albert: AlbertResponse,
-): ImportedDeclarationData => ({
-	...albert,
-	rgaaVersion: albert.rgaaVersion ?? "rgaa_4",
-	testEnvironments: canonicalizeOptionValues(
-		albert.testEnvironments,
-		testEnvironmentOptions,
-	),
-	usedTools: canonicalizeOptionValues(albert.usedTools, toolOptions),
-});
+): ImportedDeclarationData =>
+	fitToSaveBounds({
+		...albert,
+		rgaaVersion: albert.rgaaVersion ?? "rgaa_4",
+		testEnvironments: canonicalizeOptionValues(
+			albert.testEnvironments,
+			testEnvironmentOptions,
+		),
+		usedTools: canonicalizeOptionValues(albert.usedTools, toolOptions),
+	});
 
 /** Reads the active user's entity (linked at signup), or null when unset. */
 export const getUserEntity = async (payload: Payload, userId: number) => {

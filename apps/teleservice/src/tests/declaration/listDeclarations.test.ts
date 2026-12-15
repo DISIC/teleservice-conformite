@@ -53,6 +53,16 @@ describe("listOwnedDeclarations", () => {
 		});
 	});
 
+	it("leaves the access-rights join out of the rows", async () => {
+		const { payload } = fakePayload({
+			declarations: [owned(1, "2026-01-01T00:00:00.000Z")],
+		});
+
+		const result = await listOwnedDeclarations(payload, CALLER);
+
+		expect(result.docs[0]).not.toHaveProperty("accessRights");
+	});
+
 	it("exposes only the author's name and email", async () => {
 		const author = {
 			id: CALLER,

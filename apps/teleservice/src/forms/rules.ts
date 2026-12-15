@@ -20,6 +20,19 @@ export const LIST_MAX = 50;
 const tooLong = (max: number) =>
 	`${max.toLocaleString("fr-FR")} caractères maximum`;
 
+export const LIST_TOO_LONG_MESSAGE = `${LIST_MAX} éléments maximum`;
+export const LIST_ITEM_TOO_LONG_MESSAGE = `${tooLong(SHORT_TEXT_MAX)} par élément`;
+
+const LENGTH_BOUND_MESSAGES = new Set([
+	...[SHORT_TEXT_MAX, URL_MAX, EMAIL_MAX, LONG_TEXT_MAX].map(tooLong),
+	LIST_TOO_LONG_MESSAGE,
+	LIST_ITEM_TOO_LONG_MESSAGE,
+]);
+
+/** A length bound the server enforces on every save of the field's Section. */
+export const isLengthBoundMessage = (message: string) =>
+	LENGTH_BOUND_MESSAGES.has(message);
+
 export const shortText = () =>
 	z.string().max(SHORT_TEXT_MAX, tooLong(SHORT_TEXT_MAX));
 export const urlText = () => z.string().max(URL_MAX, tooLong(URL_MAX));
@@ -32,7 +45,7 @@ export const boundedList = <T extends z.ZodType>(item: T) =>
 	z
 		.custom<z.input<T>[]>(
 			(value) => Array.isArray(value) && value.length <= LIST_MAX,
-			`${LIST_MAX} éléments maximum`,
+			LIST_TOO_LONG_MESSAGE,
 		)
 		.pipe(z.array(item));
 
