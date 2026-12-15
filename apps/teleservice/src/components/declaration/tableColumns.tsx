@@ -8,6 +8,7 @@ import { tss } from "tss-react";
 import { ObsolescenceLine } from "~/components/declaration/ObsolescenceLine";
 import { StatusBadge } from "~/components/declaration/StatusBadge";
 import { EmptyValue } from "~/components/ui/EmptyValue";
+import type { tableFeaturesConfig } from "~/components/ui/Table";
 import {
 	type AuditOutcome,
 	formatRate,
@@ -25,7 +26,10 @@ import { appKindOptions } from "~/payload/selectOptions";
 import type { DeclarationRow } from "~/server/api/utils/payload-helper";
 import { newTabLinkProps, newTabTitle } from "~/lib/newTabLink";
 
-const columnHelper = createColumnHelper<DeclarationRow>();
+const columnHelper = createColumnHelper<
+	typeof tableFeaturesConfig,
+	DeclarationRow
+>();
 
 // A deposited Declaration shows the outcome it was deposited with, not its pending edits.
 const auditOutcomeOf = (declaration: DeclarationRow): AuditOutcome | null => {
