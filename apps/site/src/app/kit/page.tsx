@@ -8,6 +8,11 @@ import { StartDsfrOnHydration } from "~/dsfr-bootstrap";
 
 export const metadata: Metadata = { title: "Kit d’audit" };
 
+const GRILLE_URL = new URL(
+	"../../docs/rgaa5.modele-de-grille-d-audit.ods",
+	import.meta.url,
+).pathname;
+
 const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
 
 // TODO: add download links
@@ -17,19 +22,9 @@ const SECTIONS = {
 		label: "Grille d’audit",
 		downloads: [
 			{
-				label: "Grille d’audit - Référentiel web",
-				detail: "Format ODS - 61,88 Ko",
-				href: "#",
-			},
-			{
-				label: "Grille d’audit - Référentiel application mobile",
-				detail: "Format ODS - 61,88 Ko",
-				href: "#",
-			},
-			{
-				label: "Grille d’audit - Référentiel bureautique",
-				detail: "Format ODS - 61,88 Ko",
-				href: "#",
+				label: "Grille d’audit",
+				detail: "Format ODS - 261,58 Ko",
+				href: GRILLE_URL,
 			},
 		],
 	},
