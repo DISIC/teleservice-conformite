@@ -56,6 +56,9 @@ export default buildConfig({
 	db: postgresAdapter({
 		pool: {
 			connectionString: process.env.POSTGRESQL_ADDON_URI || "",
+			max: Number(process.env.PG_POOL_MAX) || 10,
+			idleTimeoutMillis: 30_000,
+			connectionTimeoutMillis: 5_000,
 		},
 		migrationDir: path.resolve(dirname, "migrations"),
 	}),

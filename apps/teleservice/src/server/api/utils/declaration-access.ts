@@ -6,7 +6,7 @@ import {
 } from "./payload-helper";
 
 /** The single ownership rule: a declaration is reachable only through an
- *  approved access right of the caller. Every procedure and page goes through here. */
+ *  approved access right of the caller. Every procedure and page reading its content goes through here. */
 export async function loadOwnedDeclaration(
 	payload: Payload,
 	userId: number,
@@ -54,7 +54,7 @@ export async function loadOwnedDeclaration(
 		});
 	}
 
-	return getPopulatedDeclaration(declaration);
+	return getPopulatedDeclaration(declaration, payload);
 }
 
 export async function findDeclarationIdBySlug(

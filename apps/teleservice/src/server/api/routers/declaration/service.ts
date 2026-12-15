@@ -1,10 +1,11 @@
+import type { AuditOutcome } from "~/domain/declaration/conformity";
 import { TRPCError } from "@trpc/server";
 import type { Payload } from "payload";
 import type z from "zod";
 import { appKindOptions, rgaaVersionOptions } from "~/payload/selectOptions";
 import {
+	type DeclarationRow,
 	getDefaultDeclarationName,
-	getPopulatedDeclaration,
 	type PopulatedDeclaration,
 	publicUserSelect,
 	toPublicUser,
@@ -15,6 +16,7 @@ import {
 } from "~/server/api/utils/section-write";
 import {
 	extractDeclarationContentToDeposit,
+	depositedAuditOutcome,
 	parseDepositedDeclaration,
 } from "~/domain/declaration/deposited/snapshot";
 import { requiresRgaa5 } from "~/domain/declaration/rgaaVersion";
@@ -22,6 +24,7 @@ import { DUPLICATE_SITE_MESSAGE, siteKey } from "~/domain/declaration/siteUrl";
 import { validateDeclaration } from "~/domain/declaration/validate";
 import type { Declaration } from "~/payload/payload-types";
 import type { declarationGeneral } from "~/forms/declaration/declarationSchema";
+import { SHORT_TEXT_MAX } from "~/forms/rules";
 import { analyzeUrlWithAlbert } from "../albert";
 import {
 	fetchAraReport,
@@ -118,7 +121,7 @@ const createDeclarationFromImportedData = async (
 						: new Date().toISOString(),
 				contact: {
 					name: data.service.name
-						? `Contact - ${data.service.name}`
+						? `Contact - ${data.service.name}`.slice(0, SHORT_TEXT_MAX)
 						: "Contact de la déclaration",
 					email: data.contact.email || undefined,
 					url: data.contact.url || undefined,
@@ -126,7 +129,7 @@ const createDeclarationFromImportedData = async (
 				},
 				schema: {
 					name: data.service.name
-						? `Schéma - ${data.service.name}`
+						? `Schéma - ${data.service.name}`.slice(0, SHORT_TEXT_MAX)
 						: "Schéma pluriannuel",
 					url: data.schema.currentYearSchemaUrl ?? undefined,
 					actionPlanUrls: [],
@@ -178,8 +181,13 @@ export const listOwnedDeclarations = async (
 ): Promise<DeclarationsPage> => {
 	const result = await payload.find({
 		collection: "declarations",
-		depth: 3,
-		populate: { users: publicUserSelect },
+		depth: 1,
+		joins: false,
+		populate: {
+			users: publicUserSelect,
+			contacts: { name: true },
+			schemas: { name: true },
+		},
 		page,
 		limit: DECLARATIONS_PER_PAGE,
 		sort: "-createdAt",
@@ -189,7 +197,8 @@ export const listOwnedDeclarations = async (
 		},
 	});
 	return {
-		docs: result.docs.map((doc) => ({
+		// With joins off the join field comes back undefined, which getServerSideProps cannot serialize.
+		docs: result.docs.map(({ accessRights: _accessRights, ...doc }) => ({
 			...(doc as PopulatedDeclaration),
 			created_by: toPublicUser(doc.created_by),
 		})),
@@ -198,6 +207,62 @@ export const listOwnedDeclarations = async (
 		totalDocs: result.totalDocs,
 		limit: DECLARATIONS_PER_PAGE,
 	};
+};
+
+// A row only needs to know a deposit exists: the snapshot stays on the server.
+const DEPOSITED = "deposited";
+
+const depositedOutcomeOf = (
+	content: string | null | undefined,
+): AuditOutcome | null => {
+	const deposited = parseDepositedDeclaration(content);
+	return deposited ? depositedAuditOutcome(deposited.audit) : null;
+};
+
+/** Every declaration of the entity, reduced to its list row: colleagues without an access right see no content. */
+export const listEntityDeclarationRows = async (
+	payload: Payload,
+	entityId: number,
+): Promise<DeclarationRow[]> => {
+	const result = await payload.find({
+		collection: "declarations",
+		depth: 0,
+		where: { entity: { equals: entityId } },
+		limit: 1000,
+		select: {
+			name: true,
+			slug: true,
+			app_kind: true,
+			depositedContent: true,
+			deposited_at: true,
+			link_verified_at: true,
+			audit: {
+				isRealised: true,
+				rate: true,
+				rgaa_version: true,
+				hasBlockingElements: true,
+			},
+		},
+	});
+
+	return result.docs.map((doc) => ({
+		id: doc.id,
+		name: doc.name ?? null,
+		slug: doc.slug ?? null,
+		app_kind: doc.app_kind ?? null,
+		depositedContent: doc.depositedContent ? DEPOSITED : null,
+		auditOutcome: depositedOutcomeOf(doc.depositedContent),
+		deposited_at: doc.deposited_at ?? null,
+		link_verified_at: doc.link_verified_at ?? null,
+		audit: doc.audit
+			? {
+					isRealised: doc.audit.isRealised ?? null,
+					rate: doc.audit.rate ?? null,
+					rgaa_version: doc.audit.rgaa_version ?? null,
+					hasBlockingElements: doc.audit.hasBlockingElements ?? null,
+				}
+			: null,
+	}));
 };
 
 /** Fetches and normalizes an ARA report (fetch-only; no declaration created). */
@@ -360,6 +425,7 @@ export const depositDeclaration = async (
 	const result = await payload.update({
 		collection: "declarations",
 		id: declaration.id,
+		depth: 0,
 		data: {
 			status: "deposited",
 			depositedContent: JSON.stringify(
@@ -371,7 +437,11 @@ export const depositDeclaration = async (
 		},
 	});
 
-	return getPopulatedDeclaration(result);
+	return {
+		...result,
+		created_by: declaration.created_by,
+		entity: declaration.entity,
+	};
 };
 
 export const getPreviousDepositedRate = async (

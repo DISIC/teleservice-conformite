@@ -1,6 +1,12 @@
 import z from "zod";
 import { changeFormOptions } from "~/forms/formOptions";
-import { optionalUrlIssue, requiredIssue } from "~/forms/rules";
+import {
+	emailText,
+	optionalUrlIssue,
+	requiredIssue,
+	shortText,
+	urlText,
+} from "~/forms/rules";
 import type { Contact } from "~/payload/payload-types";
 import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
 
@@ -8,9 +14,9 @@ import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
  *  which fields exist. Strict rules layer on top (`contact`); the autosave
  *  draft (`contactDraft`) loosens them. */
 const contactFields = z.object({
-	name: z.string(),
-	url: z.string(),
-	email: z.string(),
+	name: shortText(),
+	url: urlText(),
+	email: emailText(),
 });
 
 export const contact = contactFields.superRefine((data, ctx) => {

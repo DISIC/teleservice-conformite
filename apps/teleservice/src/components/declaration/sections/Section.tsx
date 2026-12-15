@@ -149,7 +149,12 @@ export function Section({
 		values,
 		save,
 	});
-	useRevealSectionErrors(form, depositAttempted, editing.bodyMode);
+	useRevealSectionErrors(
+		form,
+		depositAttempted,
+		editing.bodyMode,
+		definition.schema,
+	);
 
 	// A `?field=` naming the source radio means the deposit gate routed here. The
 	// page strips the param once it has focused the field, so latch the reveal.

@@ -329,6 +329,9 @@ importers:
       tss-react:
         specifier: ^4.9.21
         version: 4.9.21(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1))(@emotion/server@11.11.0)(@mui/material@7.3.11(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
+      undici:
+        specifier: 7.30.1
+        version: 7.30.1
       zod:
         specifier: ^4.6.7
         version: 4.6.7

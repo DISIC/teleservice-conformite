@@ -1,3 +1,4 @@
+import type { AuditOutcome } from "~/domain/declaration/conformity";
 import { getPayload, type Payload } from "payload";
 import payloadConfig from "~/payload/payload.config";
 import type {
@@ -55,6 +56,25 @@ export type PopulatedDeclaration = Omit<
 	entity: Entity | null;
 };
 
+/** The fields the declaration list renders, and nothing else. */
+export type DeclarationRow = Pick<
+	Declaration,
+	| "id"
+	| "name"
+	| "slug"
+	| "app_kind"
+	| "depositedContent"
+	| "deposited_at"
+	| "link_verified_at"
+> & {
+	audit?: Pick<
+		NonNullable<Declaration["audit"]>,
+		"isRealised" | "rate" | "rgaa_version" | "hasBlockingElements"
+	> | null;
+	/** Set when `depositedContent` is withheld from the browser. */
+	auditOutcome?: AuditOutcome | null;
+};
+
 /** The only user fields that may reach the browser. */
 export type PublicUser = Pick<User, "id" | "name" | "email">;
 
@@ -69,10 +89,11 @@ export const toPublicUser = (
 
 export async function fetchPublicUser(
 	user: number | PublicUser,
+	existingPayload?: Payload,
 ): Promise<PublicUser | null> {
 	if (typeof user !== "number") return toPublicUser(user);
 
-	const payload = await getPayload({ config: payloadConfig });
+	const payload = existingPayload ?? (await getPayload({ config: payloadConfig }));
 
 	return toPublicUser(
 		await payload.findByID({
@@ -89,13 +110,16 @@ export async function fetchOrReturnRealValue<
 >(
 	item: number | Config["collections"][T],
 	collection: T,
+	existingPayload?: Payload,
 ): Promise<Config["collections"][T]> {
 	if (typeof item === "number") {
-		const payload = await getPayload({ config: payloadConfig });
+		const payload =
+			existingPayload ?? (await getPayload({ config: payloadConfig }));
 
 		return (await payload.findByID({
 			collection,
 			id: item,
+			depth: 0,
 		})) as Config["collections"][T];
 	}
 
@@ -104,14 +128,16 @@ export async function fetchOrReturnRealValue<
 
 export async function getPopulatedDeclaration(
 	declaration: Declaration,
+	existingPayload?: Payload,
 ): Promise<PopulatedDeclaration> {
 	const { created_by, entity } = declaration;
 
-	const sanitizedEntity = entity
-		? await fetchOrReturnRealValue(entity, "entities")
-		: null;
-
-	const sanitizedUser = created_by ? await fetchPublicUser(created_by) : null;
+	const [sanitizedEntity, sanitizedUser] = await Promise.all([
+		entity
+			? fetchOrReturnRealValue(entity, "entities", existingPayload)
+			: null,
+		created_by ? fetchPublicUser(created_by, existingPayload) : null,
+	]);
 
 	return {
 		...declaration,

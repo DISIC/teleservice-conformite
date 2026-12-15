@@ -24,18 +24,33 @@ export const createTRPCContext = async (_opts: CreateNextContextOptions) => {
 	};
 };
 
+const MAX_REPORTED_ISSUES = 20;
+
+/** A rejected input reports a bounded issue list: its size must not grow with the request. */
+export function formatError<TShape extends { message: string; data: object }>({
+	shape,
+	error,
+}: {
+	shape: TShape;
+	error: { cause?: unknown };
+}) {
+	if (!(error.cause instanceof ZodError))
+		return { ...shape, data: { ...shape.data, zodError: null } };
+	return {
+		...shape,
+		message: "Données invalides",
+		data: {
+			...shape.data,
+			zodError: error.cause.issues
+				.slice(0, MAX_REPORTED_ISSUES)
+				.map(({ path, message }) => ({ path, message })),
+		},
+	};
+}
+
 const t = initTRPC.context<typeof createTRPCContext>().create({
 	transformer: superjson,
-	errorFormatter({ shape, error }) {
-		return {
-			...shape,
-			data: {
-				...shape.data,
-				zodError:
-					error.cause instanceof ZodError ? error.cause.flatten() : null,
-			},
-		};
-	},
+	errorFormatter: formatError,
 });
 
 const isAuthedAsUser = t.middleware(async ({ next, ctx }) => {
