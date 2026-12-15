@@ -13,6 +13,8 @@ const SECTION_SNAPSHOT: Record<
 	"audit-general": (s) => [
 		s.audit.isRealised,
 		s.audit.rgaa_version,
+		s.audit.date,
+		s.audit.isInternal,
 		s.audit.realised_by,
 		s.audit.rate,
 	],

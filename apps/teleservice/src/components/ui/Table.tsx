@@ -5,29 +5,36 @@ import {
 } from "@codegouvfr/react-dsfr/Table";
 import {
 	type ColumnDef,
+	createPaginatedRowModel,
 	flexRender,
-	getCoreRowModel,
-	getPaginationRowModel,
+	metaHelper,
 	type RowData,
+	rowPaginationFeature,
 	type TableOptions,
-	useReactTable,
+	tableFeatures,
+	useTable,
 } from "@tanstack/react-table";
 import Link from "next/link";
 import { type CSSProperties, type ReactNode, useState } from "react";
 import { tss } from "tss-react";
 import { Pagination } from "./Pagination";
 
-declare module "@tanstack/react-table" {
-	interface ColumnMeta<TData extends RowData, TValue> {
+export const tableFeaturesConfig = tableFeatures({
+	rowPaginationFeature,
+	paginatedRowModel: createPaginatedRowModel(),
+	columnMeta: metaHelper<{
 		styles?: CSSProperties;
 		rowLink?: boolean;
 		fitContent?: boolean;
-	}
-}
+	}>(),
+});
 
-type Props<TData> = {
-	columns: ColumnDef<TData, any>[];
-	data: TData[];
+type Features = typeof tableFeaturesConfig;
+
+type Props<TData extends RowData> = {
+	columns: ColumnDef<Features, TData, any>[];
+	// Row type comes from the columns; data may carry extra fields.
+	data: NoInfer<TData>[];
 	/** Names the table for screen readers; hidden visually unless `noCaption` is false. */
 	caption: ReactNode;
 	noCaption?: boolean;
@@ -47,11 +54,11 @@ type Props<TData> = {
 	hideHeaders?: boolean;
 	getRowHref?: (row: TData) => string | undefined;
 	tableOptions?: Partial<
-		Omit<TableOptions<TData>, "data" | "columns" | "getCoreRowModel">
+		Omit<TableOptions<Features, TData>, "features" | "data" | "columns">
 	>;
 };
 
-export const Table = <TData,>(props: Props<TData>) => {
+export const Table = <TData extends RowData>(props: Props<TData>) => {
 	const {
 		columns,
 		data,
@@ -76,27 +83,23 @@ export const Table = <TData,>(props: Props<TData>) => {
 
 	const [pageIndex, setPageIndex] = useState(0);
 
-	const table = useReactTable({
+	const table = useTable({
+		features: tableFeaturesConfig,
 		data,
 		columns,
-		getCoreRowModel: getCoreRowModel(),
 		...tableOptions,
-		...(enablePagination
-			? {
-					getPaginationRowModel: getPaginationRowModel(),
-					state: {
-						...tableOptions?.state,
-						pagination: { pageIndex, pageSize: numberPerPage },
-					},
-					onPaginationChange: (updater) => {
-						const next =
-							typeof updater === "function"
-								? updater({ pageIndex, pageSize: numberPerPage })
-								: updater;
-						setPageIndex(next.pageIndex);
-					},
-				}
-			: {}),
+		manualPagination: !enablePagination,
+		state: {
+			...tableOptions?.state,
+			pagination: { pageIndex, pageSize: numberPerPage },
+		},
+		onPaginationChange: (updater) => {
+			const next =
+				typeof updater === "function"
+					? updater({ pageIndex, pageSize: numberPerPage })
+					: updater;
+			setPageIndex(next.pageIndex);
+		},
 	});
 
 	const pageCount = pagination
@@ -127,7 +130,7 @@ export const Table = <TData,>(props: Props<TData>) => {
 
 	const rows: ReactNode[][] = table.getRowModel().rows.map((row) => {
 		const href = getRowHref?.(row.original);
-		return row.getVisibleCells().map((cell) => {
+		return row.getAllCells().map((cell) => {
 			const cellNode = flexRender(
 				cell.column.columnDef.cell,
 				cell.getContext(),

@@ -6,6 +6,8 @@ import {
 	optionalUrlIssue,
 	requiredIssue,
 	requiredUrlIssue,
+	shortText,
+	urlText,
 } from "~/forms/rules";
 import { appKindOptions, mobilePlatformOptions } from "~/payload/selectOptions";
 import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
@@ -13,14 +15,14 @@ import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
 // Loose leaves shared by the strict form schema and the lenient autosave input;
 // each layers its own rules on top.
 const generalFields = z.object({
-	organisation: z.string().meta({ kind: "select" }),
+	organisation: shortText().meta({ kind: "select" }),
 	kind: z.enum(appKindOptions.map((option) => option.value)).optional(),
 	mobilePlatform: z
 		.enum(mobilePlatformOptions.map((option) => option.value))
 		.optional(),
-	name: z.string(),
-	url: z.string(),
-	domain: z.string().meta({ kind: "select" }),
+	name: shortText(),
+	url: urlText(),
+	domain: shortText().meta({ kind: "select" }),
 	firstPublishedAt: optionalDateField.optional(),
 });
 

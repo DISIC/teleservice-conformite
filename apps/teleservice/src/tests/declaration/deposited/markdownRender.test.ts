@@ -32,7 +32,23 @@ describe("deposited markdown rendering", () => {
 		expect(html).toContain("<br/>");
 	});
 
-	it.each(["full-redeposited", "no-audit", "obsolete"])(
+	it("spaces the contact and remedy channels apart", () => {
+		const html = render(generated("rgaa5-full-redeposited"));
+
+		expect(html).toContain(
+			"<li>\n<p><strong>Envoyer un message sur le formulaire</strong>",
+		);
+		expect(html).toContain(
+			'<span class="fr-hint-text">Gratuit, ne pas mettre de timbre</span>',
+		);
+	});
+
+	it.each([
+		"full-redeposited",
+		"rgaa5-full-redeposited",
+		"no-audit",
+		"obsolete",
+	])(
 		"renders the %s declaration exactly as unsanitized raw HTML would",
 		(name) => {
 			const unsanitized = renderToStaticMarkup(

@@ -12,11 +12,13 @@ import { declarationGeneral } from "~/forms/declaration/declarationSchema";
 import { schemaDraft } from "~/forms/schema/schemaSchema";
 import type { Declaration } from "~/payload/payload-types";
 import { kindOptions } from "~/payload/selectOptions";
+import type { PopulatedDeclaration } from "./payload-helper";
 import {
-	getPopulatedDeclaration,
-	type PopulatedDeclaration,
-} from "./payload-helper";
-import { optionalDateField } from "~/forms/rules";
+	boundedList,
+	longText,
+	optionalDateField,
+	shortText,
+} from "~/forms/rules";
 
 /** The four data groups a Section save writes; Audit Sub-sections are slices of one. */
 export type SectionKind = "infos" | "audit" | LibrarySectionKind;
@@ -26,18 +28,18 @@ export const auditPatch = z.object({
 	isRealised: z.boolean().optional(),
 	date: optionalDateField.optional(),
 	isInternal: z.boolean().optional(),
-	realisedBy: z.string().optional(),
+	realisedBy: shortText().optional(),
 	rgaa_version: z.enum(["rgaa_4", "rgaa_5"]).optional(),
 	rate: z.number().nullable().optional(),
 	hasBlockingElements: z.boolean().optional(),
-	blockingElements: z.string().optional(),
-	compliantElements: z.string().optional(),
-	nonCompliantElements: z.string().optional(),
-	disproportionnedCharge: z.string().optional(),
-	optionalElements: z.string().optional(),
-	usedTools: z.array(z.string()).optional(),
-	testEnvironments: z.array(z.string()).optional(),
-	technologies: z.array(z.string()).optional(),
+	blockingElements: longText().optional(),
+	compliantElements: longText().optional(),
+	nonCompliantElements: longText().optional(),
+	disproportionnedCharge: longText().optional(),
+	optionalElements: longText().optional(),
+	usedTools: boundedList(shortText()).optional(),
+	testEnvironments: boundedList(shortText()).optional(),
+	technologies: boundedList(shortText()).optional(),
 });
 
 export const SECTION_PATCH = {
@@ -150,10 +152,15 @@ export async function writeDeclaration(
 	const updated = await payload.update({
 		collection: "declarations",
 		id: declaration.id,
+		depth: 0,
 		data: status === declaration.status ? data : { ...data, status },
 	});
 
-	return getPopulatedDeclaration(updated);
+	return {
+		...updated,
+		created_by: declaration.created_by,
+		entity: declaration.entity,
+	};
 }
 
 /** Saves one Section: merge the patch under that Section's rules, then write. */

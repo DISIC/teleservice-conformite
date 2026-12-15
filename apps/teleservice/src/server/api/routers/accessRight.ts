@@ -13,6 +13,7 @@ import {
 	userProtectedProcedure,
 } from "../trpc";
 import { loadOwnedDeclaration } from "../utils/declaration-access";
+import { detachUserLibraryLinks } from "./library/service";
 import {
 	findByIdPopulated,
 	findPopulated,
@@ -165,7 +166,7 @@ export const accessRightRouter = createTRPCRouter({
 		}),
 
 	validateInvite: userProtectedProcedure
-		.input(z.object({ token: z.string() }))
+		.input(z.object({ token: z.string().regex(/^[0-9a-f]{64}$/) }))
 		.mutation(async ({ input, ctx }) => {
 			const { token } = input;
 
@@ -201,7 +202,9 @@ export const accessRightRouter = createTRPCRouter({
 
 			if (
 				(invite.user && invite.user.id !== currentUser.id) ||
-				(!invite.user && invite.tmpUserEmail !== currentUser.email)
+				(!invite.user &&
+					invite.tmpUserEmail?.toLowerCase() !==
+						currentUser.email.toLowerCase())
 			)
 				throw new TRPCError({ code: "UNAUTHORIZED" });
 
@@ -314,7 +317,7 @@ export const accessRightRouter = createTRPCRouter({
 					message: "Access right not found",
 				});
 
-			await loadOwnedDeclaration(
+			const declaration = await loadOwnedDeclaration(
 				ctx.payload,
 				Number(ctx.session.user.id),
 				accessRight.declaration as number,
@@ -325,6 +328,14 @@ export const accessRightRouter = createTRPCRouter({
 				id,
 				depth: 0,
 			});
+
+			if (typeof accessRight.user === "number") {
+				await detachUserLibraryLinks(
+					ctx.payload,
+					declaration,
+					accessRight.user,
+				);
+			}
 
 			return { id };
 		}),

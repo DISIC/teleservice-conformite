@@ -108,6 +108,8 @@ describe("extractDeclarationContentToDeposit", () => {
 		expect(content.audit).toEqual({
 			isRealised: false,
 			rgaa_version: "RGAA 4",
+			date: "",
+			isInternal: false,
 			realised_by: "",
 			rate: 0,
 			blockingElements: "",
@@ -152,6 +154,34 @@ describe("extractDeclarationContentToDeposit", () => {
 				JSON.stringify({ ...snapshot, audit: legacyAudit }),
 			)?.audit.blockingElements,
 		).toBe("");
+	});
+
+	it("deposits the audit date and whether it was internal", () => {
+		const { audit } = extractDeclarationContentToDeposit(
+			completeDeclaration({
+				audit: {
+					isRealised: true,
+					realisedBy: "Orion",
+					rate: 74,
+					date: "2026-02-03T00:00:00.000Z",
+					isInternal: true,
+				},
+			} as never),
+		);
+		expect(audit.date).toBe("2026-02-03");
+		expect(audit.isInternal).toBe(true);
+	});
+
+	it("reads a snapshot deposited before the audit date as undated and external", () => {
+		const snapshot = extractDeclarationContentToDeposit(completeDeclaration(), {
+			depositedAt: new Date("2026-08-27T09:30:00.000Z"),
+		});
+		const { date: _, isInternal: __, ...legacyAudit } = snapshot.audit;
+		const parsed = parseDepositedDeclaration(
+			JSON.stringify({ ...snapshot, audit: legacyAudit }),
+		);
+		expect(parsed?.audit.date).toBe("");
+		expect(parsed?.audit.isInternal).toBe(false);
 	});
 
 	it("records whether an audit was performed", () => {

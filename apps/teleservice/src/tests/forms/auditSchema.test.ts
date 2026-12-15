@@ -195,6 +195,29 @@ describe("auditTools", () => {
 		]);
 	});
 
+	it("bounds each list like the server: 50 items of 300 characters", () => {
+		const items = (count: number, item = "Firefox") =>
+			Array.from({ length: count }, (_, i) => `- ${item} ${i}`).join("\n");
+		const tools = (testEnvironments: string) =>
+			auditTools.safeParse({
+				rgaa_version: "rgaa_4",
+				usedTools: "- Wave",
+				testEnvironments,
+				technologies: "- HTML",
+			});
+
+		expect(tools(items(50)).success).toBe(true);
+		expect(
+			tools(items(51)).error?.issues.map((i) => [i.path, i.message]),
+		).toEqual([[["testEnvironments"], "50 éléments maximum"]]);
+		expect(
+			tools(items(1, "x".repeat(300))).error?.issues.map((i) => [
+				i.path,
+				i.message,
+			]),
+		).toEqual([[["testEnvironments"], "300 caractères maximum par élément"]]);
+	});
+
 	it("an RGAA 5 audit only checks the test environments, its hidden lists never", () => {
 		expect(
 			auditTools.safeParse({
