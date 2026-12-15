@@ -1,17 +1,19 @@
 ---
 references:
-  - reference: "1.3.1"
-    title: "Info and Relationships"
-    level: A
   - reference: "2.4.1"
     title: "Bypass Blocks"
     level: A
-  - reference: "4.1.2"
-    title: "Name, Role, Value"
+  - reference: "2.4.3"
+    title: "Focus Order"
     level: A
+  - reference: "3.2.3"
+    title: "Consistent Navigation"
+    level: AA
 techniques:
-  - "H69"
-  - "G115"
-  - "ARIA4"
-  - "ARIA11"
+  - "G1"
+  - "G59"
+  - "G123"
+  - "G124"
+  - "SCR28"
+  - "F66"
 ---
