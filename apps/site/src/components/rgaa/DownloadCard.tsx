@@ -6,6 +6,7 @@ import { tss } from "tss-react";
 import CallOut, { type CallOutProps } from "@codegouvfr/react-dsfr/CallOut";
 
 interface DownloadCardProps {
+	id: string;
 	title: string;
 	downloadProps: {
 		label: string;
@@ -16,6 +17,7 @@ interface DownloadCardProps {
 }
 
 export default function DownloadCard({
+	id,
 	title,
 	downloadProps,
 	callOutProps,
@@ -25,7 +27,9 @@ export default function DownloadCard({
 
 	return (
 		<div className={classes.cardStyle}>
-			<h2 className={cx("fr-h4")}>{title}</h2>
+			<h2 id={id} className={cx("fr-h4")}>
+				{title}
+			</h2>
 			{callOutProps && <CallOut {...callOut}>{description}</CallOut>}
 			{downloadProps && (
 				<ul>
