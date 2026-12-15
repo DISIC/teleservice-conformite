@@ -259,11 +259,13 @@ On entend par point bloquant toute non-conformité ayant pour effet d’empêche
    Exemples :
    - piège au clavier qui bloque la personne utilisatrice dans une portion de la page (ou écran) en le privant d’une information essentielle ;
    - élément qui s’anime sans moyen de le mettre en pause ou de le masquer.
-1. Non-conformités présentes au sein d’un processus qui empêchent la personne utilisatrice de mener ce processus à son terme. \
+2. Non-conformités présentes au sein d’un processus qui empêchent la personne utilisatrice de mener ce processus à son terme. \
    Exemples :
    - bouton de soumission inaccessible au clavier ;
    - composant calendrier obligatoire pour choisir une date mais inutilisable au clavier ;
    - impossibilité de cocher au clavier une case obligatoire (ex : acceptation des CGU).
+
+En cas de présence d’un point bloquant, la justification du caractère bloquant devra être fournie.
 
 ### Contenu de la déclaration d’accessibilité
 
@@ -340,6 +342,11 @@ Pour les organismes relevant du 4° de l’article 47 de la loi du 11 février 2
 
 En application du III de l’article 47 précité, le schéma pluriannuel, d’une durée maximum de trois ans, présente la politique et la stratégie de l’entité concernée en matière d’accessibilité numérique et de mise en conformité. Il est décliné en plans d’actions annuels. À son échéance un nouveau schéma pluriannuel est publié.
 
+**Dans le cadre du passage du RGAA 4 au RGAA 5, des dispositions particulières s’appliquent :**
+
+- **Les schémas déjà établis restent valables jusqu’au terme prévu ci-dessus (soit 3 ans à partir de leur publication), et au plus tard jusqu’au 31 décembre 2029.**
+- **Tout nouveau schéma doit respecter le format présenté à l’annexe 5.**
+
 Il est possible d’avoir un schéma pluriannuel pour un organisme, ou plusieurs, en fonction de la taille de l’organisme et de son organisation, mais tous les services numériques de l’organisme doivent être couverts par un schéma pluriannuel.
 
 Pour une collectivité de moins de 5 000 habitants, il est possible de remplir le schéma de manière concise. Elle peut notamment indiquer les fonctions mutualisées ou externes sur lesquelles elle s’appuie (intercommunalité, centre de gestion, syndicat mixte, prestataire, éditeur ou service de l’Etat) sans devoir justifier d’une équipe dédiée ou d’un budget spécifique.
@@ -384,8 +391,6 @@ Les documents doivent être fournis dans un format ouvert au sens du RGI (réfé
 
 ### Mention obligatoire sur la page d’accueil
 
-#### Cas général
-
 La page d’accueil (ou l’écran d’accueil) des services de communication au public en ligne affiche obligatoirement une mention correspondant à l’état de conformité tel qu’indiqué dans la déclaration d’accessibilité du service et défini au paragraphe 1.6.1.
 
 - **« Accessibilité : totalement conforme »** ;
@@ -395,13 +400,6 @@ La page d’accueil (ou l’écran d’accueil) des services de communication au
 Cette mention doit être porteuse d’un lien qui conduit vers la page Accessibilité du service de communication au public en ligne concerné.
 
 Dans le cas des portails agrégeant différents services, chacun d’entre eux doit posséder sa propre page ou écran d’accueil le présentant et comportant également une mention qui lui est propre.
-
-#### Pour les organismes relevant du 4° du I de l’article 47 de la loi du 11 février 2005 et par ailleurs soumis à l’article L412-13 du code de la consommation
-
-L’article L412-13 du code de la consommation ne prévoit pas de mention « partiellement conforme ». Ainsi, pour les organismes relevant du 4° du I de l’article 47 de la loi du 11 février, qui sont soumis par ailleurs à l’article L412-13 du code de la consommation, la page d’accueil (ou l’écran d’accueil) des services de communication au public en ligne affiche obligatoirement une mention correspondant à l’état de conformité tel qu’indiqué dans la déclaration d’accessibilité du service :
-
-- **« Accessibilité : totalement conforme »** si tous les critères de contrôle sont respectés ;
-- **« Accessibilité : non conforme »** dans les autres cas ou s’il n’existe aucun résultat d’audit en cours de validité permettant de mesurer le respect des critères.
 
 ### Page accessibilité et liens obligatoires
 
@@ -486,7 +484,9 @@ Si vous vous estimez lésé dans vos droits et libertés ou victime de discrimin
 À cette fin, il met en œuvre la stratégie et les actions suivantes :
 
 - Schéma pluriannuel [/lien vers le schéma pluriannuel]
-- Plan d’action de l’année en cours [/lien vers le plan d’action de l’année N] et des années antérieures [/lien vers le plan d’action de l’année N- x]
+- Plan d’action de la première année couverte par le schéma [/lien vers le plan d’action de la première année]
+- Plan d’action de la deuxième année couverte par le schéma [/lien vers le plan d’action de la deuxième année]
+- Plan d’action de la troisième année couverte par le schéma [/lien vers le plan d’action de la troisième année]
 
 #### État de conformité
 
@@ -615,13 +615,13 @@ Si vous vous estimez lésé dans vos droits et libertés ou victime de discrimin
 
 (selon la situation, sélectionner un seul paragraphe (a), (b), ou (c) et supprimer les autres)
 
-(Les organismes visés au 4° du I de l’article 47 de la loi du 11 février 2005 peuvent utiliser une autre méthode technique que celle du RGAA. Dans ce cas, il conviendra d’indiquer la conformité avec la norme européenne harmonisée EN 301 549 version N.n.n.)
+(Les organismes visés au 4° du I de l’article 47 de la loi du 11 février 2005 peuvent utiliser une autre méthode technique que celle du RGAA. Dans ce cas, il conviendra d’indiquer la conformité avec la norme européenne harmonisée EN 301 549 version **N ou les WCAG version N**)
 
-(a) [Nom de l’application mobile concernée] est **totalement conforme** avec le référentiel général d’amélioration de l’accessibilité version N.n.n
+(a) [Nom de l’application mobile concernée] est **totalement conforme** avec le référentiel général d’amélioration de l’accessibilité **version N**
 
-(b) [Nom de l’application mobile concernée] est **partiellement conforme** avec le référentiel général d’amélioration de l’accessibilité version N.n.n en raison des non-conformités énumérées ci-dessous.
+(b) [Nom de l’application mobile concernée] est **partiellement conforme** avec le référentiel général d’amélioration de l’accessibilité **version N** en raison des non-conformités énumérées ci-dessous.
 
-(c) [Nom de l’application mobile concernée] est **non conforme** avec le référentiel général d’amélioration de l’accessibilité version N.n.n [Les non-conformités sont énumérées ci-dessous].)
+(c) [Nom de l’application mobile concernée] est **non conforme** avec le référentiel général d’amélioration de l’accessibilité **version N en raison des non-conformités énumérées ci-dessous.**
 
 #### Échantillon audité
 
