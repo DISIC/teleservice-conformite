@@ -43,8 +43,8 @@ export const RESSOURCES_LINKS: NavLink[] = [
 			"Ara est l’outil développé par la direction interministérielle du numérique (DINUM) pour réaliser des audits de conformité au Référentiel Général d’Amélioration de l’Accessibilité (RGAA).",
 	},
 	{
-		text: "Modèles à télécharger",
-		href: "/modeles",
+		text: "Kit d’audit",
+		href: "/kit",
 		description:
 			"La partie «Évaluation de la conformité à la norme» du RGAA contient les instructions pour mener à bien l’audit d’un site internet, intranet ou extranet (échantillonnage des pages, critères applicables, taux de conformité…). Voici en complément, des modèles de documents pour réaliser un audit.",
 	},

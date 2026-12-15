@@ -2,24 +2,36 @@ import { fr } from "@codegouvfr/react-dsfr";
 import type { Metadata } from "next";
 import DownloadCard from "~/components/rgaa/DownloadCard";
 import PageHero from "~/components/rgaa/PageHero";
+import SectionSidebarList from "~/components/rgaa/SectionSidebarList";
 import { StartDsfrOnHydration } from "~/dsfr-bootstrap";
-import { getPageDescription } from "~/lib/navigation";
 
-export const metadata: Metadata = { title: "Modèles à télécharger" };
+export const metadata: Metadata = { title: "Kit d’audit" };
 
 const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
+
+// TODO: add link
+const EVALUATION_URL = "#";
+
+const SECTIONS = {
+	grille: { id: "grille-d-audit", label: "Grille d’audit" },
+	rapport: { id: "rapport-d-audit", label: "Rapport d’audit" },
+	declaration: {
+		id: "declaration-d-accessibilite",
+		label: "Déclaration d’accessibilité",
+	},
+};
 
 export default function TemplatesPage() {
 	return (
 		<>
 			<StartDsfrOnHydration />
 			<PageHero
-				breadcrumbCurrentPageLabel="Modèles à télécharger"
+				breadcrumbCurrentPageLabel="Kit d’audit"
 				breadcrumbSegments={[
 					{ label: "Ressources", linkProps: { href: "/ressources" } },
 				]}
-				title="Modèles à télécharger"
-				description={getPageDescription("/modeles")}
+				title="Kit d’audit"
+				description={`La partie [« Évaluation de la conformité à la norme »](${EVALUATION_URL}) du RGAA contient les instructions pour mener à bien l’audit d’un site internet, intranet ou extranet (échantillonnage des pages, critères applicables, taux de conformité…).`}
 				pictogram="coding"
 				backgroundColor={fr.colors.decisions.background.alt.blueEcume.default}
 				ellipseColor={
@@ -27,14 +39,12 @@ export default function TemplatesPage() {
 				}
 			/>
 			<div className={fr.cx("fr-container", "fr-my-10v")}>
-				<div className={fr.cx("fr-grid-row", "fr-grid-row--center")}>
+				<div className={fr.cx("fr-grid-row", "fr-grid-row--gutters")}>
+					<div className={fr.cx("fr-col-12", "fr-col-md-4")}>
+						<SectionSidebarList sections={Object.values(SECTIONS)} />
+					</div>
 					<div
-						className={fr.cx(
-							"fr-col-12",
-							"fr-col-sm-12",
-							"fr-col-md-10",
-							"fr-col-lg-8",
-						)}
+						className={fr.cx("fr-col-12", "fr-col-md-8")}
 						style={{
 							display: "flex",
 							flexDirection: "column",
@@ -42,7 +52,8 @@ export default function TemplatesPage() {
 						}}
 					>
 						<DownloadCard
-							title="Grille d’audit"
+							id={SECTIONS.grille.id}
+							title={SECTIONS.grille.label}
 							downloadProps={[
 								{
 									label: "Au format ODS",
@@ -53,7 +64,8 @@ export default function TemplatesPage() {
 							]}
 						/>
 						<DownloadCard
-							title="Rapport d’audit"
+							id={SECTIONS.rapport.id}
+							title={SECTIONS.rapport.label}
 							downloadProps={[
 								{
 									label: "Au format ODT",
@@ -70,7 +82,8 @@ export default function TemplatesPage() {
 							]}
 						/>
 						<DownloadCard
-							title="Déclaration d’accessibilité"
+							id={SECTIONS.declaration.id}
+							title={SECTIONS.declaration.label}
 							callOutProps={{
 								title: "Vous êtes un service public ?",
 								description:
