@@ -11,9 +11,9 @@ import {
 	type InviteMembersModalActions,
 } from "~/components/modal/InviteMembersModal";
 import {
-	RemoveAccessRightModal,
-	type RemoveAccessRightModalActions,
-} from "~/components/modal/RemoveAccessRightModal";
+	ConfirmationModal,
+	type ConfirmationModalActions,
+} from "~/components/modal/ConfirmationModal";
 import { Loader } from "~/components/ui/Loader";
 import type { AccessRight } from "~/payload/payload-types";
 import type { AccessRightAugmented } from "~/server/api/routers/accessRight";
@@ -38,9 +38,16 @@ export default function Membres({ declaration }: MembresProps) {
 
 	const accessRights = tmpAccessRights ?? [];
 
+	const apiUtils = api.useUtils();
+	const { mutate: removeAccessRight } = api.accessRight.delete.useMutation({
+		onSuccess: () =>
+			apiUtils.accessRight.getByDeclarationId.invalidate({
+				declarationId: declaration.id,
+			}),
+	});
+
 	const inviteMembersModalActions = useRef<InviteMembersModalActions>(null);
-	const removeAccessRightModalActions =
-		useRef<RemoveAccessRightModalActions>(null);
+	const confirmationModalActions = useRef<ConfirmationModalActions>(null);
 
 	const StatusBadge = ({
 		role,
@@ -93,9 +100,15 @@ export default function Membres({ declaration }: MembresProps) {
 						priority="secondary"
 						className={classes.button}
 						onClick={() =>
-							removeAccessRightModalActions.current?.open({
-								accessRightId: accessRight.id,
-								displayName,
+							confirmationModalActions.current?.open({
+								title: "Confirmer la suppression",
+								description: (
+									<p>
+										Êtes-vous sûr de vouloir retirer l'accès à{" "}
+										<strong>{displayName}</strong> ?
+									</p>
+								),
+								onConfirm: () => removeAccessRight(accessRight.id),
 							})
 						}
 					>
@@ -132,10 +145,7 @@ export default function Membres({ declaration }: MembresProps) {
 					declarationId={declaration.id}
 					ref={inviteMembersModalActions}
 				/>
-				<RemoveAccessRightModal
-					declarationId={declaration.id}
-					ref={removeAccessRightModalActions}
-				/>
+				<ConfirmationModal ref={confirmationModalActions} />
 			</div>
 			<Table
 				caption="Liste des membres ayant accès à la déclaration"

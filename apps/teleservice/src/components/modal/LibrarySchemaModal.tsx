@@ -1,15 +1,6 @@
-import { createModal } from "@codegouvfr/react-dsfr/Modal";
-import { useIsModalOpen } from "@codegouvfr/react-dsfr/Modal/useIsModalOpen";
-import {
-	type Ref,
-	useEffect,
-	useId,
-	useImperativeHandle,
-	useMemo,
-	useState,
-} from "react";
+import { type Ref, useEffect, useMemo } from "react";
 import type { Schema } from "~/payload/payload-types";
-import { useAccessibleModal } from "~/hooks/useAccessibleModal";
+import { type ModalActions, useModal } from "~/hooks/useModal";
 import { api } from "~/lib/api";
 import { RequiredFieldsNotice } from "~/components/form/RequiredField";
 import { useAppForm } from "~/forms/context";
@@ -17,9 +8,7 @@ import { SchemaForm as EntitySchemaForm } from "~/forms/schema/schemaForm";
 import { schemaFormOptions, type ZSchema } from "~/forms/schema/schemaSchema";
 import { handleFormSubmit } from "~/components/form/handleFormSubmit";
 
-export type LibrarySchemaModalActions = {
-	open: (schema?: Schema | null) => void;
-};
+export type LibrarySchemaModalActions = ModalActions<Schema | undefined>;
 
 interface LibrarySchemaModalProps {
 	ref: Ref<LibrarySchemaModalActions>;
@@ -30,18 +19,12 @@ export function LibrarySchemaModal({
 	ref,
 	onCreated,
 }: LibrarySchemaModalProps) {
-	const id = useId();
-
-	const [modal] = useState(() =>
-		createModal({
-			id: `librarySchemaModal-${id}`,
-			isOpenedByDefault: false,
-		}),
-	);
-
-	const openModal = useAccessibleModal(modal);
-
-	const [editing, setEditing] = useState<Schema | null>(null);
+	const { modal, params: editing } = useModal<Schema | undefined>({
+		ref,
+		onClose: () => {
+			form.reset();
+		},
+	});
 
 	const apiUtils = api.useUtils();
 
@@ -76,32 +59,12 @@ export function LibrarySchemaModal({
 			modal.close();
 
 			if (!editing) onCreated?.(value.name);
-
-			setEditing(null);
 		},
 	});
-
-	useImperativeHandle(
-		ref,
-		() => ({
-			open: (schema) => {
-				setEditing(schema ?? null);
-				openModal();
-			},
-		}),
-		[openModal],
-	);
 
 	useEffect(() => {
 		form.reset();
 	}, [defaultValues]);
-
-	useIsModalOpen(modal, {
-		onConceal: () => {
-			setEditing(null);
-			form.reset();
-		},
-	});
 
 	return (
 		<form onSubmit={handleFormSubmit(form)} noValidate>

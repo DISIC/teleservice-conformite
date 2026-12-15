@@ -1,9 +1,7 @@
 import { fr } from "@codegouvfr/react-dsfr";
-import { createModal } from "@codegouvfr/react-dsfr/Modal";
-import { useIsModalOpen } from "@codegouvfr/react-dsfr/Modal/useIsModalOpen";
 import Information from "@codegouvfr/react-dsfr/picto/Information";
 import { TRPCClientError } from "@trpc/client";
-import { type Ref, useId, useImperativeHandle, useState } from "react";
+import type { Ref } from "react";
 import { tss } from "tss-react";
 import z from "zod";
 import { RequiredFieldsNotice } from "~/components/form/RequiredField";
@@ -11,11 +9,9 @@ import { api } from "~/lib/api";
 import { useAppForm } from "~/forms/context";
 import HelpingMessage from "../ui/HelpingMessage";
 import { handleFormSubmit } from "~/components/form/handleFormSubmit";
-import { useAccessibleModal } from "~/hooks/useAccessibleModal";
+import { type ModalActions, useModal } from "~/hooks/useModal";
 
-export type InviteMembersModalActions = {
-	open: () => void;
-};
+export type InviteMembersModalActions = ModalActions;
 
 const inviteMemberFormSchema = z.object({
 	email: z
@@ -33,14 +29,7 @@ export function InviteMembersModal({
 	ref,
 }: InviteMembersModalProps) {
 	const { classes } = useStyles();
-	const id = useId();
-
-	const [modal] = useState(() =>
-		createModal({
-			id: `inviteMembersModal-${id}`,
-			isOpenedByDefault: false,
-		}),
-	);
+	const { modal } = useModal({ ref, onClose: () => form.reset() });
 
 	const apiUtils = api.useUtils();
 
@@ -64,7 +53,6 @@ export function InviteMembersModal({
 					role: "admin",
 				});
 				modal.close();
-				form.reset();
 			} catch (e) {
 				if (e instanceof TRPCClientError && e.data?.code === "CONFLICT") {
 					return {
@@ -74,25 +62,6 @@ export function InviteMembersModal({
 					};
 				}
 			}
-		},
-	});
-
-	const openModal = useAccessibleModal(modal);
-
-	useImperativeHandle(
-		ref,
-		() => ({
-			open: () => {
-				form.reset();
-				openModal();
-			},
-		}),
-		[form, openModal],
-	);
-
-	useIsModalOpen(modal, {
-		onConceal: () => {
-			form.reset();
 		},
 	});
 
