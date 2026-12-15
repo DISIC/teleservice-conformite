@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import { renderMarkdown } from "~/components/rgaa/helpers/markdown";
 import MarkdownFlow from "~/components/rgaa/MarkdownFlow";
+import { StartDsfrOnHydration } from "~/dsfr-bootstrap";
 import { introduction, readMarkdownPage, splitSections } from "~/lib/content";
 
 const TITLE = "Accessibilité";
@@ -17,6 +18,7 @@ export default function AccessibilitePage() {
 
 	return (
 		<div className={fr.cx("fr-container", "fr-mb-8w")}>
+			<StartDsfrOnHydration />
 			<Breadcrumb
 				currentPageLabel={TITLE}
 				homeLinkProps={{ href: "/" }}

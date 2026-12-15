@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "~/components/rgaa/PageHero";
 import { fr } from "@codegouvfr/react-dsfr";
+import { StartDsfrOnHydration } from "~/dsfr-bootstrap";
 import TileGrid, { type TileGridItem } from "~/components/rgaa/TileGrid";
 import { METHODE_LINKS } from "~/lib/navigation";
 
@@ -19,6 +20,7 @@ export default function MethodePage() {
 
 	return (
 		<>
+			<StartDsfrOnHydration />
 			<PageHero
 				breadcrumbCurrentPageLabel="Méthode technique"
 				breadcrumbSegments={[]}
