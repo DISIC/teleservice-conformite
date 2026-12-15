@@ -64,6 +64,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 								title: "République française, Accueil RGAA - Version 5",
 							}}
 							accessibility="non compliant"
+							accessibilityLinkProps={{ href: "/accessibilite" }}
 							bottomItems={[headerFooterDisplayItem]}
 						/>
 					</DsfrProvider>
