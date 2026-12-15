@@ -1,14 +1,12 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import Alert from "@codegouvfr/react-dsfr/Alert";
 import Button from "@codegouvfr/react-dsfr/Button";
-import type { ReactNode } from "react";
 import ContributionBlock from "~/components/home/ContributionBlock";
 import HighlightTiles, {
 	type Highlight,
 } from "~/components/home/HighlightTiles";
-import ReferentielCards, {
-	type ReferentielCard,
-} from "~/components/home/ReferentielCards";
+import ReferentielCards from "~/components/home/ReferentielCards";
+import { renderMarkdownInline } from "~/components/rgaa/helpers/markdown";
 import NewWindowLink from "~/components/rgaa/NewWindowLink";
 import PageHero from "~/components/rgaa/PageHero";
 import { getReferentielStyle } from "~/components/rgaa/referentiels";
@@ -61,20 +59,6 @@ const HIGHLIGHTS: Highlight[] = [
 	},
 ];
 
-const CARD_DESCRIPTIONS: Record<ReferentielCard["id"], ReactNode> = {
-	web: "129 critères pour évaluer les services numériques utilisables à l’aide d’un navigateur web : site internet, intranet et extranet.",
-	mobile:
-		"109 critères pour évaluer les applications mobiles natives installées sur mobile ou tablette.",
-	bureautique: (
-		<>
-			51 critères pour évaluer les documents bureautiques : formats DOC, DOCX,
-			ODT et PDF.
-			<br />
-			Les formulaires PDF ne sont pas pris en compte.
-		</>
-	),
-};
-
 export default function HomePage() {
 	const referentiels = getAllReferentiels();
 
@@ -124,10 +108,10 @@ export default function HomePage() {
 						3 référentiels pour tester la conformité
 					</h2>
 					<ReferentielCards
-						referentiels={referentiels.map(({ id, title }) => ({
+						referentiels={referentiels.map(({ id, title, description }) => ({
 							id,
 							title,
-							description: CARD_DESCRIPTIONS[id],
+							description: renderMarkdownInline(description),
 						}))}
 					/>
 				</div>
