@@ -2,7 +2,6 @@
 
 import { fr } from "@codegouvfr/react-dsfr";
 import { Download } from "@codegouvfr/react-dsfr/Download";
-import { tss } from "tss-react";
 import CallOut, { type CallOutProps } from "@codegouvfr/react-dsfr/CallOut";
 
 interface DownloadCardProps {
@@ -22,12 +21,11 @@ export default function DownloadCard({
 	downloadProps,
 	callOutProps,
 }: DownloadCardProps) {
-	const { classes, cx } = useStyles();
 	const { description, ...callOut } = callOutProps ?? {};
 
 	return (
-		<div className={classes.cardStyle}>
-			<h2 id={id} className={cx("fr-h4")}>
+		<div>
+			<h2 id={id} className={fr.cx("fr-h4")}>
 				{title}
 			</h2>
 			{callOutProps && <CallOut {...callOut}>{description}</CallOut>}
@@ -43,10 +41,3 @@ export default function DownloadCard({
 		</div>
 	);
 }
-
-const useStyles = tss.withName({ DownloadCard }).create({
-	cardStyle: {
-		border: `1px solid ${fr.colors.decisions.border.default.grey.default}`,
-		padding: fr.spacing("8v"),
-	},
-});
