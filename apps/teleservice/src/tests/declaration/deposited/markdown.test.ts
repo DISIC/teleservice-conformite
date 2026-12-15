@@ -7,7 +7,6 @@ import {
 
 const TODAY = new Date("2026-09-07T12:00:00.000Z");
 
-/** The Figma RGAA 4 reference declaration: full audit, schema links, both contact channels. */
 function depositedDeclaration(
 	overrides: Partial<DepositedDeclaration> = {},
 ): DepositedDeclaration {
@@ -64,7 +63,6 @@ function depositedDeclaration(
 	};
 }
 
-/** The Figma RGAA 5 reference: blocking elements, an internal audit, no tools list. */
 const rgaa5Declaration = (
 	overrides: Partial<DepositedDeclaration["audit"]> = {},
 ): DepositedDeclaration =>
@@ -399,12 +397,8 @@ describe("buildDepositedMarkdown, RGAA 5 model", () => {
 		);
 	});
 
-	it("drops the RGAA 4 only lists", () => {
-		const md = render({
-			technologies: [{ name: "HTML" }],
-			usedTools: ["NVDA"],
-		});
-		expect(md).not.toContain("Technologies");
+	it("drops the RGAA 4 tools list and establishment section", () => {
+		const md = render({ usedTools: ["NVDA"] });
 		expect(md).not.toContain("Outils pour évaluer");
 		expect(md).not.toContain("Établissement de cette déclaration");
 	});

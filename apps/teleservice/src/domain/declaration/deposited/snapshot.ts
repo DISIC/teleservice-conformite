@@ -39,7 +39,7 @@ export const depositedDeclarationSchema = z.object({
 	audit: z.object({
 		isRealised: z.boolean(),
 		rgaa_version: z.enum(rgaaVersionLabels),
-		// Snapshots deposited before these fields read as undated, external audits.
+		// A snapshot without these fields reads as an undated, external audit.
 		date: z.union([z.iso.date(), z.literal("")]).default(""),
 		isInternal: z.boolean().default(false),
 		realised_by: z.string(),
