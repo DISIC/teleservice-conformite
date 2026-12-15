@@ -55,17 +55,34 @@ const SECTIONS = {
 		downloads: [
 			{
 				label: "Déclaration d’accessibilité - Référentiel web",
-				detail: "Format ODS - 61,88 Ko",
+				detail: "Format ODT - 61,88 Ko",
 				href: "#",
 			},
 			{
 				label: "Déclaration d’accessibilité - Référentiel application mobile",
-				detail: "Format ODS - 61,88 Ko",
+				detail: "Format ODT - 61,88 Ko",
 				href: "#",
 			},
 			{
-				label: "Déclaration d’accessibilité - Référentiel bureautique",
-				detail: "Format ODS - 61,88 Ko",
+				label: "Déclaration d’accessibilité - Référentiel logiciel/progiciel",
+				detail: "Format ODT - 61,88 Ko",
+				href: "#",
+			},
+			{
+				label:
+					"Déclaration d’accessibilité - Référentiel mobilier urbain numérique",
+				detail: "Format ODT - 61,88 Ko",
+				href: "#",
+			},
+		],
+	},
+	schema: {
+		id: "schema-pluriannuel",
+		label: "Schéma pluriannuel",
+		downloads: [
+			{
+				label: "Schéma pluriannuel",
+				detail: "Format ODT - 61,88 Ko",
 				href: "#",
 			},
 		],
@@ -143,6 +160,11 @@ export default function TemplatesPage() {
 								iconId: "ri-error-warning-line",
 							}}
 							downloadProps={SECTIONS.declaration.downloads}
+						/>
+						<DownloadCard
+							id={SECTIONS.schema.id}
+							title={SECTIONS.schema.label}
+							downloadProps={SECTIONS.schema.downloads}
 						/>
 					</div>
 				</div>
