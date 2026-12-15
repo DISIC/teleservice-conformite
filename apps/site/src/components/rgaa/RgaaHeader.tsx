@@ -99,7 +99,7 @@ export default function RgaaHeader({ navigation: entries }: RgaaHeaderProps) {
 			/>
 			<Notice
 				title="Version bêta"
-				description="La version 5 du RGAA n’est pas encore encore applicable."
+				description="La version 5 du RGAA n’est pas encore applicable."
 				severity="info"
 				link={{
 					linkProps: { href: RGAA4_URL },
