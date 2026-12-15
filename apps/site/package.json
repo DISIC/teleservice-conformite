@@ -16,15 +16,15 @@
 		"@emotion/react": "^11.14.0",
 		"@emotion/server": "^11.11.0",
 		"@rgaa/content": "workspace:*",
-		"next": "16.4.6",
-		"react": "19.0.9",
-		"react-dom": "19.0.9",
+		"next": "16.5.1",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
 		"tss-react": "^4.9.21"
 	},
 	"devDependencies": {
 		"@types/node": "^20.14.10",
-		"@types/react": "19.0.0",
-		"@types/react-dom": "19.0.0",
+		"@types/react": "19.3.3",
+		"@types/react-dom": "19.3.0",
 		"sass": "^1.108.2",
 		"typescript": "6.0.3"
 	}
