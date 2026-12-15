@@ -3,6 +3,8 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import { Download } from "@codegouvfr/react-dsfr/Download";
 import CallOut, { type CallOutProps } from "@codegouvfr/react-dsfr/CallOut";
+import Card, { type CardProps } from "@codegouvfr/react-dsfr/Card";
+import { tss } from "tss-react";
 
 interface DownloadCardProps {
 	id: string;
@@ -13,6 +15,7 @@ interface DownloadCardProps {
 		href: string;
 	}[];
 	callOutProps?: Omit<CallOutProps, "children"> & { description: string };
+	cardProps?: CardProps;
 }
 
 export default function DownloadCard({
@@ -20,7 +23,9 @@ export default function DownloadCard({
 	title,
 	downloadProps,
 	callOutProps,
+	cardProps,
 }: DownloadCardProps) {
+	const { classes, cx } = useStyles();
 	const { description, ...callOut } = callOutProps ?? {};
 
 	return (
@@ -38,6 +43,59 @@ export default function DownloadCard({
 					))}
 				</ul>
 			)}
+			{cardProps && (
+				<Card
+					{...cardProps}
+					classes={{
+						...cardProps.classes,
+						root: cx(classes.cardRoot, cardProps.classes?.root),
+						img: cx(classes.cardImg, cardProps.classes?.img),
+						imgTag: cx(classes.cardImgTag, cardProps.classes?.imgTag),
+						title: cx(
+							fr.cx("fr-h4"),
+							classes.cardTitle,
+							cardProps.classes?.title,
+						),
+						desc: cx(classes.cardDesc, cardProps.classes?.desc),
+					}}
+				/>
+			)}
 		</div>
 	);
 }
+
+const useStyles = tss.withName({ DownloadCard }).create({
+	cardRoot: {
+		"&&": { height: "auto" },
+	},
+	cardTitle: {
+		"&& a": {
+			color: fr.colors.decisions.text.title.grey.default,
+		},
+		"&& a::after": {
+			width: "1.125rem",
+			height: "1.125rem",
+			backgroundColor: fr.colors.decisions.text.actionHigh.blueFrance.default,
+		},
+	},
+	cardDesc: {
+		"&&": {
+			fontSize: "0.875rem",
+			lineHeight: "1.5rem",
+		},
+	},
+	cardImg: {
+		display: "flex",
+		alignItems: "center",
+		justifyContent: "center",
+		backgroundColor: fr.colors.decisions.background.alt.blueFrance.default,
+	},
+	cardImgTag: {
+		"&&&": {
+			width: "7.5rem",
+			height: "auto",
+			aspectRatio: "auto",
+			objectFit: "contain",
+		},
+	},
+});
