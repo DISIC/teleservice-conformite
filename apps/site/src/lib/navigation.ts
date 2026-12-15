@@ -49,6 +49,10 @@ export const RESSOURCES_LINKS: NavLink[] = [
 			"La partie «Évaluation de la conformité à la norme» du RGAA contient les instructions pour mener à bien l’audit d’un site internet, intranet ou extranet (échantillonnage des pages, critères applicables, taux de conformité…). Voici en complément, des modèles de documents pour réaliser un audit.",
 	},
 	{
+		text: "Annexes",
+		href: "/annexes",
+	},
+	{
 		text: "Note de révision du RGAA 4.12 vers le RGAA 5",
 		href: "/notes",
 		description:
