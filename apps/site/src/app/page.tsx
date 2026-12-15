@@ -138,9 +138,9 @@ export default function HomePage() {
 									</li>
 									<li>
 										Mise en place d’un{" "}
-										<a href={TELESERVICE_URL}>
+										<NewWindowLink href={TELESERVICE_URL}>
 											téléservice de dépôt et de publication
-										</a>{" "}
+										</NewWindowLink>{" "}
 										des déclarations d’accessibilité.
 									</li>
 								</ul>
