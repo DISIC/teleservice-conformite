@@ -113,6 +113,9 @@ const useStyles = tss.withName({ MarkdownToJsx }).create({
 		"ul, ol": {
 			paddingLeft: fr.spacing("8v"),
 		},
+		"li:last-child > p:last-child": {
+			marginBottom: 0,
+		},
 		"h1, h2, h3, h4, h5, h6": {
 			marginTop: fr.spacing("8v"),
 			marginBottom: fr.spacing("4v"),

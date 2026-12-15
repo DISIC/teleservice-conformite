@@ -71,7 +71,7 @@ const rgaa5Declaration = (
 			...depositedDeclaration().audit,
 			rgaa_version: "RGAA 5",
 			isInternal: true,
-			realised_by: "le service numérique",
+			realised_by: "PPP",
 			rate: 78,
 			blockingElements: "Le paiement en ligne n’est pas utilisable au clavier.",
 			technologies: [],
@@ -290,6 +290,10 @@ describe("buildDepositedMarkdown", () => {
 			expect(md).toContain(
 				"s’applique à l’application mobile [www.impotspparticulier.gouv.fr](https://www.impotspparticulier.gouv.fr)",
 			);
+			expect(md).toContain(
+				"### Technologies utilisées pour la réalisation de l’application mobile",
+			);
+			expect(md).not.toContain("du site");
 		});
 
 		it("omits the catch-all « Autre »", () => {
@@ -352,6 +356,38 @@ describe("buildDepositedMarkdown, RGAA 5 model", () => {
 	const render = (overrides: Partial<DepositedDeclaration["audit"]> = {}) =>
 		buildDepositedMarkdown(rgaa5Declaration(overrides), { today: TODAY });
 
+	it("names the kind of service in every sentence about it", () => {
+		const md = buildDepositedMarkdown(
+			{ ...rgaa5Declaration(), appKindLabel: "Application mobile" },
+			{ today: TODAY },
+		);
+		expect(md).toContain(
+			"Éléments de l’application mobile ayant fait l’objet de la vérification de conformité :",
+		);
+		expect(md).toContain(
+			"Les contenus de l’application mobile listés ci-dessous",
+		);
+		expect(md).not.toContain("du site");
+	});
+
+	it("leaves out the earlier years when there is a single action plan", () => {
+		const declaration = rgaa5Declaration();
+		const md = buildDepositedMarkdown(
+			{
+				...declaration,
+				schema: {
+					...declaration.schema,
+					actionPlanUrls: [{ name: "", url: "www.plan.gouv.fr" }],
+				},
+			},
+			{ today: TODAY },
+		);
+		expect(md).toContain(
+			"- **Plan d’action de l’année en cours** [www.plan.gouv.fr](https://www.plan.gouv.fr)\n",
+		);
+		expect(md).not.toContain("années antérieures");
+	});
+
 	it("orders the sections as the RGAA 5 model does", () => {
 		const headings = render()
 			.split("\n")
@@ -384,7 +420,7 @@ describe("buildDepositedMarkdown, RGAA 5 model", () => {
 			"**Impôts particulier (SIP)** est **non conforme** avec le référentiel général d’amélioration de l’accessibilité version **5** en raison des non-conformités énumérées ci-dessous.",
 		);
 		expect(md).toContain(
-			"L’audit de conformité réalisé en interne par **le service numérique**, le **03/02/2025**, révèle que :\n\n- **78%** des critères RGAA version **5** sont respectés.",
+			"L’audit de conformité réalisé **en interne par le service PPP**, le **03/02/2025**, révèle que :\n\n- **78%** des critères RGAA version **5** sont respectés.",
 		);
 		expect(md).toContain(
 			"### Non-conformités bloquantes\n\nLe paiement en ligne n’est pas utilisable au clavier.",
@@ -393,7 +429,7 @@ describe("buildDepositedMarkdown, RGAA 5 model", () => {
 
 	it("words an external, undated audit", () => {
 		expect(render({ isInternal: false, date: "" })).toContain(
-			"L’audit de conformité réalisé par **le service numérique** révèle que :",
+			"L’audit de conformité réalisé **par la société ou personne morale PPP** révèle que :",
 		);
 	});
 

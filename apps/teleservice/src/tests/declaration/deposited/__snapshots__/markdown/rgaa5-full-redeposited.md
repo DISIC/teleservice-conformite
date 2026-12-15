@@ -7,6 +7,7 @@
 Après avoir consulté la page relative à l’accessibilité du site [www.impotspparticulier.gouv.fr](https://www.impotspparticulier.gouv.fr), si vous n’arrivez pas à accéder à un contenu ou à un service, vous pouvez contacter son responsable pour être orienté vers une solution alternative accessible ou obtenir le contenu sous une autre forme :
 
 - **Envoyer un message sur le formulaire**<br/>[https://www.impots/formulairecontact.gouv.fr](https://www.impots/formulairecontact.gouv.fr)
+
 - **Contacter la personne responsable de l’accessibilité**<br/>[contact@impotsparticuliers.com](mailto:contact@impotsparticuliers.com)
 
 ## Voies de recours
@@ -16,6 +17,7 @@ Après avoir consulté la page relative à l’accessibilité du site [www.impot
 Pour signaler un défaut de conformité et en l’absence d’une solution alternative accessible, vous pouvez saisir l’Autorité de régulation de la communication audiovisuelle et numérique (ARCOM) :
 
 - **Envoyer un message à l’Arcom**<br/>[https://www.arcom.fr/signaler-ou-alerter/probleme-accessibilite](https://www.arcom.fr/signaler-ou-alerter/probleme-accessibilite)
+
 - **Envoyer un courrier par voie postale**<br/>ARCOM<br/>2-10 rue Brahms<br/>75012 Paris
 
 ### Contacter le Défenseur des droits
@@ -23,8 +25,10 @@ Pour signaler un défaut de conformité et en l’absence d’une solution alter
 Si vous vous estimez lésé dans vos droits et libertés ou victime de discrimination, vous pouvez saisir le Défenseur des droits :
 
 - **Envoyer un message au Défenseur des droits**<br/>[https://formulaire.defenseurdesdroits.fr/formulaire_saisine/](https://formulaire.defenseurdesdroits.fr/formulaire_saisine/)
+
 - **Contacter le délégué du Défenseur des droits dans votre région**<br/>[https://www.defenseurdesdroits.fr/saisir/delegues](https://www.defenseurdesdroits.fr/saisir/delegues)
-- **Envoyer un courrier par voie postale** (gratuit, ne pas mettre de timbre)<br/>Défenseur des droits<br/>Libre réponse 71120<br/>75342 Paris CEDEX 07
+
+- **Envoyer un courrier par voie postale**<span class="fr-hint-text">Gratuit, ne pas mettre de timbre</span>Défenseur des droits<br/>Libre réponse 71120<br/>75342 Paris CEDEX 07
 
 ## Engagement en matière d’accessibilité numérique
 
@@ -32,9 +36,8 @@ Si vous vous estimez lésé dans vos droits et libertés ou victime de discrimin
 
 À cette fin, il met en œuvre la stratégie et les actions suivantes :
 
-- **Schéma pluriannuel de mise en accessibilité 2023-2025** : [https://www.lienschemapluriannuel.gouv.fr](https://www.lienschemapluriannuel.gouv.fr)
-- **Actions réalisées en 2022-2023** : [https://www.liensactions.gouv.fr](https://www.liensactions.gouv.fr)
-- **Plan d’actions 2023-2025** : [https://www.lienschemaannuell.gouv.fr](https://www.lienschemaannuell.gouv.fr)
+- **Schéma pluriannuel** [Schéma pluriannuel de mise en accessibilité 2023-2025](https://www.lienschemapluriannuel.gouv.fr)
+- **Plan d’action de l’année en cours** [Actions réalisées en 2022-2023](https://www.liensactions.gouv.fr)<br/>**et des années antérieures** [Plan d’actions 2023-2025](https://www.lienschemaannuell.gouv.fr)
 
 ## État de conformité
 
@@ -51,7 +54,7 @@ Si vous vous estimez lésé dans vos droits et libertés ou victime de discrimin
 
 ## Résultats des tests
 
-L’audit de conformité réalisé en interne par **le service numérique**, le **03/02/2025**, révèle que :
+L’audit de conformité réalisé **en interne par le service PPP**, le **03/02/2025**, révèle que :
 
 - **78%** des critères RGAA version **5** sont respectés.
 
