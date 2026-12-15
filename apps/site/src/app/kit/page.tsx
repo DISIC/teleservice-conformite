@@ -13,6 +13,23 @@ const GRILLE_URL = new URL(
 	import.meta.url,
 ).pathname;
 
+const DECLARATION_WEB_URL = new URL(
+	"../../docs/Declaration-d-accessibilite-Referentiel-web.odt",
+	import.meta.url,
+).pathname;
+const DECLARATION_MOBILE_URL = new URL(
+	"../../docs/Declaration-d-accessibilite-Referentiel-application-mobile.odt",
+	import.meta.url,
+).pathname;
+const DECLARATION_LOGICIEL_URL = new URL(
+	"../../docs/Declaration-d-accessibilite-Referentiel-logiciel-progiciel.odt",
+	import.meta.url,
+).pathname;
+const DECLARATION_MOBILIER_URL = new URL(
+	"../../docs/Declaration-d-accessibilite-Referentiel-mobilier-urbain-numerique.odt",
+	import.meta.url,
+).pathname;
+
 const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
 
 // TODO: add download links
@@ -55,24 +72,24 @@ const SECTIONS = {
 		downloads: [
 			{
 				label: "Déclaration d’accessibilité - Référentiel web",
-				detail: "Format ODT - 61,88 Ko",
-				href: "#",
+				detail: "Format ODT - 4,50 Ko",
+				href: DECLARATION_WEB_URL,
 			},
 			{
 				label: "Déclaration d’accessibilité - Référentiel application mobile",
-				detail: "Format ODT - 61,88 Ko",
-				href: "#",
+				detail: "Format ODT - 4,49 Ko",
+				href: DECLARATION_MOBILE_URL,
 			},
 			{
 				label: "Déclaration d’accessibilité - Référentiel logiciel/progiciel",
-				detail: "Format ODT - 61,88 Ko",
-				href: "#",
+				detail: "Format ODT - 4,50 Ko",
+				href: DECLARATION_LOGICIEL_URL,
 			},
 			{
 				label:
 					"Déclaration d’accessibilité - Référentiel mobilier urbain numérique",
-				detail: "Format ODT - 61,88 Ko",
-				href: "#",
+				detail: "Format ODT - 4,49 Ko",
+				href: DECLARATION_MOBILIER_URL,
 			},
 		],
 	},
