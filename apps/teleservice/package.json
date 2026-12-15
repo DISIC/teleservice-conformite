@@ -64,7 +64,7 @@
 		"@types/react": "19.0.0",
 		"@types/react-dom": "19.0.0",
 		"@typescript/native": "npm:typescript@^7.0.2",
-		"@vitest/ui": "4.1.9",
+		"@vitest/ui": "5.1.2",
 		"typescript": "npm:@typescript/typescript6@^6.0.2",
 		"vitest": "^5.1.2"
 	}
