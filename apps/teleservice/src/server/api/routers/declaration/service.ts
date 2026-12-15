@@ -230,6 +230,7 @@ export const listEntityDeclarationRows = async (
 		limit: 1000,
 		select: {
 			name: true,
+			slug: true,
 			app_kind: true,
 			depositedContent: true,
 			deposited_at: true,
@@ -246,6 +247,7 @@ export const listEntityDeclarationRows = async (
 	return result.docs.map((doc) => ({
 		id: doc.id,
 		name: doc.name ?? null,
+		slug: doc.slug ?? null,
 		app_kind: doc.app_kind ?? null,
 		depositedContent: doc.depositedContent ? DEPOSITED : null,
 		auditOutcome: depositedOutcomeOf(doc.depositedContent),

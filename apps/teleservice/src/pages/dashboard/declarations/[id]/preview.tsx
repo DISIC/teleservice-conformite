@@ -44,10 +44,9 @@ function DeclarationPreviewPage({
 	const { classes } = useStyles();
 
 	// Depositing stamps today, so the preview must not inherit an old, possibly obsolete, date.
+	const [today] = useState(() => new Date());
 	const depositedDeclarationContent: DepositedDeclaration =
-		extractDeclarationContentToDeposit(declaration, {
-			depositedAt: new Date(),
-		});
+		extractDeclarationContentToDeposit(declaration, { depositedAt: today });
 
 	const [depositError, setDepositError] = useState<
 		"incomplete" | "generic" | null
@@ -205,7 +204,7 @@ const useStyles = tss.withName({ DeclarationPreviewPage }).create({
 });
 
 export const getServerSideProps = (async (context) => {
-	const guarded = await guardDeclaration(context);
+	const guarded = await guardDeclaration(context, { bySlug: true });
 	if ("redirect" in guarded) return guarded;
 	if ("notFound" in guarded.props) return { props: guarded.props };
 

@@ -9,6 +9,11 @@ export const NON_CONFORME: ConformityStatus = {
 	severity: "error",
 };
 
+export const CONFORME: ConformityStatus = {
+	label: "Conforme",
+	severity: "success",
+};
+
 // RGAA thresholds: below 50 % non conforme, 50–99 % partiellement conforme, 100 % conforme.
 const rateConformity = (rate: number): ConformityStatus => {
 	if (rate < 50) {
@@ -18,7 +23,7 @@ const rateConformity = (rate: number): ConformityStatus => {
 		return { label: "Partiellement conforme", severity: "new" };
 	}
 
-	return { label: "Conforme", severity: "success" };
+	return CONFORME;
 };
 
 export type AuditOutcome = {
@@ -35,7 +40,7 @@ export const getAuditConformity = (audit: AuditOutcome): ConformityStatus =>
 
 // Legal wording of the footer mention: "Accessibilité : totalement conforme".
 export const footerConformityLabel = (status: ConformityStatus): string =>
-	status.label === "Conforme"
+	status.label === CONFORME.label
 		? "totalement conforme"
 		: status.label.toLowerCase();
 

@@ -1,5 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { loadOwnedDeclaration } from "~/server/api/utils/declaration-access";
+import {
+	findDeclarationIdBySlug,
+	loadOwnedDeclaration,
+} from "~/server/api/utils/declaration-access";
 import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
 import { fakePayload } from "../payload.fake";
 import { completeDeclaration } from "./declaration.fixture";
@@ -115,5 +118,30 @@ describe("loadOwnedDeclaration", () => {
 			trash: true,
 		});
 		expect(trashed.id).toBe(1);
+	});
+});
+
+describe("findDeclarationIdBySlug", () => {
+	const slugged = () =>
+		seeded({ ...completeDeclaration(), slug: "ab12cd34ef56ab78" });
+
+	it("finds the declaration by its slug", async () => {
+		const { payload } = slugged();
+
+		expect(await findDeclarationIdBySlug(payload, "ab12cd34ef56ab78")).toBe(1);
+	});
+
+	it("still resolves a numeric id for the public page", async () => {
+		const { payload } = slugged();
+
+		expect(await findDeclarationIdBySlug(payload, "1")).toBe(1);
+	});
+
+	it("refuses a numeric id where only slugs are accepted", async () => {
+		const { payload } = slugged();
+
+		expect(
+			await findDeclarationIdBySlug(payload, "1", { acceptId: false }),
+		).toBeNull();
 	});
 });
