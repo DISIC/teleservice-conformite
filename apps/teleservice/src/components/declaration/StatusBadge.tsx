@@ -1,4 +1,5 @@
 import { Badge } from "@codegouvfr/react-dsfr/Badge";
+import { useState } from "react";
 import type { Declaration } from "~/payload/payload-types";
 import { getObsolescence } from "~/domain/declaration/obsolescence";
 import { getDeclarationStatus, type Status } from "~/domain/declaration/status";
@@ -21,7 +22,8 @@ type StatusBadgeProps = {
 
 // Obsolète replaces the Status badge; Bientôt obsolète keeps it and is signalled next to the badge.
 export function StatusBadge({ declaration }: StatusBadgeProps) {
-	if (getObsolescence(declaration, new Date()) === "obsolete") {
+	const [now] = useState(() => new Date());
+	if (getObsolescence(declaration, now) === "obsolete") {
 		return (
 			<Badge as="span" small severity="error">
 				Obsolète

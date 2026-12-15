@@ -3,7 +3,7 @@ import { Button } from "@codegouvfr/react-dsfr/Button";
 import Contract from "@codegouvfr/react-dsfr/picto/Contract";
 import type { GetServerSideProps, InferGetServerSidePropsType } from "next";
 import Head from "next/head";
-import { useState } from "react";
+import { useRef } from "react";
 import { tss } from "tss-react";
 import { DECLARATION_FAQ } from "~/components/ui/emptyStateFaq";
 import {
@@ -37,7 +37,7 @@ export default function EntityDeclarationsPage({
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
 	const { classes } = useStyles();
 
-	const [createModalActions] = useState<CreateDeclarationModalActions>({});
+	const createModalActions = useRef<CreateDeclarationModalActions>(null);
 
 	const columns = useDeclarationColumns({
 		rowLink: false,
@@ -56,7 +56,7 @@ export default function EntityDeclarationsPage({
 				actions={
 					<Button
 						iconId="ri-download-line"
-						onClick={() => createModalActions.open?.()}
+						onClick={() => createModalActions.current?.open()}
 					>
 						Déposer une déclaration
 					</Button>
@@ -78,7 +78,7 @@ export default function EntityDeclarationsPage({
 							description={`Retrouvez ici toutes les déclarations créées dans votre organisation ${entityName}`}
 							faq={DECLARATION_FAQ}
 							ctaProps={{
-								onClick: () => createModalActions.open?.(),
+								onClick: () => createModalActions.current?.open(),
 								children: "Déposer une déclaration",
 								iconId: "ri-download-line",
 							}}
@@ -86,7 +86,7 @@ export default function EntityDeclarationsPage({
 					)}
 				</div>
 			</div>
-			<CreateDeclarationModal actions={createModalActions} />
+			<CreateDeclarationModal ref={createModalActions} />
 		</>
 	);
 }

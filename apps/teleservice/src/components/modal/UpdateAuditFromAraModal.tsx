@@ -3,7 +3,7 @@ import Alert from "@codegouvfr/react-dsfr/Alert";
 import { createModal } from "@codegouvfr/react-dsfr/Modal";
 import { useIsModalOpen } from "@codegouvfr/react-dsfr/Modal/useIsModalOpen";
 import { useStore } from "@tanstack/react-form";
-import { useEffect, useId, useState } from "react";
+import { type Ref, useId, useImperativeHandle, useState } from "react";
 import { tss } from "tss-react";
 import z from "zod";
 import { RequiredFieldsNotice } from "~/components/form/RequiredField";
@@ -14,7 +14,7 @@ import { handleFormSubmit } from "~/components/form/handleFormSubmit";
 import { useAccessibleModal } from "~/hooks/useAccessibleModal";
 
 export type UpdateAuditFromAraModalActions = {
-	open?: () => void;
+	open: () => void;
 };
 
 export type AraFetchedData =
@@ -36,12 +36,12 @@ type UpdateAuditFromAraForm = z.infer<typeof updateAuditFromAraFormSchema>;
 
 interface UpdateAuditFromAraModalProps {
 	onAraDataFetched: (data: AraFetchedData) => void;
-	actions: UpdateAuditFromAraModalActions;
+	ref: Ref<UpdateAuditFromAraModalActions>;
 }
 
 export function UpdateAuditFromAraModal({
 	onAraDataFetched,
-	actions,
+	ref,
 }: UpdateAuditFromAraModalProps) {
 	const { classes } = useStyles();
 	const id = useId();
@@ -80,12 +80,16 @@ export function UpdateAuditFromAraModal({
 
 	const openModal = useAccessibleModal(modal);
 
-	useEffect(() => {
-		actions.open = () => {
-			form.reset();
-			openModal();
-		};
-	}, []);
+	useImperativeHandle(
+		ref,
+		() => ({
+			open: () => {
+				form.reset();
+				openModal();
+			},
+		}),
+		[form, openModal],
+	);
 
 	useIsModalOpen(modal, {
 		onConceal: () => {

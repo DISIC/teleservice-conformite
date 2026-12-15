@@ -1,6 +1,6 @@
 import { createModal } from "@codegouvfr/react-dsfr/Modal";
 import { useIsModalOpen } from "@codegouvfr/react-dsfr/Modal/useIsModalOpen";
-import { useEffect, useId, useState } from "react";
+import { type Ref, useId, useImperativeHandle, useState } from "react";
 import { api } from "~/lib/api";
 
 export type RemoveAccessRightModalParams = {
@@ -9,17 +9,17 @@ export type RemoveAccessRightModalParams = {
 };
 
 export type RemoveAccessRightModalActions = {
-	open?: (params: RemoveAccessRightModalParams) => void;
+	open: (params: RemoveAccessRightModalParams) => void;
 };
 
 interface RemoveAccessRightModalProps {
 	declarationId: number;
-	actions: RemoveAccessRightModalActions;
+	ref: Ref<RemoveAccessRightModalActions>;
 }
 
 export function RemoveAccessRightModal({
 	declarationId,
-	actions,
+	ref,
 }: RemoveAccessRightModalProps) {
 	const id = useId();
 
@@ -44,12 +44,16 @@ export function RemoveAccessRightModal({
 		},
 	);
 
-	useEffect(() => {
-		actions.open = (params) => {
-			setOpenState(params);
-			modal.open();
-		};
-	}, []);
+	useImperativeHandle(
+		ref,
+		() => ({
+			open: (params) => {
+				setOpenState(params);
+				modal.open();
+			},
+		}),
+		[modal],
+	);
 
 	useIsModalOpen(modal, {
 		onConceal: () => {

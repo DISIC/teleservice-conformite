@@ -49,7 +49,7 @@ export default function DeclarationsPage(props: DeclarationsPageProps) {
 	);
 	const declarations = page === 1 ? firstPage : (data ?? firstPage);
 
-	const [createModalActions] = useState<CreateDeclarationModalActions>({});
+	const createModalActions = useRef<CreateDeclarationModalActions>(null);
 	const alertRef = useRef<HTMLDivElement>(null);
 	const [showAlert, setShowAlert] = useState<boolean>(false);
 	const [alertDetails, setAlertDetails] = useState<AlertDetailsProps>({
@@ -87,7 +87,7 @@ export default function DeclarationsPage(props: DeclarationsPageProps) {
 	useEffect(() => {
 		if (router.query.create !== "true") return;
 
-		createModalActions.open?.();
+		createModalActions.current?.open();
 		const { create: _create, ...query } = router.query;
 		router.replace({ query }, undefined, { shallow: true });
 	}, [router, createModalActions]);
@@ -96,11 +96,12 @@ export default function DeclarationsPage(props: DeclarationsPageProps) {
 		const { deleted, ...query } = router.query;
 		if (typeof deleted !== "string") return;
 
-		showDeclarationAlert({
-			description: `La déclaration « ${deleted} » a bien été supprimée.`,
-			severity: "success",
-		});
-		router.replace({ query }, undefined, { shallow: true });
+		void router.replace({ query }, undefined, { shallow: true }).then(() =>
+			showDeclarationAlert({
+				description: `La déclaration « ${deleted} » a bien été supprimée.`,
+				severity: "success",
+			}),
+		);
 	}, [router, showDeclarationAlert]);
 
 	return (
@@ -115,7 +116,7 @@ export default function DeclarationsPage(props: DeclarationsPageProps) {
 				actions={
 					<Button
 						iconId="ri-download-line"
-						onClick={() => createModalActions.open?.()}
+						onClick={() => createModalActions.current?.open()}
 					>
 						Déposer une déclaration
 					</Button>
@@ -155,7 +156,7 @@ export default function DeclarationsPage(props: DeclarationsPageProps) {
 							pictogram={<Contract fontSize="4rem" />}
 							faq={DECLARATION_FAQ}
 							ctaProps={{
-								onClick: () => createModalActions.open?.(),
+								onClick: () => createModalActions.current?.open(),
 								children: "Déposer une déclaration",
 								iconId: "ri-download-line",
 							}}
@@ -163,7 +164,7 @@ export default function DeclarationsPage(props: DeclarationsPageProps) {
 					)}
 				</section>
 			</div>
-			<CreateDeclarationModal actions={createModalActions} />
+			<CreateDeclarationModal ref={createModalActions} />
 		</>
 	);
 }

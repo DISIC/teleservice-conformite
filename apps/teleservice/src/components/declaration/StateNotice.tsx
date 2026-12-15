@@ -2,7 +2,7 @@ import { fr } from "@codegouvfr/react-dsfr";
 import { Alert } from "@codegouvfr/react-dsfr/Alert";
 import { Badge } from "@codegouvfr/react-dsfr/Badge";
 import { Button } from "@codegouvfr/react-dsfr/Button";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { tss } from "tss-react";
 import {
 	RevertModal,
@@ -68,11 +68,12 @@ export function StateNotice({
 				setDepositFailed(true);
 			},
 		});
-	const [revertActions] = useState<RevertModalActions>({});
+	const revertActions = useRef<RevertModalActions>(null);
 	const { classes } = useStyles();
+	const [now] = useState(() => new Date());
 
 	// The Declaration state names the blocking action, so it wins over obsolescence.
-	const obsolescence = getObsolescence(declaration, new Date());
+	const obsolescence = getObsolescence(declaration, now);
 	const presentation = state
 		? STATE_PRESENTATION[state]
 		: obsolescence === "valid"
@@ -114,7 +115,7 @@ export function StateNotice({
 							className={classes.revert}
 							priority="secondary"
 							size="small"
-							onClick={() => revertActions.open?.()}
+							onClick={() => revertActions.current?.open()}
 							iconId="fr-icon-arrow-go-back-fill"
 							iconPosition="left"
 						>
@@ -154,7 +155,7 @@ export function StateNotice({
 			)}
 			<RevertModal
 				declarationId={declaration.id}
-				actions={revertActions}
+				ref={revertActions}
 				onReverted={onReverted}
 			/>
 		</>

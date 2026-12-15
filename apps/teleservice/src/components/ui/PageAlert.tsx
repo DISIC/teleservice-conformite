@@ -1,6 +1,6 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import { Alert } from "@codegouvfr/react-dsfr/Alert";
-import { useEffect, useRef } from "react";
+import { useEffect, useEffectEvent, useRef } from "react";
 import { tss } from "tss-react";
 
 const SUCCESS_ALERT_DURATION_MS = 5000;
@@ -18,18 +18,14 @@ type Props = {
 export const PageAlert = ({ alert, onClose }: Props) => {
 	const { classes } = useStyles();
 	const alertRef = useRef<HTMLDivElement>(null);
-	const onCloseRef = useRef(onClose);
-	onCloseRef.current = onClose;
+	const close = useEffectEvent(onClose);
 
 	useEffect(() => {
 		if (!alert) return;
 		alertRef.current?.focus();
 		if (alert.severity !== "success") return;
 
-		const timeout = setTimeout(
-			() => onCloseRef.current(),
-			SUCCESS_ALERT_DURATION_MS,
-		);
+		const timeout = setTimeout(() => close(), SUCCESS_ALERT_DURATION_MS);
 		return () => clearTimeout(timeout);
 	}, [alert]);
 

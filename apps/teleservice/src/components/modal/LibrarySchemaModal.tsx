@@ -1,6 +1,13 @@
 import { createModal } from "@codegouvfr/react-dsfr/Modal";
 import { useIsModalOpen } from "@codegouvfr/react-dsfr/Modal/useIsModalOpen";
-import { useEffect, useId, useMemo, useState } from "react";
+import {
+	type Ref,
+	useEffect,
+	useId,
+	useImperativeHandle,
+	useMemo,
+	useState,
+} from "react";
 import type { Schema } from "~/payload/payload-types";
 import { useAccessibleModal } from "~/hooks/useAccessibleModal";
 import { api } from "~/lib/api";
@@ -11,16 +18,16 @@ import { schemaFormOptions, type ZSchema } from "~/forms/schema/schemaSchema";
 import { handleFormSubmit } from "~/components/form/handleFormSubmit";
 
 export type LibrarySchemaModalActions = {
-	open?: (schema?: Schema | null) => void;
+	open: (schema?: Schema | null) => void;
 };
 
 interface LibrarySchemaModalProps {
-	actions: LibrarySchemaModalActions;
+	ref: Ref<LibrarySchemaModalActions>;
 	onCreated?: (name: string) => void;
 }
 
 export function LibrarySchemaModal({
-	actions,
+	ref,
 	onCreated,
 }: LibrarySchemaModalProps) {
 	const id = useId();
@@ -74,10 +81,16 @@ export function LibrarySchemaModal({
 		},
 	});
 
-	actions.open = (schema) => {
-		setEditing(schema ?? null);
-		openModal();
-	};
+	useImperativeHandle(
+		ref,
+		() => ({
+			open: (schema) => {
+				setEditing(schema ?? null);
+				openModal();
+			},
+		}),
+		[openModal],
+	);
 
 	useEffect(() => {
 		form.reset();

@@ -32,7 +32,10 @@ interface TextFieldProps
 	/** Read-only text for an empty value. */
 	readOnlyPlaceholder?: string;
 	nativeInputProps?: InputProps.RegularInput["nativeInputProps"];
-	nativeTextAreaProps?: InputProps.TextArea["nativeTextAreaProps"];
+	nativeTextAreaProps?: Omit<
+		NonNullable<InputProps.TextArea["nativeTextAreaProps"]>,
+		"ref"
+	>;
 }
 
 export function TextField(props: TextFieldProps) {
@@ -49,37 +52,29 @@ export function TextField(props: TextFieldProps) {
 	const field = useFieldContext<string>();
 	const { classes } = useStyles();
 	const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
-	const callerRef = nativeTextAreaProps?.ref;
 
 	useLayoutEffect(() => {
 		if (textAreaRef.current) fitToContent(textAreaRef.current);
 	}, [field.state.value]);
 
 	// The fitted height only holds for one width: a narrower textarea wraps the text onto more lines.
-	const attachTextArea = useCallback(
-		(textArea: HTMLTextAreaElement) => {
-			textAreaRef.current = textArea;
-			if (typeof callerRef === "function") callerRef(textArea);
-			else if (callerRef) callerRef.current = textArea;
+	const attachTextArea = useCallback((textArea: HTMLTextAreaElement) => {
+		textAreaRef.current = textArea;
 
-			let width = textArea.clientWidth;
+		let width = textArea.clientWidth;
+		fitToContent(textArea);
+		const observer = new ResizeObserver(() => {
+			if (textArea.clientWidth === width) return;
+			width = textArea.clientWidth;
 			fitToContent(textArea);
-			const observer = new ResizeObserver(() => {
-				if (textArea.clientWidth === width) return;
-				width = textArea.clientWidth;
-				fitToContent(textArea);
-			});
-			observer.observe(textArea);
+		});
+		observer.observe(textArea);
 
-			return () => {
-				observer.disconnect();
-				textAreaRef.current = null;
-				if (typeof callerRef === "function") callerRef(null);
-				else if (callerRef) callerRef.current = null;
-			};
-		},
-		[callerRef],
-	);
+		return () => {
+			observer.disconnect();
+			textAreaRef.current = null;
+		};
+	}, []);
 
 	if (readOnlyField) {
 		let value: string | string[] = field.state.value || "";

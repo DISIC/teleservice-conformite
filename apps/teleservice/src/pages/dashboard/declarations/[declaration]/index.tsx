@@ -78,7 +78,8 @@ function DeclarationPage({
 
 	// The interstitial gates an unchanged, ageing deposit until the declarant
 	// starts updating it; once the row is Modifiée they are already acting.
-	const obsolescence = getObsolescence(declaration, new Date());
+	const [now] = useState(() => new Date());
+	const obsolescence = getObsolescence(declaration, now);
 	const [updateRevealed, setUpdateRevealed] = useState(false);
 	const showInterstitial =
 		obsolescence !== "valid" &&

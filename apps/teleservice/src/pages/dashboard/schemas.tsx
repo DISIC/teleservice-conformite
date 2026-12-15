@@ -3,7 +3,7 @@ import Button from "@codegouvfr/react-dsfr/Button";
 import DataVisualization from "@codegouvfr/react-dsfr/picto/DataVisualization";
 import type { GetServerSideProps, InferGetServerSidePropsType } from "next";
 import Head from "next/head";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { tss } from "tss-react";
 import { EditActionProvider, Part } from "~/components/form/Part";
 import { PageHeading } from "~/components/layout/PageHeading";
@@ -36,8 +36,8 @@ export default function SchemasPage({
 	const { classes } = useStyles();
 	const utils = api.useUtils();
 
-	const [schemaModalActions] = useState<LibrarySchemaModalActions>({});
-	const [confirmationModalActions] = useState<ConfirmationModalActions>({});
+	const schemaModalActions = useRef<LibrarySchemaModalActions>(null);
+	const confirmationModalActions = useRef<ConfirmationModalActions>(null);
 	const [alert, setAlert] = useState<AlertDetails | null>(null);
 
 	const {
@@ -61,7 +61,7 @@ export default function SchemasPage({
 	});
 
 	const confirmDelete = (schema: Schema) =>
-		confirmationModalActions.open?.({
+		confirmationModalActions.current?.open({
 			title: "Supprimer le schéma pluriannuel",
 			confirmLabel: "Supprimer le schéma",
 			confirmIconId: "fr-icon-delete-line",
@@ -90,9 +90,9 @@ export default function SchemasPage({
 		onError: (description) => setAlert({ description, severity: "error" }),
 	});
 	const openEdit = (schema: Schema) =>
-		confirmEdit(schema.id, () => schemaModalActions.open?.(schema));
+		confirmEdit(schema.id, () => schemaModalActions.current?.open(schema));
 
-	const openCreate = () => schemaModalActions.open?.();
+	const openCreate = () => schemaModalActions.current?.open();
 
 	return (
 		<>
@@ -197,7 +197,7 @@ export default function SchemasPage({
 				</div>
 			</div>
 			<LibrarySchemaModal
-				actions={schemaModalActions}
+				ref={schemaModalActions}
 				onCreated={(name) =>
 					setAlert({
 						description: `Le document « ${name} » a été ajouté avec succès`,
@@ -205,7 +205,7 @@ export default function SchemasPage({
 					})
 				}
 			/>
-			<ConfirmationModal actions={confirmationModalActions} />
+			<ConfirmationModal ref={confirmationModalActions} />
 		</>
 	);
 }

@@ -2,7 +2,7 @@ import { fr } from "@codegouvfr/react-dsfr";
 import { Alert } from "@codegouvfr/react-dsfr/Alert";
 import { Button } from "@codegouvfr/react-dsfr/Button";
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { logMutationError } from "~/components/declaration/logMutationError";
 import { ObsolescenceLine } from "~/components/declaration/ObsolescenceLine";
 import { StatusBadge } from "~/components/declaration/StatusBadge";
@@ -33,7 +33,7 @@ export function DeclarationHeading({
 		severity: "success" | "error";
 		description: string;
 	} | null>(null);
-	const [confirmationModalActions] = useState<ConfirmationModalActions>({});
+	const confirmationModalActions = useRef<ConfirmationModalActions>(null);
 
 	const isDeposited = getDeclarationStatus(declaration) !== "draft";
 	const publicHref = declarationPagePath(declaration, "publish");
@@ -63,7 +63,7 @@ export function DeclarationHeading({
 	}, [notice]);
 
 	const confirmDelete = () =>
-		confirmationModalActions.open?.({
+		confirmationModalActions.current?.open({
 			title: isDeposited
 				? "Vous vous apprêtez à supprimer une déclaration déjà déposée."
 				: "Supprimer la déclaration",
@@ -171,7 +171,7 @@ export function DeclarationHeading({
 					/>
 				</div>
 			)}
-			<ConfirmationModal actions={confirmationModalActions} />
+			<ConfirmationModal ref={confirmationModalActions} />
 		</>
 	);
 }

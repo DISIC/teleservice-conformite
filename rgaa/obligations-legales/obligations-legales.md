@@ -464,9 +464,9 @@ Pour signaler un défaut de conformité et en l’absence d’une solution alter
 
 - Écrire un message à l’Arcom ([https://www.arcom.fr/signaler-ou-alerter/probleme-accessibilite](https://www.arcom.fr/signaler-ou-alerter/probleme-accessibilite))
 - Envoyer un courrier \
-   ARCOM \
-   2-10 rue Brahms \
-   75012 Paris
+  ARCOM \
+  2-10 rue Brahms \
+  75012 Paris
 
 ##### Contacter le Défenseur des droits
 
@@ -475,9 +475,9 @@ Si vous vous estimez lésé dans vos droits et libertés ou victime de discrimin
 - Écrire un message au Défenseur des droits ([https://formulaire.defenseurdesdroits.fr/](https://formulaire.defenseurdesdroits.fr/))
 - Contacter le délégué du Défenseur des droits dans votre région ([https://www.defenseurdesdroits.fr/saisir/delegues](https://www.defenseurdesdroits.fr/saisir/delegues))
 - Envoyer un courrier par la poste (gratuit, ne pas mettre de timbre) \
-   Défenseur des droits \
-   Libre réponse 71120 \
-   75342 Paris CEDEX 07
+  Défenseur des droits \
+  Libre réponse 71120 \
+  75342 Paris CEDEX 07
 
 #### Engagement en matière d’accessibilité numérique
 
@@ -587,9 +587,9 @@ Pour signaler un défaut de conformité et en l’absence d’une solution alter
 
 - Écrire un message à l’Arcom ([https://www.arcom.fr/signaler-ou-alerter/probleme-accessibilite](https://www.arcom.fr/signaler-ou-alerter/probleme-accessibilite))
 - Envoyer un courrier \
-   ARCOM \
-   2-10 rue Brahms \
-   75012 Paris
+  ARCOM \
+  2-10 rue Brahms \
+  75012 Paris
 
 ##### Contacter le Défenseur des droits
 
@@ -598,9 +598,9 @@ Si vous vous estimez lésé dans vos droits et libertés ou victime de discrimin
 - Écrire un message au Défenseur des droits ([https://formulaire.defenseurdesdroits.fr/](https://formulaire.defenseurdesdroits.fr/))
 - Contacter le délégué du Défenseur des droits dans votre région ([https://www.defenseurdesdroits.fr/saisir/delegues](https://www.defenseurdesdroits.fr/saisir/delegues))
 - Envoyer un courrier par la poste (gratuit, ne pas mettre de timbre) \
-   Défenseur des droits \
-   Libre réponse 71120 \
-   75342 Paris CEDEX 07
+  Défenseur des droits \
+  Libre réponse 71120 \
+  75342 Paris CEDEX 07
 
 #### Engagement en matière d’accessibilité numérique
 
@@ -708,9 +708,9 @@ Pour signaler un défaut de conformité et en l’absence d’une solution alter
 
 - Écrire un message à l’Arcom ([https://www.arcom.fr/signaler-ou-alerter/probleme-accessibilite](https://www.arcom.fr/signaler-ou-alerter/probleme-accessibilite))
 - Envoyer un courrier \
-   ARCOM \
-   2-10 rue Brahms \
-   75012 Paris
+  ARCOM \
+  2-10 rue Brahms \
+  75012 Paris
 
 ##### Contacter le Défenseur des droits
 
@@ -719,9 +719,9 @@ Si vous vous estimez lésé dans vos droits et libertés ou victime de discrimin
 - Écrire un message au Défenseur des droits ([https://formulaire.defenseurdesdroits.fr/](https://formulaire.defenseurdesdroits.fr/))
 - Contacter le délégué du Défenseur des droits dans votre région ([https://www.defenseurdesdroits.fr/saisir/delegues](https://www.defenseurdesdroits.fr/saisir/delegues))
 - Envoyer un courrier par la poste (gratuit, ne pas mettre de timbre) \
-   Défenseur des droits \
-   Libre réponse 71120 \
-   75342 Paris CEDEX 07
+  Défenseur des droits \
+  Libre réponse 71120 \
+  75342 Paris CEDEX 07
 
 #### Engagement en matière d’accessibilité numérique
 
@@ -829,9 +829,9 @@ Pour signaler un défaut de conformité et en l’absence d’une solution alter
 
 - Écrire un message à l’Arcom ([https://www.arcom.fr/signaler-ou-alerter/probleme-accessibilite](https://www.arcom.fr/signaler-ou-alerter/probleme-accessibilite))
 - Envoyer un courrier \
-   ARCOM \
-   2-10 rue Brahms \
-   75012 Paris
+  ARCOM \
+  2-10 rue Brahms \
+  75012 Paris
 
 ##### Contacter le Défenseur des droits
 
@@ -840,9 +840,9 @@ Si vous vous estimez lésé dans vos droits et libertés ou victime de discrimin
 - Écrire un message au Défenseur des droits ([https://formulaire.defenseurdesdroits.fr/](https://formulaire.defenseurdesdroits.fr/))
 - Contacter le délégué du Défenseur des droits dans votre région ([https://www.defenseurdesdroits.fr/saisir/delegues](https://www.defenseurdesdroits.fr/saisir/delegues))
 - Envoyer un courrier par la poste (gratuit, ne pas mettre de timbre) \
-   Défenseur des droits \
-   Libre réponse 71120 \
-   75342 Paris CEDEX 07
+  Défenseur des droits \
+  Libre réponse 71120 \
+  75342 Paris CEDEX 07
 
 #### Engagement en matière d’accessibilité numérique
 

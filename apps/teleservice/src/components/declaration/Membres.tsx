@@ -4,7 +4,7 @@ import { Button } from "@codegouvfr/react-dsfr/Button";
 import { Table } from "@codegouvfr/react-dsfr/Table";
 import { EmptyValue } from "~/components/ui/EmptyValue";
 import { hiddenCaption } from "~/components/ui/Table";
-import { useState } from "react";
+import { useRef } from "react";
 import { tss } from "tss-react";
 import {
 	InviteMembersModal,
@@ -38,9 +38,9 @@ export default function Membres({ declaration }: MembresProps) {
 
 	const accessRights = tmpAccessRights ?? [];
 
-	const [inviteMembersModalActions] = useState<InviteMembersModalActions>({});
-	const [removeAccessRightModalActions] =
-		useState<RemoveAccessRightModalActions>({});
+	const inviteMembersModalActions = useRef<InviteMembersModalActions>(null);
+	const removeAccessRightModalActions =
+		useRef<RemoveAccessRightModalActions>(null);
 
 	const StatusBadge = ({
 		role,
@@ -93,7 +93,7 @@ export default function Membres({ declaration }: MembresProps) {
 						priority="secondary"
 						className={classes.button}
 						onClick={() =>
-							removeAccessRightModalActions.open?.({
+							removeAccessRightModalActions.current?.open({
 								accessRightId: accessRight.id,
 								displayName,
 							})
@@ -124,17 +124,17 @@ export default function Membres({ declaration }: MembresProps) {
 				<Button
 					priority="secondary"
 					iconId="fr-icon-user-add-line"
-					onClick={() => inviteMembersModalActions.open?.()}
+					onClick={() => inviteMembersModalActions.current?.open()}
 				>
 					Inviter un membre
 				</Button>
 				<InviteMembersModal
 					declarationId={declaration.id}
-					actions={inviteMembersModalActions}
+					ref={inviteMembersModalActions}
 				/>
 				<RemoveAccessRightModal
 					declarationId={declaration.id}
-					actions={removeAccessRightModalActions}
+					ref={removeAccessRightModalActions}
 				/>
 			</div>
 			<Table

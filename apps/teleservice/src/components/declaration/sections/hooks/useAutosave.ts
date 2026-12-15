@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useEffectEvent, useRef } from "react";
 import { AUTOSAVE_DEBOUNCE_MS } from "~/forms/formOptions";
 import { useUnsavedChangesWarning } from "~/components/declaration/sections/hooks/useUnsavedChangesWarning";
 
@@ -35,19 +35,15 @@ export function useAutosave<TValues>({
 	save: (values: TValues) => unknown;
 }) {
 	const saved = useRef(values);
-	const latest = useRef(values);
-	latest.current = values;
-	const saveRef = useRef(save);
-	saveRef.current = save;
 
-	const commit = useCallback(async (next: TValues) => {
+	const commit = useEffectEvent(async (next: TValues) => {
 		try {
-			await saveRef.current(next);
+			await save(next);
 			saved.current = next;
 		} catch {
 			// Leave the value dirty so the next debounce, flush, or leave warning retries.
 		}
-	}, []);
+	});
 
 	useEffect(() => {
 		if (!enabled || valuesEqual(values, saved.current)) return;
@@ -55,20 +51,14 @@ export function useAutosave<TValues>({
 			void commit(values);
 		}, AUTOSAVE_DEBOUNCE_MS);
 		return () => clearTimeout(id);
-	}, [enabled, values, commit]);
+	}, [enabled, values]);
 
-	const flush = useRef(() => {});
-	flush.current = () => {
-		if (enabled && !valuesEqual(latest.current, saved.current)) {
-			void commit(latest.current);
-		}
-	};
-	useEffect(() => () => flush.current(), []);
+	const flush = useEffectEvent(() => {
+		if (enabled && !valuesEqual(values, saved.current)) void commit(values);
+	});
+	useEffect(() => () => flush(), []);
 
 	useUnsavedChangesWarning(
-		useCallback(
-			() => enabled && !valuesEqual(latest.current, saved.current),
-			[enabled],
-		),
+		() => enabled && !valuesEqual(values, saved.current),
 	);
 }

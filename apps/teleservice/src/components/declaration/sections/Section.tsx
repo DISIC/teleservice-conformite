@@ -159,11 +159,13 @@ export function Section({
 	// A `?field=` naming the source radio means the deposit gate routed here. The
 	// page strips the param once it has focused the field, so latch the reveal.
 	const [sourceModeRevealed, setSourceModeRevealed] = useState(false);
-	useEffect(() => {
-		if (library && router.query.field === SOURCE_MODE_FIELD[library.kind]) {
-			setSourceModeRevealed(true);
-		}
-	}, [router.query.field, library]);
+	if (
+		!sourceModeRevealed &&
+		library &&
+		router.query.field === SOURCE_MODE_FIELD[library.kind]
+	) {
+		setSourceModeRevealed(true);
+	}
 	const revealSource =
 		(sourceModeRevealed || depositAttempted) && editing.showRadio;
 	const sourceModeError =

@@ -1,6 +1,13 @@
 import { createModal } from "@codegouvfr/react-dsfr/Modal";
 import { useIsModalOpen } from "@codegouvfr/react-dsfr/Modal/useIsModalOpen";
-import { useEffect, useId, useMemo, useState } from "react";
+import {
+	type Ref,
+	useEffect,
+	useId,
+	useImperativeHandle,
+	useMemo,
+	useState,
+} from "react";
 import type { Contact } from "~/payload/payload-types";
 import { useAccessibleModal } from "~/hooks/useAccessibleModal";
 import { api } from "~/lib/api";
@@ -14,16 +21,16 @@ import { useAppForm } from "~/forms/context";
 import { handleFormSubmit } from "~/components/form/handleFormSubmit";
 
 export type LibraryContactModalActions = {
-	open?: (contact?: Contact | null) => void;
+	open: (contact?: Contact | null) => void;
 };
 
 interface LibraryContactModalProps {
-	actions: LibraryContactModalActions;
+	ref: Ref<LibraryContactModalActions>;
 	onCreated?: (name: string) => void;
 }
 
 export function LibraryContactModal({
-	actions,
+	ref,
 	onCreated,
 }: LibraryContactModalProps) {
 	const id = useId();
@@ -71,10 +78,16 @@ export function LibraryContactModal({
 		},
 	});
 
-	actions.open = (contact) => {
-		setEditing(contact ?? null);
-		openModal();
-	};
+	useImperativeHandle(
+		ref,
+		() => ({
+			open: (contact) => {
+				setEditing(contact ?? null);
+				openModal();
+			},
+		}),
+		[openModal],
+	);
 
 	useEffect(() => {
 		form.reset();

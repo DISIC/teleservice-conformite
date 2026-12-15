@@ -1,4 +1,5 @@
 import { fr } from "@codegouvfr/react-dsfr";
+import type { RefObject } from "react";
 import { tss } from "tss-react";
 import { declarationPagePath } from "~/domain/declaration/pagePath";
 import type { ConfirmationModalActions } from "~/components/modal/ConfirmationModal";
@@ -14,7 +15,7 @@ const NOUNS: Record<LibraryKind, string> = {
 
 type Params = {
 	kind: LibraryKind;
-	confirmationModalActions: ConfirmationModalActions;
+	confirmationModalActions: RefObject<ConfirmationModalActions | null>;
 	onError: (message: string) => void;
 };
 
@@ -42,7 +43,7 @@ export function useConfirmLibraryEdit({
 			return;
 		}
 
-		confirmationModalActions.open?.({
+		confirmationModalActions.current?.open({
 			title: `Attention, ce ${noun} est associé à des déclarations déposées.`,
 			confirmLabel: `Modifier le ${noun}`,
 			confirmIconId: "fr-icon-edit-line",

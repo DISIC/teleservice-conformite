@@ -3,7 +3,7 @@ import Button from "@codegouvfr/react-dsfr/Button";
 import NationalIdentityCard from "@codegouvfr/react-dsfr/picto/NationalIdentityCard";
 import type { GetServerSideProps, InferGetServerSidePropsType } from "next";
 import Head from "next/head";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { tss } from "tss-react";
 import { EditActionProvider, Part } from "~/components/form/Part";
 import { ReadOnlyField } from "~/components/form/fields/ReadOnlyField";
@@ -36,8 +36,8 @@ export default function ContactsPage({
 	const { classes } = useStyles();
 	const utils = api.useUtils();
 
-	const [contactModalActions] = useState<LibraryContactModalActions>({});
-	const [confirmationModalActions] = useState<ConfirmationModalActions>({});
+	const contactModalActions = useRef<LibraryContactModalActions>(null);
+	const confirmationModalActions = useRef<ConfirmationModalActions>(null);
 	const [alert, setAlert] = useState<AlertDetails | null>(null);
 
 	const {
@@ -62,7 +62,7 @@ export default function ContactsPage({
 
 	const confirmDelete = useCallback(
 		(contact: Contact) =>
-			confirmationModalActions.open?.({
+			confirmationModalActions.current?.open({
 				title: "Supprimer le contact",
 				confirmLabel: "Supprimer le contact",
 				confirmIconId: "fr-icon-delete-line",
@@ -92,9 +92,9 @@ export default function ContactsPage({
 		onError: (description) => setAlert({ description, severity: "error" }),
 	});
 	const openEdit = (contact: Contact) =>
-		confirmEdit(contact.id, () => contactModalActions.open?.(contact));
+		confirmEdit(contact.id, () => contactModalActions.current?.open(contact));
 
-	const openCreate = () => contactModalActions.open?.();
+	const openCreate = () => contactModalActions.current?.open();
 
 	return (
 		<>
@@ -177,9 +177,9 @@ export default function ContactsPage({
 					)}
 				</div>
 			</div>
-			<ConfirmationModal actions={confirmationModalActions} />
+			<ConfirmationModal ref={confirmationModalActions} />
 			<LibraryContactModal
-				actions={contactModalActions}
+				ref={contactModalActions}
 				onCreated={(name) =>
 					setAlert({
 						description: `Le contact « ${name} » a été ajouté avec succès`,

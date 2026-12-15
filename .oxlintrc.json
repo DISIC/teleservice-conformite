@@ -7,6 +7,10 @@
 	"rules": {
 		"react-hooks/exhaustive-deps": "off",
 		"react/no-array-index-key": "off",
+		"jsx-a11y/control-has-associated-label": [
+			"error",
+			{ "ignoreElements": ["td"] }
+		],
 		"typescript/no-explicit-any": "off"
 	},
 	"ignorePatterns": [

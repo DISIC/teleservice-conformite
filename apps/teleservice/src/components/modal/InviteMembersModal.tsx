@@ -3,7 +3,7 @@ import { createModal } from "@codegouvfr/react-dsfr/Modal";
 import { useIsModalOpen } from "@codegouvfr/react-dsfr/Modal/useIsModalOpen";
 import Information from "@codegouvfr/react-dsfr/picto/Information";
 import { TRPCClientError } from "@trpc/client";
-import { useEffect, useId, useState } from "react";
+import { type Ref, useId, useImperativeHandle, useState } from "react";
 import { tss } from "tss-react";
 import z from "zod";
 import { RequiredFieldsNotice } from "~/components/form/RequiredField";
@@ -14,7 +14,7 @@ import { handleFormSubmit } from "~/components/form/handleFormSubmit";
 import { useAccessibleModal } from "~/hooks/useAccessibleModal";
 
 export type InviteMembersModalActions = {
-	open?: () => void;
+	open: () => void;
 };
 
 const inviteMemberFormSchema = z.object({
@@ -25,12 +25,12 @@ const inviteMemberFormSchema = z.object({
 
 interface InviteMembersModalProps {
 	declarationId: number;
-	actions: InviteMembersModalActions;
+	ref: Ref<InviteMembersModalActions>;
 }
 
 export function InviteMembersModal({
 	declarationId,
-	actions,
+	ref,
 }: InviteMembersModalProps) {
 	const { classes } = useStyles();
 	const id = useId();
@@ -79,12 +79,16 @@ export function InviteMembersModal({
 
 	const openModal = useAccessibleModal(modal);
 
-	useEffect(() => {
-		actions.open = () => {
-			form.reset();
-			openModal();
-		};
-	}, []);
+	useImperativeHandle(
+		ref,
+		() => ({
+			open: () => {
+				form.reset();
+				openModal();
+			},
+		}),
+		[form, openModal],
+	);
 
 	useIsModalOpen(modal, {
 		onConceal: () => {

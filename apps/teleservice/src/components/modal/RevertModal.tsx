@@ -1,15 +1,15 @@
 import { createModal } from "@codegouvfr/react-dsfr/Modal";
-import { useEffect, useId, useState } from "react";
+import { type Ref, useId, useImperativeHandle, useState } from "react";
 import { api } from "~/lib/api";
 import { logMutationError } from "~/components/declaration/logMutationError";
 
 export type RevertModalActions = {
-	open?: () => void;
+	open: () => void;
 };
 
 interface RevertModalProps {
 	declarationId: number;
-	actions: RevertModalActions;
+	ref: Ref<RevertModalActions>;
 	/** Called after a successful revert — re-runs the page's SSR fetch. */
 	onReverted: () => void;
 }
@@ -22,7 +22,7 @@ interface RevertModalProps {
  */
 export function RevertModal({
 	declarationId,
-	actions,
+	ref,
 	onReverted,
 }: RevertModalProps) {
 	const id = useId();
@@ -43,9 +43,7 @@ export function RevertModal({
 			onError: logMutationError("reverting declaration", declarationId),
 		});
 
-	useEffect(() => {
-		actions.open = () => modal.open();
-	}, []);
+	useImperativeHandle(ref, () => ({ open: () => modal.open() }), [modal]);
 
 	return (
 		<modal.Component

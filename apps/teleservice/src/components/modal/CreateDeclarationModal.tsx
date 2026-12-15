@@ -6,7 +6,15 @@ import {
 import { Checkbox } from "@codegouvfr/react-dsfr/Checkbox";
 import { createModal } from "@codegouvfr/react-dsfr/Modal";
 import { useRouter } from "next/router";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import {
+	useEffect,
+	useId,
+	useImperativeHandle,
+	useRef,
+	useState,
+	type ReactNode,
+	type Ref,
+} from "react";
 import { tss } from "tss-react";
 import { declarationPagePath } from "~/domain/declaration/pagePath";
 import { PathPicker } from "~/components/declaration/creation/PathPicker";
@@ -65,13 +73,13 @@ const INTRO_ITEMS: Item[] = [
 ];
 
 export type CreateDeclarationModalActions = {
-	open?: () => void;
+	open: () => void;
 };
 
 export function CreateDeclarationModal({
-	actions,
+	ref,
 }: {
-	actions: CreateDeclarationModalActions;
+	ref: Ref<CreateDeclarationModalActions>;
 }) {
 	const id = useId();
 	const { push } = useRouter();
@@ -89,11 +97,17 @@ export function CreateDeclarationModal({
 	const [hideIntro, setHideIntro] = useState(false);
 	const started = useRef(false);
 
-	actions.open = () => {
-		started.current = false;
-		setStep(isIntroHidden() ? "create" : "intro");
-		open();
-	};
+	useImperativeHandle(
+		ref,
+		() => ({
+			open: () => {
+				started.current = false;
+				setStep(isIntroHidden() ? "create" : "intro");
+				open();
+			},
+		}),
+		[open],
+	);
 
 	useEffect(() => {
 		if (step !== "create" || !started.current) return;

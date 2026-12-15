@@ -1,4 +1,5 @@
 import { fr } from "@codegouvfr/react-dsfr";
+import { useState } from "react";
 import { tss } from "tss-react";
 import type { Declaration } from "~/payload/payload-types";
 import {
@@ -22,7 +23,8 @@ export function ObsolescenceLine({
 	inStatusCell = false,
 }: ObsolescenceLineProps) {
 	const { classes, cx } = useStyles();
-	const obsolescence = getObsolescence(declaration, new Date());
+	const [now] = useState(() => new Date());
+	const obsolescence = getObsolescence(declaration, now);
 	if (!declaration.depositedContent || !declaration.deposited_at) return null;
 	if (Number.isNaN(new Date(declaration.deposited_at).getTime())) return null;
 	const deadline = formatDeadline(declaration.deposited_at);

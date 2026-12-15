@@ -1,3 +1,4 @@
+import { useState } from "react";
 import MarkdownToJsx from "~/components/declaration/MarkdownToJsx";
 import type { DepositedDeclaration } from "~/domain/declaration/deposited/snapshot";
 import { buildDepositedMarkdown } from "~/domain/declaration/deposited/markdown";
@@ -15,11 +16,12 @@ type DepositedTemplateProps = {
 export default function DepositedTemplate({
 	declaration,
 	mode = "deposited",
-	today = new Date(),
+	today,
 }: DepositedTemplateProps) {
+	const [now] = useState(() => new Date());
 	return (
 		<MarkdownToJsx
-			content={buildDepositedMarkdown(declaration, { today })}
+			content={buildDepositedMarkdown(declaration, { today: today ?? now })}
 			mode={mode}
 		/>
 	);

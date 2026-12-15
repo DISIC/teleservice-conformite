@@ -5,7 +5,14 @@ import type {
 } from "@codegouvfr/react-dsfr/fr/generatedFromCss/classNames";
 import { createModal } from "@codegouvfr/react-dsfr/Modal";
 import { useIsModalOpen } from "@codegouvfr/react-dsfr/Modal/useIsModalOpen";
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import {
+	type ReactNode,
+	type Ref,
+	useId,
+	useImperativeHandle,
+	useRef,
+	useState,
+} from "react";
 import { tss } from "tss-react";
 import { useAccessibleModal } from "~/hooks/useAccessibleModal";
 
@@ -21,11 +28,11 @@ export type ConfirmationModalParams = {
 };
 
 export type ConfirmationModalActions = {
-	open?: (params: ConfirmationModalParams) => void;
+	open: (params: ConfirmationModalParams) => void;
 };
 
 interface ConfirmationModalProps {
-	actions: ConfirmationModalActions;
+	ref: Ref<ConfirmationModalActions>;
 }
 
 // The dialog fades out over the DSFR transition, so anything that repaints the page
@@ -45,7 +52,7 @@ function runAfterFadeOut(modalId: string, run: () => void) {
 	);
 }
 
-export function ConfirmationModal({ actions }: ConfirmationModalProps) {
+export function ConfirmationModal({ ref }: ConfirmationModalProps) {
 	const id = useId();
 	const { classes } = useStyles();
 
@@ -63,12 +70,16 @@ export function ConfirmationModal({ actions }: ConfirmationModalProps) {
 	);
 	const pendingConfirmRef = useRef<(() => void) | null>(null);
 
-	useEffect(() => {
-		actions.open = (nextParams) => {
-			setParams(nextParams);
-			openModal();
-		};
-	}, [actions, openModal]);
+	useImperativeHandle(
+		ref,
+		() => ({
+			open: (nextParams) => {
+				setParams(nextParams);
+				openModal();
+			},
+		}),
+		[openModal],
+	);
 
 	useIsModalOpen(modal, {
 		onConceal: () => {
