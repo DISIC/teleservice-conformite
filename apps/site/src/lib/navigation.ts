@@ -28,7 +28,7 @@ export const METHODE_LINKS: NavLink[] = [
 export const RESSOURCES_LINKS: NavLink[] = [
 	{
 		text: "Documents de référence",
-		href: "/ressources/reference",
+		href: "/reference",
 		description:
 			"Le RGAA a été établi en utilisant un certain nombre de références et de sources documentaires.",
 	},
