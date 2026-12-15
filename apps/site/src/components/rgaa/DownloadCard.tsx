@@ -33,18 +33,30 @@ export default function DownloadCard({
 			<h2 id={id} className={fr.cx("fr-h4")}>
 				{title}
 			</h2>
-			{callOutProps && <CallOut {...callOut}>{description}</CallOut>}
+			{callOutProps && (
+				<CallOut
+					{...callOut}
+					className={cx(classes.callOut, callOutProps.className)}
+				>
+					{description}
+				</CallOut>
+			)}
 			{downloadProps && (
-				<ul>
+				<ul className={classes.downloads}>
 					{downloadProps.map(({ label, detail, href }) => (
 						<li key={href + label}>
-							<Download details={detail} label={label} linkProps={{ href }} />
+							<Download
+								className={classes.download}
+								details={detail}
+								label={label}
+								linkProps={{ href }}
+							/>
 						</li>
 					))}
 				</ul>
 			)}
 			{cardProps && (
-				<div>
+				<div className={classes.cardContainer}>
 					<Card
 						{...cardProps}
 						classes={{
@@ -66,6 +78,27 @@ export default function DownloadCard({
 }
 
 const useStyles = tss.withName({ DownloadCard }).create({
+	downloads: {
+		display: "flex",
+		flexDirection: "column",
+		gap: fr.spacing("6v"),
+		"&&": {
+			marginBlock: 0,
+		},
+	},
+	download: {
+		"&&": {
+			marginBottom: 0,
+		},
+	},
+	callOut: {
+		"&&": {
+			marginBottom: fr.spacing("12v"),
+		},
+	},
+	cardContainer: {
+		marginTop: fr.spacing("12v"),
+	},
 	cardTitle: {
 		"&& a": {
 			color: fr.colors.decisions.text.title.grey.default,
