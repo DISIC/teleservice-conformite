@@ -9,15 +9,32 @@ export const metadata: Metadata = { title: "Kit d’audit" };
 
 const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
 
-// TODO: add link
-const EVALUATION_URL = "#";
+const EVALUATION_URL =
+	"/obligations/#evaluation-de-la-conformite-a-la-norme-de-reference";
 
+// TODO: add download links
 const SECTIONS = {
-	grille: { id: "grille-d-audit", label: "Grille d’audit" },
-	rapport: { id: "rapport-d-audit", label: "Rapport d’audit" },
+	grille: {
+		id: "grille-d-audit",
+		label: "Grille d’audit",
+		downloads: [{ label: "Au format ODS", detail: "61,88 Ko", href: "#" }],
+	},
+	rapport: {
+		id: "rapport-d-audit",
+		label: "Rapport d’audit",
+		downloads: [
+			{ label: "Au format ODT", detail: "61,88 Ko", href: "#" },
+			{ label: "Au format PDF", detail: "61,88 Ko", href: "#" },
+		],
+	},
 	declaration: {
 		id: "declaration-d-accessibilite",
 		label: "Déclaration d’accessibilité",
+		downloads: [
+			{ label: "Au format ODT", detail: "61,88 Ko", href: "#" },
+			{ label: "Au format PDF", detail: "61,88 Ko", href: "#" },
+			{ label: "Au format HTML", detail: "61,88 Ko", href: "#" },
+		],
 	},
 };
 
@@ -54,32 +71,12 @@ export default function TemplatesPage() {
 						<DownloadCard
 							id={SECTIONS.grille.id}
 							title={SECTIONS.grille.label}
-							downloadProps={[
-								{
-									label: "Au format ODS",
-									detail: "61,88 Ko",
-									// TODO: add link
-									href: "#",
-								},
-							]}
+							downloadProps={SECTIONS.grille.downloads}
 						/>
 						<DownloadCard
 							id={SECTIONS.rapport.id}
 							title={SECTIONS.rapport.label}
-							downloadProps={[
-								{
-									label: "Au format ODT",
-									detail: "61,88 Ko",
-									// TODO: add link
-									href: "#",
-								},
-								{
-									label: "Au format PDF",
-									detail: "61,88 Ko",
-									// TODO: add link
-									href: "#",
-								},
-							]}
+							downloadProps={SECTIONS.rapport.downloads}
 						/>
 						<DownloadCard
 							id={SECTIONS.declaration.id}
@@ -94,26 +91,7 @@ export default function TemplatesPage() {
 								},
 								iconId: "ri-error-warning-line",
 							}}
-							downloadProps={[
-								{
-									label: "Au format ODT",
-									detail: "61,88 Ko",
-									// TODO: add link
-									href: "#",
-								},
-								{
-									label: "Au format PDF",
-									detail: "61,88 Ko",
-									// TODO: add link
-									href: "#",
-								},
-								{
-									label: "Au format HTML",
-									detail: "61,88 Ko",
-									// TODO: add link
-									href: "#",
-								},
-							]}
+							downloadProps={SECTIONS.declaration.downloads}
 						/>
 					</div>
 				</div>
