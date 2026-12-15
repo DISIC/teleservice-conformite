@@ -44,30 +44,28 @@ export default function DownloadCard({
 				</ul>
 			)}
 			{cardProps && (
-				<Card
-					{...cardProps}
-					classes={{
-						...cardProps.classes,
-						root: cx(classes.cardRoot, cardProps.classes?.root),
-						img: cx(classes.cardImg, cardProps.classes?.img),
-						imgTag: cx(classes.cardImgTag, cardProps.classes?.imgTag),
-						title: cx(
-							fr.cx("fr-h4"),
-							classes.cardTitle,
-							cardProps.classes?.title,
-						),
-						desc: cx(classes.cardDesc, cardProps.classes?.desc),
-					}}
-				/>
+				<div>
+					<Card
+						{...cardProps}
+						classes={{
+							...cardProps.classes,
+							img: cx(classes.cardImg, cardProps.classes?.img),
+							imgTag: cx(classes.cardImgTag, cardProps.classes?.imgTag),
+							title: cx(
+								fr.cx("fr-h4"),
+								classes.cardTitle,
+								cardProps.classes?.title,
+							),
+							desc: cx(classes.cardDesc, cardProps.classes?.desc),
+						}}
+					/>
+				</div>
 			)}
 		</div>
 	);
 }
 
 const useStyles = tss.withName({ DownloadCard }).create({
-	cardRoot: {
-		"&&": { height: "auto" },
-	},
 	cardTitle: {
 		"&& a": {
 			color: fr.colors.decisions.text.title.grey.default,
