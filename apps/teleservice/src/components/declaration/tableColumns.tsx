@@ -18,6 +18,7 @@ import {
 	parseDepositedDeclaration,
 } from "~/domain/declaration/deposited/snapshot";
 import { reportsBlockingElements } from "~/domain/declaration/rgaaVersion";
+import { declarationPagePath } from "~/domain/declaration/pagePath";
 import { getDeclarationStatus } from "~/domain/declaration/status";
 import { copyToClipboard } from "~/lib/clipboard";
 import { appKindOptions } from "~/payload/selectOptions";
@@ -42,7 +43,7 @@ const auditOutcomeOf = (declaration: DeclarationRow): AuditOutcome | null => {
 };
 
 const publicUrl = (declaration: DeclarationRow) =>
-	`/declarations/${declaration.id}/publish`;
+	declarationPagePath(declaration, "publish");
 
 export type DeclarationAction = "copy" | "view" | "edit";
 

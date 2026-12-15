@@ -493,12 +493,29 @@ export const NonCompliantElementsForm = withForm({
 											Qu’est-ce qu’une charge disproportionnée ?
 										</a>
 										<br />
-										Renseigner, pour chaque élément, son nom, la raison de la
-										dérogation et l’alternative accessible proposée.
-										<br />
-										Exemple : - Carte IGN de la région, trop complexe et couteux
-										à rendre accessible. Alternative : Application mobile avec
-										lecture du relief
+										{isRgaa5 ? (
+											<>
+												Listez la/le/les section(s)/contenu(s)/fonction(s) non
+												conforme(s) pour laquelle/lequel/lesquels la dérogation
+												pour charge disproportionnée est temporairement
+												invoquée, s’il y a lieu, indiquez les solutions
+												alternatives accessibles prévues pour fournir les
+												informations, y compris des services et des documents,
+												aux personnes handicapées.
+												<br />
+												Puis la justification de l’invocation de la charge
+												disproportionnée et/ou un lien.
+											</>
+										) : (
+											<>
+												Renseigner, pour chaque élément, son nom, la raison de
+												la dérogation et l’alternative accessible proposée.
+												<br />
+												Exemple : - Carte IGN de la région, trop complexe et
+												couteux à rendre accessible. Alternative : Application
+												mobile avec lecture du relief
+											</>
+										)}
 									</>
 								}
 								textArea
