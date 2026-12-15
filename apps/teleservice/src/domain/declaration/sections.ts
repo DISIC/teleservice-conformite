@@ -11,6 +11,7 @@ import {
 	schemaForm,
 } from "~/forms/schema/schemaSchema";
 import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
+import { declarationPagePath } from "./pagePath";
 import type { SectionValidation } from "./sectionValidation";
 import { isSourceModeUndecided, SOURCE_MODE_FIELD } from "./sourceMode";
 import {
@@ -174,7 +175,7 @@ export function sectionHref(
 	/** Field path (e.g. `general.name`) to focus once the Section mounts. */
 	field?: string,
 ): string {
-	const base = `/dashboard/declarations/${declarationId}?section=${slug}`;
+	const base = `${declarationPagePath({ id: declarationId }, "details")}?section=${slug}`;
 	return field ? `${base}&field=${encodeURIComponent(field)}` : base;
 }
 

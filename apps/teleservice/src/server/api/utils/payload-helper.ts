@@ -61,7 +61,7 @@ export type DeclarationRow = Pick<
 	Declaration,
 	| "id"
 	| "name"
-	| "slug"
+	| "hash"
 	| "app_kind"
 	| "depositedContent"
 	| "deposited_at"
@@ -93,7 +93,8 @@ export async function fetchPublicUser(
 ): Promise<PublicUser | null> {
 	if (typeof user !== "number") return toPublicUser(user);
 
-	const payload = existingPayload ?? (await getPayload({ config: payloadConfig }));
+	const payload =
+		existingPayload ?? (await getPayload({ config: payloadConfig }));
 
 	return toPublicUser(
 		await payload.findByID({
@@ -133,9 +134,7 @@ export async function getPopulatedDeclaration(
 	const { created_by, entity } = declaration;
 
 	const [sanitizedEntity, sanitizedUser] = await Promise.all([
-		entity
-			? fetchOrReturnRealValue(entity, "entities", existingPayload)
-			: null,
+		entity ? fetchOrReturnRealValue(entity, "entities", existingPayload) : null,
 		created_by ? fetchPublicUser(created_by, existingPayload) : null,
 	]);
 

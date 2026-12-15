@@ -1,7 +1,6 @@
 import { declarationPagePath } from "~/domain/declaration/pagePath";
 import {
 	deadlineOf,
-	declarationPath,
 	expectPreview,
 	obsolescenceNotice,
 	openListRow,
@@ -32,7 +31,7 @@ test("Obsolescence: list, header, interstitial, notice, public page and renewal"
 	await a11y.check("list with obsolescence rows");
 
 	// An unchanged Obsolète row opens on the interstitial; updating reveals the editor.
-	await page.goto(declarationPath(obsolete.id));
+	await page.goto(declarationPagePath(obsolete, "details"));
 	await expect(
 		page.getByRole("heading", { level: 2, name: /est obsolète\.$/ }),
 	).toBeVisible();
@@ -49,7 +48,7 @@ test("Obsolescence: list, header, interstitial, notice, public page and renewal"
 	).toBeVisible();
 	await a11y.check("details page with the obsolete notice");
 
-	await page.goto(declarationPath(expiring.id));
+	await page.goto(declarationPagePath(expiring, "details"));
 	await page
 		.getByRole("button", { name: "Mettre à jour ma déclaration" })
 		.click();
@@ -71,7 +70,7 @@ test("Obsolescence: list, header, interstitial, notice, public page and renewal"
 	await a11y.check("public page of an Obsolète declaration");
 
 	// Redepositing an unchanged Obsolète row renews it for another three years.
-	await page.goto(declarationPath(obsolete.id));
+	await page.goto(declarationPagePath(obsolete, "details"));
 	await page
 		.getByRole("button", { name: "Mettre à jour ma déclaration" })
 		.click();
@@ -81,7 +80,7 @@ test("Obsolescence: list, header, interstitial, notice, public page and renewal"
 	await expectPreview(page);
 	await depositFromPreview(page);
 
-	await page.goto(declarationPath(obsolete.id));
+	await page.goto(declarationPagePath(obsolete, "details"));
 	await expect(sectionHeading(page, "infos")).toBeVisible();
 	await expect(obsolescenceNotice(page, "obsolete")).toHaveCount(0);
 

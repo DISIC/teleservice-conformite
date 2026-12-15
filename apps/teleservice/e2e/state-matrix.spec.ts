@@ -1,8 +1,9 @@
+import { declarationPagePath } from "~/domain/declaration/pagePath";
 import {
 	type DeclarationState,
 	STATE_PRESENTATION,
 } from "~/domain/declaration/state";
-import { declarationPath, stateNotice } from "./support/declarationPage";
+import { stateNotice } from "./support/declarationPage";
 import { expect, test } from "./support/fixtures";
 import type { SeedState } from "./support/seed";
 
@@ -28,7 +29,7 @@ test("Declaration state matrix: each state shows its notice, badge and actions",
 	);
 
 	for (const [index, [seedState, state]] of MATRIX.entries()) {
-		await page.goto(declarationPath(rows[index]!.id));
+		await page.goto(declarationPagePath(rows[index]!, "details"));
 		await expect(
 			page.getByRole("heading", { level: 1, name: rows[index]!.name }),
 		).toBeVisible();

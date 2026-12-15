@@ -22,8 +22,7 @@ export default createNextApiHandler({
 		) {
 			return {
 				headers: new Headers({
-					"Cache-Control":
-						"public, s-maxage=300, stale-while-revalidate=600",
+					"Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
 				}),
 			};
 		}

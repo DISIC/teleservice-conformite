@@ -1,7 +1,7 @@
 import { declarationPagePath } from "~/domain/declaration/pagePath";
 import { SECTION_TITLES } from "~/domain/declaration/sections";
 import { SECTION_BADGE } from "~/domain/declaration/state";
-import { declarationPath, stateNotice } from "./support/declarationPage";
+import { stateNotice } from "./support/declarationPage";
 import { expect, test } from "./support/fixtures";
 
 test("deposited-incomplete: notice, À compléter badge, deposit refused by the server", async ({
@@ -10,7 +10,7 @@ test("deposited-incomplete: notice, À compléter badge, deposit refused by the 
 	a11y,
 }) => {
 	const declaration = await seed.declaration("deposited-incomplete");
-	await page.goto(declarationPath(declaration.id));
+	await page.goto(declarationPagePath(declaration, "details"));
 
 	await expect(stateNotice(page, "deposited-incomplete")).toBeVisible();
 	await expect(

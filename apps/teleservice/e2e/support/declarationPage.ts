@@ -28,9 +28,6 @@ export function waitForSave(page: Page, procedure: string, carrying?: string) {
 	);
 }
 
-export const declarationPath = (id: number, section?: SectionSlug) =>
-	`/dashboard/declarations/${id}${section ? `?section=${section}` : ""}`;
-
 /** Mes déclarations → creation modal → Manuel path; resolves with the new Declaration's id. */
 export async function createManualDeclaration(
 	page: Page,

@@ -8,6 +8,7 @@ import Head from "next/head";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { tss } from "tss-react";
+import { declarationPagePath } from "~/domain/declaration/pagePath";
 import { useDeclarationColumns } from "~/components/declaration/tableColumns";
 import { PageHeading } from "~/components/layout/PageHeading";
 import {
@@ -145,7 +146,7 @@ export default function DeclarationsPage(props: DeclarationsPageProps) {
 								page: declarations.page,
 								onPageChange: setPage,
 							}}
-							getRowHref={(row) => `/dashboard/declarations/${row.id}`}
+							getRowHref={(row) => declarationPagePath(row, "details")}
 						/>
 					) : (
 						<EmptyState

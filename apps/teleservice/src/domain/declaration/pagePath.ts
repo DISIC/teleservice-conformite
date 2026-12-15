@@ -1,11 +1,20 @@
-export type DeclarationPage = "publish" | "preview";
+import type { Declaration } from "~/payload/payload-types";
 
-const PAGE_ROOT: Record<DeclarationPage, string> = {
-	publish: "/declarations",
-	preview: "/dashboard/declarations",
-};
+export type DeclarationPage = "details" | "preview" | "publish";
 
-export const declarationPagePath = (
-	declaration: { id: number; slug?: string | null },
+export type DeclarationRef = Pick<Declaration, "id" | "hash">;
+
+export function declarationPagePath(
+	declaration: DeclarationRef,
 	page: DeclarationPage,
-) => `${PAGE_ROOT[page]}/${declaration.slug || declaration.id}/${page}`;
+): string {
+	const hash = declaration.hash || declaration.id;
+	switch (page) {
+		case "details":
+			return `/dashboard/declarations/${declaration.id}`;
+		case "preview":
+			return `/dashboard/declarations/${hash}/preview`;
+		case "publish":
+			return `/declarations/${hash}/publish`;
+	}
+}

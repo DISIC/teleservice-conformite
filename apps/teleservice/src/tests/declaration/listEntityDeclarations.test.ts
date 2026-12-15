@@ -9,7 +9,7 @@ import {
 const ROW_KEYS = [
 	"id",
 	"name",
-	"slug",
+	"hash",
 	"app_kind",
 	"depositedContent",
 	"deposited_at",
@@ -27,7 +27,7 @@ const withPrivateData = <T extends object>(declaration: T, entity: number) =>
 			user: 3,
 			status: "pending",
 			tmpUserEmail: "invite@example.fr",
-			inviteTokenHash: "hash",
+			inviteTokenHash: "token-digest",
 		},
 		publishedContent: '{"secret":true}',
 	}) as never;
@@ -52,7 +52,7 @@ describe("listEntityDeclarationRows", () => {
 			);
 		}
 		expect(JSON.stringify(rows)).not.toMatch(
-			/invite@example\.fr|hash|agent@example\.fr|secret/,
+			/invite@example\.fr|token-digest|agent@example\.fr|secret/,
 		);
 	});
 
