@@ -8,6 +8,9 @@ export default function EnvironnementPage() {
 		<EditorialPage
 			page="environnement-de-test"
 			breadcrumbCurrentPageLabel="Environnement de test"
+			breadcrumbSegments={[
+				{ label: "Méthode technique", linkProps: { href: "/methode" } },
+			]}
 			title="Environnement de test"
 			pictogram="coding"
 			withSidebar
