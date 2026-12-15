@@ -8,7 +8,7 @@ import Notice from "@codegouvfr/react-dsfr/Notice";
 import { usePathname } from "next/navigation";
 import type { NavEntry, NavItem } from "~/lib/navigation";
 
-const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
+// const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
 const RGAA4_URL = "https://accessibilite.numerique.gouv.fr";
 
 const entryHrefs = (entry: NavEntry<NavItem>): string[] =>
@@ -67,15 +67,15 @@ export default function RgaaHeader({ navigation: entries }: RgaaHeaderProps) {
 					title: "Accueil RGAA - Version 5, Beta",
 				}}
 				quickAccessItems={[
-					<Button
-						key="publish-declaration"
-						iconId="ri-share-box-line"
-						iconPosition="right"
-						linkProps={{ href: TELESERVICE_URL }}
-						priority="tertiary"
-					>
-						Déposer une déclaration
-					</Button>,
+					// <Button
+					// 	key="publish-declaration"
+					// 	iconId="ri-share-box-line"
+					// 	iconPosition="right"
+					// 	linkProps={{ href: TELESERVICE_URL }}
+					// 	priority="tertiary"
+					// >
+					// 	Déposer une déclaration
+					// </Button>,
 					<Button
 						key="rgaa-4"
 						iconId="ri-share-box-line"

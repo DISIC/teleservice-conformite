@@ -14,7 +14,7 @@ import { StartDsfrOnHydration } from "~/dsfr-bootstrap";
 import { getAllReferentiels } from "~/lib/rgaa-data";
 
 const RGAA4_URL = "https://accessibilite.numerique.gouv.fr";
-const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
+// const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
 const WCAG_URL = "https://www.w3.org/WAI/standards-guidelines/wcag/fr";
 
 const HIGHLIGHTS: Highlight[] = [
@@ -136,13 +136,13 @@ export default function HomePage() {
 										audiovisuelle et numérique (Arcom) comme autorité de
 										contrôle ;
 									</li>
-									<li>
+									{/* <li>
 										Mise en place d’un{" "}
 										<NewWindowLink href={TELESERVICE_URL}>
 											téléservice de dépôt et de publication
 										</NewWindowLink>{" "}
 										des déclarations d’accessibilité.
-									</li>
+									</li> */}
 								</ul>
 							</li>
 							<li>

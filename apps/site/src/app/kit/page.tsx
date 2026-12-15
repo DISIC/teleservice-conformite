@@ -34,7 +34,7 @@ const SCHEMA_URL = new URL(
 	import.meta.url,
 ).pathname;
 
-const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
+// const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
 
 // TODO: add download links
 const SECTIONS = {
@@ -170,16 +170,16 @@ export default function TemplatesPage() {
 						<DownloadCard
 							id={SECTIONS.declaration.id}
 							title={SECTIONS.declaration.label}
-							callOutProps={{
-								title: "Votre service numérique relève du secteur public ?",
-								description:
-									"Tous les services publics numériques (services de l’État, collectivités territoriales et établissements publics) doivent déposer leur déclaration d’accessibilité via le téléservice.",
-								buttonProps: {
-									children: "Accéder au téléservice",
-									linkProps: { href: TELESERVICE_URL },
-								},
-								iconId: "ri-error-warning-line",
-							}}
+							// callOutProps={{
+							// 	title: "Votre service numérique relève du secteur public ?",
+							// 	description:
+							// 		"Tous les services publics numériques (services de l’État, collectivités territoriales et établissements publics) doivent déposer leur déclaration d’accessibilité via le téléservice.",
+							// 	buttonProps: {
+							// 		children: "Accéder au téléservice",
+							// 		linkProps: { href: TELESERVICE_URL },
+							// 	},
+							// 	iconId: "ri-error-warning-line",
+							// }}
 							downloadProps={SECTIONS.declaration.downloads}
 						/>
 						<DownloadCard
