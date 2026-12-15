@@ -4,4 +4,4 @@ title: "Raccourci clavier"
 
 Un moyen de déclencher une action associée à un composant de l’interface utilisateur en appuyant sur une ou plusieurs touches.
 
-Note : les « Access keys » (attribut HTML accesskey) sont bien des raccourcis clavier, mais ils ne sont pas concernés par le critère 12.9 dans la mesure où leur activation nécessite déjà l’usage de touches de modification (variables suivant les navigateurs).
+Note : les « Access keys » (attribut HTML accesskey) sont bien des raccourcis clavier, mais ils ne sont pas concernés par le critère 12.8 dans la mesure où leur activation nécessite déjà l’usage de touches de modification (variables suivant les navigateurs).
