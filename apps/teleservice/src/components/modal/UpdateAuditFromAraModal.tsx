@@ -1,9 +1,7 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import Alert from "@codegouvfr/react-dsfr/Alert";
-import { createModal } from "@codegouvfr/react-dsfr/Modal";
-import { useIsModalOpen } from "@codegouvfr/react-dsfr/Modal/useIsModalOpen";
 import { useStore } from "@tanstack/react-form";
-import { type Ref, useId, useImperativeHandle, useState } from "react";
+import type { Ref } from "react";
 import { tss } from "tss-react";
 import z from "zod";
 import { RequiredFieldsNotice } from "~/components/form/RequiredField";
@@ -11,11 +9,9 @@ import { api, type RouterOutputs } from "~/lib/api";
 import { useAppForm } from "~/forms/context";
 import { optionalUrlIssue, requiredIssue } from "~/forms/rules";
 import { handleFormSubmit } from "~/components/form/handleFormSubmit";
-import { useAccessibleModal } from "~/hooks/useAccessibleModal";
+import { type ModalActions, useModal } from "~/hooks/useModal";
 
-export type UpdateAuditFromAraModalActions = {
-	open: () => void;
-};
+export type UpdateAuditFromAraModalActions = ModalActions;
 
 export type AraFetchedData =
 	RouterOutputs["declaration"]["getInfoFromAra"]["data"];
@@ -44,14 +40,7 @@ export function UpdateAuditFromAraModal({
 	ref,
 }: UpdateAuditFromAraModalProps) {
 	const { classes } = useStyles();
-	const id = useId();
-
-	const [modal] = useState(() =>
-		createModal({
-			id: `updateAuditFromAraModal-${id}`,
-			isOpenedByDefault: false,
-		}),
-	);
+	const { modal } = useModal({ ref, onClose: () => form.reset() });
 
 	const {
 		mutateAsync: getInfoFromAra,
@@ -68,7 +57,6 @@ export function UpdateAuditFromAraModal({
 			if (result?.data) {
 				onAraDataFetched(result.data);
 				modal.close();
-				form.reset();
 			}
 		},
 	});
@@ -77,25 +65,6 @@ export function UpdateAuditFromAraModal({
 		form.store,
 		(state) => state.isValid && !state.isPristine,
 	);
-
-	const openModal = useAccessibleModal(modal);
-
-	useImperativeHandle(
-		ref,
-		() => ({
-			open: () => {
-				form.reset();
-				openModal();
-			},
-		}),
-		[form, openModal],
-	);
-
-	useIsModalOpen(modal, {
-		onConceal: () => {
-			form.reset();
-		},
-	});
 
 	return (
 		<form onSubmit={handleFormSubmit(form)} noValidate>

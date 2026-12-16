@@ -1,15 +1,6 @@
-import { createModal } from "@codegouvfr/react-dsfr/Modal";
-import { useIsModalOpen } from "@codegouvfr/react-dsfr/Modal/useIsModalOpen";
-import {
-	type Ref,
-	useEffect,
-	useId,
-	useImperativeHandle,
-	useMemo,
-	useState,
-} from "react";
+import { type Ref, useEffect, useMemo } from "react";
 import type { Contact } from "~/payload/payload-types";
-import { useAccessibleModal } from "~/hooks/useAccessibleModal";
+import { type ModalActions, useModal } from "~/hooks/useModal";
 import { api } from "~/lib/api";
 import { ContactTypeForm } from "~/forms/contact/contactForm";
 import {
@@ -20,9 +11,7 @@ import { RequiredFieldsNotice } from "~/components/form/RequiredField";
 import { useAppForm } from "~/forms/context";
 import { handleFormSubmit } from "~/components/form/handleFormSubmit";
 
-export type LibraryContactModalActions = {
-	open: (contact?: Contact | null) => void;
-};
+export type LibraryContactModalActions = ModalActions<Contact | undefined>;
 
 interface LibraryContactModalProps {
 	ref: Ref<LibraryContactModalActions>;
@@ -33,18 +22,12 @@ export function LibraryContactModal({
 	ref,
 	onCreated,
 }: LibraryContactModalProps) {
-	const id = useId();
-
-	const [modal] = useState(() =>
-		createModal({
-			id: `libraryContactModal-${id}`,
-			isOpenedByDefault: false,
-		}),
-	);
-
-	const openModal = useAccessibleModal(modal);
-
-	const [editing, setEditing] = useState<Contact | null>(null);
+	const { modal, params: editing } = useModal<Contact | undefined>({
+		ref,
+		onClose: () => {
+			form.reset();
+		},
+	});
 
 	const apiUtils = api.useUtils();
 
@@ -74,31 +57,12 @@ export function LibraryContactModal({
 			});
 			modal.close();
 			if (!editing) onCreated?.(value.name);
-			setEditing(null);
 		},
 	});
-
-	useImperativeHandle(
-		ref,
-		() => ({
-			open: (contact) => {
-				setEditing(contact ?? null);
-				openModal();
-			},
-		}),
-		[openModal],
-	);
 
 	useEffect(() => {
 		form.reset();
 	}, [defaultValues]);
-
-	useIsModalOpen(modal, {
-		onConceal: () => {
-			setEditing(null);
-			form.reset();
-		},
-	});
 
 	return (
 		<form onSubmit={handleFormSubmit(form)} noValidate>

@@ -1,5 +1,4 @@
 import { createTRPCRouter } from "~/server/api/trpc";
-import { accessRightRouter } from "./routers/accessRight";
 import { albertRouter } from "./routers/albert";
 import { auditRouter } from "./routers/audit";
 import { declarationRouter } from "./routers/declaration";
@@ -13,7 +12,6 @@ export const appRouter = createTRPCRouter({
 	schema: schemaRouter,
 	library: libraryRouter,
 	albert: albertRouter,
-	accessRight: accessRightRouter,
 	settings: settingsRouter,
 });
 

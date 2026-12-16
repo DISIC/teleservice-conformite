@@ -1,11 +1,9 @@
-import { createModal } from "@codegouvfr/react-dsfr/Modal";
-import { type Ref, useId, useImperativeHandle, useState } from "react";
+import type { Ref } from "react";
+import { type ModalActions, useModal } from "~/hooks/useModal";
 import { api } from "~/lib/api";
 import { logMutationError } from "~/components/declaration/logMutationError";
 
-export type RevertModalActions = {
-	open: () => void;
-};
+export type RevertModalActions = ModalActions;
 
 interface RevertModalProps {
 	declarationId: number;
@@ -25,14 +23,7 @@ export function RevertModal({
 	ref,
 	onReverted,
 }: RevertModalProps) {
-	const id = useId();
-
-	const [modal] = useState(() =>
-		createModal({
-			id: `revertModal-${id}`,
-			isOpenedByDefault: false,
-		}),
-	);
+	const { modal } = useModal({ ref });
 
 	const { mutate: revertToDeposited, isPending } =
 		api.declaration.revertToDeposited.useMutation({
@@ -42,8 +33,6 @@ export function RevertModal({
 			},
 			onError: logMutationError("reverting declaration", declarationId),
 		});
-
-	useImperativeHandle(ref, () => ({ open: () => modal.open() }), [modal]);
 
 	return (
 		<modal.Component

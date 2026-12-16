@@ -66,6 +66,8 @@ GLOSSARY.md         # domain glossary
 
 Paths in the guides below are relative to `apps/teleservice/` unless they start with `apps/`, `packages/` or `docs/`.
 
+- **No member management.** Each Declaration has a single `access-rights` row, written for its creator when the Declaration is created (`server/api/routers/declaration/service.ts`) and read by `loadOwnedDeclaration`. The Membres tab, invitations, the accept-invite page and their emails were removed; when they come back, restore them from git history (`git log --diff-filter=D -- apps/teleservice/src/pages/accept-invite.tsx`) rather than rebuilding them.
+
 Both apps resolve the same `@codegouvfr/react-dsfr` copy in the pnpm store, and `react-dsfr update-icons` (each app's `predev`/`prebuild`) prunes that copy's icon CSS and SVGs down to the icons it finds. The scripts therefore run with `--projectDir ../..` so both apps are scanned and the union is kept; `@codegouvfr/react-dsfr` is a root devDependency only so the CLI accepts the repo root. After adding an icon id, rerun `pnpm --filter teleservice exec react-dsfr update-icons --projectDir ../..`.
 
 ## Code comments

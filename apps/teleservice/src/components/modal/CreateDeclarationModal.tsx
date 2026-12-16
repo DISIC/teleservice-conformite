@@ -4,22 +4,13 @@ import {
 	type RiIconClassName,
 } from "@codegouvfr/react-dsfr";
 import { Checkbox } from "@codegouvfr/react-dsfr/Checkbox";
-import { createModal } from "@codegouvfr/react-dsfr/Modal";
 import { useRouter } from "next/router";
-import {
-	useEffect,
-	useId,
-	useImperativeHandle,
-	useRef,
-	useState,
-	type ReactNode,
-	type Ref,
-} from "react";
+import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { tss } from "tss-react";
 import { declarationPagePath } from "~/domain/declaration/pagePath";
 import { PathPicker } from "~/components/declaration/creation/PathPicker";
 import { RequiredFieldsNotice } from "~/components/form/RequiredField";
-import { useAccessibleModal } from "~/hooks/useAccessibleModal";
+import { type ModalActions, useModal } from "~/hooks/useModal";
 
 type Item = {
 	title: string;
@@ -72,42 +63,27 @@ const INTRO_ITEMS: Item[] = [
 	},
 ];
 
-export type CreateDeclarationModalActions = {
-	open: () => void;
-};
+export type CreateDeclarationModalActions = ModalActions;
 
 export function CreateDeclarationModal({
 	ref,
 }: {
 	ref: Ref<CreateDeclarationModalActions>;
 }) {
-	const id = useId();
 	const { push } = useRouter();
 	const { classes, cx } = useStyles();
 
-	const [modal] = useState(() =>
-		createModal({
-			id: `createDeclarationModal-${id}`,
-			isOpenedByDefault: false,
-		}),
-	);
-
-	const open = useAccessibleModal(modal);
 	const [step, setStep] = useState<"intro" | "create">("intro");
 	const [hideIntro, setHideIntro] = useState(false);
 	const started = useRef(false);
 
-	useImperativeHandle(
+	const { modal } = useModal({
 		ref,
-		() => ({
-			open: () => {
-				started.current = false;
-				setStep(isIntroHidden() ? "create" : "intro");
-				open();
-			},
-		}),
-		[open],
-	);
+		onOpen: () => {
+			started.current = false;
+			setStep(isIntroHidden() ? "create" : "intro");
+		},
+	});
 
 	useEffect(() => {
 		if (step !== "create" || !started.current) return;

@@ -157,42 +157,6 @@ async function propagateToLinkedDeclarations<K extends LibrarySectionKind>(
 	});
 }
 
-/** Detaches library references owned by a revoked collaborator without altering
- *  the copied content on the declaration. */
-export async function detachUserLibraryLinks(
-	payload: Payload,
-	declaration: PopulatedDeclaration,
-	userId: number,
-) {
-	const patch: DeclarationRowData = {};
-
-	for (const kind of ["contact", "schema"] as const) {
-		const rawParent = declaration[kind]?.parent;
-		const parentId =
-			typeof rawParent === "object" && rawParent ? rawParent.id : rawParent;
-		if (typeof parentId !== "number") continue;
-
-		const parent = await payload.findByID({
-			collection: LIBRARY_COLLECTION[kind],
-			id: parentId,
-			depth: 0,
-			disableErrors: true,
-		});
-		const ownerId =
-			typeof parent?.user === "object" && parent.user
-				? parent.user.id
-				: parent?.user;
-
-		if (ownerId === userId) {
-			patch[kind] = { ...declaration[kind], parent: null } as never;
-		}
-	}
-
-	if (Object.keys(patch).length > 0) {
-		await writeDeclaration(payload, declaration, patch);
-	}
-}
-
 /** The declarant's deliberate "no schema" choice clears content and Library
  *  link. Schema-only; a Contact is always required to deposit. */
 export function skipSchema(

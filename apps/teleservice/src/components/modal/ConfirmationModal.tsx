@@ -3,18 +3,9 @@ import type {
 	FrIconClassName,
 	RiIconClassName,
 } from "@codegouvfr/react-dsfr/fr/generatedFromCss/classNames";
-import { createModal } from "@codegouvfr/react-dsfr/Modal";
-import { useIsModalOpen } from "@codegouvfr/react-dsfr/Modal/useIsModalOpen";
-import {
-	type ReactNode,
-	type Ref,
-	useId,
-	useImperativeHandle,
-	useRef,
-	useState,
-} from "react";
+import { type ReactNode, type Ref, useRef } from "react";
 import { tss } from "tss-react";
-import { useAccessibleModal } from "~/hooks/useAccessibleModal";
+import { type ModalActions, useModal } from "~/hooks/useModal";
 
 export type ConfirmationModalParams = {
 	title: string;
@@ -27,9 +18,7 @@ export type ConfirmationModalParams = {
 	onConfirm: () => void;
 };
 
-export type ConfirmationModalActions = {
-	open: (params: ConfirmationModalParams) => void;
-};
+export type ConfirmationModalActions = ModalActions<ConfirmationModalParams>;
 
 interface ConfirmationModalProps {
 	ref: Ref<ConfirmationModalActions>;
@@ -53,42 +42,16 @@ function runAfterFadeOut(modalId: string, run: () => void) {
 }
 
 export function ConfirmationModal({ ref }: ConfirmationModalProps) {
-	const id = useId();
 	const { classes } = useStyles();
-
-	const [modal] = useState(() =>
-		createModal({
-			id: `confirmationModal-${id}`,
-			isOpenedByDefault: false,
-		}),
-	);
-
-	const openModal = useAccessibleModal(modal);
-
-	const [params, setParams] = useState<ConfirmationModalParams | undefined>(
-		undefined,
-	);
 	const pendingConfirmRef = useRef<(() => void) | null>(null);
 
-	useImperativeHandle(
+	const { modal, params } = useModal({
 		ref,
-		() => ({
-			open: (nextParams) => {
-				setParams(nextParams);
-				openModal();
-			},
-		}),
-		[openModal],
-	);
-
-	useIsModalOpen(modal, {
-		onConceal: () => {
+		onClose: () => {
 			const pendingConfirm = pendingConfirmRef.current;
 			pendingConfirmRef.current = null;
 			// The confirmed action only runs once the dialog has faded out, so the page
-			// behind it never updates while the dialog is still visible. The params are
-			// kept until the next open for the same reason: the fading dialog keeps its
-			// title and description.
+			// behind it never updates while the dialog is still visible.
 			if (pendingConfirm) runAfterFadeOut(modal.id, pendingConfirm);
 		},
 	});
