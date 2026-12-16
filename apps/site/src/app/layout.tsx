@@ -1,12 +1,16 @@
+import { fr } from "@codegouvfr/react-dsfr";
+import Badge from "@codegouvfr/react-dsfr/Badge";
 import { headerFooterDisplayItem } from "@codegouvfr/react-dsfr/Display";
 import { Footer } from "@codegouvfr/react-dsfr/Footer";
 import { SkipLinks } from "@codegouvfr/react-dsfr/SkipLinks";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { EmotionCacheProvider } from "~/components/EmotionCacheProvider";
+import NewWindowLink from "~/components/rgaa/NewWindowLink";
 import RgaaHeader from "~/components/rgaa/RgaaHeader";
 import { DsfrProvider } from "~/dsfr-bootstrap";
 import { HEADER_NAVIGATION } from "~/lib/navigation";
+import { RGAA4_URL } from "~/lib/urls";
 import {
 	DsfrHead,
 	getHtmlAttributes,
@@ -63,7 +67,33 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 								href: "/",
 								title: "République française, Accueil RGAA - Version 5",
 							}}
+							contentDescription={
+								<>
+									<span
+										className={fr.cx("fr-mb-1w")}
+										style={{ display: "block" }}
+									>
+										<Badge as="span" noIcon small severity="info">
+											BETA
+										</Badge>
+									</span>
+									<span style={{ display: "block" }}>
+										La version 5 du RGAA est en version beta et n’est pas encore
+										applicable.
+									</span>
+									<NewWindowLink
+										href={RGAA4_URL}
+										style={{
+											color:
+												fr.colors.decisions.text.actionHigh.blueFrance.default,
+										}}
+									>
+										Voir la version en vigueur
+									</NewWindowLink>
+								</>
+							}
 							accessibility="non compliant"
+							accessibilityLinkProps={{ href: "/accessibilite" }}
 							bottomItems={[headerFooterDisplayItem]}
 						/>
 					</DsfrProvider>

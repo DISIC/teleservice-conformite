@@ -56,7 +56,7 @@ export default async function ReferentielsPage({
 		<>
 			<StartDsfrOnHydration />
 			<PageHero
-				breadcrumbCurrentPageLabel="Critères et tests"
+				breadcrumbCurrentPageLabel={referentielInfos.title}
 				breadcrumbSegments={[
 					{ label: "Méthode technique", linkProps: { href: "/methode" } },
 				]}

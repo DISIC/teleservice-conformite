@@ -2,10 +2,11 @@ import { fr } from "@codegouvfr/react-dsfr";
 import type { MarkdownSection } from "~/lib/content";
 import { renderMarkdown } from "./helpers/markdown";
 import MarkdownFlow from "./MarkdownFlow";
-import PublishDeclarationCallOut from "./PublishDeclarationCallOut";
+// import PublishDeclarationCallOut from "./PublishDeclarationCallOut";
 
 const MARKDOWN_BLOCKS = {
-	"publier-declaration": <PublishDeclarationCallOut />,
+	// "publier-declaration": <PublishDeclarationCallOut />,
+	"publier-declaration": null,
 };
 
 interface MarkdownSectionsProps {

@@ -1,32 +1,23 @@
 import { fr } from "@codegouvfr/react-dsfr";
+import CallOut from "@codegouvfr/react-dsfr/CallOut";
 import type { Metadata } from "next";
-import MarkdownSections from "~/components/rgaa/MarkdownSections";
-import SectionSidebarList from "~/components/rgaa/SectionSidebarList";
-import { StartDsfrOnHydration } from "~/dsfr-bootstrap";
-import { readMarkdownPage, splitSections } from "~/lib/content";
-import { getPageDescription } from "~/lib/navigation";
 import PageHero from "~/components/rgaa/PageHero";
-import CurrentSectionLabel from "~/components/rgaa/CurrentSectionLabel";
+import { StartDsfrOnHydration } from "~/dsfr-bootstrap";
 
-export const metadata: Metadata = {
-	title: "Notes de révision du RGAA 4.1.2 vers 5.0",
-};
+const TITLE = "Notes de révision du RGAA 4.1.2 vers 5.0";
+
+export const metadata: Metadata = { title: TITLE };
 
 export default function ReleaseNotesPage() {
-	const content = readMarkdownPage("notes-de-version");
-	const sections = splitSections(content);
-	const headings = sections.map(({ id, label }) => ({ id, label }));
-
 	return (
 		<>
 			<StartDsfrOnHydration />
 			<PageHero
-				breadcrumbCurrentPageLabel={<CurrentSectionLabel sections={headings} />}
+				breadcrumbCurrentPageLabel={TITLE}
 				breadcrumbSegments={[
 					{ label: "Ressources", linkProps: { href: "/ressources" } },
 				]}
-				title="Notes de révision du RGAA 4.1.2 vers 5.0"
-				description={getPageDescription("/notes")}
+				title={TITLE}
 				pictogram="catalog"
 				backgroundColor={fr.colors.decisions.background.alt.blueEcume.default}
 				ellipseColor={
@@ -34,12 +25,15 @@ export default function ReleaseNotesPage() {
 				}
 			/>
 			<div className={fr.cx("fr-container", "fr-my-8w")}>
-				<div className={fr.cx("fr-grid-row", "fr-grid-row--gutters")}>
-					<div className={fr.cx("fr-col-12", "fr-col-md-4")}>
-						<SectionSidebarList sections={headings} />
-					</div>
-					<div className={fr.cx("fr-col-12", "fr-col-md-8")}>
-						<MarkdownSections sections={sections} />
+				<div className={fr.cx("fr-grid-row", "fr-grid-row--center")}>
+					<div className={fr.cx("fr-col-12", "fr-col-md-10", "fr-col-lg-8")}>
+						<CallOut
+							iconId="ri-information-line"
+							title="Bientôt disponible"
+							titleAs="h2"
+						>
+							{null}
+						</CallOut>
 					</div>
 				</div>
 			</div>

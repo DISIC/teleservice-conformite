@@ -15,17 +15,17 @@ export const REFERENTIELS: Record<ReferentielId, Omit<Referentiel, "id">> = {
 	web: {
 		title: "Référentiel web",
 		description:
-			"Domaine d’application du référentiel Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+			"126 critères pour évaluer les services numériques utilisables à l’aide d’un navigateur web : site internet, intranet et extranet.",
 	},
 	mobile: {
 		title: "Référentiel application mobile",
 		description:
-			"Domaine d’application du référentiel Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+			"106 critères pour évaluer les applications mobiles natives installées sur mobile ou tablette.",
 	},
 	bureautique: {
 		title: "Référentiel bureautique",
 		description:
-			"Domaine d’application du référentiel Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+			"51 critères pour évaluer les documents bureautiques : formats DOC, DOCX, ODT et PDF.\nLes formulaires PDF ne sont pas pris en compte.",
 	},
 };
 

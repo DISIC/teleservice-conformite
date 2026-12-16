@@ -7,9 +7,9 @@ import type { MainNavigationProps } from "@codegouvfr/react-dsfr/MainNavigation"
 import Notice from "@codegouvfr/react-dsfr/Notice";
 import { usePathname } from "next/navigation";
 import type { NavEntry, NavItem } from "~/lib/navigation";
+import { RGAA4_URL } from "~/lib/urls";
 
-const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
-const RGAA4_URL = "https://accessibilite.numerique.gouv.fr";
+// const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
 
 const entryHrefs = (entry: NavEntry<NavItem>): string[] =>
 	"links" in entry ? entry.links.map((link) => link.href) : [entry.href];
@@ -67,15 +67,15 @@ export default function RgaaHeader({ navigation: entries }: RgaaHeaderProps) {
 					title: "Accueil RGAA - Version 5, Beta",
 				}}
 				quickAccessItems={[
-					<Button
-						key="publish-declaration"
-						iconId="ri-share-box-line"
-						iconPosition="right"
-						linkProps={{ href: TELESERVICE_URL }}
-						priority="tertiary"
-					>
-						Déposer une déclaration
-					</Button>,
+					// <Button
+					// 	key="publish-declaration"
+					// 	iconId="ri-share-box-line"
+					// 	iconPosition="right"
+					// 	linkProps={{ href: TELESERVICE_URL }}
+					// 	priority="tertiary"
+					// >
+					// 	Déposer une déclaration
+					// </Button>,
 					<Button
 						key="rgaa-4"
 						iconId="ri-share-box-line"
@@ -99,7 +99,7 @@ export default function RgaaHeader({ navigation: entries }: RgaaHeaderProps) {
 			/>
 			<Notice
 				title="Version bêta"
-				description="La version 5 du RGAA n’est pas encore encore applicable."
+				description="La version 5 du RGAA n’est pas encore applicable."
 				severity="info"
 				link={{
 					linkProps: { href: RGAA4_URL },
