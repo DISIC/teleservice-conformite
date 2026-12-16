@@ -64,7 +64,7 @@ export default function RgaaHeader({ navigation: entries }: RgaaHeaderProps) {
 				}
 				homeLinkProps={{
 					href: "/",
-					title: "Accueil RGAA - Version 5, Beta",
+					title: "Accueil RGAA - Version 5, Bêta",
 				}}
 				quickAccessItems={[
 					// <Button
@@ -91,7 +91,7 @@ export default function RgaaHeader({ navigation: entries }: RgaaHeaderProps) {
 					<>
 						RGAA - Version 5{" "}
 						<Badge as="span" noIcon small severity="info">
-							BETA
+							Bêta
 						</Badge>
 					</>
 				}
