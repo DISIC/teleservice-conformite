@@ -1,5 +1,11 @@
-import type { ReactNode } from "react";
+import DataVisualization from "@codegouvfr/react-dsfr/picto/DataVisualization";
+import NationalIdentityCard from "@codegouvfr/react-dsfr/picto/NationalIdentityCard";
+import type { ComponentType, ReactNode } from "react";
+import { ReadOnlyField } from "~/components/form/fields/ReadOnlyField";
 import type { SubmittableForm } from "~/components/form/handleFormSubmit";
+import { SchemaItemBody } from "~/components/library/SchemaItemBody";
+import { CONTACT_FAQ, SCHEMA_FAQ } from "~/components/ui/emptyStateFaq";
+import type { FaqItem } from "~/components/ui/EmptyState";
 import { ContactTypeForm } from "~/forms/contact/contactForm";
 import {
 	contactFormOptions,
@@ -25,6 +31,34 @@ type EditorArgs<Values> = {
 };
 
 type LibraryKind<Item, Values> = {
+	page: {
+		title: string;
+		Pictogram: typeof NationalIdentityCard;
+		addLabel: string;
+		emptyTitle: string;
+		emptyDescription: string;
+		faq: FaqItem[];
+		listTitle: string;
+		created: (name: string) => string;
+		deleted: string;
+		confirmDelete: {
+			title: string;
+			confirmLabel: string;
+			description: (name: string) => ReactNode;
+		};
+		definitionList: boolean;
+		ItemBody: ComponentType<{ item: Item }>;
+	};
+	useList: () => { data?: Item[]; isLoading: boolean; isFetching: boolean };
+	useDelete: (callbacks: {
+		onSuccess: () => void;
+		onError: (message: string) => void;
+	}) => {
+		mutate: (
+			variables: { id: number },
+			options: { onError: () => void },
+		) => void;
+	};
 	modalTitle: { create: string; edit: string };
 	emptyValues: Values;
 	toValues: (item: Item) => Values;
@@ -42,6 +76,57 @@ export const LIBRARY_KINDS: {
 	>;
 } = {
 	contact: {
+		page: {
+			title: "Mes points de contacts accessibilité",
+			Pictogram: NationalIdentityCard,
+			addLabel: "Ajouter un point de contact",
+			emptyTitle: "Vous n’avez aucun point de contact enregistré",
+			emptyDescription:
+				"Centralisez et gérez ici les points de contacts nécessaires à vos déclarations d’accessibilité.",
+			faq: CONTACT_FAQ,
+			listTitle: "Liste de mes points de contact",
+			created: (name) => `Le contact « ${name} » a été ajouté avec succès`,
+			deleted: "Votre contact a été supprimé avec succès",
+			confirmDelete: {
+				title: "Supprimer le contact",
+				confirmLabel: "Supprimer le contact",
+				description: (name) => (
+					<>
+						<p>
+							Êtes-vous sûr de vouloir supprimer le contact{" "}
+							<strong>{name}</strong> ? Cette action est irréversible.
+						</p>
+						<p>
+							Les déclarations liées à ce contact conservent les informations
+							déjà renseignées, mais ne seront plus mises à jour depuis votre
+							bibliothèque.
+						</p>
+					</>
+				),
+			},
+			definitionList: true,
+			ItemBody: ({ item }) => (
+				<>
+					<ReadOnlyField label="Email" value={item.email ?? ""} />
+					<ReadOnlyField
+						label="URL du formulaire de contact"
+						value={item.url ?? ""}
+						link
+					/>
+				</>
+			),
+		},
+		useList: () => api.library.contact.list.useQuery(),
+		useDelete: ({ onSuccess, onError }) => {
+			const utils = api.useUtils();
+			return api.library.contact.delete.useMutation({
+				onSuccess: () => {
+					onSuccess();
+					return utils.library.contact.list.invalidate();
+				},
+				onError: (e) => onError(e.message),
+			});
+		},
 		modalTitle: { create: "Ajouter un contact", edit: "Modifier un contact" },
 		emptyValues: contactFormOptions.defaultValues,
 		toValues: (item) => ({
@@ -68,6 +153,49 @@ export const LIBRARY_KINDS: {
 		},
 	},
 	schema: {
+		page: {
+			title: "Mes schémas pluriannuels et plans d’actions",
+			Pictogram: DataVisualization,
+			addLabel: "Ajouter un schéma",
+			emptyTitle: "Vous n’avez aucun schéma pluriannuel enregistré",
+			emptyDescription:
+				"Centralisez et gérez les schémas pluriannuels et plans d’actions nécessaires à vos déclarations d’accessibilité.",
+			faq: SCHEMA_FAQ,
+			listTitle: "Liste de mes schémas pluriannuels",
+			created: (name) => `Le schéma « ${name} » a été ajouté avec succès`,
+			deleted: "Votre schéma a été supprimé avec succès",
+			confirmDelete: {
+				title: "Supprimer le schéma pluriannuel",
+				confirmLabel: "Supprimer le schéma",
+				description: (name) => (
+					<>
+						<p>
+							Êtes-vous sûr de vouloir supprimer le schéma{" "}
+							<strong>{name}</strong> et ses plans d'action associés ? Cette
+							action est irréversible.
+						</p>
+						<p>
+							Les déclarations liées à ce schéma conservent les informations
+							déjà renseignées, mais ne seront plus mises à jour depuis votre
+							bibliothèque.
+						</p>
+					</>
+				),
+			},
+			definitionList: false,
+			ItemBody: SchemaItemBody,
+		},
+		useList: () => api.library.schema.list.useQuery(),
+		useDelete: ({ onSuccess, onError }) => {
+			const utils = api.useUtils();
+			return api.library.schema.delete.useMutation({
+				onSuccess: () => {
+					onSuccess();
+					return utils.library.schema.list.invalidate();
+				},
+				onError: (e) => onError(e.message),
+			});
+		},
 		modalTitle: {
 			create: "Ajouter un schéma pluriannuel",
 			edit: "Modifier un schéma pluriannuel",
