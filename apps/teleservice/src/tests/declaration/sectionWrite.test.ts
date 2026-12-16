@@ -234,7 +234,7 @@ describe("audit merge rules", () => {
 
 describe("infos merge rules", () => {
 	const general = {
-		organisation: "DINUM",
+		organisation: "DITSP",
 		domain: "Protection sociale",
 		name: "Mon service",
 		url: "https://www.example.fr",

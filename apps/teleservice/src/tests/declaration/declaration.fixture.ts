@@ -18,7 +18,7 @@ export function completeDeclaration(
 		status: "undeposited",
 		depositedContent: null,
 		first_published_at: "2026-08-01T00:00:00.000Z",
-		entity: { id: 1, name: "DINUM" },
+		entity: { id: 1, name: "DITSP" },
 		created_by: null,
 		audit: { isRealised: false },
 		schema: { skipped: true },

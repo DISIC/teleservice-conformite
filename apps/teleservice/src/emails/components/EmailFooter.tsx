@@ -7,7 +7,7 @@ export function EmailFooter() {
 				Ce message est envoyé automatiquement par le site{" "}
 				<strong>Déclaration d&apos;accessibilité</strong>, développé par la
 				Brigade d&apos;Intervention Numérique, propulsé par la Direction
-				interministérielle du numérique.
+				interministérielle de la transformation et des services publics.
 			</Text>
 			<Text style={footerContact}>
 				Pour toute question :{" "}

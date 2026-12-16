@@ -11,7 +11,7 @@ describe("updateDeclaration — organisation name", () => {
 		const declaration = completeDeclaration();
 		const { payload, read } = fakePayload({
 			declarations: [declaration],
-			entities: [{ id: 1, name: "DINUM" }, OTHER_ENTITY],
+			entities: [{ id: 1, name: "DITSP" }, OTHER_ENTITY],
 		});
 
 		await updateDeclaration(payload, declaration, {

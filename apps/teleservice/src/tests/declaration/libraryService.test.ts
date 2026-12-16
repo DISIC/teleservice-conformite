@@ -24,12 +24,12 @@ const KINDS = {
 		parent: {
 			id: PARENT_ID,
 			user: OWNER,
-			name: "Référent DINUM",
-			email: "dinum@example.fr",
+			name: "Référent DITSP",
+			email: "ditsp@example.fr",
 			url: null,
 		},
-		copy: { name: "Référent DINUM", email: "dinum@example.fr", url: "" },
-		values: { name: "Référent DINUM", email: "dinum@example.fr", url: "" },
+		copy: { name: "Référent DITSP", email: "ditsp@example.fr", url: "" },
+		values: { name: "Référent DITSP", email: "ditsp@example.fr", url: "" },
 		publicEdit: { email: "autre@example.fr" },
 	},
 	schema: {

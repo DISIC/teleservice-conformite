@@ -30,7 +30,7 @@ describe("depositDeclaration", () => {
 		expect(result.deposited_at).toEqual(expect.any(String));
 		expect(JSON.parse(result.depositedContent ?? "")).toMatchObject({
 			name: "Mon service",
-			entityName: "DINUM",
+			entityName: "DITSP",
 			appKindLabel: "Site web",
 			depositedAt: result.deposited_at?.slice(0, 10),
 			audit: { isRealised: false },

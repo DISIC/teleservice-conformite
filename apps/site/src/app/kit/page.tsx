@@ -120,7 +120,7 @@ export default function TemplatesPage() {
 							title={SECTIONS.grille.label}
 							downloadProps={SECTIONS.grille.downloads}
 							cardProps={{
-								title: "Ara, l’outil d’audit RGAA de la DINUM",
+								title: "Ara, l’outil d’audit RGAA de la DITSP",
 								desc: "Ara permet aux auditeurs et auditrices de réaliser des audits RGAA de sites web, d’applications mobiles et de documents bureautiques. Il génère automatiquement le rapport d’audit et prérédige la déclaration d’accessibilité.",
 								imageUrl: araLogo.src,
 								imageAlt: "",
@@ -129,7 +129,7 @@ export default function TemplatesPage() {
 									target: "_blank",
 									rel: "noopener noreferrer",
 									title:
-										"Ara, l’outil d’audit RGAA de la DINUM, nouvelle fenêtre",
+										"Ara, l’outil d’audit RGAA de la DITSP, nouvelle fenêtre",
 								},
 								enlargeLink: true,
 								horizontal: true,

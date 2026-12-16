@@ -192,7 +192,7 @@ function App({ Component, pageProps: allPageProps }: AppProps) {
 							title: `République française, Accueil ${SERVICE_NAME}`,
 						}}
 						accessibility="non compliant"
-						contentDescription="Le téléservice de déclaration d’accessibilité numérique est porté par la direction interministérielle du numérique."
+						contentDescription="Le téléservice de déclaration d’accessibilité numérique est porté par la direction interministérielle de la transformation et des services publics."
 						bottomItems={[headerFooterDisplayItem]}
 					/>
 				)}

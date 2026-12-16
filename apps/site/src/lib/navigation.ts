@@ -36,7 +36,7 @@ export const RESSOURCES_LINKS: NavLink[] = [
 		text: "Ara - Outil d’audit d’accessibilité",
 		href: "/ara",
 		description:
-			"Ara est l’outil développé par la direction interministérielle du numérique (DINUM) pour réaliser des audits de conformité au Référentiel Général d’Amélioration de l’Accessibilité (RGAA).",
+			"Ara est l’outil développé par la direction interministérielle de la transformation et des services publics (DITSP) pour réaliser des audits de conformité au Référentiel Général d’Amélioration de l’Accessibilité (RGAA).",
 	},
 	{
 		text: "Kit d’audit",

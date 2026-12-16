@@ -57,7 +57,7 @@ RÈGLES POUR L'ENTITÉ RESPONSABLE :
 3. Garde les articles (Le, La, L', Les) dans le nom
 4. Exemples:
    - "Le ministère de la Culture s'engage..." → "Le ministère de la Culture"
-   - "La DINUM s'engage..." → "La DINUM"
+   - "La DITSP s'engage..." → "La DITSP"
    - "L'Agence Nationale de la Cohésion des Territoires s'engage..." → "L'Agence Nationale de la Cohésion des Territoires"
 5. Si non trouvé → responsibleEntity = null
 
@@ -192,7 +192,7 @@ Exemples de réponses attendues :
   "rgaaVersion": null,
   "auditRealizedBy": "Access42",
   "auditedPages": [],
-  "responsibleEntity": "La DINUM",
+  "responsibleEntity": "La DITSP",
   "technologies": [],
   "testEnvironments": ["Sur Mobile iOS avec Safari et VoiceOver", "Sur Ordinateur MacOS avec Safari et VoiceOver", "Sur Ordinateur Windows avec Firefox et JAWS", "Sur Ordinateur Windows avec Firefox et NVDA"],
   "usedTools": [],

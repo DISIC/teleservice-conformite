@@ -7,7 +7,7 @@ const OWNER = 1;
 const SHARED_ID = 7;
 
 function callerWith() {
-	const contact = { id: SHARED_ID, user: OWNER, name: "Référent DINUM" };
+	const contact = { id: SHARED_ID, user: OWNER, name: "Référent DITSP" };
 	const schema = { id: SHARED_ID + 1, user: OWNER, name: "Schéma 2026" };
 	const fake = fakePayload({
 		users: [{ id: OWNER }],

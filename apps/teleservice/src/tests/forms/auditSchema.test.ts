@@ -57,7 +57,7 @@ describe("auditGeneral", () => {
 			isAuditRealised: true,
 			date: "",
 			isInternal: false,
-			realisedBy: "DINUM",
+			realisedBy: "DITSP",
 			rgaa_version: "rgaa_4",
 			rate: null,
 		});
@@ -81,7 +81,7 @@ describe("auditGeneral", () => {
 			isAuditRealised: true,
 			date: "",
 			isInternal: false,
-			realisedBy: "DINUM",
+			realisedBy: "DITSP",
 			rate: 80,
 		};
 		expect(
@@ -106,7 +106,7 @@ describe("auditGeneral", () => {
 			isAuditRealised: true,
 			date: "0030-01-20",
 			isInternal: true,
-			realisedBy: "DINUM",
+			realisedBy: "DITSP",
 			rgaa_version: "rgaa_4",
 			rate: 80,
 		});
@@ -251,7 +251,7 @@ describe("auditToGeneralValues", () => {
 		const values = auditToGeneralValues({
 			isRealised: true,
 			date: "2026-06-01T12:00:00.000Z",
-			realisedBy: "DINUM",
+			realisedBy: "DITSP",
 			rgaa_version: "rgaa_5",
 			rate: 80,
 		} as Audit);

@@ -29,7 +29,7 @@ describe("loadOwnedDeclaration", () => {
 		const declaration = await loadOwnedDeclaration(payload, CALLER, 1);
 
 		expect(declaration.id).toBe(1);
-		expect(declaration.entity).toEqual({ id: 1, name: "DINUM" });
+		expect(declaration.entity).toEqual({ id: 1, name: "DITSP" });
 	});
 
 	it("rejects a caller without any access right", async () => {

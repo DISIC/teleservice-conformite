@@ -21,7 +21,7 @@ const ROW_KEYS = [
 const withPrivateData = <T extends object>(declaration: T, entity: number) =>
 	({
 		...declaration,
-		entity: { id: entity, name: "DINUM" },
+		entity: { id: entity, name: "DITSP" },
 		created_by: { id: 3, name: "Agent", email: "agent@example.fr", siret: 1 },
 		accessRights: {
 			user: 3,
