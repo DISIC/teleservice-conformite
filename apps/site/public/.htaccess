@@ -1,3 +1,0 @@
-# Served by Apache on Clever Cloud: the static export has no server of its own for redirects and error pages.
-ErrorDocument 403 /403/index.html
-RedirectMatch 301 ^/rgaa/?$ /methode/
