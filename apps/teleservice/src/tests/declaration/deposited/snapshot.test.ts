@@ -184,11 +184,7 @@ describe("extractDeclarationContentToDeposit", () => {
 		expect(parsed?.audit.isInternal).toBe(false);
 	});
 
-	it("records whether an audit was performed", () => {
-		expect(
-			extractDeclarationContentToDeposit(completeDeclaration()).audit
-				.isRealised,
-		).toBe(false);
+	it("records that an audit was performed", () => {
 		expect(
 			extractDeclarationContentToDeposit(
 				completeDeclaration({

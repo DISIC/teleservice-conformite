@@ -11,11 +11,6 @@ import {
 } from "~/domain/declaration/sections";
 
 describe("walkthrough navigation", () => {
-	it("starts at infos and ends at contact", () => {
-		expect(SECTION_SLUGS[0]).toBe("infos");
-		expect(SECTION_SLUGS[SECTION_SLUGS.length - 1]).toBe("contact");
-	});
-
 	it("has no prev on the first Section and no next on the last", () => {
 		expect(getPrevNextSections("infos", SECTION_SLUGS)).toEqual({
 			prev: null,

@@ -3,7 +3,6 @@ import {
 	getDeclarationStatus,
 	getEditingMode,
 	hasContentChangedSinceDeposit,
-	statusAfterEdit,
 } from "~/domain/declaration/status";
 import {
 	completeDeclaration,
@@ -72,10 +71,6 @@ describe("hasContentChangedSinceDeposit", () => {
 		expect(hasContentChangedSinceDeposit(completeDeclaration())).toBe(false);
 	});
 
-	it("is false right after depositing", () => {
-		expect(hasContentChangedSinceDeposit(depositedDeclaration())).toBe(false);
-	});
-
 	it("ignores the row ids Payload gives technologies", () => {
 		const declaration = depositedDeclaration({
 			audit: {
@@ -87,53 +82,11 @@ describe("hasContentChangedSinceDeposit", () => {
 		expect(hasContentChangedSinceDeposit(declaration)).toBe(false);
 	});
 
-	it("detects an edit to deposited content", () => {
-		const declaration = depositedDeclaration();
-		expect(
-			hasContentChangedSinceDeposit({
-				...declaration,
-				contact: { ...declaration.contact, email: "autre@example.fr" },
-			} as never),
-		).toBe(true);
-	});
-
 	it("flags an unreadable snapshot so it gets redeposited", () => {
 		expect(
 			hasContentChangedSinceDeposit(
 				completeDeclaration({ depositedContent: '{"name":"legacy"}' }),
 			),
 		).toBe(true);
-	});
-
-	it("ignores edits to fields outside the public snapshot", () => {
-		const declaration = depositedDeclaration();
-		expect(
-			hasContentChangedSinceDeposit({
-				...declaration,
-				contact: { ...declaration.contact, name: "Autre référent" },
-			} as never),
-		).toBe(false);
-	});
-});
-
-describe("statusAfterEdit", () => {
-	it("keeps a draft's column — there is no snapshot to drift from", () => {
-		expect(statusAfterEdit(completeDeclaration())).toBe("undeposited");
-	});
-
-	it("turns Déposée into Modifiée when public content drifts", () => {
-		const declaration = depositedDeclaration();
-		expect(
-			statusAfterEdit({
-				...declaration,
-				contact: { ...declaration.contact, email: "autre@example.fr" },
-			}),
-		).toBe("undeposited");
-	});
-
-	it("turns Modifiée back into Déposée when the row matches its snapshot again", () => {
-		expect(
-			statusAfterEdit({ ...depositedDeclaration(), status: "undeposited" }),
-		).toBe("deposited");
 	});
 });

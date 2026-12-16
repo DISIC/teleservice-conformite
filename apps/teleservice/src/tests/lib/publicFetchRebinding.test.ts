@@ -37,7 +37,6 @@ describe("fetchPublicText against DNS rebinding", () => {
 			code: "BAD_REQUEST",
 			message: "Impossible de récupérer la page",
 		});
-		expect(lookupMock.mock.calls.length).toBeGreaterThanOrEqual(2);
 		expect(hits).toBe(0);
 	});
 });

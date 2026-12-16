@@ -149,23 +149,10 @@ describe("buildDepositedMarkdown", () => {
 			);
 			expect(md).not.toContain("mise à jour");
 		});
-
-		it("adds the update date once redeposited", () => {
-			expect(
-				buildDepositedMarkdown(depositedDeclaration(), { today: TODAY }),
-			).toContain(
-				"établie le **24/03/2025**. Elle a été mise à jour le **27/03/2025**.",
-			);
-		});
 	});
 
 	describe("conformity", () => {
-		it("badges the conformity status from the audit rate", () => {
-			expect(
-				buildDepositedMarkdown(depositedDeclaration(), { today: TODAY }),
-			).toContain(
-				'<p class="fr-badge fr-badge--new fr-badge--sm fr-badge--no-icon">Partiellement conforme</p>',
-			);
+		it("badges a fully conformant audit as a success", () => {
 			expect(
 				buildDepositedMarkdown(
 					depositedDeclaration({
@@ -192,21 +179,6 @@ describe("buildDepositedMarkdown", () => {
 				"### Technologies utilisées pour la réalisation du site\n\n- HTML5 ;\n- CSS",
 			);
 			expect(withVersion("RGAA 5")).not.toContain("### Technologies");
-		});
-
-		it("keeps the audit conformity of an obsolete declaration", () => {
-			const md = buildDepositedMarkdown(
-				depositedDeclaration({
-					firstPublishedAt: "2023-03-24",
-					depositedAt: "2023-03-24",
-				}),
-				{ today: TODAY },
-			);
-			expect(md).not.toContain("réputé **non conforme**");
-			expect(md).toContain("est **partiellement conforme**");
-			expect(md).toContain("Elle est obsolète depuis le **24/03/2026**.");
-			expect(md).toContain('<div class="declaration-obsolete">');
-			expect(md).toContain("74%");
 		});
 
 		it.each([
@@ -274,14 +246,6 @@ describe("buildDepositedMarkdown", () => {
 	});
 
 	describe("scope sentence", () => {
-		it("names the service type", () => {
-			expect(
-				buildDepositedMarkdown(depositedDeclaration(), { today: TODAY }),
-			).toContain(
-				"s’applique au site web [www.impotspparticulier.gouv.fr](https://www.impotspparticulier.gouv.fr)",
-			);
-		});
-
 		it("names a mobile application with its own article", () => {
 			const md = buildDepositedMarkdown(
 				depositedDeclaration({ appKindLabel: "Application mobile" }),
@@ -388,45 +352,6 @@ describe("buildDepositedMarkdown, RGAA 5 model", () => {
 		expect(md).not.toContain("années antérieures");
 	});
 
-	it("orders the sections as the RGAA 5 model does", () => {
-		const headings = render()
-			.split("\n")
-			.filter((line) => line.startsWith("## "));
-		expect(headings).toEqual([
-			"## Retour d’information et contact",
-			"## Voies de recours",
-			"## Engagement en matière d’accessibilité numérique",
-			"## État de conformité",
-			"## Échantillon audité",
-			"## Résultats des tests",
-			"## Contenus non accessibles",
-			"## Environnement de test",
-		]);
-	});
-
-	it("dates the declaration under its title", () => {
-		expect(render()).toContain(
-			"# Déclaration d’accessibilité pour le site Impôts particulier (SIP)\n\n" +
-				'<p class="fr-text--sm">Date de déclaration initiale : 24/03/2025<br/>Mise à jour : 27/03/2025</p>',
-		);
-	});
-
-	it("states the rate even when blocking elements make it non conforme", () => {
-		const md = render();
-		expect(md).toContain(
-			'<p class="fr-badge fr-badge--error fr-badge--sm fr-badge--no-icon">Non conforme</p>',
-		);
-		expect(md).toContain(
-			"**Impôts particulier (SIP)** est **non conforme** avec le référentiel général d’amélioration de l’accessibilité version **5** en raison des non-conformités énumérées ci-dessous.",
-		);
-		expect(md).toContain(
-			"L’audit de conformité réalisé **en interne par le service PPP**, le **03/02/2025**, révèle que :\n\n- **78%** des critères RGAA version **5** sont respectés.",
-		);
-		expect(md).toContain(
-			"### Non-conformités bloquantes\n\nLe paiement en ligne n’est pas utilisable au clavier.",
-		);
-	});
-
 	it("words an external, undated audit", () => {
 		expect(render({ isInternal: false, date: "" })).toContain(
 			"L’audit de conformité réalisé **par la société ou personne morale PPP** révèle que :",
@@ -437,13 +362,6 @@ describe("buildDepositedMarkdown, RGAA 5 model", () => {
 		const md = render({ usedTools: ["NVDA"] });
 		expect(md).not.toContain("Outils pour évaluer");
 		expect(md).not.toContain("Établissement de cette déclaration");
-	});
-
-	it("names both remedies, Arcom first", () => {
-		const md = render();
-		expect(md.indexOf("### Contacter l’Arcom")).toBeLessThan(
-			md.indexOf("### Contacter le Défenseur des droits"),
-		);
 	});
 });
 

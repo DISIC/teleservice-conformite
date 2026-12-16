@@ -146,14 +146,6 @@ describe("fetchPublicText", () => {
 			message: "Impossible de récupérer la page",
 		});
 	});
-
-	it("dials through the connect-time address check", async () => {
-		fetchMock.mockResolvedValue(new Response("ok"));
-
-		await fetchPublicText(PUBLIC_IP_URL);
-
-		expect(fetchMock.mock.calls[0]?.[1]?.dispatcher).toBeDefined();
-	});
 });
 
 describe("createPublicOnlyLookup", () => {

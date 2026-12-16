@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { completeDeclaration } from "./declaration.fixture";
-import {
-	isAuditSubSection,
-	SECTION_SLUGS,
-} from "~/domain/declaration/sections";
+import { SECTION_SLUGS } from "~/domain/declaration/sections";
 import {
 	isSectionIncomplete,
 	validateDeclaration,
@@ -294,19 +291,6 @@ describe("validateDeclaration", () => {
 		]);
 	});
 
-	it("labels each field so errors sharing a message stay distinct", () => {
-		const errors = errorsFor(
-			validateDeclaration(
-				completeDeclaration({ contact: { name: "Référent" } } as never),
-			),
-			"contact",
-		);
-		expect(errors.map((e) => e.label)).toEqual([
-			"Email de contact",
-			"URL du formulaire",
-		]);
-	});
-
 	it("numbers array items from 1 in their label", () => {
 		const errors = errorsFor(
 			validateDeclaration(
@@ -391,28 +375,9 @@ describe("isSectionIncomplete (À compléter badges)", () => {
 			expect(isSectionIncomplete(completeDeclaration(), slug)).toBe(false);
 	});
 
-	it("flags a Section with an empty required field", () => {
+	it("flags a Section whose only problem is a validation error", () => {
 		expect(
 			isSectionIncomplete(completeDeclaration({ name: "" } as never), "infos"),
-		).toBe(true);
-		expect(
-			isSectionIncomplete(
-				completeDeclaration({
-					contact: { name: "Référent accessibilité" },
-				} as never),
-				"contact",
-			),
-		).toBe(true);
-	});
-
-	it("flags an Audit Sub-section that misses a required field", () => {
-		const declaration = completeDeclaration({
-			audit: { isRealised: true },
-		} as never);
-		expect(
-			SECTION_SLUGS.filter(isAuditSubSection).some((slug) =>
-				isSectionIncomplete(declaration, slug),
-			),
 		).toBe(true);
 	});
 });

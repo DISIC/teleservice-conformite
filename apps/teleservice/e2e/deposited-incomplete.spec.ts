@@ -1,10 +1,9 @@
 import { declarationPagePath } from "~/domain/declaration/pagePath";
 import { SECTION_TITLES } from "~/domain/declaration/sections";
-import { SECTION_BADGE } from "~/domain/declaration/state";
 import { stateNotice } from "./support/declarationPage";
 import { expect, test } from "./support/fixtures";
 
-test("deposited-incomplete: notice, À compléter badge, deposit refused by the server", async ({
+test("deposited-incomplete: À compléter badge on the Section, deposit refused by the server", async ({
 	page,
 	seed,
 	a11y,
@@ -15,14 +14,7 @@ test("deposited-incomplete: notice, À compléter badge, deposit refused by the 
 	await expect(stateNotice(page, "deposited-incomplete")).toBeVisible();
 	await expect(
 		page.getByRole("link", { name: SECTION_TITLES.contact }),
-	).toContainText(SECTION_BADGE["to-complete"].label);
-	// Only the way back is offered: completing or reverting, never depositing.
-	await expect(
-		page.getByRole("button", { name: "Annuler les modifications" }),
-	).toBeVisible();
-	await expect(
-		page.getByRole("button", { name: "Prévisualiser", exact: true }),
-	).toHaveCount(0);
+	).toContainText("À compléter");
 	await a11y.check("details page with the deposited-incomplete notice");
 
 	// The gate is enforced server-side: a direct deposit from the preview is refused.

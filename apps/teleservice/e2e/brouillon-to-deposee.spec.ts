@@ -1,5 +1,4 @@
 import { declarationPagePath } from "~/domain/declaration/pagePath";
-import { STATE_PRESENTATION } from "~/domain/declaration/state";
 import {
 	checkRadio,
 	createManualDeclaration,
@@ -114,7 +113,5 @@ test("Brouillon to Déposée through the sequential walkthrough", async ({
 
 	const row = await openListRow(page, name);
 	await expect(row).toContainText("Déposée");
-	await expect(row).not.toContainText(
-		STATE_PRESENTATION.incomplete.badge!.label,
-	);
+	await expect(row).not.toContainText("À compléter");
 });

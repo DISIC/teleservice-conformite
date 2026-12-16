@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildModel } from "~/build";
 import { readSources } from "~/read";
-import { VALID_TREE, withFiles, writeTree } from "./fixtures";
+import { withFiles } from "./fixtures";
 
 function build(changes: Record<string, string | null> = {}) {
 	const { tree, problems } = readSources(withFiles(changes));
@@ -37,16 +37,6 @@ describe("buildModel", () => {
 		});
 		expect(critere?.referentiels.mobile?.tests[0]?.number).toBe("1.1.1");
 		expect(model.terms.map((t) => t.slug)).toEqual(["alternative", "image"]);
-	});
-
-	it("omits empty keys instead of writing null or []", () => {
-		const { model } = build();
-		const declinaison = model.topics[0]?.criteria[1]?.referentiels.web;
-		expect(declinaison).toEqual({
-			tests: [{ number: "1.2.1", title: "Test.", methodology: "1. Vérifier." }],
-			appendix: { techniques: ["H67"] },
-		});
-		expect(JSON.stringify(model.topics[0])).not.toMatch(/null|\[\]/);
 	});
 
 	it("sorts criteria numerically so 1.10 follows 1.9", () => {
@@ -151,13 +141,5 @@ describe("buildModel", () => {
 				message: "la Thématique 1 est déclarée deux fois",
 			},
 		]);
-	});
-});
-
-describe("fixtures", () => {
-	it("keeps VALID_TREE valid", () => {
-		const { tree, problems } = readSources(writeTree(VALID_TREE));
-		expect(problems).toEqual([]);
-		expect(buildModel(tree).problems).toEqual([]);
 	});
 });

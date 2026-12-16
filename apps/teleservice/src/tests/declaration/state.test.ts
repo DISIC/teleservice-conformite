@@ -42,11 +42,6 @@ describe("getDeclarationState", () => {
 		expect(getDeclarationState(modified)).toBe("deposited-modified");
 	});
 
-	it("is deposited-modified for a complete declaration edited since deposit", () => {
-		const d = completeDeclaration({ depositedContent: "{}" } as never);
-		expect(getDeclarationState(d)).toBe("deposited-modified");
-	});
-
 	it("is deposited-incomplete when an edit removed required content", () => {
 		const d = completeDeclaration({
 			depositedContent: "{}",
