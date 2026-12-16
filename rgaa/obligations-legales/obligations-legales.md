@@ -377,12 +377,12 @@ Il contient les rubriques suivantes, dans cet ordre et avec ces intitulés:
    - les mesures correctives qui seront prises pour traiter les non conformités, en tenant compte des éléments les plus impactant ;
    - la mise en œuvre des moyens techniques et de l’outillage pour gérer et tester l’accessibilité numérique ;
    - les modalités envisagées pour les mesures d’accessibilité non obligatoires, notamment l’accès aux contenus audios et vidéos en langue des signes, la traduction de certains contenus en langage simplifié et toute autre mesure permettant de prendre en compte des critères de niveau triple AAA des normes et standards internationaux.
-5. Inventaire des services
-   - la liste exhaustive des services numériques de l’organisme, avec pour chaque service :
-     – nom du service ;
-     – catégorie de service (web, application mobile, logiciel non web, mobilier urbain numérique) ;
-     – url (pour les services web) ;
-     – lien vers la déclaration d’accessibilité.
+5. Inventaire des services.
+La liste exhaustive des services numériques de l’organisme, avec pour chaque service :
+    - nom du service ;
+    - catégorie de service (web, application mobile, logiciel non web, mobilier urbain numérique) ;
+    - url (pour les services web) ;
+    - lien vers la déclaration d’accessibilité.
 
 ### Publication du schéma
 
