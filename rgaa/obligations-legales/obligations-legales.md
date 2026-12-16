@@ -167,6 +167,8 @@ Enfin, s’ajoutent des pages sélectionnées au hasard représentant au moins 1
 
 Lorsque le contenu du service comporte un ou plusieurs documents téléchargeables, alors un ensemble représentatif des documents téléchargeables mis à disposition par le service doit être intégré à l’échantillon.
 
+Si le document est long, un extrait de 10 à 20 pages représentatives de celui-ci est constitué (pages avec images, tableaux, titrailles, cartes, diagrammes, éléments de la charte graphique…) pour l’analyse des critères spécifiques. Les éléments généraux (titre, langue globale du document…) étant analysés dans tous les cas.
+
 #### Pour les applications non-web
 
 Ce paragraphe est applicable pour les applications mobiles, les logiciels, les parties applicatives et interactives des mobiliers urbains qui ne s’appuient pas sur les technologies du web.
@@ -191,6 +193,8 @@ La sélection des éléments à évaluer ainsi que leur nombre doivent être rep
 Enfin, s’ajoutent des écrans sélectionnés au hasard représentant au moins 10 % des écrans de l’échantillon décrit supra. Ceux-ci seront explicitement signalés comme tels dans la déclaration d’accessibilité.
 
 Lorsque le contenu du service comporte un ou plusieurs documents téléchargeables, alors un ensemble représentatif des documents téléchargeables mis à disposition par le service doit être intégré à l’échantillon.
+
+Si le document est long, un extrait de 10 à 20 pages représentatives de celui-ci est constitué (pages avec images, tableaux, titrailles, cartes, diagrammes, éléments de la charte graphique…) pour l’analyse des critères spécifiques. Les éléments généraux (titre, langue globale du document…) étant analysés dans tous les cas.
 
 ### Environnement de test (ou « base de référence »)
 
@@ -250,7 +254,7 @@ La méthode technique du RGAA permet d’évaluer la conformité à partir du re
 L’état de conformité est ainsi défini :
 
 - **« Accessibilité : totalement conforme »** si tous les critères de contrôle sont respectés ;
-- **« Accessibilité : partiellement conforme »** si au moins 50% des critères de contrôle sont respectés, et qu'il n'y a aucun point bloquant ;
+- **« Accessibilité : partiellement conforme »** si au moins 50% des critères de contrôle sont respectés, et qu’il n’y a aucun point bloquant ;
 - **« Accessibilité : non conforme »** dans les autres cas ou s’il n’existe aucun résultat d’audit en cours de validité permettant de mesurer le respect des critères.
 
 On entend par point bloquant toute non-conformité ayant pour effet d’empêcher une personne utilisatrice d’accéder à une information essentielle ou de mener à son terme un processus. Les points bloquants sont :
@@ -302,7 +306,7 @@ Dans le cadre du passage du RGAA 4 au RGAA 5, des dispositions particulières s�
 
 - Les déclarations établies sur la base d’un audit RGAA 4.1.2 restent valables jusqu’au terme prévu ci-dessus (soit 3 ans à partir de leur publication, si pas de modification substantielle intervenue depuis), et au plus tard jusqu’au 31 décembre 2029.
 - Cependant, pour les organismes relevant du 1° à 3° du I de l’article 47 de la loi du 11 février 2005 :
-  - les déclarations existantes doivent obligatoirement être redéposées via le téléservice de dépôt des déclarations, au plus tard le 1er septembre 2027 ;
+  - les déclarations existantes doivent obligatoirement être redéposées via le téléservice de dépôt des déclarations, au plus tard le 30 septembre 2027 ;
   - toute nouvelle déclaration doit obligatoirement être déposée via le téléservice de dépôt des déclarations.
 - A compter du 1er janvier 2030, toute déclaration valide devra s’appuyer sur un audit réalisé en RGAA 5.
 
@@ -342,10 +346,9 @@ Pour les organismes relevant du 4° de l’article 47 de la loi du 11 février 2
 
 En application du III de l’article 47 précité, le schéma pluriannuel, d’une durée maximum de trois ans, présente la politique et la stratégie de l’entité concernée en matière d’accessibilité numérique et de mise en conformité. Il est décliné en plans d’actions annuels. À son échéance un nouveau schéma pluriannuel est publié.
 
-**Dans le cadre du passage du RGAA 4 au RGAA 5, des dispositions particulières s’appliquent :**
-
-- **Les schémas déjà établis restent valables jusqu’au terme prévu ci-dessus (soit 3 ans à partir de leur publication), et au plus tard jusqu’au 31 décembre 2029.**
-- **Tout nouveau schéma doit respecter le format présenté à l’**[annexe 5](/annexes/#annexe-5-schema-pluriannuel-daccessibilite)**.**
+Dans le cadre du passage du RGAA 4 au RGAA 5, des dispositions particulières s’appliquent :
+- Les schémas déjà établis restent valables jusqu’au terme prévu ci-dessus (soit 3 ans à partir de leur publication), et au plus tard jusqu’au 31 décembre 2029.
+- Tout nouveau schéma doit respecter le format présenté à l’[annexe 5](/annexes/#annexe-5-schema-pluriannuel-daccessibilite).
 
 Il est possible d’avoir un schéma pluriannuel pour un organisme, ou plusieurs, en fonction de la taille de l’organisme et de son organisation, mais tous les services numériques de l’organisme doivent être couverts par un schéma pluriannuel.
 
@@ -361,25 +364,25 @@ Il contient les rubriques suivantes, dans cet ordre et avec ces intitulés:
    - la position fonctionnelle et les missions du référent accessibilité numérique de l’entité ;
    - les ressources humaines et financières affectées à l’accessibilité ;
    - le circuit pour le traitement des demandes des personnes utilisatrices.
-1. Recrutement et formation
+2. Recrutement et formation
    - la prise en compte des compétences ou connaissances requises en accessibilité numérique dans les fiches de poste et dans les processus de recrutement ;
    - les actions de formation et de sensibilisation du personnel ;
-1. Contractualisation
+3. Contractualisation
    - l’intégration de l’accessibilité numérique dans les clauses contractuelles (appels d’offres, marchés publics, devis), dans les critères de notation et de sélection des prestataires, et dans les procédures de recette ;
    - l’intégration de l’accessibilité numérique dans les conventions établies avec les opérateurs, délégataires ou partenaires.
-1. Stratégie de mise en conformité
-   - les modalités de la prise en compte de l’accessibilité numérique dans les nouveaux projets ;
-   - les modalités de la prise en compte des personnes en situation de handicap dans les tests utilisateurs ;
-   - les évaluations ou audits de conformité prévus ;
-   - les mesures correctives qui seront prises pour traiter les non conformités, en tenant compte des éléments les plus impactant ;
-   - la mise en œuvre des moyens techniques et de l’outillage pour gérer et tester l’accessibilité numérique.
+4. Stratégie de mise en conformité
+   - les modalités de la prise en compte de l’accessibilité numérique dans les nouveaux projets ;
+   - les modalités de la prise en compte des personnes en situation de handicap dans les tests utilisateurs ;
+   - les évaluations ou audits de conformité prévus ;
+   - les mesures correctives qui seront prises pour traiter les non conformités, en tenant compte des éléments les plus impactant ;
+   - la mise en œuvre des moyens techniques et de l’outillage pour gérer et tester l’accessibilité numérique ;
    - les modalités envisagées pour les mesures d’accessibilité non obligatoires, notamment l’accès aux contenus audios et vidéos en langue des signes, la traduction de certains contenus en langage simplifié et toute autre mesure permettant de prendre en compte des critères de niveau triple AAA des normes et standards internationaux.
-1. Inventaire des services
-   - la liste exhaustive des services numériques de l’organisme, avec pour chaque service : \
-     – nom du service ; \
-     – catégorie de service (web, application mobile, logiciel non web, mobilier urbain numérique) ; \
-     – url (pour les services web) ; \
-     – lien vers la déclaration d’accessibilité ;
+5. Inventaire des services
+   - la liste exhaustive des services numériques de l’organisme, avec pour chaque service :
+     – nom du service ;
+     – catégorie de service (web, application mobile, logiciel non web, mobilier urbain numérique) ;
+     – url (pour les services web) ;
+     – lien vers la déclaration d’accessibilité.
 
 ### Publication du schéma
 
@@ -403,12 +406,11 @@ Dans le cas des portails agrégeant différents services, chacun d’entre eux d
 
 ### Page accessibilité et liens obligatoires
 
-Les sites internet disposent d’une page dédiée (« Accessibilité ») disponible directement depuis la page d’accueil et depuis n’importe quelle page du site qui contient les éléments suivants :
-
+Les sites internet disposent d’une page dédiée (« Accessibilité ») disponible directement depuis la page d’accueil et depuis n’importe quelle page du site qui contient les éléments suivants :
 - aide décrivant les dispositions relatives à l’accessibilité du site pour son utilisation par les personnes en situation de handicap ;
 - déclaration d’accessibilité, ou lien vers la déclaration fourni lors du dépôt via le téléservice.
 
-Il est recommandé d’utiliser une adresse internet (ou URL) standardisée telle que « www.nomdusite.extension/accessibilite ».
+Il est recommandé d’utiliser une adresse internet (ou URL) standardisée telle que « www.nomdusite.extension/accessibilite ».
 
 ### Cas particulier des sites portails agrégatifs de services numériques
 
