@@ -36,7 +36,11 @@ describe("library router: each kind acts on its own Library only", () => {
 	it("never deletes an item of the other kind with the same id", async () => {
 		const { caller, read } = callerWith();
 
-		await expect(caller.schema.delete({ id: SHARED_ID })).rejects.toThrow();
+		await expect(caller.schema.delete({ id: SHARED_ID })).rejects.toMatchObject(
+			{
+				code: "NOT_FOUND",
+			},
+		);
 		expect(read("contacts", SHARED_ID)).toBeDefined();
 
 		await caller.contact.delete({ id: SHARED_ID });

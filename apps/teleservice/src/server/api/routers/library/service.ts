@@ -87,8 +87,15 @@ async function getOwnedLibraryItem(
 		collection: LIBRARY_COLLECTION[kind],
 		id,
 		depth: 0,
+		disableErrors: true,
 	});
-	assertOwner(item?.user, userId);
+	if (!item) {
+		throw new TRPCError({
+			code: "NOT_FOUND",
+			message: "Cet élément n'existe pas dans votre bibliothèque.",
+		});
+	}
+	assertOwner(item.user, userId);
 	return item;
 }
 
@@ -257,12 +264,7 @@ export async function linkParent<K extends LibrarySectionKind>(
 	declaration: PopulatedDeclaration,
 	parentId: number,
 ) {
-	const parent = await payload.findByID({
-		collection: LIBRARY_COLLECTION[kind],
-		id: parentId,
-		depth: 0,
-	});
-	assertOwner(parent?.user, userId);
+	const parent = await getOwnedLibraryItem(payload, userId, kind, parentId);
 
 	return writeDeclaration(
 		payload,
