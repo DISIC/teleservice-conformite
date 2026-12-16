@@ -1,5 +1,5 @@
-import { notFound } from "next/navigation";
+export const metadata = { robots: { index: false } };
 
 export default function RgaaIndexPage() {
-	notFound();
+	return <meta httpEquiv="refresh" content="0; url=/methode/" />;
 }
