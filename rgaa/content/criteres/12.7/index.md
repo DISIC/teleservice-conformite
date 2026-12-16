@@ -1,1 +1,1 @@
-La navigation ne contient pas de piège au clavier
+L’ordre de tabulation au clavier est cohérent

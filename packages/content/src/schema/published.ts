@@ -15,7 +15,7 @@ export const REFERENTIELS: Record<ReferentielId, Omit<Referentiel, "id">> = {
 	web: {
 		title: "Référentiel web",
 		description:
-			"128 critères pour évaluer les services numériques utilisables à l’aide d’un navigateur web : site internet, intranet et extranet.",
+			"129 critères pour évaluer les services numériques utilisables à l’aide d’un navigateur web : site internet, intranet et extranet.",
 	},
 	mobile: {
 		title: "Référentiel application mobile",

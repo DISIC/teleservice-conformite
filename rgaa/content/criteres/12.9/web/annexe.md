@@ -1,9 +1,13 @@
 ---
 references:
-  - reference: "2.1.4"
-    title: "Character Key Shortcuts"
+  - reference: "2.1.1"
+    title: "Keyboard"
+    level: A
+  - reference: "2.1.2"
+    title: "No Keyboard Trap"
     level: A
 techniques:
-  - "F99"
-  - "G217"
+  - "G21"
+  - "H91"
+  - "F10"
 ---
