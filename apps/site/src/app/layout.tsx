@@ -74,11 +74,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 										style={{ display: "block" }}
 									>
 										<Badge as="span" noIcon small severity="info">
-											BETA
+											Bêta
 										</Badge>
 									</span>
 									<span style={{ display: "block" }}>
-										La version 5 du RGAA est en version beta et n’est pas encore
+										La version 5 du RGAA est en version bêta et n’est pas encore
 										applicable.
 									</span>
 									<NewWindowLink
