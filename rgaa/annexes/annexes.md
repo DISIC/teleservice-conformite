@@ -69,13 +69,13 @@ Si vous vous estimez lésé dans vos droits et libertés ou victime de discrimin
 
 (selon la situation, sélectionner un seul paragraphe (a), (b), ou (c) et supprimer les autres)
 
-(Les organismes visés au 4° du I de l’article 47 de la loi du 11 février 2005 peuvent utiliser une autre méthode technique que celle du RGAA. Dans ce cas, il conviendra d’indiquer la conformité avec la norme européenne harmonisée EN 301 549 version N.n.n.)
+(Les organismes visés au 4° du I de l’article 47 de la loi du 11 février 2005 peuvent utiliser une autre méthode technique que celle du RGAA. Dans ce cas, il conviendra d’indiquer la conformité avec la norme européenne harmonisée EN 301 549 version N ou les WCAG version N.)
 
-(a) [Nom du site web concerné] est **totalement conforme** avec le référentiel général d’amélioration de l’accessibilité version N.n.n
+(a) [Nom du site web concerné] est **totalement conforme** avec le référentiel général d’amélioration de l’accessibilité version N
 
-(b) [Nom du site web concerné] est **partiellement conforme** avec le référentiel général d’amélioration de l’accessibilité version N.n.n en raison des non-conformités énumérées ci-dessous.
+(b) [Nom du site web concerné] est **partiellement conforme** avec le référentiel général d’amélioration de l’accessibilité version N en raison des non-conformités énumérées ci-dessous.
 
-(c) [Nom du site web concerné] est **non conforme** avec le référentiel général d’amélioration de l’accessibilité version N.n.n [Les non-conformités sont énumérées ci-dessous].)
+(c) [Nom du site web concerné] est **non conforme** avec le référentiel général d’amélioration de l’accessibilité version N en raison des non-conformités énumérées ci-dessous.
 
 #### Échantillon audité
 
@@ -186,19 +186,21 @@ Si vous vous estimez lésé dans vos droits et libertés ou victime de discrimin
 À cette fin, il met en œuvre la stratégie et les actions suivantes :
 
 - Schéma pluriannuel [/lien vers le schéma pluriannuel]
-- Plan d’action de l’année en cours [/lien vers le plan d’action de l’année N] et des années antérieures [/lien vers le plan d’action de l’année N- x]
+- Plan d’action de la première année couverte par le schéma [/lien vers le plan d’action de la première année]
+- Plan d’action de la deuxième année couverte par le schéma [/lien vers le plan d’action de la deuxième année]
+- Plan d’action de la troisième année couverte par le schéma [/lien vers le plan d’action de la troisième année]
 
 #### État de conformité
 
 (selon la situation, sélectionner un seul paragraphe (a), (b), ou (c) et supprimer les autres)
 
-(Les organismes visés au 4° du I de l’article 47 de la loi du 11 février 2005 peuvent utiliser une autre méthode technique que celle du RGAA. Dans ce cas, il conviendra d’indiquer la conformité avec la norme européenne harmonisée EN 301 549 version **N ou les WCAG version N**)
+(Les organismes visés au 4° du I de l’article 47 de la loi du 11 février 2005 peuvent utiliser une autre méthode technique que celle du RGAA. Dans ce cas, il conviendra d’indiquer la conformité avec la norme européenne harmonisée EN 301 549 version N ou les WCAG version N.)
 
-(a) [Nom de l’application mobile concernée] est **totalement conforme** avec le référentiel général d’amélioration de l’accessibilité **version N**
+(a) [Nom de l’application mobile concernée] est **totalement conforme** avec le référentiel général d’amélioration de l’accessibilité version N
 
-(b) [Nom de l’application mobile concernée] est **partiellement conforme** avec le référentiel général d’amélioration de l’accessibilité **version N** en raison des non-conformités énumérées ci-dessous.
+(b) [Nom de l’application mobile concernée] est **partiellement conforme** avec le référentiel général d’amélioration de l’accessibilité version N en raison des non-conformités énumérées ci-dessous.
 
-(c) [Nom de l’application mobile concernée] est **non conforme** avec le référentiel général d’amélioration de l’accessibilité **version N en raison des non-conformités énumérées ci-dessous.**
+(c) [Nom de l’application mobile concernée] est **non conforme** avec le référentiel général d’amélioration de l’accessibilité version N en raison des non-conformités énumérées ci-dessous.
 
 #### Échantillon audité
 
@@ -307,19 +309,21 @@ Si vous vous estimez lésé dans vos droits et libertés ou victime de discrimin
 À cette fin, il met en œuvre la stratégie et les actions suivantes :
 
 - Schéma pluriannuel [/lien vers le schéma pluriannuel]
-- Plan d’action de l’année en cours [/lien vers le plan d’action de l’année N] et des années antérieures [/lien vers le plan d’action de l’année N- x]
+- Plan d’action de la première année couverte par le schéma [/lien vers le plan d’action de la première année]
+- Plan d’action de la deuxième année couverte par le schéma [/lien vers le plan d’action de la deuxième année]
+- Plan d’action de la troisième année couverte par le schéma [/lien vers le plan d’action de la troisième année]
 
 #### État de conformité
 
 (selon la situation, sélectionner un seul paragraphe (a), (b), ou (c) et supprimer les autres)
 
-(Les organismes visés au 4° du I de l’article 47 de la loi du 11 février 2005 peuvent utiliser une autre méthode technique que celle du RGAA. Dans ce cas, il conviendra d’indiquer la conformité avec la norme européenne harmonisée EN 301 549 version N.n.n.)
+(Les organismes visés au 4° du I de l’article 47 de la loi du 11 février 2005 peuvent utiliser une autre méthode technique que celle du RGAA. Dans ce cas, il conviendra d’indiquer la conformité avec la norme européenne harmonisée EN 301 549 version N ou les WCAG version N.)
 
-(a) [Nom de l’application logicielle concernée] est **totalement conforme** avec le référentiel général d’amélioration de l’accessibilité version N.n.n
+(a) [Nom de l’application logicielle concernée] est **totalement conforme** avec le référentiel général d’amélioration de l’accessibilité version N
 
-(b) [Nom de l’application logicielle concernée] est **partiellement conforme** avec le référentiel général d’amélioration de l’accessibilité version N.n.n en raison des non-conformités énumérées ci-dessous.
+(b) [Nom de l’application logicielle concernée] est **partiellement conforme** avec le référentiel général d’amélioration de l’accessibilité version N en raison des non-conformités énumérées ci-dessous.
 
-(c) [Nom de l’application logicielle concernée] est **non conforme** avec le référentiel général d’amélioration de l’accessibilité version N.n.n [Les non-conformités sont énumérées ci-dessous].)
+(c) [Nom de l’application logicielle concernée] est **non conforme** avec le référentiel général d’amélioration de l’accessibilité version N en raison des non-conformités énumérées ci-dessous.
 
 #### Échantillon audité
 
@@ -428,19 +432,21 @@ Si vous vous estimez lésé dans vos droits et libertés ou victime de discrimin
 À cette fin, il met en œuvre la stratégie et les actions suivantes :
 
 - Schéma pluriannuel [/lien vers le schéma pluriannuel]
-- Plan d’action de l’année en cours [/lien vers le plan d’action de l’année N] et des années antérieures [/lien vers le plan d’action de l’année N- x]
+- Plan d’action de la première année couverte par le schéma [/lien vers le plan d’action de la première année]
+- Plan d’action de la deuxième année couverte par le schéma [/lien vers le plan d’action de la deuxième année]
+- Plan d’action de la troisième année couverte par le schéma [/lien vers le plan d’action de la troisième année]
 
 #### État de conformité
 
 (selon la situation, sélectionner un seul paragraphe (a), (b), ou (c) et supprimer les autres)
 
-(Les organismes visés au 4° du I de l’article 47 de la loi du 11 février 2005 peuvent utiliser une autre méthode technique que celle du RGAA. Dans ce cas, il conviendra d’indiquer la conformité avec la norme européenne harmonisée EN 301 549 version N.n.n.)
+(Les organismes visés au 4° du I de l’article 47 de la loi du 11 février 2005 peuvent utiliser une autre méthode technique que celle du RGAA. Dans ce cas, il conviendra d’indiquer la conformité avec la norme européenne harmonisée EN 301 549 version N ou les WCAG version N.)
 
-(a) [Nom du mobilier urbain concerné] est **totalement conforme** avec le référentiel général d’amélioration de l’accessibilité version N.n.n
+(a) [Nom du mobilier urbain concerné] est **totalement conforme** avec le référentiel général d’amélioration de l’accessibilité version N
 
-(b) [Nom du mobilier urbain concerné] est **partiellement conforme** avec le référentiel général d’amélioration de l’accessibilité version N.n.n en raison des non-conformités énumérées ci-dessous.
+(b) [Nom du mobilier urbain concerné] est **partiellement conforme** avec le référentiel général d’amélioration de l’accessibilité version N en raison des non-conformités énumérées ci-dessous.
 
-(c) [Nom du mobilier urbain concerné] est **non conforme** avec le référentiel général d’amélioration de l’accessibilité version N.n.n [Les non-conformités sont énumérées ci-dessous].)
+(c) [Nom du mobilier urbain concerné] est **non conforme** avec le référentiel général d’amélioration de l’accessibilité version N en raison des non-conformités énumérées ci-dessous.
 
 #### Échantillon audité
 

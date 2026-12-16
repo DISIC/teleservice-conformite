@@ -53,19 +53,19 @@ const SECTIONS = {
 		downloads: [
 			{
 				label: "Déclaration d’accessibilité - Référentiel web",
-				detail: "Format ODT - 4,50 Ko",
+				detail: "Format ODT - 4,59 Ko",
 				href: docUrl("Declaration-d-accessibilite-Referentiel-web.odt"),
 			},
 			{
 				label: "Déclaration d’accessibilité - Référentiel application mobile",
-				detail: "Format ODT - 4,49 Ko",
+				detail: "Format ODT - 4,58 Ko",
 				href: docUrl(
 					"Declaration-d-accessibilite-Referentiel-application-mobile.odt",
 				),
 			},
 			{
 				label: "Déclaration d’accessibilité - Référentiel logiciel/progiciel",
-				detail: "Format ODT - 4,50 Ko",
+				detail: "Format ODT - 4,60 Ko",
 				href: docUrl(
 					"Declaration-d-accessibilite-Referentiel-logiciel-progiciel.odt",
 				),
@@ -73,7 +73,7 @@ const SECTIONS = {
 			{
 				label:
 					"Déclaration d’accessibilité - Référentiel mobilier urbain numérique",
-				detail: "Format ODT - 4,49 Ko",
+				detail: "Format ODT - 4,59 Ko",
 				href: docUrl(
 					"Declaration-d-accessibilite-Referentiel-mobilier-urbain-numerique.odt",
 				),
