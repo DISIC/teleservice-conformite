@@ -43,12 +43,11 @@ describe("proxy", () => {
 		expect(run("/").status).toBe(200);
 	});
 
-	it("never touches admin, api, deposit and accept-invite routes", () => {
+	it("never touches admin, api and deposit routes", () => {
 		for (const path of [
 			"/admin/collections",
 			"/api/trpc/x",
 			"/declarations/ab12cd34ef56ab78/publish",
-			"/accept-invite",
 		]) {
 			expect(run(path, signedIn).status).toBe(200);
 			expect(run(path).status).toBe(200);

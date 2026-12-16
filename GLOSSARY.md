@@ -31,7 +31,7 @@ One of the four top-level content areas of a Declaration, surfaced as items in t
 
 Every Section's content lives on the `declarations` row itself: Infos as top-level fields, Audit/Schéma/Contact as group fields (ADR-0004). Contact and Schéma may additionally reference a [[library|Library]] parent. The URL of the details page encodes the active Section as `?section=<slug>` — see ADR-0001. "Slug" always means this Section key; a Declaration's own URL identifier is its [[declaration-hash]].
 
-**Avoid:** "block" — used colloquially in conversation but not in code. "Tab" — current code uses `Tabs` for Démarche/Membres at the parent level, which is unrelated to Section navigation.
+**Avoid:** "block" — used colloquially in conversation but not in code.
 
 **See also:** [[sub-section]], ADR-0001.
 
@@ -112,7 +112,7 @@ Status badges shown on `SideMenu` items and on the Section's own title (and hist
 - **Non applicable** — the declarant's answers put the Section out of scope, so there is nothing to fill: the three realised-only Audit Sub-sections while the audit is declared "non réalisé". A Skipped [[schema|Schéma]] is _not_ flagged — skipping is a deliberate choice, not a loss of scope.
 - **Modifié** — a deposited Declaration's Section whose public content differs from the last dépôt, compared against `depositedContent` slice by slice (`getModifiedSections`). Shown in the SideMenu only; the Audit parent shows it when any Sub-section does. Only what the public snapshot holds counts, so a change it does not carry (a Library link, the contact name) flags nothing. The declaration-level "Modifiée" stays the [[declaration-state|Declaration state]]'s.
 
-**When À compléter appears:** never during the declarant's first pass through the walkthrough — the form is being filled, not repaired, and flagging every untouched field would read as "only these are needed". It appears once they have left the Declaration and come back (their own `firstVisitedAt` on the access right, so co-declarants each get a first pass), always outside the walkthrough, where missing data is a regression, and on the first visit of an imported (IA or ARA) Declaration, which is reviewed rather than filled, so what the import missed shows next to **À vérifier**. The rule is `isToCompleteRevealed`; the page hands the answer to the Sections through one React context.
+**When À compléter appears:** never during the declarant's first pass through the walkthrough — the form is being filled, not repaired, and flagging every untouched field would read as "only these are needed". It appears once they have left the Declaration and come back (their own `firstVisitedAt` on the access right), always outside the walkthrough, where missing data is a regression, and on the first visit of an imported (IA or ARA) Declaration, which is reviewed rather than filled, so what the import missed shows next to **À vérifier**. The rule is `isToCompleteRevealed`; the page hands the answer to the Sections through one React context.
 
 **Single source of presentation:** which sections get a badge is decided by the per-section checks (`isSectionToComplete` / `isSectionToVerify` / `isSectionNotApplicable`), but the badge **label + colours** are not defined here. They come from `SECTION_BADGE` in `state.ts` — a subset of `STATE_PRESENTATION` that references the existing `.badge` objects of the matching [[declaration-state|Declaration state]] (`to-complete`→`incomplete`, `to-verify`→`to-verify`, `modified`→`deposited-modified`; `not-applicable` is a neutral grey pair of its own). This keeps the SideMenu badges and the StateNotice card visually identical (same decision-token colours, same copy) with one source of truth. The per-section badge presentation is _not_ the same axis as `DeclarationState` itself (which is one declaration-wide value); only the presentation triple is shared.
 
@@ -264,7 +264,7 @@ The kind axis shared by the two Library-sourced [[section]]s — `contact` and `
 A Declaration is reached through two distinct route trees, kept separate on purpose:
 
 - **Dashboard** — `/dashboard/*` (authenticated). Four pages sit behind the téléservice header's navigation: **Mes déclarations** (`/dashboard/declarations`, the user's own Declarations, where creation starts), **Mes contacts** and **Mes schémas** (the [[library|Library]]), and **Toutes les déclarations de l'organisation** (`/dashboard/organisation`). The bare `/dashboard` is only the landing URL and forwards to Mes déclarations.
-  - **Dashboard editor** — `/dashboard/declarations/[id]`. The editing surface: SideMenu, [[section]]s, status actions, Membres. Reached only from Mes déclarations.
+  - **Dashboard editor** — `/dashboard/declarations/[id]`. The editing surface: SideMenu, [[section]]s, status actions. Reached only from Mes déclarations.
   - **Organisation view** — the entity-wide list is read-only discovery: it never opens the editor, it only leads to the public view of each deposited Declaration.
 - **Public view** — `/declarations/[id]/publish` (no auth). Read-only render of the deposited snapshot, online from the first dépôt. This is the page the digital service must link to for its Declaration to become Publiée; the address keeps its `publish` segment.
 
