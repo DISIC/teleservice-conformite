@@ -59,8 +59,8 @@ function DeclarationPage({
 	// Seed the SSR-fetched Library lists into the query cache before the sections
 	// render, so the source-mode radio knows Library availability at first paint.
 	useState(() => {
-		apiUtils.library.listContacts.setData(undefined, libraryContacts ?? []);
-		apiUtils.library.listSchemas.setData(undefined, librarySchemas ?? []);
+		apiUtils.library.contact.list.setData(undefined, libraryContacts ?? []);
+		apiUtils.library.schema.list.setData(undefined, librarySchemas ?? []);
 	});
 	const { section: sectionQuery, field: fieldQuery } = router.query;
 	const currentSection = parseSectionFromQuery(sectionQuery);

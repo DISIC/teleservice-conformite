@@ -50,17 +50,17 @@ export function useLibraryLink({
 	declaration,
 	onDeclarationChange,
 }: UseLibraryLinkArgs): LibraryLink {
-	const schemasQuery = api.library.listSchemas.useQuery(undefined, {
+	const schemasQuery = api.library.schema.list.useQuery(undefined, {
 		enabled: kind === "schema",
 	});
-	const contactsQuery = api.library.listContacts.useQuery(undefined, {
+	const contactsQuery = api.library.contact.list.useQuery(undefined, {
 		enabled: kind === "contact",
 	});
 
 	const apply = applySavedDeclaration(onDeclarationChange);
 
-	const linkSchema = api.library.linkSchema.useMutation({ onSuccess: apply });
-	const linkContact = api.library.linkContact.useMutation({
+	const linkSchema = api.library.schema.link.useMutation({ onSuccess: apply });
+	const linkContact = api.library.contact.link.useMutation({
 		onSuccess: apply,
 	});
 	const unlinkSchema = api.schema.upsert.useMutation({ onSuccess: apply });

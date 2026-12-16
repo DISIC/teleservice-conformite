@@ -44,17 +44,17 @@ export default function SchemasPage({
 		data: schemas = [],
 		isLoading,
 		isFetching,
-	} = api.library.listSchemas.useQuery();
+	} = api.library.schema.list.useQuery();
 	const { addButtonId, deleteButtonId, deleteItem } = useFocusAfterDelete({
 		itemName: "schema",
 		isFetching,
-		deleteMutation: api.library.deleteSchema.useMutation({
+		deleteMutation: api.library.schema.delete.useMutation({
 			onSuccess: () => {
 				setAlert({
 					description: "Votre schéma a été supprimé avec succès",
 					severity: "success",
 				});
-				return utils.library.listSchemas.invalidate();
+				return utils.library.schema.list.invalidate();
 			},
 			onError: (e) => setAlert({ description: e.message, severity: "error" }),
 		}),

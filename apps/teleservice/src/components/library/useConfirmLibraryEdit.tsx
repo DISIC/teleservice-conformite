@@ -32,7 +32,7 @@ export function useConfirmLibraryEdit({
 	return async (id: number, openEditor: () => void) => {
 		let linked: { id: number; name: string; isDeposited: boolean }[];
 		try {
-			linked = await utils.library.linkedDeclarations.fetch({ kind, id });
+			linked = await utils.library[kind].linkedDeclarations.fetch({ id });
 		} catch (e) {
 			onError(e instanceof Error ? e.message : String(e));
 			return;

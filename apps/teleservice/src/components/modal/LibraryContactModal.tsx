@@ -31,9 +31,11 @@ export function LibraryContactModal({
 
 	const apiUtils = api.useUtils();
 
-	const { mutateAsync: upsertContact } = api.library.upsertContact.useMutation({
-		onSuccess: () => apiUtils.library.listContacts.invalidate(),
-	});
+	const { mutateAsync: upsertContact } = api.library.contact.upsert.useMutation(
+		{
+			onSuccess: () => apiUtils.library.contact.list.invalidate(),
+		},
+	);
 
 	const defaultValues = useMemo<ZContactForm>(
 		() =>

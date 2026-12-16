@@ -18,6 +18,9 @@ type SectionGroup<K extends LibrarySectionKind> = Declaration[K];
 type ParentDoc<K extends LibrarySectionKind> = K extends "contact"
 	? Contact
 	: Schema;
+export type ParentValues<K extends LibrarySectionKind> = Partial<
+	SectionGroup<K>
+> & { name: string };
 
 const LIBRARY_COLLECTION = {
 	contact: "contacts",
@@ -197,7 +200,7 @@ export async function upsertParent<K extends LibrarySectionKind>(
 	payload: Payload,
 	userId: number,
 	kind: K,
-	values: Partial<SectionGroup<K>> & { name: string },
+	values: ParentValues<K>,
 	id?: number,
 ) {
 	if (!id) {

@@ -44,17 +44,17 @@ export default function ContactsPage({
 		data: contacts = [],
 		isLoading,
 		isFetching,
-	} = api.library.listContacts.useQuery();
+	} = api.library.contact.list.useQuery();
 	const { addButtonId, deleteButtonId, deleteItem } = useFocusAfterDelete({
 		itemName: "contact",
 		isFetching,
-		deleteMutation: api.library.deleteContact.useMutation({
+		deleteMutation: api.library.contact.delete.useMutation({
 			onSuccess: () => {
 				setAlert({
 					description: "Votre contact a été supprimé avec succès",
 					severity: "success",
 				});
-				return utils.library.listContacts.invalidate();
+				return utils.library.contact.list.invalidate();
 			},
 			onError: (e) => setAlert({ description: e.message, severity: "error" }),
 		}),

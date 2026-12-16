@@ -28,8 +28,8 @@ export function LibrarySchemaModal({
 
 	const apiUtils = api.useUtils();
 
-	const { mutateAsync: upsertSchema } = api.library.upsertSchema.useMutation({
-		onSuccess: () => apiUtils.library.listSchemas.invalidate(),
+	const { mutateAsync: upsertSchema } = api.library.schema.upsert.useMutation({
+		onSuccess: () => apiUtils.library.schema.list.invalidate(),
 	});
 
 	const defaultValues = useMemo<ZSchema>(
