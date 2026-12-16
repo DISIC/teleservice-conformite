@@ -12,12 +12,12 @@
 		{
 			"id": "web",
 			"title": "Référentiel web",
-			"description": "129 critères pour évaluer les services numériques utilisables à l’aide d’un navigateur web : site internet, intranet et extranet."
+			"description": "126 critères pour évaluer les services numériques utilisables à l’aide d’un navigateur web : site internet, intranet et extranet."
 		},
 		{
 			"id": "mobile",
 			"title": "Référentiel application mobile",
-			"description": "109 critères pour évaluer les applications mobiles natives installées sur mobile ou tablette."
+			"description": "106 critères pour évaluer les applications mobiles natives installées sur mobile ou tablette."
 		},
 		{
 			"id": "bureautique",
@@ -8792,115 +8792,12 @@
 			"criteria": [
 				{
 					"number": "17.1",
-					"title": "Chaque fonctionnalité de restitution d'échanges écrits en temps réel (RTT) les présente sous forme de blocs de texte classés par ordre chronologique",
-					"referentiels": {
-						"web": {
-							"tests": [
-								{
-									"number": "17.1.1",
-									"title": "Pour chaque fonctionnalité de communication écrite en temps réel, les messages respectent-ils ces conditions (hors cas particuliers) ?",
-									"conditions": [
-										"Les messages reçus et envoyés sont présentés sous forme de blocs séparés dans la présentation ;",
-										"Les messages reçus et envoyés sont classés par ordre chronologique."
-									]
-								}
-							],
-							"appendix": {
-								"technicalNotes": "Le découpage en blocs est a minima réalisé sur la base de la ponctuation ou au bout de 5 secondes sans saisie. Une analyse linguistique peut être utilisée dans le cas des écritures sans ponctuation."
-							}
-						},
-						"mobile": {
-							"tests": [
-								{
-									"number": "17.1.1",
-									"title": "Pour chaque fonctionnalité de communication écrite en temps réel, les messages respectent-ils ces conditions (hors cas particuliers) ?",
-									"conditions": [
-										"Les messages reçus et envoyés sont présentés sous forme de blocs séparés dans la présentation ;",
-										"Les messages reçus et envoyés sont classés par ordre chronologique."
-									]
-								}
-							]
-						}
-					}
-				},
-				{
-					"number": "17.2",
-					"title": "Chaque fonctionnalité de restitution d'échanges écrits en temps réel (RTT) différencie les textes reçus et envoyés et indique leurs sources",
-					"referentiels": {
-						"web": {
-							"tests": [
-								{
-									"number": "17.2.1",
-									"title": "Pour chaque fonctionnalité de communication écrite en temps réel, les messages respectent-ils ces conditions ?",
-									"conditions": [
-										"Les messages reçus et envoyés sont séparés dans la présentation ;",
-										"La présentation permet d’identifier la nature du message (reçu ou envoyé) ;",
-										"La nature du message (reçu ou envoyé) est restitué aux technologies d’assistance ;",
-										"La présentation permet d’identifier la source du message ;",
-										"La source du message est restitué aux technologies d’assistance ;"
-									]
-								}
-							],
-							"appendix": {
-								"technicalNotes": "L’identification des sources permet de les différencier sans s’appuyer nécessairement sur les identités réelles (personne 1, personne 2 est suffisant par ex.)"
-							}
-						},
-						"mobile": {
-							"tests": [
-								{
-									"number": "17.2.1",
-									"title": "Pour chaque fonctionnalité de communication écrite en temps réel, les messages respectent-ils ces conditions ?",
-									"conditions": [
-										"Les messages reçus et envoyés sont séparés dans la présentation ;",
-										"La présentation permet d’identifier la nature du message (reçu ou envoyé) ;",
-										"La nature du message (reçu ou envoyé) est accessible aux technologies d’assistance."
-									]
-								}
-							]
-						}
-					}
-				},
-				{
-					"number": "17.3",
-					"title": "Chaque fonctionnalité permettant des échanges écrits en temps réel (RTT) en direct permet de consulter l'ensemble des échanges textuels",
-					"referentiels": {
-						"web": {
-							"tests": [
-								{
-									"number": "17.3.1",
-									"title": "Chaque fonctionnalité de restitution d'échanges écrits en temps réel (RTT) permet-elle de consulter l'ensemble des échanges :",
-									"conditions": [
-										"pendant la communication ;",
-										"après la cloture de celle-ci si elle a été enregistrée."
-									]
-								}
-							],
-							"appendix": {
-								"technicalNotes": "C’est une bonne pratique que la consultation des messages existants ne soit pas perturbée par l’arrivée de nouveaux messages."
-							}
-						},
-						"mobile": {
-							"tests": [
-								{
-									"number": "17.3.1",
-									"title": "Chaque fonctionnalité de restitution d'échanges écrits en temps réel (RTT) permet-elle de consulter l'ensemble des échanges :",
-									"conditions": [
-										"pendant la communication ;",
-										"après la cloture de celle-ci si elle a été enregistrée."
-									]
-								}
-							]
-						}
-					}
-				},
-				{
-					"number": "17.4",
 					"title": "Chaque fonctionnalité permettant de communiquer oralement en direct est évaluée en utilisant le chapitre 6 de la norme EN301549 pour les communications bidirectionnelles en temps réel.",
 					"referentiels": {
 						"web": {
 							"tests": [
 								{
-									"number": "17.4.1",
+									"number": "17.1.1",
 									"title": "Chaque fonctionnalité permettant de communiquer oralement en direct et par écrit est évaluée en utilisant le chapitre 6 de la norme EN301549 pour les communications bidirectionnelles en temps réel."
 								}
 							]
@@ -8908,7 +8805,7 @@
 						"mobile": {
 							"tests": [
 								{
-									"number": "17.4.1",
+									"number": "17.1.1",
 									"title": "Chaque fonctionnalité permettant de communiquer oralement en direct et par écrit est évaluée en utilisant le chapitre 6 de la norme EN301549 pour les communications bidirectionnelles en temps réel."
 								}
 							]
