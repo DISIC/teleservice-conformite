@@ -211,8 +211,8 @@ Chaque page (ou écran) de l’échantillon doit être vérifiée au regard des 
 Il existe 3 raisons pour qu’un critère ne soit pas applicable à une page (ou écran) :
 
 1. Le critère concerne un contenu ou une fonctionnalité qui n’existe pas, par exemple si la page (ou écran) ne comporte pas de vidéo, les critères liés aux vidéos ne sont pas applicables.
-1. Le critère concerne un contenu, une fonctionnalité ou un service exempté, qui n’est donc pas soumis à l’obligation d’accessibilité.
-1. Le critère concerne un contenu, une fonctionnalité ou un service soumis à dérogation pour charge disproportionnée est accompagné d’un équivalent accessible. Dans ce cas, c’est l’alternative proposée qui fait l’objet de l’évaluation. En l’absence d’un équivalent accessible, l’exception ne peut être appliquée.
+2. Le critère concerne un contenu, une fonctionnalité ou un service exempté, qui n’est donc pas soumis à l’obligation d’accessibilité.
+3. Le critère concerne un contenu, une fonctionnalité ou un service soumis à dérogation pour charge disproportionnée est accompagné d’un équivalent accessible. Dans ce cas, c’est l’alternative proposée qui fait l’objet de l’évaluation. En l’absence d’un équivalent accessible, l’exception ne peut être appliquée.
 
 Les pages (ou écrans) sont ensuite testées au regard des critères applicables. Ces tests permettent d’obtenir :
 
@@ -377,8 +377,7 @@ Il contient les rubriques suivantes, dans cet ordre et avec ces intitulés:
    - les mesures correctives qui seront prises pour traiter les non conformités, en tenant compte des éléments les plus impactant ;
    - la mise en œuvre des moyens techniques et de l’outillage pour gérer et tester l’accessibilité numérique ;
    - les modalités envisagées pour les mesures d’accessibilité non obligatoires, notamment l’accès aux contenus audios et vidéos en langue des signes, la traduction de certains contenus en langage simplifié et toute autre mesure permettant de prendre en compte des critères de niveau triple AAA des normes et standards internationaux.
-5. Inventaire des services.
-La liste exhaustive des services numériques de l’organisme, avec pour chaque service :
+5. Inventaire des services.La liste exhaustive des services numériques de l’organisme, avec pour chaque service :
     - nom du service ;
     - catégorie de service (web, application mobile, logiciel non web, mobilier urbain numérique) ;
     - url (pour les services web) ;
