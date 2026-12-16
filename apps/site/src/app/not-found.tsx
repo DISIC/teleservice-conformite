@@ -2,6 +2,7 @@ import { fr } from "@codegouvfr/react-dsfr";
 import Button from "@codegouvfr/react-dsfr/Button";
 import type { Metadata } from "next";
 import PageHero from "~/components/rgaa/PageHero";
+import Stack from "~/components/rgaa/Stack";
 import { StartDsfrOnHydration } from "~/dsfr-bootstrap";
 
 export const metadata: Metadata = { title: "Page non trouvée" };
@@ -27,14 +28,7 @@ export default function NotFound() {
 					fr.colors.decisions.background.actionLow.blueFrance.default
 				}
 			>
-				<div
-					style={{
-						display: "flex",
-						flexDirection: "column",
-						alignItems: "flex-start",
-						gap: fr.spacing("6v"),
-					}}
-				>
+				<Stack gap="6v" alignItems="flex-start">
 					<p className={fr.cx("fr-text--sm", "fr-mt-3v", "fr-mb-0")}>
 						Si vous avez tapé l’adresse web dans le navigateur, vérifiez qu’elle
 						est correcte. La page n’est peut-être plus disponible. Pour
@@ -48,7 +42,7 @@ export default function NotFound() {
 					>
 						Aller à la page d’accueil
 					</Button>
-				</div>
+				</Stack>
 			</PageHero>
 		</>
 	);

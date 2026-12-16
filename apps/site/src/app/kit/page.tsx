@@ -3,36 +3,13 @@ import type { Metadata } from "next";
 import DownloadCard from "~/components/rgaa/DownloadCard";
 import PageHero from "~/components/rgaa/PageHero";
 import SectionSidebarList from "~/components/rgaa/SectionSidebarList";
+import Stack from "~/components/rgaa/Stack";
 import araLogo from "~/assets/ara-logo.svg";
 import { StartDsfrOnHydration } from "~/dsfr-bootstrap";
 
 export const metadata: Metadata = { title: "Kit d’audit" };
 
-const GRILLE_URL = new URL(
-	"../../docs/rgaa5.modele-de-grille-d-audit.ods",
-	import.meta.url,
-).pathname;
-
-const DECLARATION_WEB_URL = new URL(
-	"../../docs/Declaration-d-accessibilite-Referentiel-web.odt",
-	import.meta.url,
-).pathname;
-const DECLARATION_MOBILE_URL = new URL(
-	"../../docs/Declaration-d-accessibilite-Referentiel-application-mobile.odt",
-	import.meta.url,
-).pathname;
-const DECLARATION_LOGICIEL_URL = new URL(
-	"../../docs/Declaration-d-accessibilite-Referentiel-logiciel-progiciel.odt",
-	import.meta.url,
-).pathname;
-const DECLARATION_MOBILIER_URL = new URL(
-	"../../docs/Declaration-d-accessibilite-Referentiel-mobilier-urbain-numerique.odt",
-	import.meta.url,
-).pathname;
-const SCHEMA_URL = new URL(
-	"../../docs/Schema-pluriannuel-d-accessibilite.odt",
-	import.meta.url,
-).pathname;
+const docUrl = (file: string) => `/docs/${file}`;
 
 // const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
 
@@ -45,7 +22,7 @@ const SECTIONS = {
 			{
 				label: "Grille d’audit",
 				detail: "Format ODS - 261,58 Ko",
-				href: GRILLE_URL,
+				href: docUrl("rgaa5.modele-de-grille-d-audit.ods"),
 			},
 		],
 	},
@@ -77,23 +54,29 @@ const SECTIONS = {
 			{
 				label: "Déclaration d’accessibilité - Référentiel web",
 				detail: "Format ODT - 4,50 Ko",
-				href: DECLARATION_WEB_URL,
+				href: docUrl("Declaration-d-accessibilite-Referentiel-web.odt"),
 			},
 			{
 				label: "Déclaration d’accessibilité - Référentiel application mobile",
 				detail: "Format ODT - 4,49 Ko",
-				href: DECLARATION_MOBILE_URL,
+				href: docUrl(
+					"Declaration-d-accessibilite-Referentiel-application-mobile.odt",
+				),
 			},
 			{
 				label: "Déclaration d’accessibilité - Référentiel logiciel/progiciel",
 				detail: "Format ODT - 4,50 Ko",
-				href: DECLARATION_LOGICIEL_URL,
+				href: docUrl(
+					"Declaration-d-accessibilite-Referentiel-logiciel-progiciel.odt",
+				),
 			},
 			{
 				label:
 					"Déclaration d’accessibilité - Référentiel mobilier urbain numérique",
 				detail: "Format ODT - 4,49 Ko",
-				href: DECLARATION_MOBILIER_URL,
+				href: docUrl(
+					"Declaration-d-accessibilite-Referentiel-mobilier-urbain-numerique.odt",
+				),
 			},
 		],
 	},
@@ -104,7 +87,7 @@ const SECTIONS = {
 			{
 				label: "Schéma pluriannuel",
 				detail: "Format ODT - 4,23 Ko",
-				href: SCHEMA_URL,
+				href: docUrl("Schema-pluriannuel-d-accessibilite.odt"),
 			},
 		],
 	},
@@ -131,14 +114,7 @@ export default function TemplatesPage() {
 					<div className={fr.cx("fr-col-12", "fr-col-md-4")}>
 						<SectionSidebarList sections={Object.values(SECTIONS)} />
 					</div>
-					<div
-						className={fr.cx("fr-col-12", "fr-col-md-8")}
-						style={{
-							display: "flex",
-							flexDirection: "column",
-							gap: fr.spacing("12v"),
-						}}
-					>
+					<Stack gap="12v" className={fr.cx("fr-col-12", "fr-col-md-8")}>
 						<DownloadCard
 							id={SECTIONS.grille.id}
 							title={SECTIONS.grille.label}
@@ -187,7 +163,7 @@ export default function TemplatesPage() {
 							title={SECTIONS.schema.label}
 							downloadProps={SECTIONS.schema.downloads}
 						/>
-					</div>
+					</Stack>
 				</div>
 			</div>
 		</>

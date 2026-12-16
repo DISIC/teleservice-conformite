@@ -10,12 +10,11 @@ import NewWindowLink from "~/components/rgaa/NewWindowLink";
 import RgaaHeader from "~/components/rgaa/RgaaHeader";
 import { DsfrProvider } from "~/dsfr-bootstrap";
 import { HEADER_NAVIGATION } from "~/lib/navigation";
+import { RGAA4_URL } from "~/lib/urls";
 import {
 	DsfrHead,
 	getHtmlAttributes,
 } from "~/dsfr-bootstrap/server-only-index";
-
-const RGAA4_URL = "https://accessibilite.numerique.gouv.fr/";
 
 export const metadata: Metadata = {
 	title: { default: "RGAA 5", template: "%s - RGAA5" },

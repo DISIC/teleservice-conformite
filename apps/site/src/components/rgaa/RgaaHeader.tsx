@@ -7,9 +7,9 @@ import type { MainNavigationProps } from "@codegouvfr/react-dsfr/MainNavigation"
 import Notice from "@codegouvfr/react-dsfr/Notice";
 import { usePathname } from "next/navigation";
 import type { NavEntry, NavItem } from "~/lib/navigation";
+import { RGAA4_URL } from "~/lib/urls";
 
 // const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
-const RGAA4_URL = "https://accessibilite.numerique.gouv.fr";
 
 const entryHrefs = (entry: NavEntry<NavItem>): string[] =>
 	"links" in entry ? entry.links.map((link) => link.href) : [entry.href];

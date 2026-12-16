@@ -12,8 +12,8 @@ import PageHero from "~/components/rgaa/PageHero";
 import { getReferentielStyle } from "~/components/rgaa/referentiels";
 import { StartDsfrOnHydration } from "~/dsfr-bootstrap";
 import { getAllReferentiels } from "~/lib/rgaa-data";
+import { RGAA4_URL } from "~/lib/urls";
 
-const RGAA4_URL = "https://accessibilite.numerique.gouv.fr";
 // const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
 const WCAG_URL = "https://www.w3.org/WAI/standards-guidelines/wcag/fr";
 
