@@ -1,22 +1,28 @@
 import DataVisualization from "@codegouvfr/react-dsfr/picto/DataVisualization";
 import NationalIdentityCard from "@codegouvfr/react-dsfr/picto/NationalIdentityCard";
 import type { ComponentType, ReactNode } from "react";
-import { ReadOnlyField } from "~/components/form/fields/ReadOnlyField";
 import type { SubmittableForm } from "~/components/form/handleFormSubmit";
+import { ContactItemBody } from "~/components/library/ContactItemBody";
 import { SchemaItemBody } from "~/components/library/SchemaItemBody";
 import { CONTACT_FAQ, SCHEMA_FAQ } from "~/components/ui/emptyStateFaq";
 import type { FaqItem } from "~/components/ui/EmptyState";
 import { ContactTypeForm } from "~/forms/contact/contactForm";
 import {
 	contactFormOptions,
+	declarationToContactValues,
 	type ZContactForm,
 } from "~/forms/contact/contactSchema";
 import { useAppForm } from "~/forms/context";
 import { SchemaForm } from "~/forms/schema/schemaForm";
-import { schemaFormOptions, type ZSchema } from "~/forms/schema/schemaSchema";
+import {
+	declarationToSchemaValues,
+	schemaFormOptions,
+	type ZSchema,
+} from "~/forms/schema/schemaSchema";
 import { api } from "~/lib/api";
 import type { Contact, Schema } from "~/payload/payload-types";
 import type { LibrarySectionKind } from "~/server/api/routers/library";
+import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
 
 type KindTypes = {
 	contact: { item: Contact; values: ZContactForm };
@@ -30,10 +36,13 @@ type EditorArgs<Values> = {
 	onSubmit: (values: Values) => Promise<void>;
 };
 
-type LibraryKind<Item, Values> = {
+type SavedDeclaration = { data: PopulatedDeclaration };
+
+type LibraryKindDescriptor<Item, Values> = {
+	noun: string;
 	page: {
 		title: string;
-		Pictogram: typeof NationalIdentityCard;
+		Pictogram: ComponentType<{ fontSize?: string }>;
 		addLabel: string;
 		emptyTitle: string;
 		emptyDescription: string;
@@ -49,7 +58,20 @@ type LibraryKind<Item, Values> = {
 		definitionList: boolean;
 		ItemBody: ComponentType<{ item: Item }>;
 	};
-	useList: () => { data?: Item[]; isLoading: boolean; isFetching: boolean };
+	link: {
+		label: string;
+		placeholder: string;
+		hint: (item: Item) => string;
+	};
+	useList: (options?: { enabled?: boolean }) => {
+		data?: Item[];
+		isLoading: boolean;
+		isFetching: boolean;
+	};
+	useLinkActions: (onSaved: (saved: SavedDeclaration) => unknown) => {
+		link: (input: { parentId: number; declarationId: number }) => void;
+		detach: (declaration: PopulatedDeclaration) => void;
+	};
 	useDelete: (callbacks: {
 		onSuccess: () => void;
 		onError: (message: string) => void;
@@ -70,12 +92,13 @@ type LibraryKind<Item, Values> = {
 };
 
 export const LIBRARY_KINDS: {
-	[K in LibrarySectionKind]: LibraryKind<
+	[K in LibrarySectionKind]: LibraryKindDescriptor<
 		KindTypes[K]["item"],
 		KindTypes[K]["values"]
 	>;
 } = {
 	contact: {
+		noun: "contact",
 		page: {
 			title: "Mes points de contacts accessibilité",
 			Pictogram: NationalIdentityCard,
@@ -105,18 +128,26 @@ export const LIBRARY_KINDS: {
 				),
 			},
 			definitionList: true,
-			ItemBody: ({ item }) => (
-				<>
-					<ReadOnlyField label="Email" value={item.email ?? ""} />
-					<ReadOnlyField
-						label="URL du formulaire de contact"
-						value={item.url ?? ""}
-						link
-					/>
-				</>
-			),
+			ItemBody: ContactItemBody,
 		},
-		useList: () => api.library.contact.list.useQuery(),
+		link: {
+			label: "Sélectionner un point de contact",
+			placeholder: "Sélectionner un point de contact",
+			hint: (item) => item.email || item.url || "",
+		},
+		useList: (options) => api.library.contact.list.useQuery(undefined, options),
+		useLinkActions: (onSaved) => {
+			const link = api.library.contact.link.useMutation({ onSuccess: onSaved });
+			const upsert = api.contact.upsert.useMutation({ onSuccess: onSaved });
+			return {
+				link: link.mutate,
+				detach: (declaration) =>
+					upsert.mutate({
+						values: declarationToContactValues(declaration),
+						declarationId: declaration.id,
+					}),
+			};
+		},
 		useDelete: ({ onSuccess, onError }) => {
 			const utils = api.useUtils();
 			return api.library.contact.delete.useMutation({
@@ -153,6 +184,7 @@ export const LIBRARY_KINDS: {
 		},
 	},
 	schema: {
+		noun: "schéma",
 		page: {
 			title: "Mes schémas pluriannuels et plans d’actions",
 			Pictogram: DataVisualization,
@@ -185,7 +217,24 @@ export const LIBRARY_KINDS: {
 			definitionList: false,
 			ItemBody: SchemaItemBody,
 		},
-		useList: () => api.library.schema.list.useQuery(),
+		link: {
+			label: "Utiliser un schéma de votre bibliothèque",
+			placeholder: "Sélectionner un schéma",
+			hint: (item) => item.url || "",
+		},
+		useList: (options) => api.library.schema.list.useQuery(undefined, options),
+		useLinkActions: (onSaved) => {
+			const link = api.library.schema.link.useMutation({ onSuccess: onSaved });
+			const upsert = api.schema.upsert.useMutation({ onSuccess: onSaved });
+			return {
+				link: link.mutate,
+				detach: (declaration) =>
+					upsert.mutate({
+						values: declarationToSchemaValues(declaration),
+						declarationId: declaration.id,
+					}),
+			};
+		},
 		useDelete: ({ onSuccess, onError }) => {
 			const utils = api.useUtils();
 			return api.library.schema.delete.useMutation({

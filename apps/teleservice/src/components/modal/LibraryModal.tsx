@@ -61,9 +61,7 @@ export function LibraryModal<K extends LibrarySectionKind>({
 						doClosesModal: false,
 					},
 				]}
-				title={
-					editing ? libraryKind.modalTitle.edit : libraryKind.modalTitle.create
-				}
+				title={libraryKind.modalTitle[editing ? "edit" : "create"]}
 			>
 				<RequiredFieldsNotice />
 				{fields}
