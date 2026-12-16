@@ -22,7 +22,7 @@ export default function ContributionBlock() {
 				<div className={classes.row}>
 					<p className={classes.text}>
 						Envoyez vos suggestions à{" "}
-						<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> ou proposez
+						<span className={classes.email}>{CONTACT_EMAIL}</span> ou proposez
 						des{" "}
 						<a
 							href={PULL_REQUESTS_URL}
@@ -96,5 +96,8 @@ const useStyles = tss.withName({ ContributionBlock }).create({
 		margin: 0,
 		fontSize: "1.125rem",
 		lineHeight: "1.75rem",
+	},
+	email: {
+		fontWeight: 700,
 	},
 });
