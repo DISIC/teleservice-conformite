@@ -15,10 +15,10 @@ Afin de garantir l’égalité de tous les usagers, les quatre principes de l’
 
 Sont indiqués dans ce paragraphe les organismes et services soumis à l’article 47 de la loi n°2005-102 du 11 février 2005 pour l’égalité des droits et des chances, la participation et la citoyenneté des personnes handicapées, qui sont ceux pour lesquels le RGAA fixe les modalités de mise en œuvre de l’accessibilité.
 
-A noter que ces organismes peuvent également être soumis aux dispositions :
+À noter que ces organismes peuvent également être soumis aux dispositions :
 
 - de l’article 48 de la loi du 11 février 2005 précitée, relatif aux livres numériques et logiciels de lecture
-- de l‘article L412-13 du code de la consommation, relatif à l’accessibilité des produits et services (commerce électronique, téléphonie, médias audiovisuels, transport de voyageurs, services bancaires)
+- de l’article L412-13 du Code de la consommation, relatif à l’accessibilité des produits et services (commerce électronique, téléphonie, médias audiovisuels, transport de voyageurs, services bancaires)
 
 ### Organismes
 
@@ -49,7 +49,7 @@ Les contenus publiés sur les réseaux sociaux, dans la mesure où les éditeurs
 
 ### Contenus exemptés
 
-Certains contenus des organismes concernés par l’article 47 de la loi du 11 février 20005 précitée sont exemptés de l’obligation d’accessibilité numérique et se situent hors champ de l’obligation légale :
+Certains contenus des organismes concernés par l’article 47 de la loi du 11 février 2005 précitée sont exemptés de l’obligation d’accessibilité numérique et se situent hors champ de l’obligation légale :
 
 1. Les fichiers disponibles dans des formats bureautiques publiés avant le 23 septembre 2018, sauf s’ils sont nécessaires à l’accomplissement d’une démarche administrative relevant des tâches effectuées par l’organisme concerné ;
 1. Les contenus audio et vidéo préenregistrés, y compris ceux comprenant des composants interactifs, publiés avant le 23 septembre 2020 ;
@@ -103,7 +103,7 @@ La dérogation pour charge disproportionnée n’exempte pas l’entité de prod
 
 Lorsqu’un service de communication au public en ligne relève simultanément des obligations d’accessibilité imposées par l’article 47 de la loi du 11 février 2005, et de celles prescrites par les dispositions légales et réglementaires relatives à la lutte contre les discriminations et transposant la directive 2000/78/CE du 27 novembre 2000, l’appréciation de la portée et du niveau des obligations d’accessibilité, ainsi que le cas échéant de la charge disproportionnée se fonde sur les dispositions les plus favorables à l’accessibilité dans chacune de ces deux catégories de règles. Les dispositions relatives à la lutte contre les discriminations s’appliquent aux situations individuelles et concrètes, alors que celles de l’article 47 précité, de son décret d’application et du présent référentiel sont destinées à assurer l’accessibilité des sites et applications publics à l’ensemble des usagers.
 
-Lorsqu’une personne handicapée présente une demande d’aménagement de poste, sa demande ne peut pas lui être refusée au motif qu’elle implique un niveau d’accessibilité supérieur à ce que préconise le présent référentiel. Les exemptions et délais de mise en conformité prévus par le décret précités ne s’appliquent pas aux demandes d’aménagement de poste. La procédure à suivre et les sanctions applicables relatives aux mesures d’aménagement raisonnable sont celles prévues par les dispositions propres à la lutte contre les discriminations.
+Lorsqu’une personne handicapée présente une demande d’aménagement de poste, sa demande ne peut pas lui être refusée au motif qu’elle implique un niveau d’accessibilité supérieur à ce que préconise le présent référentiel. Les exemptions et délais de mise en conformité prévus par le décret précité ne s’appliquent pas aux demandes d’aménagement de poste. La procédure à suivre et les sanctions applicables relatives aux mesures d’aménagement raisonnable sont celles prévues par les dispositions propres à la lutte contre les discriminations.
 
 ## Évaluation de la conformité à la norme de référence
 
