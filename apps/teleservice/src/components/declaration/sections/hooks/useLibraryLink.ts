@@ -1,9 +1,7 @@
 import type { DeclarationChangeFn } from "~/components/declaration/sections/defineSection";
 import { applySavedDeclaration } from "~/components/declaration/sections/applySavedDeclaration";
+import { LIBRARY_KINDS } from "~/components/library/kinds";
 import type { LibrarySectionKind } from "~/domain/declaration/sourceMode";
-import { declarationToContactValues } from "~/forms/contact/contactSchema";
-import { declarationToSchemaValues } from "~/forms/schema/schemaSchema";
-import { api } from "~/lib/api";
 import type { PopulatedDeclaration } from "~/server/api/utils/payload-helper";
 
 export type LibraryLink = {
@@ -22,18 +20,13 @@ type UseLibraryLinkArgs = {
 	onDeclarationChange: DeclarationChangeFn;
 };
 
-const LIBRARY_COPY: Record<
-	LibrarySectionKind,
-	{ label: string; placeholder: string }
-> = {
-	contact: {
-		label: "Sélectionner un point de contact",
-		placeholder: "Sélectionner un point de contact",
-	},
-	schema: {
-		label: "Utiliser un schéma de votre bibliothèque",
-		placeholder: "Sélectionner un schéma",
-	},
+const INERT_LINK: LibraryLink = {
+	label: "",
+	placeholder: "",
+	items: [],
+	linkedParentId: null,
+	onSelect: () => {},
+	onUnlink: () => {},
 };
 
 /** Reads the group's `parent` id (depth 0 → a number; defensive for objects). */
@@ -47,65 +40,35 @@ function parentId(parent: unknown): number | null {
 
 export function useLibraryLink({
 	kind,
-	declaration,
-	onDeclarationChange,
+	...args
 }: UseLibraryLinkArgs): LibraryLink {
-	const schemasQuery = api.library.listSchemas.useQuery(undefined, {
-		enabled: kind === "schema",
-	});
-	const contactsQuery = api.library.listContacts.useQuery(undefined, {
-		enabled: kind === "contact",
-	});
+	const link = useKindLink(kind ?? "contact", kind !== null, args);
+	return kind ? link : INERT_LINK;
+}
 
-	const apply = applySavedDeclaration(onDeclarationChange);
-
-	const linkSchema = api.library.linkSchema.useMutation({ onSuccess: apply });
-	const linkContact = api.library.linkContact.useMutation({
-		onSuccess: apply,
-	});
-	const unlinkSchema = api.schema.upsert.useMutation({ onSuccess: apply });
-	const unlinkContact = api.contact.upsert.useMutation({ onSuccess: apply });
-
-	const items =
-		kind === "schema"
-			? (schemasQuery.data ?? []).map((schema) => ({
-					id: schema.id,
-					label: schema.name,
-					hint: schema.url || "",
-				}))
-			: kind === "contact"
-				? (contactsQuery.data ?? []).map((contact) => ({
-						id: contact.id,
-						label: contact.name,
-						hint: contact.email || contact.url || "",
-					}))
-				: [];
-
-	const onSelect = (id: number) => {
-		const input = { parentId: id, declarationId: declaration.id };
-		if (kind === "schema") linkSchema.mutate(input);
-		else if (kind === "contact") linkContact.mutate(input);
-	};
-
-	// Detach keeps the mirrored content: re-save it as a custom copy.
-	const onUnlink = () => {
-		if (kind === "schema")
-			unlinkSchema.mutate({
-				values: declarationToSchemaValues(declaration),
-				declarationId: declaration.id,
-			});
-		else if (kind === "contact")
-			unlinkContact.mutate({
-				values: declarationToContactValues(declaration),
-				declarationId: declaration.id,
-			});
-	};
+function useKindLink<K extends LibrarySectionKind>(
+	kind: K,
+	enabled: boolean,
+	{ declaration, onDeclarationChange }: Omit<UseLibraryLinkArgs, "kind">,
+): LibraryLink {
+	const libraryKind = LIBRARY_KINDS[kind];
+	const { data = [] } = libraryKind.useList({ enabled });
+	const actions = libraryKind.useLinkActions(
+		applySavedDeclaration(onDeclarationChange),
+	);
 
 	return {
-		...(kind ? LIBRARY_COPY[kind] : { label: "", placeholder: "" }),
-		items,
-		linkedParentId: kind ? parentId(declaration[kind]?.parent) : null,
-		onSelect,
-		onUnlink,
+		label: libraryKind.link.label,
+		placeholder: libraryKind.link.placeholder,
+		items: data.map((item) => ({
+			id: item.id,
+			label: item.name,
+			hint: libraryKind.link.hint(item),
+		})),
+		linkedParentId: parentId(declaration[kind]?.parent),
+		onSelect: (id) =>
+			actions.link({ parentId: id, declarationId: declaration.id }),
+		// Detach keeps the mirrored content: re-save it as a custom copy.
+		onUnlink: () => actions.detach(declaration),
 	};
 }

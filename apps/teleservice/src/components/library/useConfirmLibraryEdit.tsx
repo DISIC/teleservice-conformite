@@ -2,19 +2,14 @@ import { fr } from "@codegouvfr/react-dsfr";
 import type { RefObject } from "react";
 import { tss } from "tss-react";
 import { declarationPagePath } from "~/domain/declaration/pagePath";
+import { LIBRARY_KINDS } from "~/components/library/kinds";
 import type { ConfirmationModalActions } from "~/components/modal/ConfirmationModal";
 import { api } from "~/lib/api";
 import { newTabLinkProps } from "~/lib/newTabLink";
-
-type LibraryKind = "contact" | "schema";
-
-const NOUNS: Record<LibraryKind, string> = {
-	contact: "contact",
-	schema: "schéma",
-};
+import type { LibrarySectionKind } from "~/server/api/routers/library";
 
 type Params = {
-	kind: LibraryKind;
+	kind: LibrarySectionKind;
 	confirmationModalActions: RefObject<ConfirmationModalActions | null>;
 	onError: (message: string) => void;
 };
@@ -27,12 +22,12 @@ export function useConfirmLibraryEdit({
 }: Params) {
 	const { classes } = useStyles();
 	const utils = api.useUtils();
-	const noun = NOUNS[kind];
+	const { noun } = LIBRARY_KINDS[kind];
 
 	return async (id: number, openEditor: () => void) => {
 		let linked: { id: number; name: string; isDeposited: boolean }[];
 		try {
-			linked = await utils.library.linkedDeclarations.fetch({ kind, id });
+			linked = await utils.library[kind].linkedDeclarations.fetch({ id });
 		} catch (e) {
 			onError(e instanceof Error ? e.message : String(e));
 			return;

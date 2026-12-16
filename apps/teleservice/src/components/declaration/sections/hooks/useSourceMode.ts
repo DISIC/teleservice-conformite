@@ -58,8 +58,8 @@ export function useSourceMode({
 		onSuccess: applySavedDeclaration(onDeclarationChange),
 	});
 
-	const countQuery = api.library.linkedDeclarations.useQuery(
-		{ kind: kind ?? "contact", id: parentId ?? 0 },
+	const countQuery = api.library[kind ?? "contact"].linkedDeclarations.useQuery(
+		{ id: parentId ?? 0 },
 		{ enabled: kind !== null && parentId !== null },
 	);
 

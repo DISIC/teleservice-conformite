@@ -1,6 +1,6 @@
 import type { FormEvent } from "react";
 
-type SubmittableForm = {
+export type SubmittableForm = {
 	handleSubmit: () => Promise<unknown>;
 	state: { fieldMeta: Record<string, { errors: unknown[] } | undefined> };
 };

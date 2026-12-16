@@ -11,8 +11,6 @@ import * as service from "./service";
 
 export type { LibrarySectionKind } from "./service";
 
-const kindInput = z.enum(["contact", "schema"]);
-
 export const contactRouter = createTRPCRouter({
 	upsert: declarationProcedure
 		.input(z.object({ values: contactDraft }))
@@ -42,85 +40,63 @@ export const schemaRouter = createTRPCRouter({
 	})),
 });
 
+const upsertInput = <V extends z.ZodType>(values: V) =>
+	z.object({ values, id: z.number().optional() });
+
+function libraryRouterFor<
+	K extends service.LibrarySectionKind,
+	U extends z.ZodType<{ values: service.ParentValues<K>; id?: number }>,
+>(kind: K, upsertParentInput: U) {
+	return createTRPCRouter({
+		list: userProtectedProcedure.query(({ ctx }) =>
+			service.listParents(ctx.payload, Number(ctx.session.user.id), kind),
+		),
+		upsert: userProtectedProcedure
+			.input(upsertParentInput)
+			.mutation(({ input, ctx }) =>
+				service.upsertParent(
+					ctx.payload,
+					Number(ctx.session.user.id),
+					kind,
+					input.values,
+					input.id,
+				),
+			),
+		delete: userProtectedProcedure
+			.input(z.object({ id: z.number() }))
+			.mutation(({ input, ctx }) =>
+				service.deleteParent(
+					ctx.payload,
+					Number(ctx.session.user.id),
+					kind,
+					input.id,
+				),
+			),
+		link: declarationProcedure
+			.input(z.object({ parentId: z.number() }))
+			.mutation(async ({ input, ctx }) => ({
+				data: await service.linkParent(
+					ctx.payload,
+					Number(ctx.session.user.id),
+					kind,
+					ctx.declaration,
+					input.parentId,
+				),
+			})),
+		linkedDeclarations: userProtectedProcedure
+			.input(z.object({ id: z.number() }))
+			.query(({ input, ctx }) =>
+				service.getLinkedDeclarations(
+					ctx.payload,
+					Number(ctx.session.user.id),
+					kind,
+					input.id,
+				),
+			),
+	});
+}
+
 export const libraryRouter = createTRPCRouter({
-	listContacts: userProtectedProcedure.query(({ ctx }) =>
-		service.listParents(ctx.payload, Number(ctx.session.user.id), "contact"),
-	),
-	listSchemas: userProtectedProcedure.query(({ ctx }) =>
-		service.listParents(ctx.payload, Number(ctx.session.user.id), "schema"),
-	),
-	upsertContact: userProtectedProcedure
-		.input(z.object({ values: contact, id: z.number().optional() }))
-		.mutation(({ input, ctx }) =>
-			service.upsertParent(
-				ctx.payload,
-				Number(ctx.session.user.id),
-				"contact",
-				input.values,
-				input.id,
-			),
-		),
-	upsertSchema: userProtectedProcedure
-		.input(z.object({ values: schemaForm, id: z.number().optional() }))
-		.mutation(({ input, ctx }) =>
-			service.upsertParent(
-				ctx.payload,
-				Number(ctx.session.user.id),
-				"schema",
-				input.values,
-				input.id,
-			),
-		),
-	deleteContact: userProtectedProcedure
-		.input(z.object({ id: z.number() }))
-		.mutation(({ input, ctx }) =>
-			service.deleteParent(
-				ctx.payload,
-				Number(ctx.session.user.id),
-				"contact",
-				input.id,
-			),
-		),
-	deleteSchema: userProtectedProcedure
-		.input(z.object({ id: z.number() }))
-		.mutation(({ input, ctx }) =>
-			service.deleteParent(
-				ctx.payload,
-				Number(ctx.session.user.id),
-				"schema",
-				input.id,
-			),
-		),
-	linkContact: declarationProcedure
-		.input(z.object({ parentId: z.number() }))
-		.mutation(async ({ input, ctx }) => ({
-			data: await service.linkParent(
-				ctx.payload,
-				Number(ctx.session.user.id),
-				"contact",
-				ctx.declaration,
-				input.parentId,
-			),
-		})),
-	linkSchema: declarationProcedure
-		.input(z.object({ parentId: z.number() }))
-		.mutation(async ({ input, ctx }) => ({
-			data: await service.linkParent(
-				ctx.payload,
-				Number(ctx.session.user.id),
-				"schema",
-				ctx.declaration,
-				input.parentId,
-			),
-		})),
-	linkedDeclarations: userProtectedProcedure
-		.input(z.object({ kind: kindInput, id: z.number() }))
-		.query(({ input, ctx }) =>
-			service.getLinkedDeclarations(
-				ctx.payload,
-				Number(ctx.session.user.id),
-				input.kind,
-				input.id,
-			),
-		),
+	contact: libraryRouterFor("contact", upsertInput(contact)),
+	schema: libraryRouterFor("schema", upsertInput(schemaForm)),
 });
