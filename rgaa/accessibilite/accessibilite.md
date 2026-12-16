@@ -1,53 +1,16 @@
 # Accessibilité
 
-Le site accessibilite.numerique.gouv.fr est développé selon les recommandations du référentiel général d’amélioration de l’accessibilité (RGAA) pour être accessible à tous les usagers quel que soit le matériel ou le logiciel utilisé pour naviguer sur internet.
+Le site rgaa5.accessibilite.numerique.gouv.fr est développé selon les recommandations du référentiel général d’amélioration de l’accessibilité (RGAA) pour être accessible à toustes quel que soit le matériel ou le logiciel utilisé pour naviguer sur internet.
 
-Cette déclaration d’accessibilité s’applique au site accessibilite.numerique.gouv.fr.
+Cette déclaration d’accessibilité s’applique au site rgaa5.accessibilite.numerique.gouv.fr.
 
 ## État de conformité
 
-Le site est **totalement conforme** avec le référentiel général d’amélioration de l’accessibilité (RGAA), version 4.
-
-## Résultats des tests
-
-L‘audit de conformité réalisé en interne révèle que 100% des critères sont respectés.
+En l’absence d’audit, le site est **non conforme** avec le référentiel général d’amélioration de l’accessibilité (RGAA), version 4.
 
 ## Établissement de cette déclaration d‘accessibilité
 
-Cette déclaration a été établie le 9/08/2022.
-
-## Technologies utilisées pour la réalisation de l‘audit
-
-- HTML5
-- CSS
-- Javascript
-
-### Environnement de test
-
-Les vérifications de restitution de contenus ont été réalisées sur la base de la combinaison fournie par la base de référence du RGAA, avec les versions suivantes :
-
-- Firefox et NVDA
-- Safari et VoiceOver
-
-### Outils pour évaluer l‘accessibilité
-
-- HeadingsMap
-- Web Developer Chrome extension
-- Color Contrast Analyser
-- ArcToolkit
-
-### Pages du site ayant fait l‘objet de la vérification de conformité :
-
-- [Accueil](https://accessibilite.numerique.gouv.fr/)
-- [Accessibilité](https://accessibilite.numerique.gouv.fr/infos/accessibilite/)
-- [Mentions légales](https://accessibilite.numerique.gouv.fr/infos/mentions-legales/)
-- [Plan du site](https://accessibilite.numerique.gouv.fr/infos/plan-du-site/)
-- [Critères et tests](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/)
-- [Glossaire](https://accessibilite.numerique.gouv.fr/methode/glossaire/)
-- [Champ d’application](https://accessibilite.numerique.gouv.fr/obligations/champ-application/)
-- [Environnement de test](https://accessibilite.numerique.gouv.fr/methode/environnement-de-test/)
-- [Kits d’audits](https://accessibilite.numerique.gouv.fr/ressources/kit-audit/)
-- [Obligations](https://accessibilite.numerique.gouv.fr/obligations/)
+Cette déclaration a été établie le 16/12/2026.
 
 ## Retour d’information et contact
 
