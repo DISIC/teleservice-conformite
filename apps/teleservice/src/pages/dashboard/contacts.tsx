@@ -17,9 +17,9 @@ import {
 	type ConfirmationModalActions,
 } from "~/components/modal/ConfirmationModal";
 import {
-	LibraryContactModal,
-	type LibraryContactModalActions,
-} from "~/components/modal/LibraryContactModal";
+	LibraryModal,
+	type LibraryModalActions,
+} from "~/components/modal/LibraryModal";
 import EmptyState from "~/components/ui/EmptyState";
 import { CONTACT_FAQ } from "~/components/ui/emptyStateFaq";
 import { Loader } from "~/components/ui/Loader";
@@ -36,7 +36,7 @@ export default function ContactsPage({
 	const { classes } = useStyles();
 	const utils = api.useUtils();
 
-	const contactModalActions = useRef<LibraryContactModalActions>(null);
+	const contactModalActions = useRef<LibraryModalActions<"contact">>(null);
 	const confirmationModalActions = useRef<ConfirmationModalActions>(null);
 	const [alert, setAlert] = useState<AlertDetails | null>(null);
 
@@ -178,7 +178,8 @@ export default function ContactsPage({
 				</div>
 			</div>
 			<ConfirmationModal ref={confirmationModalActions} />
-			<LibraryContactModal
+			<LibraryModal
+				kind="contact"
 				ref={contactModalActions}
 				onCreated={(name) =>
 					setAlert({

@@ -16,9 +16,9 @@ import {
 	type ConfirmationModalActions,
 } from "~/components/modal/ConfirmationModal";
 import {
-	LibrarySchemaModal,
-	type LibrarySchemaModalActions,
-} from "~/components/modal/LibrarySchemaModal";
+	LibraryModal,
+	type LibraryModalActions,
+} from "~/components/modal/LibraryModal";
 import EmptyState from "~/components/ui/EmptyState";
 import { SCHEMA_FAQ } from "~/components/ui/emptyStateFaq";
 import { Loader } from "~/components/ui/Loader";
@@ -36,7 +36,7 @@ export default function SchemasPage({
 	const { classes } = useStyles();
 	const utils = api.useUtils();
 
-	const schemaModalActions = useRef<LibrarySchemaModalActions>(null);
+	const schemaModalActions = useRef<LibraryModalActions<"schema">>(null);
 	const confirmationModalActions = useRef<ConfirmationModalActions>(null);
 	const [alert, setAlert] = useState<AlertDetails | null>(null);
 
@@ -196,7 +196,8 @@ export default function SchemasPage({
 					)}
 				</div>
 			</div>
-			<LibrarySchemaModal
+			<LibraryModal
+				kind="schema"
 				ref={schemaModalActions}
 				onCreated={(name) =>
 					setAlert({
