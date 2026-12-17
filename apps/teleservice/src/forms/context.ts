@@ -64,7 +64,9 @@ export function getFieldState(
 	if (errors.length > 0) {
 		return {
 			state: "error",
-			stateRelatedMessage: errors.map((e) => e.message).join(", "),
+			stateRelatedMessage: [...new Set(errors.map((e) => e.message))].join(
+				", ",
+			),
 		};
 	}
 	if (infoStateMessage) {
