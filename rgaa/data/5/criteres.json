@@ -4,8 +4,8 @@
 	},
 	"source": "https://github.com/DISIC/RGAA5/tree/main/rgaa/content",
 	"urls": {
-		"criterion": "/rgaa/{referentiel}/criteres#{number}",
-		"test": "/rgaa/{referentiel}/criteres#{number}",
+		"criterion": "/rgaa/{referentiel}/#{number}",
+		"test": "/rgaa/{referentiel}/#{number}",
 		"term": "/glossaire/#{slug}"
 	},
 	"referentiels": [
