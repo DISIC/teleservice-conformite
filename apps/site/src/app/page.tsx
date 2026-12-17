@@ -32,7 +32,7 @@ const HIGHLIGHTS: Highlight[] = [
 		body: (
 			<>
 				<p>
-					Le RGAA 5 intègre 23 nouveaux critères pour prendre en compte les WCAG
+					Le RGAA 5 intègre de nouveaux critères pour prendre en compte les WCAG
 					2.2 et la norme européenne EN 301 549 v4.1.1.
 				</p>
 				<p>
@@ -67,7 +67,7 @@ export default function HomePage() {
 			<StartDsfrOnHydration />
 			<PageHero
 				title="Rendre les sites et services numériques accessibles à tout le monde"
-				description="Pour faciliter la mise en accessibilité des sites et services numériques, la [direction interministérielle de la transformation et des services publics](https://www.transformation.gouv.fr/) (DITSP) édite le référentiel général d’amélioration de l’accessibilité, dont voici la cinquième version."
+				description="Les futures Autorité de référence de l'IA et du numérique de l'État (ARIANE) et [Direction interministérielle de la transformation et des services publics](https://modernisation.gouv.fr) (DITSP) annoncent la publication, en version bêta, de la cinquième version du référentiel général d’amélioration de l’accessibilité (RGAA)."
 				pictogram="accessibility"
 				linkButtons={referentiels.map(({ id, title }) => {
 					const { iconId, href } = getReferentielStyle(id);
