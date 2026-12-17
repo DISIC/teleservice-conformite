@@ -347,6 +347,7 @@ Pour les organismes relevant du 4° de l’article 47 de la loi du 11 février 2
 En application du III de l’article 47 précité, le schéma pluriannuel, d’une durée maximum de trois ans, présente la politique et la stratégie de l’entité concernée en matière d’accessibilité numérique et de mise en conformité. Il est décliné en plans d’actions annuels. À son échéance un nouveau schéma pluriannuel est publié.
 
 Dans le cadre du passage du RGAA 4 au RGAA 5, des dispositions particulières s’appliquent :
+
 - Les schémas déjà établis restent valables jusqu’au terme prévu ci-dessus (soit 3 ans à partir de leur publication), et au plus tard jusqu’au 31 décembre 2029.
 - Tout nouveau schéma doit respecter le format présenté à l’[annexe 5](/annexes/#annexe-5-schema-pluriannuel-daccessibilite).
 
@@ -378,10 +379,10 @@ Il contient les rubriques suivantes, dans cet ordre et avec ces intitulés:
    - la mise en œuvre des moyens techniques et de l’outillage pour gérer et tester l’accessibilité numérique ;
    - les modalités envisagées pour les mesures d’accessibilité non obligatoires, notamment l’accès aux contenus audios et vidéos en langue des signes, la traduction de certains contenus en langage simplifié et toute autre mesure permettant de prendre en compte des critères de niveau triple AAA des normes et standards internationaux.
 5. Inventaire des services.La liste exhaustive des services numériques de l’organisme, avec pour chaque service :
-    - nom du service ;
-    - catégorie de service (web, application mobile, logiciel non web, mobilier urbain numérique) ;
-    - url (pour les services web) ;
-    - lien vers la déclaration d’accessibilité.
+   - nom du service ;
+   - catégorie de service (web, application mobile, logiciel non web, mobilier urbain numérique) ;
+   - url (pour les services web) ;
+   - lien vers la déclaration d’accessibilité.
 
 ### Publication du schéma
 
@@ -406,6 +407,7 @@ Dans le cas des portails agrégeant différents services, chacun d’entre eux d
 ### Page accessibilité et liens obligatoires
 
 Les sites internet disposent d’une page dédiée (« Accessibilité ») disponible directement depuis la page d’accueil et depuis n’importe quelle page du site qui contient les éléments suivants :
+
 - aide décrivant les dispositions relatives à l’accessibilité du site pour son utilisation par les personnes en situation de handicap ;
 - déclaration d’accessibilité, ou lien vers la déclaration fourni lors du dépôt via le téléservice.
 
