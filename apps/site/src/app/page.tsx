@@ -67,7 +67,7 @@ export default function HomePage() {
 			<StartDsfrOnHydration />
 			<PageHero
 				title="Rendre les sites et services numériques accessibles à tout le monde"
-				description="Les futures Autorité de référence de l'IA et du numérique de l'État (ARIANE) et [Direction interministérielle de la transformation et des services publics](https://modernisation.gouv.fr) (DITSP) annoncent la publication, en version bêta, de la cinquième version du référentiel général d’amélioration de l’accessibilité (RGAA)."
+				description="Les futures Autorité de référence de l’IA et du numérique de l’État (ARIANE) et [Direction interministérielle de la transformation et des services publics](https://modernisation.gouv.fr) (DITSP) annoncent la publication, en version bêta, de la cinquième version du référentiel général d’amélioration de l’accessibilité (RGAA)."
 				pictogram="accessibility"
 				linkButtons={referentiels.map(({ id, title }) => {
 					const { iconId, href } = getReferentielStyle(id);
