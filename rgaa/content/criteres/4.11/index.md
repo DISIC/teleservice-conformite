@@ -1,1 +1,1 @@
-Si le [média temporel](#media-temporel-type-son-video-et-synchronise) synchronisé pré-enregistré possède une piste audio dédiée à la traduction des sous-[titres](#titre), la vocalisation est activable et contrôlable
+Si le [média temporel](#media-temporel-type-son-video-et-synchronise) synchronisé pré-enregistré possède une piste audio dédiée à la traduction des sous-titres, la vocalisation est activable et contrôlable

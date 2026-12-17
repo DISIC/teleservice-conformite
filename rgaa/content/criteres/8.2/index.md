@@ -1,1 +1,1 @@
-La langue définie par défaut est pertinente
+La [langue définie par défaut](#langue-par-defaut) est pertinente

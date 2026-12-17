@@ -1,1 +1,1 @@
-Pour chaque fonctionnalité qui transmet, convertit ou enregistre un [média temporel](#media-temporel-type-son-video-et-synchronise) synchronisé pré-enregistré qui possède une piste de sous-[titres](#titre), à l’issue du processus, les sous-titres sont correctement conservés
+Pour chaque fonctionnalité qui transmet, convertit ou enregistre un [média temporel](#media-temporel-type-son-video-et-synchronise) synchronisé pré-enregistré qui possède une piste de sous-titres, à l’issue du processus, les sous-titres sont correctement conservés
