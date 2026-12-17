@@ -3,5 +3,4 @@ Le point de contact est unique par opposition à contact multipoint mais cela n�
 Deux exemples de mécanisme mis en place pour annuler ou abandonner une action déclenchée au moyen d’un dispositif de pointage sur un point de contact unique de l’écran :
 
 - Une fenêtre modale permettant d’annuler l’action après son achèvement ;
-
 - Pour une fonction de glisser/déposer, le fait d’abandonner l’action si l’utilisateur relâche l’élément en dehors de la zone cible.
