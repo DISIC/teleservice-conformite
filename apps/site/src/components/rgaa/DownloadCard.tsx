@@ -16,6 +16,7 @@ interface DownloadCardProps {
 	}[];
 	callOutProps?: Omit<CallOutProps, "children"> & { description: string };
 	cardProps?: CardProps;
+	titleClassName?: string;
 }
 
 export default function DownloadCard({
@@ -24,13 +25,14 @@ export default function DownloadCard({
 	downloadProps,
 	callOutProps,
 	cardProps,
+	titleClassName = fr.cx("fr-h4"),
 }: DownloadCardProps) {
 	const { classes, cx } = useStyles();
 	const { description, ...callOut } = callOutProps ?? {};
 
 	return (
 		<div>
-			<h2 id={id} className={fr.cx("fr-h4")}>
+			<h2 id={id} className={titleClassName || undefined}>
 				{title}
 			</h2>
 			{callOutProps && (

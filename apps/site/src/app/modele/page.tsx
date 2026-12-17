@@ -70,7 +70,12 @@ export default function ModelePage() {
 				id,
 				label,
 				content: (
-					<DownloadCard id={id} title={label} downloadProps={downloads} />
+					<DownloadCard
+						id={id}
+						title={label}
+						downloadProps={downloads}
+						titleClassName=""
+					/>
 				),
 			}))}
 		/>
