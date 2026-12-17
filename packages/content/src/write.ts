@@ -15,7 +15,6 @@ import {
 export type PublishOptions = {
 	version: string;
 	date?: string;
-	baseUrl: string;
 	source?: string;
 };
 
@@ -26,20 +25,21 @@ export type PublishedFiles = {
 
 export const DEFAULT_PUBLISH_OPTIONS: PublishOptions = {
 	version: "5.0",
-	baseUrl: "https://accessibilite.numerique.gouv.fr",
 	source:
 		"https://github.com/DISIC/teleservice-conformite/tree/main/rgaa/content",
 };
 
 const GLOSSARY_LINK = /\]\(#([^)\s#(\]]+)\)/g;
 
-// Published texts carry absolute links: a JSON consumer has no page to resolve "#slug" against.
+// Published links are paths of the site, resolved from any of its pages.
+const TERM_URL = "/glossaire/#{slug}";
+
 export function toPublished(
 	model: ContentModel,
 	options: PublishOptions = DEFAULT_PUBLISH_OPTIONS,
 ): PublishedFiles {
-	const termUrl = `${options.baseUrl}/rgaa/glossaire#{slug}`;
-	const absolutize = (text: string) =>
+	const termUrl = TERM_URL;
+	const linkTerms = (text: string) =>
 		text.replace(
 			GLOSSARY_LINK,
 			(_, slug: string) => `](${termUrl.replace("{slug}", slug)})`,
@@ -55,8 +55,8 @@ export function toPublished(
 		criteres: CriteresFile.parse({
 			...header,
 			urls: {
-				criterion: `${options.baseUrl}/rgaa/{referentiel}/criteres#{number}`,
-				test: `${options.baseUrl}/rgaa/{referentiel}/criteres#{number}`,
+				criterion: "/rgaa/{referentiel}/criteres#{number}",
+				test: "/rgaa/{referentiel}/criteres#{number}",
 				term: termUrl,
 			},
 			referentiels: REFERENTIEL_IDS.map((id) => ({
@@ -64,55 +64,55 @@ export function toPublished(
 				title: REFERENTIELS[id].title,
 				description: REFERENTIELS[id].description,
 			})),
-			topics: model.topics.map((topic) => publishTopic(topic, absolutize)),
+			topics: model.topics.map((topic) => publishTopic(topic, linkTerms)),
 		}),
 		glossaire: GlossaireFile.parse({
 			...header,
 			terms: model.terms.map((terme) => ({
 				...terme,
-				definition: absolutize(terme.definition),
+				definition: linkTerms(terme.definition),
 			})),
 		}),
 	};
 }
 
-type Absolutize = (text: string) => string;
+type LinkTerms = (text: string) => string;
 
-function publishTopic(topic: Thematique, absolutize: Absolutize): Thematique {
+function publishTopic(topic: Thematique, linkTerms: LinkTerms): Thematique {
 	return {
 		...topic,
 		criteria: topic.criteria.map((critere) =>
-			publishCritere(critere, absolutize),
+			publishCritere(critere, linkTerms),
 		),
 	};
 }
 
-function publishCritere(critere: Critere, absolutize: Absolutize): Critere {
+function publishCritere(critere: Critere, linkTerms: LinkTerms): Critere {
 	const referentiels: Critere["referentiels"] = {};
 	for (const id of REFERENTIEL_IDS) {
 		const declinaison = critere.referentiels[id];
 		if (declinaison)
-			referentiels[id] = publishDeclinaison(declinaison, absolutize);
+			referentiels[id] = publishDeclinaison(declinaison, linkTerms);
 	}
-	return { ...critere, title: absolutize(critere.title), referentiels };
+	return { ...critere, title: linkTerms(critere.title), referentiels };
 }
 
 function publishDeclinaison(
 	declinaison: Declinaison,
-	absolutize: Absolutize,
+	linkTerms: LinkTerms,
 ): Declinaison {
 	const appendix = declinaison.appendix;
 	return {
-		tests: declinaison.tests.map((test) => publishTest(test, absolutize)),
+		tests: declinaison.tests.map((test) => publishTest(test, linkTerms)),
 		...(appendix
 			? {
 					appendix: {
 						...appendix,
 						...(appendix.particularCases
-							? { particularCases: absolutize(appendix.particularCases) }
+							? { particularCases: linkTerms(appendix.particularCases) }
 							: {}),
 						...(appendix.technicalNotes
-							? { technicalNotes: absolutize(appendix.technicalNotes) }
+							? { technicalNotes: linkTerms(appendix.technicalNotes) }
 							: {}),
 					},
 				}
@@ -120,12 +120,12 @@ function publishDeclinaison(
 	};
 }
 
-function publishTest(test: Test, absolutize: Absolutize): Test {
+function publishTest(test: Test, linkTerms: LinkTerms): Test {
 	return {
 		...test,
-		title: absolutize(test.title),
-		...(test.conditions ? { conditions: test.conditions.map(absolutize) } : {}),
-		...(test.methodology ? { methodology: absolutize(test.methodology) } : {}),
+		title: linkTerms(test.title),
+		...(test.conditions ? { conditions: test.conditions.map(linkTerms) } : {}),
+		...(test.methodology ? { methodology: linkTerms(test.methodology) } : {}),
 	};
 }
 

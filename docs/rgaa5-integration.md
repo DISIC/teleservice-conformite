@@ -124,8 +124,8 @@ packages/content/src/
   schema/sources.ts     frontmatter : index de critère, annexe, test, terme, faq, thematiques.yml
   schema/published.ts   sortie : Thematique, Critere, Declinaison, Test, Terme, CriteresFile, GlossaireFile + types inférés
   read.ts               parcourt rgaa/content/, gray-matter, valide le frontmatter, garde le corps en markdown
-  build.ts              assemble le modèle, absolutise les liens [texte](#slug), vérifie slugs, applicabilité, numérotation
-  write.ts              JSON.stringify(modèle, null, 2) → rgaa/data/<version>/ ; z.toJSONSchema → rgaa/data/schema/
+  build.ts              assemble le modèle, vérifie les liens [texte](#slug), slugs, applicabilité, numérotation
+  write.ts              réécrit les liens [texte](#slug) en /glossaire/#slug ; JSON.stringify(modèle, null, 2) → rgaa/data/<version>/ ; z.toJSONSchema → rgaa/data/schema/
   markdown.ts           markdown-it configuré avec les règles de slug RGAA 4, rend un corps en HTML
   cli.ts                `check` (read + build, erreurs en français, code 1) et `build` (check + write)
   index.ts              readPublished(version), renderMarkdown, les types
@@ -147,9 +147,9 @@ Règles de forme, toutes visibles dans l'exemple de l'annexe C :
 - **Numéros complets en chaînes** (`"1.1"`, `"1.1.1"`, `"1.10"`) : chaque objet porte sa propre citation, celle qu'utilisent les auditeurs, les ancres et la recherche ; un test se cite hors de son arbre. RGAA 4 numérotait localement (`number: 1` à chaque niveau) et devait reconstruire `"1.1.1"` dans `methodologies.json`.
 - **La dimension Référentiel** n'est pas sur `tests` mais un niveau au-dessus, dans `referentiels`, objet à trois clés fermées (`web`, `mobile`, `bureautique`) ; une clé absente signifie « hors référentiel ». `tests` est toujours un tableau d'objets.
 - **Un groupe `appendix`** par déclinaison réunit ce qui étaye le Critère sans être un test : `references`, `techniques`, `particularCases`, `technicalNotes`. Il reflète le fichier source `annexe.md` et se rend en un bloc sur la page.
-- **Rien de dérivable, rien de vide.** Pas d'URL par objet : un bloc `urls` en tête donne les gabarits (`/rgaa/{referentiel}/criteres#{number}`, `/rgaa/glossaire#{slug}`). Pas de `null` ni de `[]` : une clé sans valeur est omise, le schéma la déclare optionnelle.
+- **Rien de dérivable, rien de vide.** Pas d'URL par objet : un bloc `urls` en tête donne les gabarits (`/rgaa/{referentiel}/criteres#{number}`, `/glossaire/#{slug}`). Pas de `null` ni de `[]` : une clé sans valeur est omise, le schéma la déclare optionnelle.
 - **Pas de niveau (A / AA) sur le Critère.** RGAA 4 n'en stockait pas ; l'obligation légale ne distingue pas les niveaux et plusieurs Critères couvrent des critères WCAG de niveaux différents. Le niveau reste une propriété des références WCAG (`level`), sauf si les auteurs de RGAA 5 en définissent un par Critère.
-- **Liens absolus** dans les textes markdown, produits depuis une URL de base configurée. Exemple en annexe C.
+- **Liens relatifs** : les liens de glossaire des textes markdown (`/glossaire/#slug`) et les gabarits du bloc `urls` sont des chemins du site, résolus depuis toutes ses pages. Exemple en annexe C.
 
 **Où elles vivent.** Deux copies identiques par construction, le générateur étant déterministe :
 
@@ -255,7 +255,7 @@ Le cadrage proposait un fichier YAML par critère pour les sources, jugé plus l
 
 ## Annexe C — Exemple de Données publiées (`rgaa/data/5/criteres.json`)
 
-Imbrication du document : `topics[] > criteria[] > referentiels{} > tests[]`, même profondeur que le `topics > criteria > criterium > tests` de RGAA 4. Critère 1.1 applicable à Web et Mobile, Critère 1.2 à Web seulement (aucune clé `mobile` dans ses `referentiels`). Textes en markdown, liens absolus, numéros complets en chaînes, clés vides omises.
+Imbrication du document : `topics[] > criteria[] > referentiels{} > tests[]`, même profondeur que le `topics > criteria > criterium > tests` de RGAA 4. Critère 1.1 applicable à Web et Mobile, Critère 1.2 à Web seulement (aucune clé `mobile` dans ses `referentiels`). Textes en markdown, liens de glossaire en `/glossaire/#slug`, numéros complets en chaînes, clés vides omises.
 
 ```json
 {
@@ -266,9 +266,9 @@ Imbrication du document : `topics[] > criteria[] > referentiels{} > tests[]`, m�
 	},
 	"source": "https://github.com/DISIC/teleservice-conformite/tree/main/rgaa/content",
 	"urls": {
-		"criterion": "https://accessibilite.numerique.gouv.fr/rgaa/{referentiel}/criteres#{number}",
-		"test": "https://accessibilite.numerique.gouv.fr/rgaa/{referentiel}/criteres#{number}",
-		"term": "https://accessibilite.numerique.gouv.fr/rgaa/glossaire#{slug}"
+		"criterion": "/rgaa/{referentiel}/criteres#{number}",
+		"test": "/rgaa/{referentiel}/criteres#{number}",
+		"term": "/glossaire/#{slug}"
 	},
 	"referentiels": [
 		{
@@ -291,7 +291,7 @@ Imbrication du document : `topics[] > criteria[] > referentiels{} > tests[]`, m�
 			"criteria": [
 				{
 					"number": "1.1",
-					"title": "Chaque [image porteuse d’information](https://accessibilite.numerique.gouv.fr/rgaa/glossaire#image-porteuse-d-information) a-t-elle une [alternative textuelle](https://accessibilite.numerique.gouv.fr/rgaa/glossaire#alternative-textuelle-image) ?",
+					"title": "Chaque [image porteuse d’information](/glossaire/#image-porteuse-d-information) a-t-elle une [alternative textuelle](/glossaire/#alternative-textuelle-image) ?",
 					"referentiels": {
 						"web": {
 							"tests": [
@@ -345,7 +345,7 @@ Imbrication du document : `topics[] > criteria[] > referentiels{} > tests[]`, m�
 				},
 				{
 					"number": "1.2",
-					"title": "Chaque [image de décoration](https://accessibilite.numerique.gouv.fr/rgaa/glossaire#image-de-decoration) est-elle correctement ignorée par les technologies d’assistance ?",
+					"title": "Chaque [image de décoration](/glossaire/#image-de-decoration) est-elle correctement ignorée par les technologies d’assistance ?",
 					"referentiels": {
 						"web": {
 							"tests": ["…"],

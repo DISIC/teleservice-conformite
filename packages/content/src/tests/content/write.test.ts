@@ -12,7 +12,6 @@ import { VALID_TREE, writeTree } from "./fixtures";
 const OPTIONS = {
 	version: "5.0",
 	date: "2027-01-15",
-	baseUrl: "https://example.test",
 	source: "https://github.com/x/y",
 };
 
@@ -27,9 +26,9 @@ describe("toPublished", () => {
 		expect(criteres.rgaa).toEqual({ version: "5.0", date: "2027-01-15" });
 		expect(criteres.source).toBe("https://github.com/x/y");
 		expect(criteres.urls).toEqual({
-			criterion: "https://example.test/rgaa/{referentiel}/criteres#{number}",
-			test: "https://example.test/rgaa/{referentiel}/criteres#{number}",
-			term: "https://example.test/rgaa/glossaire#{slug}",
+			criterion: "/rgaa/{referentiel}/criteres#{number}",
+			test: "/rgaa/{referentiel}/criteres#{number}",
+			term: "/glossaire/#{slug}",
 		});
 		expect(criteres.referentiels.map((r) => r.id)).toEqual([
 			"web",
@@ -39,9 +38,9 @@ describe("toPublished", () => {
 		expect(glossaire.rgaa).toEqual(criteres.rgaa);
 	});
 
-	it("absolutizes glossary links in every markdown field", () => {
+	it("points glossary links to the glossary page in every markdown field", () => {
 		const { criteres, glossaire } = published();
-		const term = "https://example.test/rgaa/glossaire#";
+		const term = "/glossaire/#";
 		const critere = criteres.topics[0]?.criteria[0];
 		expect(critere?.title).toBe(
 			`Chaque [image](${term}image) a-t-elle une alternative textuelle ?`,
