@@ -36,20 +36,6 @@ export default function ContributionBlock() {
 						<br />
 						Toutes les propositions d’évolutions seront étudiées.
 					</p>
-					<Button
-						priority="secondary"
-						size="small"
-						iconId="ri-external-link-line"
-						iconPosition="right"
-						linkProps={{
-							href: CONTRIBUTION_GUIDE_URL,
-							target: "_blank",
-							rel: "noopener noreferrer",
-							title: "Voir le guide de contribution - nouvelle fenêtre",
-						}}
-					>
-						Voir le guide de contribution
-					</Button>
 				</div>
 			</div>
 		</div>
