@@ -1,4 +1,4 @@
-# Téléservice Conformité
+# RGAA 5
 
 Monorepo of the French digital accessibility compliance service: `apps/teleservice`, the declaration application built with [Next.js](https://nextjs.org/), [Payload CMS](https://payloadcms.com/), and [tRPC](https://trpc.io/), and `apps/site`, the public RGAA 5 site (Next.js App Router exported as static HTML). The RGAA 5 sources live in `rgaa/content/` and are read and checked by `packages/content` (see `rgaa/README.md` and `docs/rgaa5-integration.md`).
 
