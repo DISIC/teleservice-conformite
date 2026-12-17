@@ -33,12 +33,6 @@ export const RESSOURCES_LINKS: NavLink[] = [
 			"Le RGAA a été établi en utilisant un certain nombre de références et de sources documentaires.",
 	},
 	{
-		text: "Ara - Outil d’audit d’accessibilité",
-		href: "/ara",
-		description:
-			"Ara est l’outil développé par la direction interministérielle de la transformation et des services publics (DITSP) pour réaliser des audits de conformité au Référentiel Général d’Amélioration de l’Accessibilité (RGAA).",
-	},
-	{
 		text: "Kit d’audit",
 		href: "/kit",
 	},
