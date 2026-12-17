@@ -12,17 +12,20 @@
 		{
 			"id": "web",
 			"title": "Référentiel web",
-			"description": "126 critères pour évaluer les services numériques utilisables à l’aide d’un navigateur web : site internet, intranet et extranet."
+			"description": "126 critères pour évaluer les services numériques utilisables à l’aide d’un navigateur web : site internet, intranet et extranet.",
+			"criteriaCount": 126
 		},
 		{
 			"id": "mobile",
 			"title": "Référentiel application mobile",
-			"description": "106 critères pour évaluer les applications mobiles natives installées sur mobile ou tablette."
+			"description": "106 critères pour évaluer les applications mobiles natives installées sur mobile ou tablette.",
+			"criteriaCount": 106
 		},
 		{
 			"id": "bureautique",
 			"title": "Référentiel bureautique",
-			"description": "51 critères pour évaluer les documents bureautiques : formats DOC, DOCX, ODT et PDF.\nLes formulaires PDF ne sont pas pris en compte."
+			"description": "51 critères pour évaluer les documents bureautiques : formats DOC, DOCX, ODT et PDF.\nLes formulaires PDF ne sont pas pris en compte.",
+			"criteriaCount": 51
 		}
 	],
 	"topics": [
@@ -8162,7 +8165,7 @@
 				},
 				{
 					"number": "13.12",
-					"title": "Chaque fonctionnalité activable par la réalisation d’actions simultanées est-elle aussi activable sans action simultanée (hors cas particuliers) ?",
+					"title": "Chaque fonctionnalité activable par la réalisation d’actions simultanées est aussi activable sans action simultanée (hors cas particuliers)",
 					"referentiels": {
 						"web": {
 							"tests": [
