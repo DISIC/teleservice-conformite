@@ -54,8 +54,8 @@ export function toPublished(
 		criteres: CriteresFile.parse({
 			...header,
 			urls: {
-				criterion: "/rgaa/{referentiel}/criteres#{number}",
-				test: "/rgaa/{referentiel}/criteres#{number}",
+				criterion: "/rgaa/{referentiel}/#{number}",
+				test: "/rgaa/{referentiel}/#{number}",
 				term: termUrl,
 			},
 			referentiels: REFERENTIEL_IDS.map((id) => {

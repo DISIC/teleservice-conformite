@@ -147,7 +147,7 @@ Règles de forme, toutes visibles dans l'exemple de l'annexe C :
 - **Numéros complets en chaînes** (`"1.1"`, `"1.1.1"`, `"1.10"`) : chaque objet porte sa propre citation, celle qu'utilisent les auditeurs, les ancres et la recherche ; un test se cite hors de son arbre. RGAA 4 numérotait localement (`number: 1` à chaque niveau) et devait reconstruire `"1.1.1"` dans `methodologies.json`.
 - **La dimension Référentiel** n'est pas sur `tests` mais un niveau au-dessus, dans `referentiels`, objet à trois clés fermées (`web`, `mobile`, `bureautique`) ; une clé absente signifie « hors référentiel ». `tests` est toujours un tableau d'objets.
 - **Un groupe `appendix`** par déclinaison réunit ce qui étaye le Critère sans être un test : `references`, `techniques`, `particularCases`, `technicalNotes`. Il reflète le fichier source `annexe.md` et se rend en un bloc sur la page.
-- **Rien de dérivable, rien de vide.** Pas d'URL par objet : un bloc `urls` en tête donne les gabarits (`/rgaa/{referentiel}/criteres#{number}`, `/glossaire/#{slug}`). Pas de `null` ni de `[]` : une clé sans valeur est omise, le schéma la déclare optionnelle.
+- **Rien de dérivable, rien de vide.** Pas d'URL par objet : un bloc `urls` en tête donne les gabarits (`/rgaa/{referentiel}/#{number}`, `/glossaire/#{slug}`). Pas de `null` ni de `[]` : une clé sans valeur est omise, le schéma la déclare optionnelle.
 - **Pas de niveau (A / AA) sur le Critère.** RGAA 4 n'en stockait pas ; l'obligation légale ne distingue pas les niveaux et plusieurs Critères couvrent des critères WCAG de niveaux différents. Le niveau reste une propriété des références WCAG (`level`), sauf si les auteurs de RGAA 5 en définissent un par Critère.
 - **Liens relatifs** : les liens de glossaire des textes markdown (`/glossaire/#slug`) et les gabarits du bloc `urls` sont des chemins du site, résolus depuis toutes ses pages. Exemple en annexe C.
 
@@ -266,8 +266,8 @@ Imbrication du document : `topics[] > criteria[] > referentiels{} > tests[]`, m�
 	},
 	"source": "https://github.com/DISIC/RGAA5/tree/main/rgaa/content",
 	"urls": {
-		"criterion": "/rgaa/{referentiel}/criteres#{number}",
-		"test": "/rgaa/{referentiel}/criteres#{number}",
+		"criterion": "/rgaa/{referentiel}/#{number}",
+		"test": "/rgaa/{referentiel}/#{number}",
 		"term": "/glossaire/#{slug}"
 	},
 	"referentiels": [

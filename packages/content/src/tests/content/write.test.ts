@@ -26,8 +26,8 @@ describe("toPublished", () => {
 		expect(criteres.rgaa).toEqual({ version: "5.0", date: "2027-01-15" });
 		expect(criteres.source).toBe("https://github.com/x/y");
 		expect(criteres.urls).toEqual({
-			criterion: "/rgaa/{referentiel}/criteres#{number}",
-			test: "/rgaa/{referentiel}/criteres#{number}",
+			criterion: "/rgaa/{referentiel}/#{number}",
+			test: "/rgaa/{referentiel}/#{number}",
 			term: "/glossaire/#{slug}",
 		});
 		expect(criteres.referentiels.map((r) => r.id)).toEqual([
