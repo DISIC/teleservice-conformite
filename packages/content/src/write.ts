@@ -25,8 +25,7 @@ export type PublishedFiles = {
 
 export const DEFAULT_PUBLISH_OPTIONS: PublishOptions = {
 	version: "5.0",
-	source:
-		"https://github.com/DISIC/teleservice-conformite/tree/main/rgaa/content",
+	source: "https://github.com/DISIC/RGAA5/tree/main/rgaa/content",
 };
 
 const GLOSSARY_LINK = /\]\(#([^)\s#(\]]+)\)/g;

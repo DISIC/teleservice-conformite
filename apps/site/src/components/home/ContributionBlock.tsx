@@ -5,8 +5,7 @@ import { tss } from "tss-react";
 import Pictogram from "../rgaa/Pictogram";
 
 const CONTACT_EMAIL = "rgaa@design.numerique.gouv.fr";
-const PULL_REQUESTS_URL =
-	"https://github.com/DISIC/teleservice-conformite/pulls";
+const PULL_REQUESTS_URL = "https://github.com/DISIC/RGAA5/pulls";
 
 export default function ContributionBlock() {
 	const { classes } = useStyles();

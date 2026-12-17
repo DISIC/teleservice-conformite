@@ -1,5 +1,5 @@
 {
-	"name": "teleservice-conformite",
+	"name": "rgaa5",
 	"private": true,
 	"scripts": {
 		"dev": "turbo run dev",

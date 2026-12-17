@@ -264,7 +264,7 @@ Imbrication du document : `topics[] > criteria[] > referentiels{} > tests[]`, m√
 		"version": "5.0",
 		"date": "2027-01-15"
 	},
-	"source": "https://github.com/DISIC/teleservice-conformite/tree/main/rgaa/content",
+	"source": "https://github.com/DISIC/RGAA5/tree/main/rgaa/content",
 	"urls": {
 		"criterion": "/rgaa/{referentiel}/criteres#{number}",
 		"test": "/rgaa/{referentiel}/criteres#{number}",
