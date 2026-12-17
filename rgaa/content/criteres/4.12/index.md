@@ -1,1 +1,1 @@
-Chaque média temporel pré-enregistré synchronisé a, si nécessaire, une audiodescription synchronisée (hors cas particuliers)
+Chaque [média temporel](#media-temporel-type-son-video-et-synchronise) pré-enregistré synchronisé a, si nécessaire, une [audiodescription synchronisée](#audiodescription-synchronisee-media-temporel) (hors cas particuliers)

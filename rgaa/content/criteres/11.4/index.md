@@ -1,1 +1,1 @@
-Les champs de même nature sont regroupés si nécessaire
+Les [champs de même nature](#champs-de-meme-nature) sont regroupés si nécessaire

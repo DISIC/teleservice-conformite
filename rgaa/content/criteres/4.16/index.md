@@ -1,1 +1,1 @@
-Pour chaque média non temporel ayant une alternative, cette alternative est pertinente
+Pour chaque [média non temporel](#media-non-temporel) ayant une alternative, cette alternative est pertinente

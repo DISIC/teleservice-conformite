@@ -1,1 +1,1 @@
-La structure du document est cohérente (hors cas particuliers)
+La [structure du document](#structure-du-document) est cohérente (hors cas particuliers)

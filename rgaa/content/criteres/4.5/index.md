@@ -1,1 +1,1 @@
-Chaque média temporel pré-enregistré (seulement audio, seulement vidéo, ou synchronisé) a, si nécessaire, une transcription textuelle adjacente clairement identifiable (hors cas particuliers)
+Chaque [média temporel](#media-temporel-type-son-video-et-synchronise) pré-enregistré (seulement audio, seulement vidéo, ou synchronisé) a, si nécessaire, une [transcription textuelle](#transcription-textuelle-media-temporel) adjacente clairement identifiable (hors cas particuliers)

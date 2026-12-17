@@ -1,1 +1,1 @@
-Chaque titre de cadre est pertinent
+Chaque [titre de cadre](#titre-de-cadre) est pertinent

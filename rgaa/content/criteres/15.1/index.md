@@ -1,1 +1,1 @@
-Chaque outil d’édition permet de définir les informations d’accessibilité nécessaires pour créer un contenu conforme aux règles d’accessibilité numérique
+Chaque [outil d’édition](#outil-d-edition) permet de définir les informations d’accessibilité nécessaires pour créer un contenu conforme aux [règles d’accessibilité numérique](#regles-d-accessibilite-numerique)

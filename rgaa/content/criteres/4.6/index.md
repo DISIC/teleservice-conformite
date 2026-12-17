@@ -1,1 +1,1 @@
-La transcription textuelle de chaque média temporel pré-enregistré (seulement audio, seulement vidéo, ou synchronisé) est pertinente (hors cas particuliers)
+La [transcription textuelle](#transcription-textuelle-media-temporel) de chaque [média temporel](#media-temporel-type-son-video-et-synchronise) pré-enregistré (seulement audio, seulement vidéo, ou synchronisé) est pertinente (hors cas particuliers)

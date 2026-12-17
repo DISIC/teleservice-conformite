@@ -1,1 +1,1 @@
-Les changements du sens de lecture sont signalés
+Les changements du [sens de lecture](#sens-de-lecture) sont signalés

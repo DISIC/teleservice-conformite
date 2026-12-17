@@ -1,1 +1,1 @@
-Chaque lien est explicite
+Chaque [lien](#lien) est explicite

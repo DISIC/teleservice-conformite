@@ -1,1 +1,1 @@
-Le document a un titre
+Le [document](#document) a un [titre](#titre)

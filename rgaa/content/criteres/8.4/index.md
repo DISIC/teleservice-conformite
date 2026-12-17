@@ -1,1 +1,1 @@
-Chaque changement de langue est pertinent
+Chaque [changement de langue](#changement-de-langue) est pertinent

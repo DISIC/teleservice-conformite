@@ -1,1 +1,1 @@
-La langue par défaut est définie
+La [langue par défaut](#langue-par-defaut) est définie

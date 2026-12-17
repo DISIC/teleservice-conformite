@@ -1,1 +1,1 @@
-Les couleurs utilisées dans les composants d'interface et les éléments graphiques qui transmettent une information sont suffisamment contrastées (hors cas particuliers)
+Les couleurs utilisées dans les [composants d'interface](#composant-d-interface) et les [éléments graphiques](#element-graphique) qui transmettent une information sont suffisamment contrastées (hors cas particuliers)

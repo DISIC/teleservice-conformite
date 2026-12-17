@@ -1,1 +1,1 @@
-Chaque image décorative est ignorée par les technologies d’assistance
+Chaque [image décorative](#image-decorative) est ignorée par les technologies d’assistance

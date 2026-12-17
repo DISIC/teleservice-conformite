@@ -1,1 +1,1 @@
-La navigation ne contient pas de piège au clavier
+La navigation ne contient pas de [piège au clavier](#piege-au-clavier)

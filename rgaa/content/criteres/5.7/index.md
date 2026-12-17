@@ -1,1 +1,1 @@
-Le contenu linéarisé de chaque tableau de mise en forme reste compréhensible
+Le [contenu linéarisé](#contenu-linearise) de chaque [tableau de mise en forme](#tableau-de-mise-en-forme) reste compréhensible
