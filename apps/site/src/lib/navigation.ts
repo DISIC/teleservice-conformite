@@ -37,8 +37,8 @@ export const RESSOURCES_LINKS: NavLink[] = [
 		href: "/kit",
 	},
 	{
-		text: "Annexes",
-		href: "/annexes",
+		text: "Modèle de document",
+		href: "/modeles",
 	},
 	{
 		text: "Note de révision du RGAA 4.12 vers le RGAA 5",

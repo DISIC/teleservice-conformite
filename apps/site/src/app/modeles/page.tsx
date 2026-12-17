@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import EditorialPage from "~/components/rgaa/EditorialPage";
 
-export const metadata: Metadata = { title: "Annexes" };
+const TITLE = "Modèle de document";
 
-export default function AnnexesPage() {
+export const metadata: Metadata = { title: TITLE };
+
+export default function ModelesPage() {
 	return (
 		<EditorialPage
 			page="annexes"
-			breadcrumbCurrentPageLabel="Annexes"
+			breadcrumbCurrentPageLabel={TITLE}
 			breadcrumbSegments={[
 				{ label: "Ressources", linkProps: { href: "/ressources" } },
 			]}
-			title="Annexes"
+			title={TITLE}
 			pictogram="archive"
 			withSidebar
 		/>
