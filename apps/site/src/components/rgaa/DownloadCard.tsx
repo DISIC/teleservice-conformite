@@ -9,7 +9,7 @@ import { tss } from "tss-react";
 interface DownloadCardProps {
 	id: string;
 	title: string;
-	downloadProps: {
+	downloadProps?: {
 		label: string;
 		detail: string;
 		href: string;
@@ -17,6 +17,7 @@ interface DownloadCardProps {
 	callOutProps?: Omit<CallOutProps, "children"> & { description: string };
 	cardProps?: CardProps;
 	titleClassName?: string;
+	notice?: string;
 }
 
 export default function DownloadCard({
@@ -26,6 +27,7 @@ export default function DownloadCard({
 	callOutProps,
 	cardProps,
 	titleClassName = fr.cx("fr-h4"),
+	notice,
 }: DownloadCardProps) {
 	const { classes, cx } = useStyles();
 	const { description, ...callOut } = callOutProps ?? {};
@@ -35,6 +37,7 @@ export default function DownloadCard({
 			<h2 id={id} className={titleClassName || undefined}>
 				{title}
 			</h2>
+			{notice && <p>{notice}</p>}
 			{callOutProps && (
 				<CallOut
 					{...callOut}

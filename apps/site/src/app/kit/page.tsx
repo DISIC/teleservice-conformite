@@ -9,41 +9,14 @@ import { StartDsfrOnHydration } from "~/dsfr-bootstrap";
 
 export const metadata: Metadata = { title: "Kit d’audit" };
 
-const docUrl = (file: string) => `/docs/${file}`;
-
-// TODO: add download links
 const SECTIONS = {
 	grille: {
 		id: "grille-d-audit",
 		label: "Grille d’audit",
-		downloads: [
-			{
-				label: "Grille d’audit",
-				detail: "Format ODS - 276,04 Ko",
-				href: docUrl("rgaa5.modele-de-grille-d-audit.ods"),
-			},
-		],
 	},
 	rapport: {
 		id: "rapport-d-audit",
 		label: "Rapport d’audit",
-		downloads: [
-			{
-				label: "Rapport d’audit - Référentiel web",
-				detail: "Format ODS - 61,88 Ko",
-				href: "#",
-			},
-			{
-				label: "Rapport d’audit - Référentiel application mobile",
-				detail: "Format ODS - 61,88 Ko",
-				href: "#",
-			},
-			{
-				label: "Rapport d’audit - Référentiel bureautique",
-				detail: "Format ODS - 61,88 Ko",
-				href: "#",
-			},
-		],
 	},
 };
 
@@ -72,7 +45,7 @@ export default function TemplatesPage() {
 						<DownloadCard
 							id={SECTIONS.grille.id}
 							title={SECTIONS.grille.label}
-							downloadProps={SECTIONS.grille.downloads}
+							notice="Les grilles d’audit seront bientôt disponibles."
 							cardProps={{
 								title: "Ara, l’outil d’audit RGAA de la DITSP",
 								desc: "Ara permet aux auditeurs et auditrices de réaliser des audits RGAA de sites web, d’applications mobiles et de documents bureautiques. Il génère automatiquement le rapport d’audit et prérédige la déclaration d’accessibilité.",
@@ -92,11 +65,12 @@ export default function TemplatesPage() {
 								border: true,
 							}}
 						/>
-						<DownloadCard
-							id={SECTIONS.rapport.id}
-							title={SECTIONS.rapport.label}
-							downloadProps={SECTIONS.rapport.downloads}
-						/>
+						<div>
+							<h2 id={SECTIONS.rapport.id} className={fr.cx("fr-h4")}>
+								{SECTIONS.rapport.label}
+							</h2>
+							<p>Bientôt disponible</p>
+						</div>
 					</Stack>
 				</div>
 			</div>
