@@ -17,7 +17,7 @@ export const METHODE_LINKS: NavLink[] = [
 		text: "Glossaire",
 		href: "/glossaire",
 		description:
-			"Tous les termes du glossaire du référentiel général d'amélioration de l'accessibilité.",
+			"Tous les termes du glossaire du référentiel général d’amélioration de l’accessibilité.",
 	},
 	{
 		text: "Environnement de test",
@@ -41,7 +41,7 @@ export const RESSOURCES_LINKS: NavLink[] = [
 		href: "/modele",
 	},
 	{
-		text: "Note de révision du RGAA 4.12 vers le RGAA 5",
+		text: "Note de révision du RGAA 4.1.2 vers le RGAA 5",
 		href: "/notes",
 	},
 ];
