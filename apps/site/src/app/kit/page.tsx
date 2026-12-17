@@ -19,7 +19,7 @@ const SECTIONS = {
 		downloads: [
 			{
 				label: "Grille d’audit",
-				detail: "Format ODS - 261,58 Ko",
+				detail: "Format ODS - 276,04 Ko",
 				href: docUrl("rgaa5.modele-de-grille-d-audit.ods"),
 			},
 		],
