@@ -11,8 +11,6 @@ export const metadata: Metadata = { title: "Kit d’audit" };
 
 const docUrl = (file: string) => `/docs/${file}`;
 
-// const TELESERVICE_URL = process.env.NEXT_PUBLIC_TELESERVICE_URL ?? "/";
-
 // TODO: add download links
 const SECTIONS = {
 	grille: {
@@ -44,50 +42,6 @@ const SECTIONS = {
 				label: "Rapport d’audit - Référentiel bureautique",
 				detail: "Format ODS - 61,88 Ko",
 				href: "#",
-			},
-		],
-	},
-	declaration: {
-		id: "declaration-d-accessibilite",
-		label: "Déclaration d’accessibilité",
-		downloads: [
-			{
-				label: "Déclaration d’accessibilité - Référentiel web",
-				detail: "Format ODT - 4,59 Ko",
-				href: docUrl("Declaration-d-accessibilite-Referentiel-web.odt"),
-			},
-			{
-				label: "Déclaration d’accessibilité - Référentiel application mobile",
-				detail: "Format ODT - 4,58 Ko",
-				href: docUrl(
-					"Declaration-d-accessibilite-Referentiel-application-mobile.odt",
-				),
-			},
-			{
-				label: "Déclaration d’accessibilité - Référentiel logiciel/progiciel",
-				detail: "Format ODT - 4,60 Ko",
-				href: docUrl(
-					"Declaration-d-accessibilite-Referentiel-logiciel-progiciel.odt",
-				),
-			},
-			{
-				label:
-					"Déclaration d’accessibilité - Référentiel mobilier urbain numérique",
-				detail: "Format ODT - 4,59 Ko",
-				href: docUrl(
-					"Declaration-d-accessibilite-Referentiel-mobilier-urbain-numerique.odt",
-				),
-			},
-		],
-	},
-	schema: {
-		id: "schema-pluriannuel",
-		label: "Schéma pluriannuel",
-		downloads: [
-			{
-				label: "Schéma pluriannuel",
-				detail: "Format ODT - 4,23 Ko",
-				href: docUrl("Schema-pluriannuel-d-accessibilite.odt"),
 			},
 		],
 	},
@@ -142,26 +96,6 @@ export default function TemplatesPage() {
 							id={SECTIONS.rapport.id}
 							title={SECTIONS.rapport.label}
 							downloadProps={SECTIONS.rapport.downloads}
-						/>
-						<DownloadCard
-							id={SECTIONS.declaration.id}
-							title={SECTIONS.declaration.label}
-							// callOutProps={{
-							// 	title: "Votre service numérique relève du secteur public ?",
-							// 	description:
-							// 		"Tous les services publics numériques (services de l’État, collectivités territoriales et établissements publics) doivent déposer leur déclaration d’accessibilité via le téléservice.",
-							// 	buttonProps: {
-							// 		children: "Accéder au téléservice",
-							// 		linkProps: { href: TELESERVICE_URL },
-							// 	},
-							// 	iconId: "ri-error-warning-line",
-							// }}
-							downloadProps={SECTIONS.declaration.downloads}
-						/>
-						<DownloadCard
-							id={SECTIONS.schema.id}
-							title={SECTIONS.schema.label}
-							downloadProps={SECTIONS.schema.downloads}
 						/>
 					</Stack>
 				</div>
