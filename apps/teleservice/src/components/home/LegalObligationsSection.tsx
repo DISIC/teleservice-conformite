@@ -13,7 +13,7 @@ const STEPS = [
 		description:
 			"À l’issue du dépôt, un lien unique est transmis par le téléservice. Vous devez le publier sur votre site à la place de votre précédente déclaration d’accessibilité.",
 		linkLabel: "En savoir plus sur le dépôt de la déclaration d’accessibilité",
-		href: "#",
+		href: "https://rgaa5.accessibilite.numerique.gouv.fr/obligations/#declaration-daccessibilite:~:text=La déclaration d’accessibilité fait l’objet d’un dépôt par le biais d’un téléservice",
 	},
 ];
 
