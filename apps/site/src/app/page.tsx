@@ -136,13 +136,9 @@ export default function HomePage() {
 										audiovisuelle et numérique (Arcom) comme autorité de
 										contrôle ;
 									</li>
-									{/* <li>
-										Mise en place d’un{" "}
-										<NewWindowLink href={TELESERVICE_URL}>
-											téléservice de dépôt et de publication
-										</NewWindowLink>{" "}
-										des déclarations d’accessibilité.
-									</li> */}
+									<li>
+										Mise en place d’un téléservice de dépôt et de publication des déclarations d’accessibilité. Bientôt disponible.
+									</li>
 								</ul>
 							</li>
 							<li>
