@@ -137,7 +137,8 @@ export default function HomePage() {
 										contrôle ;
 									</li>
 									<li>
-										Mise en place d’un téléservice de dépôt et de publication des déclarations d’accessibilité. Bientôt disponible.
+										Mise en place d’un téléservice de dépôt et de publication
+										des déclarations d’accessibilité. Bientôt disponible.
 									</li>
 								</ul>
 							</li>

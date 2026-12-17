@@ -1,15 +1,12 @@
 "use client";
 
 import { fr } from "@codegouvfr/react-dsfr";
-import Button from "@codegouvfr/react-dsfr/Button";
 import { tss } from "tss-react";
 import Pictogram from "../rgaa/Pictogram";
 
 const CONTACT_EMAIL = "rgaa@design.numerique.gouv.fr";
 const PULL_REQUESTS_URL =
 	"https://github.com/DISIC/teleservice-conformite/pulls";
-// TODO: link the contribution guide once published
-const CONTRIBUTION_GUIDE_URL = "#";
 
 export default function ContributionBlock() {
 	const { classes } = useStyles();
