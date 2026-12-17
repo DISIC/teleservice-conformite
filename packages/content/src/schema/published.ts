@@ -8,24 +8,29 @@ export const Referentiel = z.object({
 	id: ReferentielId,
 	title: z.string().min(1),
 	description: z.string(),
+	criteriaCount: z.number().int().nonnegative(),
 });
 export type Referentiel = z.infer<typeof Referentiel>;
 
-export const REFERENTIELS: Record<ReferentielId, Omit<Referentiel, "id">> = {
+// Descriptions open on the count of Critères, computed when the data is generated.
+export const REFERENTIELS: Record<
+	ReferentielId,
+	{ title: string; description: (criteriaCount: number) => string }
+> = {
 	web: {
 		title: "Référentiel web",
-		description:
-			"126 critères pour évaluer les services numériques utilisables à l’aide d’un navigateur web : site internet, intranet et extranet.",
+		description: (count) =>
+			`${count} critères pour évaluer les services numériques utilisables à l’aide d’un navigateur web : site internet, intranet et extranet.`,
 	},
 	mobile: {
 		title: "Référentiel application mobile",
-		description:
-			"106 critères pour évaluer les applications mobiles natives installées sur mobile ou tablette.",
+		description: (count) =>
+			`${count} critères pour évaluer les applications mobiles natives installées sur mobile ou tablette.`,
 	},
 	bureautique: {
 		title: "Référentiel bureautique",
-		description:
-			"51 critères pour évaluer les documents bureautiques : formats DOC, DOCX, ODT et PDF.\nLes formulaires PDF ne sont pas pris en compte.",
+		description: (count) =>
+			`${count} critères pour évaluer les documents bureautiques : formats DOC, DOCX, ODT et PDF.\nLes formulaires PDF ne sont pas pris en compte.`,
 	},
 };
 

@@ -58,11 +58,18 @@ export function toPublished(
 				test: "/rgaa/{referentiel}/criteres#{number}",
 				term: termUrl,
 			},
-			referentiels: REFERENTIEL_IDS.map((id) => ({
-				id,
-				title: REFERENTIELS[id].title,
-				description: REFERENTIELS[id].description,
-			})),
+			referentiels: REFERENTIEL_IDS.map((id) => {
+				const criteriaCount = model.topics
+					.flatMap((topic) => topic.criteria)
+					.filter((critere) => critere.referentiels[id]).length;
+
+				return {
+					id,
+					title: REFERENTIELS[id].title,
+					description: REFERENTIELS[id].description(criteriaCount),
+					criteriaCount,
+				};
+			}),
 			topics: model.topics.map((topic) => publishTopic(topic, linkTerms)),
 		}),
 		glossaire: GlossaireFile.parse({

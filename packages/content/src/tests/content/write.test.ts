@@ -38,6 +38,20 @@ describe("toPublished", () => {
 		expect(glossaire.rgaa).toEqual(criteres.rgaa);
 	});
 
+	it("counts the criteria that apply to each Référentiel, in its description too", () => {
+		const { criteres } = published();
+		expect(
+			criteres.referentiels.map(({ id, criteriaCount }) => [id, criteriaCount]),
+		).toEqual([
+			["web", 2],
+			["mobile", 1],
+			["bureautique", 0],
+		]);
+		expect(
+			criteres.referentiels.map(({ description }) => description.split(" ")[0]),
+		).toEqual(["2", "1", "0"]);
+	});
+
 	it("points glossary links to the glossary page in every markdown field", () => {
 		const { criteres, glossaire } = published();
 		const term = "/glossaire/#";
