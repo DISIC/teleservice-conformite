@@ -67,7 +67,7 @@ export default function HomePage() {
 			<StartDsfrOnHydration />
 			<PageHero
 				title="Rendre les sites et services numériques accessibles à tout le monde"
-				description="Pour faciliter la mise en accessibilité des sites et services numériques, la [direction interministérielle de la transformation et des services publics](https://www.numerique.gouv.fr/) (DITSP) édite le référentiel général d’amélioration de l’accessibilité, dont voici la cinquième version."
+				description="Pour faciliter la mise en accessibilité des sites et services numériques, la [direction interministérielle de la transformation et des services publics](https://www.transformation.gouv.fr/) (DITSP) édite le référentiel général d’amélioration de l’accessibilité, dont voici la cinquième version."
 				pictogram="accessibility"
 				linkButtons={referentiels.map(({ id, title }) => {
 					const { iconId, href } = getReferentielStyle(id);
