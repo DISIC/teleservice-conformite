@@ -14,13 +14,13 @@ export function AraSection() {
 				<div className={classes.content}>
 					<h2 className={classes.heading}>En un clic avec Ara</h2>
 					<p className={classes.text}>
-						Si vous utilisez l’outil{" "}
+						Si votre service a été audité sur l’outil{" "}
 						<a href="https://ara.numerique.gouv.fr" {...newTabLinkProps("Ara")}>
 							Ara
-						</a>{" "}
-						pour réaliser votre audit, récupérez en un clic toutes les données
-						nécessaires au dépôt de votre déclaration sur le téléservice de
-						déclaration d’accessibilité numérique.
+						</a>
+						, récupérez en un clic toutes les données nécessaire au dépôt de
+						votre déclaration sur le téléservice de déclaration d’accessibilité
+						numérique.
 					</p>
 				</div>
 			</div>
