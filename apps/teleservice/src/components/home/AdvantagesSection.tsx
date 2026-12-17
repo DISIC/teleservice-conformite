@@ -1,21 +1,21 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import Button from "@codegouvfr/react-dsfr/Button";
 import Tile from "@codegouvfr/react-dsfr/Tile";
-import Community from "@codegouvfr/react-dsfr/picto/Community";
-import Document from "@codegouvfr/react-dsfr/picto/Document";
 import Notification from "@codegouvfr/react-dsfr/picto/Notification";
+import SelfTraining from "@codegouvfr/react-dsfr/picto/SelfTraining";
+import SignDocument from "@codegouvfr/react-dsfr/picto/SignDocument";
 import { tss } from "tss-react";
 
 const ADVANTAGES = [
 	{
 		title: "Normalisez",
 		desc: "Vos déclarations sont générées au format réglementaire, conformément aux exigences légales.",
-		Picto: Document,
+		Picto: SignDocument,
 	},
 	{
 		title: "Centralisez",
 		desc: "Gérez vos déclarations et consultez les déclarations de votre organisation au même endroit.",
-		Picto: Community,
+		Picto: SelfTraining,
 	},
 	{
 		title: "Pilotez",
