@@ -7,7 +7,7 @@ import Pictogram from "../rgaa/Pictogram";
 
 const CONTACT_EMAIL = "rgaa@design.numerique.gouv.fr";
 const PULL_REQUESTS_URL =
-	"https://github.com/DISIC/accessibilite.numerique.gouv.fr/pulls";
+	"https://github.com/DISIC/teleservice-conformite/pulls";
 // TODO: link the contribution guide once published
 const CONTRIBUTION_GUIDE_URL = "#";
 
