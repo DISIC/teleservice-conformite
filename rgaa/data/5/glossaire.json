@@ -842,7 +842,7 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "- Média temporel seulement audio : contenu sonore (Wav, MP3…).\n\n- Média temporel seulement vidéo : images ou photos en mouvement ou en séquence.\n- Média temporel synchronisé : flux audio ou vidéo synchronisé avec un autre format pour présenter de l’information et/ou comportant des composants temporels interactifs. Un média temporel peut être consulté de 2 manières différentes :\n- fichier à télécharger consultable avec un logiciel externe ;\n- contenu embarqué dans le logiciel et consultable depuis l’interface.\n  - Pour le web, il s’agit des éléments HTML suivants :\n  - L’élément `<video>` (par exemple une vidéo) ;\n  - L’élément `<audio>` (par exemple un podcast) ;\n  - L’élément `<svg>` (par exemple un dessin animé vectoriel) ;\n  - L’élément `<canvas>` (par exemple un dessin animé en image bitmap) ;\n\nUn média temporel peut être diffusé en temps réel ou être proposé en lecture de manière asynchrone (média préenregistré).\n\n**Note 1 :** les gif animés, les animations d’images par un script dans l’application ne sont pas considérés comme étant des médias temporels."
+			"definition": "- Média temporel seulement audio : contenu sonore (Wav, MP3…).\n- Média temporel seulement vidéo : images ou photos en mouvement ou en séquence.\n- Média temporel synchronisé : flux audio ou vidéo synchronisé avec un autre format pour présenter de l’information et/ou comportant des composants temporels interactifs. Un média temporel peut être consulté de 2 manières différentes :\n- fichier à télécharger consultable avec un logiciel externe ;\n- contenu embarqué dans le logiciel et consultable depuis l’interface.\n  - Pour le web, il s’agit des éléments HTML suivants :\n  - L’élément `<video>` (par exemple une vidéo) ;\n  - L’élément `<audio>` (par exemple un podcast) ;\n  - L’élément `<svg>` (par exemple un dessin animé vectoriel) ;\n  - L’élément `<canvas>` (par exemple un dessin animé en image bitmap) ;\n\nUn média temporel peut être diffusé en temps réel ou être proposé en lecture de manière asynchrone (média préenregistré).\n\n**Note 1 :** les gif animés, les animations d’images par un script dans l’application ne sont pas considérés comme étant des médias temporels."
 		},
 		{
 			"slug": "menu-et-barre-de-navigation",
@@ -862,7 +862,7 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Un message de statut informe la personne utilisatrice d’un changement de contenu dans la page sans interrompre son activité principale (il n’y a pas de changement de contexte par exemple un repositionnement du focus sur le message).\n\nUn message de statut peut informer sur :\n\n- Le succès ou le résultat d’une action ;\n\n- L’état occupé d’une application ;\n\n- L’état de progression d’un processus ;\n\n- L’existence d’erreur.\n\nUn message de statut n’est pas nécessairement visible à l’écran, mais il doit toujours être accessible aux technologies d’assistance."
+			"definition": "Un message de statut informe la personne utilisatrice d’un changement de contenu dans la page sans interrompre son activité principale (il n’y a pas de changement de contexte par exemple un repositionnement du focus sur le message).\n\nUn message de statut peut informer sur :\n\n- Le succès ou le résultat d’une action ;\n- L’état occupé d’une application ;\n- L’état de progression d’un processus ;\n- L’existence d’erreur.\n\nUn message de statut n’est pas nécessairement visible à l’écran, mais il doit toujours être accessible aux technologies d’assistance."
 		},
 		{
 			"slug": "mode-operatoire",
@@ -1122,7 +1122,7 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Le rôle ARIA d’un élément peut être calculé de deux façons :\n\n- sur la base du rôle implicite de l’élément. Par exemple, l’élément `<header>` a le rôle implicite de banner, l’élément `<nav>` a le rôle implicite de navigation, etc.\n\n- sur la base du rôle explicite donné par la valeur de l’attribut WAI-ARIA role sur la balise ouvrante : `<div role=\"banner\">`.\n\nLorsque le référentiel indique qu’un élément « a le rôle calculé de », cela peut être dû à un rôle implicite ou explicite.\n\nPar exemple : « L’élément a un rôle calculé de banner » indique que l’élément peut-être un élément HTML5 `<header>` ou tout autre élément possédant l’attribut WAI-ARIA role=\"banner\". À l’inverse, s’il est indiqué « L’élément est pourvu d’un attribut WAI-ARIA role=\"banner\" », alors c’est bien l’attribut role uniquement qui est attendu.\n\nVoir la documentation : [Implicit WAI-ARIA semantics](https://www.w3.org/TR/wai-aria-1.2/#implicit_semantics).\n\nCi-dessous la liste des rôles implicites WAI-ARIA des éléments HTML5 permettant de structurer le document :\n\n- `<footer>` : role=\"contentinfo\"\n\n- `<header>` : role=\"banner\"\n\n- `<main>` : role=\"main\"\n\n- `<nav>` : role=\"navigation\"\n\n- `<search>` : role=\"search\"\n\nNote : Pour `<footer>` et `<header>`, le rôle ne sera calculé que s’ils ne sont pas inclus dans un élément ayant le rôle calculé de article, complementary, main, navigation ou section."
+			"definition": "Le rôle ARIA d’un élément peut être calculé de deux façons :\n\n- sur la base du rôle implicite de l’élément. Par exemple, l’élément `<header>` a le rôle implicite de banner, l’élément `<nav>` a le rôle implicite de navigation, etc.\n- sur la base du rôle explicite donné par la valeur de l’attribut WAI-ARIA role sur la balise ouvrante : `<div role=\"banner\">`.\n\nLorsque le référentiel indique qu’un élément « a le rôle calculé de », cela peut être dû à un rôle implicite ou explicite.\n\nPar exemple : « L’élément a un rôle calculé de banner » indique que l’élément peut-être un élément HTML5 `<header>` ou tout autre élément possédant l’attribut WAI-ARIA role=\"banner\". À l’inverse, s’il est indiqué « L’élément est pourvu d’un attribut WAI-ARIA role=\"banner\" », alors c’est bien l’attribut role uniquement qui est attendu.\n\nVoir la documentation : [Implicit WAI-ARIA semantics](https://www.w3.org/TR/wai-aria-1.2/#implicit_semantics).\n\nCi-dessous la liste des rôles implicites WAI-ARIA des éléments HTML5 permettant de structurer le document :\n\n- `<footer>` : role=\"contentinfo\"\n- `<header>` : role=\"banner\"\n- `<main>` : role=\"main\"\n- `<nav>` : role=\"navigation\"\n- `<search>` : role=\"search\"\n\nNote : Pour `<footer>` et `<header>`, le rôle ne sera calculé que s’ils ne sont pas inclus dans un élément ayant le rôle calculé de article, complementary, main, navigation ou section."
 		},
 		{
 			"slug": "script",
@@ -1162,7 +1162,7 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Ensemble de toutes les pages web :\n\n- Reliées par des liens web ;\n\n- Appartenant au même nom de domaine (ex : [design.numerique.gouv.fr](https://design.numerique.gouv.fr)) ;\n\n- Qui constituent un ensemble cohérent du point de vue de la personne utilisatrice.\n\nCas particulier des pages web d’un sous-domaine ; un sous-domaine peut :\n\n- Soit appartenir au site web attaché au nom de domaine, si la personne utilisatrice en a une perception cohérente avec les autres pages du site web (par exemple : même structure, même navigation…) ;\n\n- Soit ne pas appartenir au site web attaché au nom de domaine (par exemple : différents blogs en sous-domaine d’un nom de domaine et sans relation les uns avec les autres)."
+			"definition": "Ensemble de toutes les pages web :\n\n- Reliées par des liens web ;\n- Appartenant au même nom de domaine (ex : [design.numerique.gouv.fr](https://design.numerique.gouv.fr)) ;\n- Qui constituent un ensemble cohérent du point de vue de la personne utilisatrice.\n\nCas particulier des pages web d’un sous-domaine ; un sous-domaine peut :\n\n- Soit appartenir au site web attaché au nom de domaine, si la personne utilisatrice en a une perception cohérente avec les autres pages du site web (par exemple : même structure, même navigation…) ;\n- Soit ne pas appartenir au site web attaché au nom de domaine (par exemple : différents blogs en sous-domaine d’un nom de domaine et sans relation les uns avec les autres)."
 		},
 		{
 			"slug": "sous-titres-de-traduction",
@@ -1202,7 +1202,7 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Tout procédé permettant une navigation dans un document, les systèmes de navigation retenus sont :\n\n- Menu de navigation principal ;\n\n- Table des matières ;\n\n- Plan du site ;\n\n- Moteur de recherche.\n\nEn bureautique, le table des matières est le seul système de navigation."
+			"definition": "Tout procédé permettant une navigation dans un document, les systèmes de navigation retenus sont :\n\n- Menu de navigation principal ;\n- Table des matières ;\n- Plan du site ;\n- Moteur de recherche.\n\nEn bureautique, le table des matières est le seul système de navigation."
 		},
 		{
 			"slug": "tableau-de-donnees",
@@ -1222,7 +1222,7 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Le titre d'un tableau de données peut être indiqué :\n\n- Par le contenu d'un attribut ou d'une balise du tableau de données\n- Par un passage de texte précédant ou suivant le tableau de données, et associé à celui-ci\n\nDans la mesure où il est bien correctement restitué et associé par les technologies d’assistance au tableau de données, le titre associé peut être :\n\n- Dans une balise `<caption>` ;\n\n- Dans un attribut WAI-ARIA aria-label ;\n\n- Dans une balise associée au tableau de données via un attribut WAI-ARIA aria-labelledby sur le tableau.\n\nNote : seule la balise `<caption>` étant complètement supporté par l’ensemble des technologies d’assistance, il est fortement recommandé de privilégier cette solution lors de la mise en œuvre afin d’éviter de nombreuses vérifications dans les différentes combinaisons prévues par l’environnement de test (ou « base de référence »)."
+			"definition": "Le titre d'un tableau de données peut être indiqué :\n\n- Par le contenu d'un attribut ou d'une balise du tableau de données\n- Par un passage de texte précédant ou suivant le tableau de données, et associé à celui-ci\n\nDans la mesure où il est bien correctement restitué et associé par les technologies d’assistance au tableau de données, le titre associé peut être :\n\n- Dans une balise `<caption>` ;\n- Dans un attribut WAI-ARIA aria-label ;\n- Dans une balise associée au tableau de données via un attribut WAI-ARIA aria-labelledby sur le tableau.\n\nNote : seule la balise `<caption>` étant complètement supporté par l’ensemble des technologies d’assistance, il est fortement recommandé de privilégier cette solution lors de la mise en œuvre afin d’éviter de nombreuses vérifications dans les différentes combinaisons prévues par l’environnement de test (ou « base de référence »)."
 		},
 		{
 			"slug": "tableau-de-donnees-complexe",
@@ -1302,7 +1302,7 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Contenu textuel associé à un média temporel par la technique appropriée :\n\n- texte qui se trouve dans la même page ou le même écran\n- fichier consultable suivant un lien ou un bouton.\n\nCe contenu donne accès à la personne utilisatrice (de manière indépendante de la consultation de l’objet multimédia) à :\n\n- La totalité de ce qui y est exprimé oralement ;\n\n- Toutes les informations descriptives nécessaires à une compréhension équivalente de l’action.\n\nCes informations textuelles doivent être présentées dans l’ordre chronologique de leur apparition dans le média temporel."
+			"definition": "Contenu textuel associé à un média temporel par la technique appropriée :\n\n- texte qui se trouve dans la même page ou le même écran\n- fichier consultable suivant un lien ou un bouton.\n\nCe contenu donne accès à la personne utilisatrice (de manière indépendante de la consultation de l’objet multimédia) à :\n\n- La totalité de ce qui y est exprimé oralement ;\n- Toutes les informations descriptives nécessaires à une compréhension équivalente de l’action.\n\nCes informations textuelles doivent être présentées dans l’ordre chronologique de leur apparition dans le média temporel."
 		},
 		{
 			"slug": "transformation",
@@ -1312,7 +1312,7 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Procédé géré automatiquement par l’outil d’édition. On distingue deux types de transformation :\n\n- des restructurations de contenus : transformation pendant laquelle la technologie d’entrée (ex. HTML, XML…) n’est pas modifiée en sortie, la restructuration modifie seulement des éléments du balisage. Par exemple : la linéarisation d'un tableau, le découpage d’un document en plusieurs pages.\n\n- des recodages de contenu : transformation pendant laquelle la technologie d’entrée est modifiée en sortie (ex. HTML vers XHTML, HTML vers PDF). Ceci concerne notamment les zones d’édition qui utilisent une syntaxe différente de celle qui sera utilisée pour l’affichage public."
+			"definition": "Procédé géré automatiquement par l’outil d’édition. On distingue deux types de transformation :\n\n- des restructurations de contenus : transformation pendant laquelle la technologie d’entrée (ex. HTML, XML…) n’est pas modifiée en sortie, la restructuration modifie seulement des éléments du balisage. Par exemple : la linéarisation d'un tableau, le découpage d’un document en plusieurs pages.\n- des recodages de contenu : transformation pendant laquelle la technologie d’entrée est modifiée en sortie (ex. HTML vers XHTML, HTML vers PDF). Ceci concerne notamment les zones d’édition qui utilisent une syntaxe différente de celle qui sera utilisée pour l’affichage public."
 		},
 		{
 			"slug": "type-de-document",
@@ -1332,7 +1332,7 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Indication textuelle concernant le type et le format des données attendus lors de la saisie d’un champ de formulaire. Par exemple :\n\n- Date (jj/mm/aaaa) ;\n\n- Montant en euros ;\n\n- Code postal (5 chiffres : ex. 75001).\n\nNote importante : lorsque le type de champ de formulaire propose un masque de saisie, par exemple les champs date ou un champ texte pour un IBAN, l’indication de format n’est pas nécessaire."
+			"definition": "Indication textuelle concernant le type et le format des données attendus lors de la saisie d’un champ de formulaire. Par exemple :\n\n- Date (jj/mm/aaaa) ;\n- Montant en euros ;\n- Code postal (5 chiffres : ex. 75001).\n\nNote importante : lorsque le type de champ de formulaire propose un masque de saisie, par exemple les champs date ou un champ texte pour un IBAN, l’indication de format n’est pas nécessaire."
 		},
 		{
 			"slug": "uniquement-a-des-fins-de-presentation",
@@ -1442,7 +1442,7 @@
 				"mobile",
 				"bureautique"
 			],
-			"definition": "Région d’une image réactive à laquelle aucune action n’est associée. Une zone non cliquable côté client est contenue dans une balise `<area>` :\n\n- Avec l’attribut nohref lorsque le code HTML de la page n’est pas du HTML5 ;\n\n- Sans attribut href en HTML5.\n\nLes balises `<area>` sont contenues dans la balise `<map>`."
+			"definition": "Région d’une image réactive à laquelle aucune action n’est associée. Une zone non cliquable côté client est contenue dans une balise `<area>` :\n\n- Avec l’attribut nohref lorsque le code HTML de la page n’est pas du HTML5 ;\n- Sans attribut href en HTML5.\n\nLes balises `<area>` sont contenues dans la balise `<map>`."
 		},
 		{
 			"slug": "zones-principales-landmarks",
