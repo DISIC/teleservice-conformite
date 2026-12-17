@@ -4,7 +4,7 @@ title: "Nom, rôle, valeur, paramétrage et changements d’états"
 
 Un composant doit avoir un rôle et un nom appropriés. Ses valeurs, états et paramètres éventuels doivent également être accessibles et correctement transmis aux APIs d’accessibilité notamment.
 
-Un composant peut s’appuyer sur un élément interactif HTML ou sur un élément non interactif surchargé par WAI-ARIA via un rôle ad hoc. Important : les boutons (balises `<button>` ou `<input type="button">`) lorsqu’ils sont contrôlés via JavaScript sont à évaluer avec le [critère 7.1](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.1).
+Un composant peut s’appuyer sur un élément interactif HTML ou sur un élément non interactif surchargé par WAI-ARIA via un rôle ad hoc. Important : les boutons (balises `<button>` ou `<input type="button">`) lorsqu’ils sont contrôlés via JavaScript sont à évaluer avec le critère 7.1.
 
 Le nom peut être l’intitulé du composant (l’intitulé d’un bouton, par exemple).
 

@@ -4,7 +4,7 @@ title: "Menu et barre de navigation"
 
 Liste de liens permettant une navigation spécifique dans le site ou l’application mobile, dans une rubrique ou dans un ensemble de documents.
 
-Les principales barres de navigation ([critère 12.2](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.2)) sont :
+Les principales barres de navigation (critère 12.2) sont :
 
 - Un menu de navigation ;
 - Un fil d’ariane ;

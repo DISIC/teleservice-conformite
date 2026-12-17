@@ -17,4 +17,4 @@ Certains éléments reçoivent nativement le focus, par exemple : `<a href>`, `
 
 Note 1 : la spécification WAI-ARIA étend le rôle attribué à l’attribut tabindex en définissant que tout élément HTML peut acquérir la possibilité de recevoir le focus en lui attribuant la valeur tabindex="0". En revanche, aucun comportement n’est attribué via la seule présence de tabindex. Lorsque la valeur d’un élément recevant le focus est définie à tabindex=-1, celui-ci est retiré du plan de tabulation car a prise de focus est inhibée. L’utilisation de tabindex, conformément à la spécification WAI-ARIA, peut valider certains tests relatifs à la gestion du focus de tabulation, notamment.
 
-Note 2 : l’indication visuelle du focus du navigateur ne doit pas être supprimée ou dégradée sauf si un style du focus défini par l’auteur est visible et suffisamment contrasté au regard du [critère 3.3](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#3.3).
+Note 2 : l’indication visuelle du focus du navigateur ne doit pas être supprimée ou dégradée sauf si un style du focus défini par l’auteur est visible et suffisamment contrasté au regard du critère 3.3.
