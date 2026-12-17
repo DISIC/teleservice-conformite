@@ -9,9 +9,7 @@ import { introduction, readMarkdownPage, splitSections } from "~/lib/content";
 
 const TITLE = "Accessibilité";
 
-export const metadata: Metadata = {
-	title: { absolute: "Accessibilité - RGAA" },
-};
+export const metadata: Metadata = { title: TITLE };
 
 export default function AccessibilitePage() {
 	const content = readMarkdownPage("accessibilite");
