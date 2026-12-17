@@ -1,6 +1,6 @@
 # Accessibilité
 
-Le site rgaa5.accessibilite.numerique.gouv.fr est développé selon les recommandations du référentiel général d’amélioration de l’accessibilité (RGAA) pour être accessible à toustes quel que soit le matériel ou le logiciel utilisé pour naviguer sur internet.
+Le site rgaa5.accessibilite.numerique.gouv.fr est développé selon les recommandations du référentiel général d’amélioration de l’accessibilité (RGAA) pour être accessible à toutes les personnes utilisatrices quel que soit le matériel ou le logiciel utilisé pour naviguer sur internet.
 
 Cette déclaration d’accessibilité s’applique au site rgaa5.accessibilite.numerique.gouv.fr.
 
