@@ -279,19 +279,19 @@ Remarque : les imbrications des niveaux de titre sont à respecter
 
 #### Pour les applications web
 
-La déclaration d’accessibilité pour les sites web (et toute application utilisée au travers d’un navigateur web) adopte le format du modèle présenté à l’[annexe 1](/modeles/#annexe-1-declaration-daccessibilite-web).
+La déclaration d’accessibilité pour les sites web (et toute application utilisée au travers d’un navigateur web) adopte le format du modèle présenté à l’[annexe 1](/modele/#annexe-1-declaration-daccessibilite-web).
 
 #### Pour les applications mobiles
 
-La déclaration d’accessibilité pour les applications mobiles adopte le format du modèle présenté à l’[annexe 2](/modeles/#annexe-2-declaration-daccessibilite-application-mobile).
+La déclaration d’accessibilité pour les applications mobiles adopte le format du modèle présenté à l’[annexe 2](/modele/#annexe-2-declaration-daccessibilite-application-mobile).
 
 #### Pour les logiciels et les applications non web
 
-La déclaration d’accessibilité pour les logiciels et les applications non web adopte le format du modèle présenté à l’[annexe 3](/modeles/#annexe-3-declaration-daccessibilite-logicielprogiciel).
+La déclaration d’accessibilité pour les logiciels et les applications non web adopte le format du modèle présenté à l’[annexe 3](/modele/#annexe-3-declaration-daccessibilite-logicielprogiciel).
 
 #### Pour les applications logicielles des mobiliers urbains numériques
 
-La déclaration d’accessibilité pour les applications logicielles des mobiliers urbains numériques adopte le format du modèle présenté à l’[annexe 4](/modeles/#annexe-4-declaration-daccessibilite-mobilier-urbain-numerique).
+La déclaration d’accessibilité pour les applications logicielles des mobiliers urbains numériques adopte le format du modèle présenté à l’[annexe 4](/modele/#annexe-4-declaration-daccessibilite-mobilier-urbain-numerique).
 
 ### Validité de la déclaration d’accessibilité
 
@@ -349,7 +349,7 @@ En application du III de l’article 47 précité, le schéma pluriannuel, d’u
 Dans le cadre du passage du RGAA 4 au RGAA 5, des dispositions particulières s’appliquent :
 
 - Les schémas déjà établis restent valables jusqu’au terme prévu ci-dessus (soit 3 ans à partir de leur publication), et au plus tard jusqu’au 31 décembre 2029.
-- Tout nouveau schéma doit respecter le format présenté à l’[annexe 5](/modeles/#annexe-5-schema-pluriannuel-daccessibilite).
+- Tout nouveau schéma doit respecter le format présenté à l’[annexe 5](/modele/#annexe-5-schema-pluriannuel-daccessibilite).
 
 Il est possible d’avoir un schéma pluriannuel pour un organisme, ou plusieurs, en fonction de la taille de l’organisme et de son organisation, mais tous les services numériques de l’organisme doivent être couverts par un schéma pluriannuel.
 
@@ -357,7 +357,7 @@ Pour une collectivité de moins de 5 000 habitants, il est possible de remplir l
 
 ### Contenu du schéma
 
-Le schéma pluriannuel adopte obligatoirement le format présenté à l’[annexe 5](/modeles/#annexe-5-schema-pluriannuel-daccessibilite).
+Le schéma pluriannuel adopte obligatoirement le format présenté à l’[annexe 5](/modele/#annexe-5-schema-pluriannuel-daccessibilite).
 
 Il contient les rubriques suivantes, dans cet ordre et avec ces intitulés:
 

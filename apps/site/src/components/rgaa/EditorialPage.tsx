@@ -1,4 +1,5 @@
 import { fr } from "@codegouvfr/react-dsfr";
+import type { ReactNode } from "react";
 import { StartDsfrOnHydration } from "~/dsfr-bootstrap";
 import { introduction, readMarkdownPage, splitSections } from "~/lib/content";
 import { renderMarkdown } from "./helpers/markdown";
@@ -16,6 +17,7 @@ interface EditorialPageProps {
 	description?: string;
 	pictogram: PictogramId;
 	withSidebar?: boolean;
+	leadingSections?: { id: string; label: string; content: ReactNode }[];
 }
 
 export default function EditorialPage({
@@ -26,6 +28,7 @@ export default function EditorialPage({
 	description,
 	pictogram,
 	withSidebar = false,
+	leadingSections = [],
 }: EditorialPageProps) {
 	const content = readMarkdownPage(page);
 	const intro = introduction(content);
@@ -38,6 +41,11 @@ export default function EditorialPage({
 					{renderMarkdown(intro)}
 				</MarkdownFlow>
 			)}
+			{leadingSections.map(({ id, content }) => (
+				<div key={id} className={fr.cx("fr-mb-6w")}>
+					{content}
+				</div>
+			))}
 			<MarkdownSections sections={sections} />
 		</>
 	);
@@ -61,7 +69,9 @@ export default function EditorialPage({
 					<div className={fr.cx("fr-grid-row", "fr-grid-row--gutters")}>
 						<div className={fr.cx("fr-col-12", "fr-col-md-4")}>
 							<SectionSidebarList
-								sections={sections.map(({ id, label }) => ({ id, label }))}
+								sections={[...leadingSections, ...sections].map(
+									({ id, label }) => ({ id, label }),
+								)}
 							/>
 						</div>
 						<div className={fr.cx("fr-col-12", "fr-col-md-8")}>{body}</div>
