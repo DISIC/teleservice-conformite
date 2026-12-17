@@ -18,7 +18,7 @@ export function AraSection() {
 						<a href="https://ara.numerique.gouv.fr" {...newTabLinkProps("Ara")}>
 							Ara
 						</a>
-						, récupérez en un clic toutes les données nécessaire au dépôt de
+						, récupérez en un clic toutes les données nécessaires au dépôt de
 						votre déclaration sur le téléservice de déclaration d’accessibilité
 						numérique.
 					</p>
