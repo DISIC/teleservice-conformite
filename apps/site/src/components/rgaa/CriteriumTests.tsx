@@ -125,9 +125,9 @@ export default function CriteriumTests({
 									/>
 								</span>
 							</h5>
-							{test?.conditions && (
+							{test.conditions && test.conditions.length > 0 && (
 								<ul>
-									{test?.conditions?.map((condition, index) => (
+									{test.conditions.map((condition, index) => (
 										<li key={index}>{renderMarkdownInline(condition)}</li>
 									))}
 								</ul>
