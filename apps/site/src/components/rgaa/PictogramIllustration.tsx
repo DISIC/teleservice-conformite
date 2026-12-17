@@ -3,7 +3,6 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import Image, { type StaticImageData } from "next/image";
 import { tss } from "tss-react";
-import ellipse from "../../assets/ellipse.svg";
 import Pictogram, { type PictogramId } from "./Pictogram";
 
 export type IllustrationContent =
@@ -20,9 +19,9 @@ type PictogramIllustrationProps = IllustrationContent & {
 	className?: string;
 };
 
-// Proportions of the DSFR illustration: a 216px disc over a 152×256 half-ellipse, pictogram at 120px.
-const ELLIPSE_WIDTH_RATIO = 152 / 216;
-const ELLIPSE_HEIGHT_RATIO = 256 / 216;
+// Proportions of the téléservice hero: the disc fills 85% of the halo, a 20px ring on a 224px halo.
+const HALO_RATIO = 1 / 0.85;
+const HALO_RING_RATIO = 20 / (224 * 0.85);
 const PICTOGRAM_RATIO = 120 / 216;
 
 export default function PictogramIllustration({
@@ -50,7 +49,6 @@ export default function PictogramIllustration({
 					pictogram && <Pictogram id={pictogram} fontSize="inherit" />
 				)}
 			</div>
-			<span className={classes.ellipse} aria-hidden="true" />
 		</div>
 	);
 }
@@ -62,38 +60,39 @@ const useStyles = tss
 	.withParams<{ size: number; ellipseColor?: string }>()
 	.create(({ size, ellipseColor }) => ({
 		root: {
+			isolation: "isolate",
 			display: "inline-flex",
 			alignItems: "center",
+			justifyContent: "center",
 			flexShrink: 0,
+			width: rem(size * HALO_RATIO),
+			height: rem(size * HALO_RATIO),
 		},
 		disc: {
 			position: "relative",
-			zIndex: 1,
 			display: "flex",
 			alignItems: "center",
 			justifyContent: "center",
 			flexShrink: 0,
 			width: rem(size),
 			height: rem(size),
-			marginRight: rem(-size / 2),
 			fontSize: rem(size * PICTOGRAM_RATIO),
 			borderRadius: "50%",
 			backgroundColor: fr.colors.decisions.background.default.grey.default,
+			"&::before": {
+				content: '""',
+				position: "absolute",
+				inset: rem((-size * (HALO_RATIO - 1)) / 2),
+				zIndex: -1,
+				borderRadius: "50%",
+				border: `${rem(size * HALO_RING_RATIO)} solid ${ellipseColor ?? "transparent"}`,
+				clipPath: "inset(0 0 0 50%)",
+			},
 		},
 		image: {
+			position: "relative",
 			width: "60%",
 			height: "auto",
 			objectFit: "contain",
-		},
-		ellipse: {
-			display: "block",
-			flexShrink: 0,
-			width: rem(size * ELLIPSE_WIDTH_RATIO),
-			height: rem(size * ELLIPSE_HEIGHT_RATIO),
-			backgroundColor: ellipseColor,
-			maskImage: `url(${ellipse.src})`,
-			maskRepeat: "no-repeat",
-			maskSize: "contain",
-			maskPosition: "center",
 		},
 	}));
