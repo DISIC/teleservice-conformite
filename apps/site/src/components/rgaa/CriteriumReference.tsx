@@ -69,7 +69,9 @@ export default function CriteriumReference({
 									<div className={classes.prose}>
 										<ul>
 											{enClauses.map((clause) => (
-												<li key={clause}>{clause}</li>
+												<li key={clause} lang="en">
+													{clause}
+												</li>
 											))}
 										</ul>
 									</div>
