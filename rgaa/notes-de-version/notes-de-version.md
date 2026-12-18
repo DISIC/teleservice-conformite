@@ -9,7 +9,7 @@ Cette mise à jour a été réalisée afin de :
 Ce document présente les modifications entre le RGAA 4.1.2 et le RGAA 5 pour le web.
 Il se concentre sur les modifications de fond :
 
-- **Ajout de critères** : 28 nouveaux critères (exemple 10.13 « La taille de la cible pour les éléments interactifs est d'au moins 24px par 24px (hors cas particuliers) »)
+- **Ajout de critères** : 26 nouveaux critères (exemple 10.13 « La taille de la cible pour les éléments interactifs est d'au moins 24px par 24px (hors cas particuliers) »)
 - **Fusion de critères** : 3 critères concernés (exemple : le critère 3.1 du RGAA 5 est issu des critères 3.1 et 10.6 du RGAA 4)
 - **Tests modifiés :** 40 critères concernés (exemple : ajout ou suppression d'un test, d'un cas particulier ou d'une note technique).
 
@@ -26,7 +26,7 @@ Ainsi, les critères dont seule la formulation a été revue, et qui conservent 
 
 ## 1. Images
 
-Au delà des reformulations des critères, certains ont été renumerotés. Concernant les tests, les changements apportés concernent principalement une actualisation du contenu.
+Au-delà des reformulations des critères, certains ont été renumérotés. Concernant les tests, les changements apportés concernent principalement une actualisation du contenu.
 
 ### 1.1 Chaque image décorative est ignorée par les technologies d’assistance
 
@@ -36,7 +36,7 @@ Au delà des reformulations des critères, certains ont été renumerotés. Conc
 
 - Modification du test 1.2.4 :
   - Suppression de la condition "La balise et ses enfants sont dépourvus d'alternative textuelle."
-  - Supression de la mention de la balise `<desc>`
+  - Suppression de la mention de la balise `<desc>`
 - Ajout d'un test :
 
 > 1.1.7 Chaque image décorative sans légende affichée via les styles est-elle ignorée par les technologies d'assistance ?
@@ -47,7 +47,7 @@ Au delà des reformulations des critères, certains ont été renumerotés. Conc
 
 > 1.1.3 : Chaque bouton de type image (balise <input> avec l'attribut type="image") a-t-il une alternative textuelle ?
 
-### 1.3 L’alternative textuelle de chaque image informative est pertinente (hors cas particuliers)
+### 1.3 Le nom accessible de chaque image informative est pertinent (hors cas particuliers)
 
 - Ajout d'un test
 
@@ -79,7 +79,7 @@ Au delà des reformulations des critères, certains ont été renumerotés. Conc
 
 ### 1.5 La description détaillée de chaque image informative complexe est pertinente
 
-- Modification du test 1.5.1 (1.7.1 dans le RGAA 4) : supression de la condition
+- Modification du test 1.5.1 (1.7.1 dans le RGAA 4) : suppression de la condition
 
 > - La description détaillée via l’adresse référencée dans l’attribut longdesc est pertinente
 
@@ -124,7 +124,7 @@ Les critères ont été reformulés. Des tests ont été actualisés.
 
 ## 3. Couleurs
 
-Au delà des reformulations des critères, un critère a été fusionné. Les évolutions des tests concernent principalement l'ajout de notes techniques ou précisions des cas particuliers.
+Au-delà des reformulations des critères, un critère a été fusionné. Les évolutions des tests concernent principalement l'ajout de notes techniques ou précisions des cas particuliers.
 
 ### 3.1 L’information ne doit pas être donnée uniquement par la couleur
 
@@ -223,7 +223,7 @@ Nouveau critère
 
 ## 5. Tableaux
 
-Au delà de la reformulation des critères, certains tests ont été modifiés.
+Au-delà de la reformulation des critères, certains tests ont été modifiés.
 
 ### 5.1 Chaque tableau de données complexe a un résumé
 
@@ -252,7 +252,7 @@ Au delà de la reformulation des critères, certains tests ont été modifiés.
 
 ## 6. Liens
 
-Au delà de la reformulation des critères, certains tests ont été modifiés.
+Au-delà de la reformulation des critères, certains tests ont été modifiés.
 
 ### 6.2 Chaque lien est explicite
 
@@ -272,7 +272,7 @@ Au delà de la reformulation des critères, certains tests ont été modifiés.
 
 ## 7. Scripts et composants d'interfaces
 
-Au delà de la reformulation des critères, certains tests ont été modifiés.
+Au-delà de la reformulation des critères, certains tests ont été modifiés.
 
 ### 7.1 Chaque composant d’interface est, si nécessaire, compatible avec les technologies d’assistance (hors cas particuliers)
 
@@ -311,11 +311,11 @@ Au delà de la reformulation des critères, certains tests ont été modifiés.
 
 ## 8. Éléments obligatoires
 
-Au delà de la reformulation des critères, et du changement de numérotation pour certains critères, aucun changement de fond n'a été apporté.
+Au-delà de la reformulation des critères, et du changement de numérotation pour certains critères, aucun changement de fond n'a été apporté.
 
 ## 9. Structuration
 
-Au delà de la reformulation des critères, certains tests ont été modifiés.
+Au-delà de la reformulation des critères, certains tests ont été modifiés.
 
 ### 9.1 L’information est structurée par l’utilisation appropriée de titres
 
@@ -407,7 +407,7 @@ Nouveau critère
 
 ## 11. Formulaires
 
-Au delà de la reformulation des critères, certains tests ont été modifiés. Un nouveau critère a été ajouté pour simplifier.
+Au-delà de la reformulation des critères, certains tests ont été modifiés. Un nouveau critère a été ajouté pour simplifier.
 
 ### 11.1 Chaque champ a une étiquette visible et un nom accessible
 
@@ -514,7 +514,7 @@ Nouveau critère
 
 ## 12. Navigation
 
-Un nouveau critère, issu du WCAG 2.2, a été ajouté. Au delà des reformulations sur les critères, quelques tests ont été modifiés.
+Un nouveau critère, issu du WCAG 2.2, a été ajouté. Au-delà des reformulations sur les critères, quelques tests ont été modifiés.
 
 ### 12.1 Chaque ensemble de pages dispose d'au moins deux systèmes de navigation (hors cas particuliers)
 
@@ -595,11 +595,11 @@ Nouveau critère
 
 - Modification du test 13.9.1 (issu du test 13.8.2 du RGAA 4) : reformulation du terme "clignotement" par "mouvement"
 
-### 13.12 Les fonctionnalités activables par la réalisation d’actions simultanées sont activables au moyen d’une action unique
+### 13.12 Chaque fonctionnalité activable par la réalisation d’actions simultanées est aussi activable sans action simultanée (hors cas particuliers)
 
 Nouveau critère
 
-### 13.13 Les fonctionnalités de mouvement de glissement peuvent être réalisées par une action simple
+### 13.13 Les fonctionnalités de mouvement de glissement peuvent être réalisées par une action simple (hors cas particuliers)
 
 Nouveau critère
 
@@ -613,42 +613,42 @@ Nouveau critère
 
 Nouveau critère
 
-### 13.17 Chaque fonctionnalité d’identification ou de contrôle qui repose sur l’utilisation de caractéristiques biologiques de la personne utilisatrice dispose d’une méthode alternative
+### 13.17 Pour chaque composant de verrouillage des touches d'un clavier virtuel ou d'un composant à bascule, son état est restitué d’une part de manière visuelle et d’autre part de manière haptique ou sonore
 
 Nouveau critère
 
-### 13.19 Pour chaque composant de verrouillage des touches d'un clavier virtuel ou d'un composant à bascule, son état est restitué d’une part de manière visuelle et d’autre part de manière haptique ou sonore
+### 13.18 Un mode de l'interface conserve les préférences de la personne utilisatrice (hors cas particulier)
 
 Nouveau critère
 
 ## 14. Documentation et fonctionnalités d'accessibilité
 
-- Nouveau critère : 14.1 Au moins un mode de l'interface conserve les préférences de la personne utilisatrice (hors cas particulier)
-- Nouveau critère : 14.2 Les informations décrivant le service incluent les fonctionnalités d’accessibilité disponibles, leur exploitation, le service support et la compatibilité avec les technologies d'assistance
+- Nouveau critère : 14.1 Les informations décrivant le service incluent les fonctionnalités d’accessibilité disponibles, leur exploitation, le service support et la compatibilité avec les technologies d'assistance
+- Nouveau critère : 14.2 Le mécanisme d'activation de chaque fonctionnalité d'accessibilité nécessaire pour répondre à un besoin spécifique est adapté à ce besoin (hors cas particuliers)
 
 ## 15. Outils d'édition
 
-- Nouveau critère : 15.1 Le mécanisme d'activation de chaque fonctionnalité d'accessibilité nécessaire pour répondre à un besoin spécifique est adapté à ce besoin (hors cas particuliers)
-- Nouveau critère : 15.2 Chaque outil d’édition permet de définir les informations d’accessibilité nécessaires pour créer un contenu conforme aux règles d’accessibilité numérique
-- Nouveau critère : 15.3 Chaque outil d’édition permet et facilite la production de contenus conformes aux règles d’accessibilité numérique
-- Nouveau critère : 15.4 Chaque fonctionnalité de transformation (structure, encodage...) d'un outil d'édition doit préserver l'accessibilité (hors cas particuliers)
-- Nouveau critère : 15.5 L’outil d’édition fournit des suggestions de correction pour chaque erreur relevée par ses fonctionnalités de tests d'accessibilité
+- Nouveau critère : 15.1 Chaque outil d’édition permet de définir les informations d’accessibilité nécessaires pour créer un contenu conforme aux règles d’accessibilité numérique
+- Nouveau critère : 15.2 Chaque outil d’édition permet et facilite la production de contenus conformes aux règles d’accessibilité numérique
+- Nouveau critère : 15.3 Chaque fonctionnalité de transformation (structure, encodage...) d'un outil d'édition doit préserver l'accessibilité (hors cas particuliers)
+- Nouveau critère : 15.4 L’outil d’édition fournit des suggestions de correction pour chaque erreur relevée par ses fonctionnalités de tests d'accessibilité
+- Nouveau critère : 15.5 Pour chaque ensemble de modèles au moins un modèle clairement identifiable comme tel permet de répondre aux règles d’accessibilité numérique
 
 ## 16. Authentification et CAPTCHA
 
-### 16.1 Pour chaque ensemble de modèles au moins un modèle clairement identifiable comme tel permet de répondre aux règles d’accessibilité numérique
+### 16.1 Le nom accessible de chaque test CAPTCHA permet d’identifier sa nature et sa fonction et identifie ses alternatives
 
 - Modification des tests 16.1.1 et 16.1.2 (issus des tests 1.4.1 et 1.4.2 du RGAA 4) : simplification des tests au profit du terme "nom accessible"
 
-### 16.2 Le nom accessible de chaque test CAPTCHA permet d’identifier sa nature et sa fonction et identifie ses alternatives
+### 16.2 Chaque CAPTCHA propose une solution alternative pour différents types de perception sensorielle afin d’accommoder différents types de limitations fonctionnelles
 
 - Ajout d'un test : 16.2.1 Pour chaque CAPTCHA visuel ou audio, existe-t-il au moins un CAPTCHA textuel simple ?
 
-### 16.3 Chaque CAPTCHA propose une solution alternative pour différents types de perception sensorielle afin d’accommoder différents types de limitations fonctionnelles
+### 16.3 Aucune étape d’un processus d’authentification ne requiert de test cognitif
 
 Nouveau critère
 
-### 16.4 Aucune étape d’un processus d’authentification ne requiert de test cognitif
+### 16.4 Chaque fonctionnalité d’identification ou de contrôle qui repose sur l’utilisation de caractéristiques biologiques de la personne utilisatrice dispose d’une méthode alternative
 
 Nouveau critère
 
