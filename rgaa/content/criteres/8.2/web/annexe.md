@@ -1,6 +1,8 @@
 ---
 references:
-  - reference: "4.1.2"
-    title: "Name, Role, Value"
+  - reference: "3.1.1"
+    title: "Language of Page"
     level: A
+techniques:
+  - "H57"
 ---

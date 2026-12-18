@@ -1,16 +1,28 @@
 ---
 references:
-  - reference: "2.5.3"
-    title: "Label in Name"
+  - reference: "3.3.1"
+    title: "Error Identification"
     level: A
-  - reference: "4.1.2"
-    title: "Name, Role, Value"
+  - reference: "3.3.2"
+    title: "Labels or Instructions"
     level: A
 techniques:
-  - "H36"
-  - "H91"
+  - "G83"
+  - "G84"
+  - "G85"
+  - "G89"
+  - "G184"
+  - "H44"
+  - "H81"
+  - "H89"
+  - "H90"
+  - "F81"
+  - "SCR18"
+  - "SCR32"
+  - "ARIA1"
+  - "ARIA2"
   - "ARIA6"
   - "ARIA9"
-  - "ARIA14"
   - "ARIA16"
+  - "ARIA21"
 ---

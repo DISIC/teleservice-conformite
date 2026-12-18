@@ -1,10 +1,9 @@
 ---
 references:
-  - reference: "1.1.1"
-    title: "Non-text Content"
-    level: A
+  - reference: "1.4.5"
+    title: "Images of Text"
+    level: AA
 techniques:
-  - "G92"
-  - "G74"
-  - "G73"
+  - "G136"
+  - "G140"
 ---

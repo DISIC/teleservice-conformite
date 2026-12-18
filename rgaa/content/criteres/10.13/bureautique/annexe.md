@@ -1,8 +1,6 @@
 ---
 references:
-  - reference: "1.4.13"
-    title: "Content on Hover or Focus"
+  - reference: "2.5.8"
+    title: "Target Size (Minimum)"
     level: AA
-techniques:
-  - "F95"
 ---

@@ -1,11 +1,11 @@
 ---
 references:
-  - reference: "4.1.2"
-    title: "Name, role, Value"
-    level: A
+  - reference: "1.2.5"
+    title: "Audio Description (Prerecorded)"
+    level: AA
 techniques:
-  - "G10"
-  - "G135"
-  - "F15"
-  - "F54"
+  - "SM1"
+  - "SM2"
+  - "SM6"
+  - "SM7"
 ---

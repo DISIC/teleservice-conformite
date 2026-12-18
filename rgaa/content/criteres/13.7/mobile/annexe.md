@@ -1,10 +1,6 @@
 ---
 references:
-  - reference: "2.3.1"
-    title: "Three Flashes or Below Threshold"
+  - reference: "1.1.1"
+    title: "Non-text Content"
     level: A
-techniques:
-  - "G15"
-  - "G19"
-  - "G176"
 ---

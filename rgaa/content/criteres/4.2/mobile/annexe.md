@@ -1,9 +1,10 @@
 ---
 references:
-  - reference: "1.2.1"
-    title: "Audio-only and Video-only (Prerecorded)"
+  - reference: "1.4.2"
+    title: "Audio Control"
     level: A
-  - reference: "1.2.3"
-    title: "Audio Description or Media Alternative (Prerecorded)"
-    level: A
+techniques:
+  - "G60"
+  - "G170"
+  - "G171"
 ---

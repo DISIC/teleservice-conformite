@@ -1,9 +1,10 @@
 ---
 references:
-  - reference: "1.1.1"
-    title: "Non-text Content"
+  - reference: "1.2.2"
+    title: "Captions (Prerecorded)"
     level: A
 techniques:
-  - "G68"
-  - "G100"
+  - "G58"
+  - "G93"
+  - "G87"
 ---

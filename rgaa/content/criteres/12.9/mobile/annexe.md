@@ -1,11 +1,8 @@
 ---
 references:
-  - reference: "2.1.1"
-    title: "Keyboard"
-    level: A
-  - reference: "2.1.2"
-    title: "No Keyboard Trap"
+  - reference: "2.1.4"
+    title: "Character Key Shortcuts"
     level: A
 techniques:
-  - "G21"
+  - "G217"
 ---
