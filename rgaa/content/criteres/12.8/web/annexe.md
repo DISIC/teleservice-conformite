@@ -1,15 +1,13 @@
 ---
 references:
-  - reference: "2.4.3"
-    title: "Focus Order"
+  - reference: "2.1.1"
+    title: "Keyboard"
+    level: A
+  - reference: "2.1.2"
+    title: "No Keyboard Trap"
     level: A
 techniques:
-  - "G59"
-  - "H4"
-  - "F44"
-  - "F85"
-  - "SCR26"
-  - "SCR27"
-  - "SCR37"
-  - "C27"
+  - "G21"
+  - "H91"
+  - "F10"
 ---

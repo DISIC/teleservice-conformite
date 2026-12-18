@@ -1,8 +1,6 @@
 ---
 references:
-  - reference: "2.1.4"
-    title: "Character Key Shortcuts"
-    level: A
-techniques:
-  - "G217"
+  - reference: "3.2.4"
+    title: "Consistent Identification"
+    level: AA
 ---

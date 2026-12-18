@@ -1,2 +1,9 @@
 ---
+references:
+  - reference: "3.3.1"
+    title: "Error Identification"
+    level: A
+  - reference: "3.3.3"
+    title: "Error Suggestion"
+    level: AA
 ---

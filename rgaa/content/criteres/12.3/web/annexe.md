@@ -1,8 +1,6 @@
 ---
 references:
-  - reference: "2.4.5"
-    title: "Multiple Ways"
-    level: AA
-techniques:
-  - "G63"
+  - reference: "3.2.6"
+    title: "Consistent Help"
+    level: A
 ---

@@ -1,14 +1,12 @@
 ---
 references:
-  - reference: "1.2.1"
-    title: "Audio-only and Video-only (Prerecorded)"
-    level: A
-  - reference: "1.2.3"
-    title: "Audio Description or Media Alternative (Prerecorded)"
+  - reference: "1.4.2"
+    title: "Audio Control"
     level: A
 techniques:
-  - "F30"
-  - "F67"
-  - "SM6"
-  - "SM7"
+  - "G60"
+  - "G170"
+  - "G171"
+  - "F23"
+  - "F93"
 ---

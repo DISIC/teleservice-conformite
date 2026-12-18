@@ -1,9 +1,6 @@
 ---
 references:
-  - reference: "4.1.2"
-    title: "Name, role, Value"
-    level: A
-techniques:
-  - "G10"
-  - "G135"
+  - reference: "1.2.5"
+    title: "Audio Description (Prerecorded)"
+    level: AA
 ---
