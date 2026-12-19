@@ -1,10 +1,12 @@
 ---
 references:
-  - reference: "1.3.1"
-    title: "Info and Relationships"
+  - reference: "1.3.2"
+    title: "Meaningful Sequence"
+    level: A
+  - reference: "4.1.2"
+    title: "Name, Role, Value"
     level: A
 techniques:
-  - "H43"
-  - "H63"
-  - "F90"
+  - "F49"
+  - "ARIA4"
 ---

@@ -1,8 +1,6 @@
 ---
 references:
-  - reference: "3.1.1"
-    title: "Language of Page"
-    level: A
-techniques:
-  - "H57"
+  - reference: "3.1.2"
+    title: "Language of Parts"
+    level: AA
 ---

@@ -1,16 +1,10 @@
 ---
 references:
-  - reference: "2.2.1"
-    title: "Timing Adjustable"
-    level: A
-  - reference: "2.2.2"
-    title: "Pause, Stop, Hide"
+  - reference: "2.3.1"
+    title: "Three Flashes or Below Threshold"
     level: A
 techniques:
-  - "G4"
-  - "G11"
-  - "G152"
-  - "G186"
-  - "G187"
-  - "G191"
+  - "G15"
+  - "G19"
+  - "G176"
 ---

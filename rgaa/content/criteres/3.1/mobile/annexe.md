@@ -4,7 +4,7 @@ references:
     title: "Info and Relationships"
     level: A
   - reference: "1.4.1"
-    title: "Use of color"
+    title: "Use of Color"
     level: A
 techniques:
   - "G14"
@@ -13,4 +13,5 @@ techniques:
   - "G117"
   - "G138"
   - "G205"
+  - "G183"
 ---

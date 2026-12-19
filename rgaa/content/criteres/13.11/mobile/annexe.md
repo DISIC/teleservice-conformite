@@ -1,6 +1,9 @@
 ---
 references:
-  - reference: "2.5.2"
-    title: "Pointer Cancellation"
+  - reference: "2.5.1"
+    title: "Pointer Gestures"
     level: A
+techniques:
+  - "G215"
+  - "G216"
 ---
