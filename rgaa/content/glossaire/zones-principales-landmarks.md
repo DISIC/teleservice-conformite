@@ -4,7 +4,7 @@ title: "Zones principales (Landmarks)"
 
 WAI-ARIA propose des rôles permettant d’identifier des repères de navigation. Ces rôles sont très profitables aux utilisateurs de lecteurs d’écran notamment, mais également aux utilisateurs de la navigation au clavier qui peuvent ainsi bénéficier de fonctionnalités de navigation rapide.
 
-Les rôles doivent être définis dans le document en fonction de la nature de la zone (grâce à l’attribut WAI-ARIA `role` ou une balise HTML ayant un rôle implicite, voir la notion de [rôle calculé](https://accessibilite.public.lu/fr/raweb1.1/glossaire.html#role-calcule) à ce sujet). WAI-ARIA désigne 8 landmarks.
+Les rôles doivent être définis dans le document en fonction de la nature de la zone (grâce à l’attribut WAI-ARIA `role` ou une balise HTML ayant un rôle implicite, voir la notion de [rôle calculé](#role-calcule) à ce sujet). WAI-ARIA désigne 8 landmarks.
 
 5 landmarks sont exploités dans la structure du document (critère 9.2) :
 
