@@ -6,4 +6,8 @@ references:
   - reference: "3.3.3"
     title: "Error Suggestion"
     level: AA
+techniques:
+  - "G83"
+  - "G84"
+  - "G85"
 ---
