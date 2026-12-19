@@ -20,5 +20,4 @@ techniques:
   - "ARIA5"
   - "ARIA18"
   - "ARIA19"
-  - "SCR21"
 ---
