@@ -1,9 +1,15 @@
 ---
 references:
-  - reference: "2.5.3"
-    title: "Label in Name"
+  - reference: "3.3.1"
+    title: "Error Identification"
     level: A
-  - reference: "4.1.2"
-    title: "Name, Role, Value"
+  - reference: "3.3.2"
+    title: "Labels or Instructions"
     level: A
+techniques:
+  - "G83"
+  - "G84"
+  - "G85"
+  - "G89"
+  - "G184"
 ---

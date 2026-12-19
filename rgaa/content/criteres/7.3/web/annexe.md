@@ -3,6 +3,9 @@ references:
   - reference: "1.3.1"
     title: "Info and Relationships"
     level: A
+  - reference: "1.4.13"
+    title: "Content on Hover or Focus"
+    level: AA
   - reference: "2.1.1"
     title: "Keyboard"
     level: A
@@ -19,4 +22,5 @@ techniques:
   - "SCR20"
   - "SCR29"
   - "SCR35"
+  - "F95"
 ---

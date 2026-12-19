@@ -4,5 +4,6 @@ references:
     title: "Info and Relationships"
     level: A
 techniques:
-  - "H39"
+  - "H51"
+  - "F91"
 ---

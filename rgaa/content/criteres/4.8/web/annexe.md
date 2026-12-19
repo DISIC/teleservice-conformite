@@ -1,9 +1,14 @@
 ---
 references:
-  - reference: "1.1.1"
-    title: "Non-text Content"
+  - reference: "1.2.2"
+    title: "Captions (Prerecorded)"
     level: A
 techniques:
-  - "H35"
-  - "H46"
+  - "G93"
+  - "G87"
+  - "SM11"
+  - "SM12"
+  - "F8"
+  - "F74"
+  - "F75"
 ---

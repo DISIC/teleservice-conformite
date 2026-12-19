@@ -1,12 +1,11 @@
 ---
 references:
-  - reference: "2.1.1"
-    title: "Keyboard"
-    level: A
-  - reference: "2.1.2"
-    title: "No Keyboard Trap"
-    level: A
+  - reference: "1.2.5"
+    title: "Audio Description (Prerecorded)"
+    level: AA
 techniques:
-  - "G4"
-  - "G90"
+  - "G8"
+  - "G58"
+  - "G78"
+  - "G173"
 ---

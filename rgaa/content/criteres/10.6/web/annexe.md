@@ -1,9 +1,6 @@
 ---
 references:
-  - reference: "1.4.1"
-    title: "Use of Color"
-    level: A
-techniques:
-  - "G183"
-  - "F73"
+  - reference: "2.4.11"
+    title: "Focus Not Obscured (Minimum)"
+    level: AA
 ---

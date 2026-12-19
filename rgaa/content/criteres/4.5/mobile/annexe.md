@@ -1,11 +1,18 @@
 ---
 references:
-  - reference: "1.2.5"
-    title: "Audio Description (Prerecorded)"
-    level: AA
+  - reference: "1.2.1"
+    title: "Audio-only and Video-only (Prerecorded)"
+    level: A
+  - reference: "1.2.3"
+    title: "Audio Description or Media Alternative (Prerecorded)"
+    level: A
 techniques:
-  - "G8"
   - "G58"
+  - "G69"
   - "G78"
+  - "G158"
+  - "G159"
   - "G173"
+  - "G8"
+  - "G166"
 ---

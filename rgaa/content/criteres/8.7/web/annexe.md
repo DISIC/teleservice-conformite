@@ -1,8 +1,8 @@
 ---
 references:
-  - reference: "3.1.2"
-    title: "Language of Parts"
-    level: AA
+  - reference: "1.3.2"
+    title: "Meaningful Sequence"
+    level: A
 techniques:
-  - "H58"
+  - "H56"
 ---

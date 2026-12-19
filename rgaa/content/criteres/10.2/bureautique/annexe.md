@@ -9,5 +9,4 @@ references:
 techniques:
   - "G140"
   - "F3"
-  - "F87"
 ---

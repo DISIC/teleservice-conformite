@@ -1,12 +1,8 @@
 ---
 references:
-  - reference: "3.3.3"
-    title: "Error Suggestion"
+  - reference: "1.3.5"
+    title: "Identify Input Purpose"
     level: AA
 techniques:
-  - "G84"
-  - "G85"
-  - "G89"
-  - "G177"
-  - "H89"
+  - "H98"
 ---
