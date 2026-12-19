@@ -1,1 +1,1 @@
-Le [titre](#titre) du [document](#document) est pertinent
+Le [titre](#titre-metadonnee) du [document](#document) est pertinent

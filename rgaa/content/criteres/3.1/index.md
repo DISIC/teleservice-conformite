@@ -1,1 +1,1 @@
-L’information ne doit pas être donnée uniquement par la couleur
+L’[information](#information-donnee-par-la-couleur) ne doit pas être donnée uniquement par la couleur

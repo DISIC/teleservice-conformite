@@ -1,1 +1,1 @@
-Le [document](#document) a un [titre](#titre)
+Le [document](#document) a un [titre](#titre-metadonnee)

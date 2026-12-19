@@ -1,1 +1,1 @@
-Chaque [titre](#titre) de [tableau de données](#tableau-de-donnees) est pertinent
+Chaque [titre](#tableau-de-donnees-ayant-un-titre) de [tableau de données](#tableau-de-donnees) est pertinent
