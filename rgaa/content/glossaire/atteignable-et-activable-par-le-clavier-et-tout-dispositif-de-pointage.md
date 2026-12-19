@@ -12,6 +12,6 @@ Dans le référentiel, l’expression « contrôlable par le clavier et tout dis
 
 Note importante : le recours à certaines technologies peut rendre la gestion du focus trop complexe ou trop instable pour ne reposer que sur la tabulation, les touches de direction et la touche entrée. Dans ce cas, la mise à disposition de raccourcis clavier peut être la seule solution pour rendre le composant utilisable.
 
-Le critère ne peut être considéré comme conforme qu’à la condition que les raccourcis clavier utilisés soient correctement documentés, qu’ils soient fonctionnels et qu’ils respectent le critère 12.1.
+Le critère ne peut être considéré comme conforme qu’à la condition que les raccourcis clavier utilisés soient correctement documentés, qu’ils soient fonctionnels et qu’ils respectent le critère 12.9.
 
 Un composant d’interface (lien, bouton…) est activable au clavier et par tout dispositif de pointage lorsque la personne utilisatrice peut enclencher, indifféremment, l’action prévue par le composant d’interface par une pression du pointeur ou de préférence par la ou les touches prévues par défaut dans les agents utilisateurs (par exemple Entrée, Espace).
