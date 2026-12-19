@@ -4,7 +4,7 @@ Il y a une gestion de cas particuliers sur le changement de langue pour les cas 
 
 Nom commun de langue étrangère présent dans le dictionnaire officiel de la langue (voir note 1 ci-dessous) par défaut de la page web, le critère est non applicable ;
 
-- Le terme de langue étrangère soumis, via un champ de formulaire et rappelé dans la page (par exemple comme indication du terme recherché dans le cas d’un moteur de recherche), le critère est non applicable ;
+- Le terme de langue étrangère soumis, via un [champ de formulaire](#champ-de-formulaire) et rappelé dans la page (par exemple comme indication du terme recherché dans le cas d’un moteur de recherche), le critère est non applicable ;
 - Passage de texte dont la langue ne peut pas être déterminée : le critère est non applicable ;
 
 Terme ou passage de texte issus d’une langue morte ou imaginaire pour laquelle il n’existe pas d’interprétation vocale : le critère est non applicable.

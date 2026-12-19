@@ -1,1 +1,1 @@
-Chaque champ a une étiquette visible et un nom accessible
+Chaque champ a une [étiquette](#etiquette-de-champ-de-formulaire) visible et un nom accessible
